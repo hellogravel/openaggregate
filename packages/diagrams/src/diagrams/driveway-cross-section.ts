@@ -1,8 +1,6 @@
 /**
- * Production Diagram #1: Driveway build cross-section
- * Warm Isometric Field Guide comparing an existing driveway top-off (2"–4")
- * against a new driveway build (4.5" firm to 6.5"+ soft ground with road base + crown).
- * Grounded in src/content/guides/best-gravel-size-for-driveway.md.
+ * Driveway build cross-section: an existing driveway top-off against a new build with base and
+ * crown. Depths and crown come from DRIVEWAY_BUILD_SPECS (Gravel Roads Maintenance and Design Manual).
  */
 
 import type { Locale } from '../locale';

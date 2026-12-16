@@ -1,6 +1,6 @@
 /**
  * Tactile SVG material fills and textures for OpenAggregate diagrams.
- * Covers clean angular stone (#4, #57, #67, #8 per KY/OH DOT AASHTO M 43),
+ * Covers clean angular stone (state size numbers 4, 57, 67, 8),
  * packed road base, smooth rounded stone (pea gravel, river rock),
  * subgrade soil, core-blue geotextile fabric, and poured concrete.
  */

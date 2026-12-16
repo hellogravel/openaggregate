@@ -1,9 +1,6 @@
 /**
- * Production Diagram: Retaining Wall Base & Drainage Backfill Cutaway
- * Grounded in src/content/guides/best-base-for-retaining-walls-can-you-use-sand.md:
- * 4"–8" compacted 3/4" minus crushed stone base extending 6" behind wall,
- * buried base course (10% of wall height + 2"), clean #57 drainage backfill column,
- * 4" perforated weep pipe, and core-blue geotextile separation fabric.
+ * Retaining wall base and drainage cutaway. Numbers come from RETAINING_WALL_SPECS (NCMA TR308);
+ * the drawing is not to scale.
  */
 
 import type { Locale } from '../locale';

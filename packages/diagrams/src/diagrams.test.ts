@@ -215,6 +215,19 @@ describe('Neutral, unbranded default theme', () => {
     }
   });
 
+  it('cites no manufacturer and no ASTM or AASHTO standard in pictures or captions', () => {
+    for (const text of everySvg()) {
+      expect(text).not.toMatch(/Allan Block|AASHTO|ASTM/i);
+    }
+  });
+
+  it('claims no size for trade products, which are drawn with a named state band', () => {
+    for (const id of ['pea-gravel', 'river-rock', 'crushed-concrete', 'decomposed-granite'] as const) {
+      expect(STONE_SPECS[id].standard).toBe('Borrowed band');
+      expect(STONE_SPECS[id].drawnWith).toBeTruthy();
+    }
+  });
+
 });
 
 describe('WCAG AA token compliance & label legibility across ALL sitewide diagrams', () => {

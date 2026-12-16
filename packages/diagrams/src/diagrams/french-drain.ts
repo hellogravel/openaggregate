@@ -1,9 +1,6 @@
 /**
- * Production Diagram: French Drain Trench Wrap & 1% Slope
- * Grounded in src/content/guides/best-gravel-for-french-drains-complete-selection-guide.md:
- * 3/4"–1 1/2" clean angular stone (#57), 2"–3" bed under pipe, 4" perforated pipe (holes down),
- * 6" gravel each side, >= 2" cover over pipe, folded geotextile fabric wrap, 6" topsoil cap,
- * and >= 1% downhill slope (1 ft drop per 100 ft).
+ * French drain trench and slope. Numbers come from FRENCH_DRAIN_SPECS (LSU AgCenter Pub. 3879
+ * and the UGA demo site); the drawing is not to scale.
  */
 
 import type { Locale } from '../locale';

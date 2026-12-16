@@ -242,17 +242,17 @@ interface SwatchDef {
   readonly seed: number;
 }
 
-/** Size notes restate the nominal ranges in specs.ts; see gallery/SOURCES.md for where each comes from. */
+/** Size notes restate the nominal ranges in specs.ts; trade products name the state band they are drawn with. See gallery/SOURCES.md. */
 const SWATCHES: readonly SwatchDef[] = [
   { id: '4', name: { en: '#4 stone', es: 'Piedra #4' }, note: { en: 'Clean, angular. 3/4" to 1 1/2" nominal', es: 'Limpia, angular. 3/4" a 1 1/2" nominal' }, showScale: true, seed: 401 },
   { id: '57', name: { en: '#57 stone', es: 'Piedra #57' }, note: { en: 'Clean, angular. No. 4 sieve to 1" nominal', es: 'Limpia, angular. Tamiz No. 4 a 1" nominal' }, showScale: true, seed: 571 },
   { id: '67', name: { en: '#67 stone', es: 'Piedra #67' }, note: { en: 'Clean, angular. No. 4 sieve to 3/4" nominal', es: 'Limpia, angular. Tamiz No. 4 a 3/4" nominal' }, showScale: true, seed: 671 },
   { id: '8', name: { en: '#8 stone', es: 'Piedra #8' }, note: { en: 'Clean, angular. No. 8 sieve to 3/8" nominal', es: 'Limpia, angular. Tamiz No. 8 a 3/8" nominal' }, showScale: true, seed: 801 },
   { id: 'road-base', name: { en: 'Dense-graded base', es: 'Base de granulometría densa' }, note: { en: 'Angular, up to 3/4" with fines', es: 'Angular, hasta 3/4" con finos' }, showScale: true, seed: 901 },
-  { id: 'pea-gravel', name: { en: 'Pea gravel', es: 'Gravilla redonda' }, note: { en: 'Rounded, about 3/16" to 3/8"', es: 'Redonda, de 3/16" a 3/8" aprox.' }, showScale: true, seed: 902 },
-  { id: 'river-rock', name: { en: 'River rock', es: 'Piedra de río' }, note: { en: 'Rounded, about 3/4" to 1 1/2"', es: 'Redonda, de 3/4" a 1 1/2" aprox.' }, showScale: true, seed: 903 },
-  { id: 'crushed-concrete', name: { en: 'Crushed concrete', es: 'Concreto triturado' }, note: { en: 'Recycled, up to 3/4" with fines', es: 'Reciclado, hasta 3/4" con finos' }, showScale: true, seed: 907 },
-  { id: 'decomposed-granite', name: { en: 'Decomposed granite', es: 'Granito descompuesto' }, note: { en: 'Up to 3/8" with fines', es: 'Hasta 3/8" con finos' }, showScale: true, seed: 908 },
+  { id: 'pea-gravel', name: { en: 'Pea gravel', es: 'Gravilla redonda' }, note: { en: 'Rounded. Drawn with the No. 8 band', es: 'Redonda. Dibujada con la banda No. 8' }, showScale: true, seed: 902 },
+  { id: 'river-rock', name: { en: 'River rock', es: 'Piedra de río' }, note: { en: 'Rounded. Drawn with the No. 4 band', es: 'Redonda. Dibujada con la banda No. 4' }, showScale: true, seed: 903 },
+  { id: 'crushed-concrete', name: { en: 'Crushed concrete', es: 'Concreto triturado' }, note: { en: 'Recycled. Drawn with the dense-graded band', es: 'Reciclado. Dibujado con la banda de base densa' }, showScale: true, seed: 907 },
+  { id: 'decomposed-granite', name: { en: 'Decomposed granite', es: 'Granito descompuesto' }, note: { en: 'Fines. Drawn with the No. 10 band', es: 'Con finos. Dibujado con la banda No. 10' }, showScale: true, seed: 908 },
   { id: 'washed-sand', name: { en: 'Washed sand', es: 'Arena lavada' }, note: { en: 'Bedding sand', es: 'Arena de asiento' }, showScale: false, seed: 909 },
   { id: 'topsoil', name: { en: 'Screened topsoil', es: 'Tierra negra cernida' }, note: { en: 'Dark organic loam', es: 'Marga orgánica oscura' }, showScale: false, seed: 910 },
   { id: 'mulch', name: { en: 'Shredded mulch', es: 'Mantillo triturado' }, note: { en: 'Bark fiber', es: 'Fibra de corteza' }, showScale: false, seed: 911 },

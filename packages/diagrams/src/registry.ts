@@ -4,7 +4,7 @@
  * - `driveway-cross-section`
  * - `driveway-stone-scale`
  * - `stone-size-ladder`
- * - `stone-compare:4:57` (any 2-4 AASHTO grades: 4, 57, 67, 8)
+ * - `stone-compare:4:57` (any 2-4 clean-stone sizes: 4, 57, 67, 8)
  * - `material-card:57` (any of the 12 catalog scale materials)
  * - `french-drain`
  * - `paver-base`

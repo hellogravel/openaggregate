@@ -1,9 +1,6 @@
 /**
- * Production Diagram: Paver Base Cross-Section (Patio/Walkway vs. Driveway)
- * Built directly on the reusable isometric layer-stack generator.
- * Grounded in src/content/guides/best-crushed-stone-size-for-pavers-complete-selection-guide.md:
- * 4"–6" compacted 3/4" crushed base (2" lifts) + 1" washed bedding sand for foot traffic;
- * 6"–8" heavy base for vehicle driveways.
+ * Paver base cross-section, patio and walkway vs. driveway, built on the isometric layer-stack
+ * generator. Numbers come from PAVER_BASE_SPECS (CMHA PAV-TEC-002).
  */
 
 import type { Locale } from '../locale';

@@ -1,13 +1,13 @@
 /**
  * Material gradations and build specifications used by the diagrams.
  * Every number here must have a public source; gallery/SOURCES.md lists them with status.
- * - No. 57: Kentucky Transportation Cabinet Standard Specifications (2026), Section 805,
- *   "Gradation - Size No. 57", p. 805-10.
+ * - No. 57 and dense-graded base: Kentucky Transportation Cabinet Standard Specifications
+ *   (2026), Division 800, Sizes of Coarse Aggregates table, p. 805-16.
  * - Nos. 4, 67 and 8: Connecticut DOT Form 819 (with January 2026 supplements), Table M.01.02-2.
- * - Dense-graded base: KYTC Section 805 Dense Graded Aggregate (DGA), p. 805-14.
- * - Driveway depths and crown: South Dakota LTAP, Gravel Roads: Maintenance and Design Manual.
- * Pea gravel, river rock, crushed concrete and decomposed granite are trade products with no
- * state size table yet; their ranges are illustrative and flagged in SOURCES.md.
+ * - Driveway depths and crown: Gravel Roads: Maintenance and Design Manual (South Dakota LTAP
+ *   for FHWA), Appendix A Table 6 and the crown section.
+ * Pea gravel, river rock, crushed concrete and decomposed granite have no state size table.
+ * They are drawn with a borrowed state band (named on each entry) and no size is claimed for them.
  */
 
 export const US_QUARTER_DIAMETER_IN = 0.955;
@@ -46,7 +46,9 @@ export interface SievePassingLimit {
 
 export interface StoneGradationSpec {
   readonly id: CleanStoneGrade | 'road-base' | 'pea-gravel' | 'river-rock' | 'crushed-concrete' | 'decomposed-granite';
-  readonly standard: 'AASHTO M 43' | 'Quarry Blend' | 'Natural Screened' | 'Recycled Crushed';
+  readonly standard: 'State size number' | 'State dense-graded base' | 'Borrowed band';
+  /** For a borrowed band, the state size whose band the texture is drawn with. */
+  readonly drawnWith?: string;
   readonly shape: StoneShape;
   /** Bottom of the primary nominal range in inches (e.g. No. 4 sieve = 0.1875"). */
   readonly nominalMinIn: number;
@@ -67,7 +69,7 @@ export interface StoneGradationSpec {
 export const STONE_SPECS: Readonly<Record<StoneGradationSpec['id'], StoneGradationSpec>> = {
   '4': {
     id: '4',
-    standard: 'AASHTO M 43',
+    standard: 'State size number',
     shape: 'angular-clean',
     nominalMinIn: 0.75,
     nominalMaxIn: 1.5,
@@ -85,7 +87,7 @@ export const STONE_SPECS: Readonly<Record<StoneGradationSpec['id'], StoneGradati
   },
   '57': {
     id: '57',
-    standard: 'AASHTO M 43',
+    standard: 'State size number',
     shape: 'angular-clean',
     nominalMinIn: 0.1875,
     nominalMaxIn: 1.0,
@@ -104,7 +106,7 @@ export const STONE_SPECS: Readonly<Record<StoneGradationSpec['id'], StoneGradati
   },
   '67': {
     id: '67',
-    standard: 'AASHTO M 43',
+    standard: 'State size number',
     shape: 'angular-clean',
     nominalMinIn: 0.1875,
     nominalMaxIn: 0.75,
@@ -123,7 +125,7 @@ export const STONE_SPECS: Readonly<Record<StoneGradationSpec['id'], StoneGradati
   },
   '8': {
     id: '8',
-    standard: 'AASHTO M 43',
+    standard: 'State size number',
     shape: 'angular-clean',
     nominalMinIn: 0.093,
     nominalMaxIn: 0.375,
@@ -141,7 +143,7 @@ export const STONE_SPECS: Readonly<Record<StoneGradationSpec['id'], StoneGradati
   },
   'road-base': {
     id: 'road-base',
-    standard: 'Quarry Blend',
+    standard: 'State dense-graded base',
     shape: 'angular-with-fines',
     nominalMinIn: 0.0,
     nominalMaxIn: 0.75,
@@ -162,39 +164,46 @@ export const STONE_SPECS: Readonly<Record<StoneGradationSpec['id'], StoneGradati
   },
   'pea-gravel': {
     id: 'pea-gravel',
-    standard: 'Natural Screened',
+    standard: 'Borrowed band',
+    drawnWith: 'No. 8 (CTDOT Table M.01.02-2; same band in KYTC p. 805-16)',
     shape: 'rounded-smooth',
-    nominalMinIn: 0.1875,
+    nominalMinIn: 0.093,
     nominalMaxIn: 0.375,
     maxPassIn: 0.5,
-    typicalMinIn: 0.22,
+    typicalMinIn: 0.1875,
     typicalMaxIn: 0.375,
     hasFines: false,
     sieveLimits: [
       { sieveLabel: '1/2 in', openingIn: 0.5, openingMm: 12.5, minPercent: 100, maxPercent: 100 },
       { sieveLabel: '3/8 in', openingIn: 0.375, openingMm: 9.5, minPercent: 85, maxPercent: 100 },
-      { sieveLabel: 'No. 4', openingIn: 0.1875, openingMm: 4.75, minPercent: 0, maxPercent: 15 },
+      { sieveLabel: 'No. 4', openingIn: 0.1875, openingMm: 4.75, minPercent: 10, maxPercent: 30 },
+      { sieveLabel: 'No. 8', openingIn: 0.093, openingMm: 2.36, minPercent: 0, maxPercent: 10 },
+      { sieveLabel: 'No. 16', openingIn: 0.0469, openingMm: 1.18, minPercent: 0, maxPercent: 5 },
     ],
   },
   'river-rock': {
     id: 'river-rock',
-    standard: 'Natural Screened',
+    standard: 'Borrowed band',
+    drawnWith: 'No. 4 (CTDOT Table M.01.02-2; same band in KYTC p. 805-16)',
     shape: 'rounded-smooth',
     nominalMinIn: 0.75,
     nominalMaxIn: 1.5,
     maxPassIn: 2.0,
     typicalMinIn: 0.8,
-    typicalMaxIn: 1.45,
+    typicalMaxIn: 1.5,
     hasFines: false,
     sieveLimits: [
       { sieveLabel: '2 in', openingIn: 2.0, openingMm: 50, minPercent: 100, maxPercent: 100 },
-      { sieveLabel: '1 1/2 in', openingIn: 1.5, openingMm: 37.5, minPercent: 85, maxPercent: 100 },
+      { sieveLabel: '1 1/2 in', openingIn: 1.5, openingMm: 37.5, minPercent: 90, maxPercent: 100 },
+      { sieveLabel: '1 in', openingIn: 1.0, openingMm: 25, minPercent: 20, maxPercent: 55 },
       { sieveLabel: '3/4 in', openingIn: 0.75, openingMm: 19, minPercent: 0, maxPercent: 15 },
+      { sieveLabel: '3/8 in', openingIn: 0.375, openingMm: 9.5, minPercent: 0, maxPercent: 5 },
     ],
   },
   'crushed-concrete': {
     id: 'crushed-concrete',
-    standard: 'Recycled Crushed',
+    standard: 'Borrowed band',
+    drawnWith: 'Dense Graded Aggregate (KYTC p. 805-16)',
     shape: 'angular-with-fines',
     nominalMinIn: 0.0,
     nominalMaxIn: 0.75,
@@ -204,132 +213,136 @@ export const STONE_SPECS: Readonly<Record<StoneGradationSpec['id'], StoneGradati
     hasFines: true,
     sieveLimits: [
       { sieveLabel: '1 in', openingIn: 1.0, openingMm: 25, minPercent: 100, maxPercent: 100 },
-      { sieveLabel: '3/4 in', openingIn: 0.75, openingMm: 19, minPercent: 75, maxPercent: 100 },
+      { sieveLabel: '3/4 in', openingIn: 0.75, openingMm: 19, minPercent: 70, maxPercent: 100 },
+      { sieveLabel: '3/8 in', openingIn: 0.375, openingMm: 9.5, minPercent: 50, maxPercent: 80 },
+      { sieveLabel: 'No. 4', openingIn: 0.1875, openingMm: 4.75, minPercent: 30, maxPercent: 65 },
+      { sieveLabel: 'No. 30', openingIn: 0.0234, openingMm: 0.6, minPercent: 10, maxPercent: 40 },
+      { sieveLabel: 'No. 200', openingIn: 0.0029, openingMm: 0.075, minPercent: 4, maxPercent: 13 },
     ],
   },
   'decomposed-granite': {
     id: 'decomposed-granite',
-    standard: 'Quarry Blend',
+    standard: 'Borrowed band',
+    drawnWith: 'Size No. 10 screenings (KYTC p. 805-16)',
     shape: 'angular-with-fines',
     nominalMinIn: 0.0,
-    nominalMaxIn: 0.375,
-    maxPassIn: 0.5,
-    typicalMinIn: 0.08,
-    typicalMaxIn: 0.32,
+    nominalMaxIn: 0.1875,
+    maxPassIn: 0.375,
+    typicalMinIn: 0.06,
+    typicalMaxIn: 0.1875,
     hasFines: true,
     sieveLimits: [
-      { sieveLabel: '1/2 in', openingIn: 0.5, openingMm: 12.5, minPercent: 100, maxPercent: 100 },
-      { sieveLabel: '3/8 in', openingIn: 0.375, openingMm: 9.5, minPercent: 85, maxPercent: 100 },
+      { sieveLabel: '3/8 in', openingIn: 0.375, openingMm: 9.5, minPercent: 100, maxPercent: 100 },
+      { sieveLabel: 'No. 4', openingIn: 0.1875, openingMm: 4.75, minPercent: 85, maxPercent: 100 },
+      { sieveLabel: 'No. 100', openingIn: 0.0059, openingMm: 0.15, minPercent: 10, maxPercent: 30 },
     ],
   },
 };
 
 export interface DrivewayBuildSpecs {
-  readonly topOffMinIn: number;
-  readonly topOffMaxIn: number;
-  readonly calculatorDefaultIn: number;
   readonly newFirmMinIn: number;
   readonly newMediumMinIn: number;
   readonly newSoftMinIn: number;
   readonly crownSlopeInPerFt: number;
+  readonly crownSlopePct: number;
   readonly lowTruckThresholdPerDay: number;
-  readonly topLayerNewIn: number;
-  readonly roadBaseFirmIn: number;
-  readonly roadBaseSoftIn: number;
 }
 
-/** Matches src/content/guides/best-gravel-size-for-driveway.md verbatim. */
+/**
+ * Gravel Roads: Maintenance and Design Manual (South Dakota LTAP for FHWA, 2000):
+ * Appendix A Table 6, 0 to 5 heavy trucks a day, total gravel 4.5 / 5.5 / 6.5 in by subgrade;
+ * crown section, "at least 1/2 inch of crown per foot (approximately 4%)".
+ * https://www.epa.gov/sites/default/files/2015-10/documents/2003_07_24_nps_gravelroads_gravelroads.pdf
+ * The manual is for low-volume roads; the driveway picture borrows it.
+ */
 export const DRIVEWAY_BUILD_SPECS: DrivewayBuildSpecs = {
-  topOffMinIn: 2,
-  topOffMaxIn: 4,
-  calculatorDefaultIn: 4,
   newFirmMinIn: 4.5,
   newMediumMinIn: 5.5,
   newSoftMinIn: 6.5,
   crownSlopeInPerFt: 0.5,
+  crownSlopePct: 4,
   lowTruckThresholdPerDay: 5,
-  topLayerNewIn: 2,
-  roadBaseFirmIn: 2.5,
-  roadBaseSoftIn: 4.5,
 };
 
 export interface FrenchDrainSpecs {
-  readonly stoneMinIn: number;
-  readonly stoneMaxIn: number;
+  readonly stoneTypicalIn: number;
   readonly pipeDiameterIn: number;
-  readonly baseUnderPipeMinIn: number;
-  readonly baseUnderPipeMaxIn: number;
-  readonly gravelEachSideIn: number;
-  readonly gravelAbovePipeMinIn: number;
-  readonly topsoilCapIn: number;
+  readonly pipeAboveTrenchBottomIn: number;
+  readonly trenchWidthMinIn: number;
+  readonly trenchWidthMaxIn: number;
+  readonly trenchDepthMinIn: number;
+  readonly trenchDepthMaxIn: number;
   readonly minSlopePct: number;
-  readonly dropPer100FtIn: number;
+  readonly minSlopeInPerFt: number;
 }
 
-/** Matches src/content/guides/best-gravel-for-french-drains-complete-selection-guide.md. */
+/**
+ * LSU AgCenter Pub. 3879, Installing and Maintaining a French Drain (2023): trench 12 to 18 in
+ * wide and 18 to 24 in deep, 4 in perforated pipe, washed gravel typically 1 in.
+ * https://www.lsuagcenter.com/articles/page1684941508413
+ * UGA Green Stormwater Infrastructure Demo Site, Stop 2: French Drain: pipe perforated on the
+ * underside, 3 in above the trench bottom, minimum slope 1% (about 1/8 in per ft).
+ * https://urbanstorm.org/stop-2-french-drain/
+ */
 export const FRENCH_DRAIN_SPECS: FrenchDrainSpecs = {
-  stoneMinIn: 0.5,
-  stoneMaxIn: 1.0,
+  stoneTypicalIn: 1,
   pipeDiameterIn: 4,
-  baseUnderPipeMinIn: 2,
-  baseUnderPipeMaxIn: 3,
-  gravelEachSideIn: 4,
-  gravelAbovePipeMinIn: 8,
-  topsoilCapIn: 2,
+  pipeAboveTrenchBottomIn: 3,
+  trenchWidthMinIn: 12,
+  trenchWidthMaxIn: 18,
+  trenchDepthMinIn: 18,
+  trenchDepthMaxIn: 24,
   minSlopePct: 1,
-  dropPer100FtIn: 12,
+  minSlopeInPerFt: 0.125,
 };
 
 export interface PaverBaseSpecs {
   readonly patioBaseMinIn: number;
-  readonly patioBaseMaxIn: number;
   readonly drivewayBaseMinIn: number;
-  readonly drivewayBaseMaxIn: number;
   readonly beddingSandIn: number;
   readonly compactionLiftMinIn: number;
   readonly compactionLiftMaxIn: number;
-  readonly patioStoneIn: number;
-  readonly drivewayStoneIn: number;
 }
 
-/** Matches src/content/guides/what-size-gravel-for-paver-base-complete-guide-to-rock-selection.md (CMHA PAV-TEC-002-22). */
+/**
+ * CMHA Tech Note PAV-TEC-002, Construction of Interlocking Concrete Pavements: base at least
+ * 4 in for patios and walks and 6 in for residential driveways on well-drained soil, compacted
+ * in 4 to 6 in lifts, bedding sand screeded to a nominal 1 in.
+ * https://www.cmha.org/resource/pav-tec-002/
+ */
 export const PAVER_BASE_SPECS: PaverBaseSpecs = {
   patioBaseMinIn: 4,
-  patioBaseMaxIn: 6,
   drivewayBaseMinIn: 6,
-  drivewayBaseMaxIn: 8,
   beddingSandIn: 1,
   compactionLiftMinIn: 4,
   compactionLiftMaxIn: 6,
-  patioStoneIn: 1.5,
-  drivewayStoneIn: 1.5,
 };
 
 export interface RetainingWallSpecs {
-  readonly shortWallBaseMinIn: number;
-  readonly shortWallBaseMaxIn: number;
-  readonly tallWallBaseMinIn: number;
-  readonly tallWallBaseMaxIn: number;
-  readonly buriedHeightPct: number;
-  readonly buriedExtraIn: number;
-  readonly baseRearExtensionIn: number;
-  readonly compactionLiftMinIn: number;
-  readonly compactionLiftMaxIn: number;
-  readonly engineerThresholdFt: number;
+  readonly levelingPadMinIn: number;
+  readonly levelingPadExtraWidthIn: number;
+  readonly minEmbedmentIn: number;
+  readonly embedmentFractionOfExposedHeight: number;
+  readonly gravelFillBehindUnitMinIn: number;
+  readonly drainPipeIn: number;
+  readonly maxCompactionLiftIn: number;
 }
 
-/** Matches src/content/guides/best-base-for-retaining-walls-can-you-use-sand.md (NCMA / Allan Block). */
+/**
+ * NCMA TR308, Segmental Retaining Walls Best Practices Guide (2017): leveling pad at least 6 in
+ * thick and 12 in wider than the unit depth (Section 5.2 and inspection checklist); minimum
+ * embedment H'/20 for level ground in front, never under 6 in (Figure 1.3-1); at least 12 in of
+ * gravel fill behind the units (Figure 1); drain pipe typically 4 in (Figure 4); lifts no more
+ * than 8 in (Figure 1).
+ */
 export const RETAINING_WALL_SPECS: RetainingWallSpecs = {
-  shortWallBaseMinIn: 6,
-  shortWallBaseMaxIn: 6,
-  tallWallBaseMinIn: 6,
-  tallWallBaseMaxIn: 8,
-  buriedHeightPct: 10,
-  buriedExtraIn: 6,
-  baseRearExtensionIn: 12,
-  compactionLiftMinIn: 2,
-  compactionLiftMaxIn: 3,
-  engineerThresholdFt: 4,
+  levelingPadMinIn: 6,
+  levelingPadExtraWidthIn: 12,
+  minEmbedmentIn: 6,
+  embedmentFractionOfExposedHeight: 1 / 20,
+  gravelFillBehindUnitMinIn: 12,
+  drainPipeIn: 4,
+  maxCompactionLiftIn: 8,
 };
 
 export interface VolumeEquivalenceSpecs {

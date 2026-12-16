@@ -1,5 +1,5 @@
 /**
- * Parametric 1:1 Material Scale Overlay generator & AASHTO M 43 Stone Size Ladder.
+ * Parametric 1:1 Material Scale Overlay generator & clean-stone size ladder.
  * Reusable across PDPs, glossary entries, comparison guides (#4 vs #57, #57 vs #67),
  * and full stone-number charts. Supports calibrated photography via resolveImageUrl()
  * with deterministic 1:1 vector stone beds as fallback.
@@ -229,7 +229,7 @@ export interface StoneSizeLadderResult {
 const DEFAULT_LADDER_GRADES: readonly CleanStoneGrade[] = ['4', '57', '67', '8'];
 
 /**
- * Generates the AASHTO M 43 clean-stone size ladder (#4 -> #57 -> #67 -> #8)
+ * Generates the clean-stone size ladder (#4 -> #57 -> #67 -> #8)
  * or any comparison subset (e.g. #4 vs #57, #57 vs #67) at identical 1:1 scale.
  */
 export function buildStoneSizeLadderDiagram(
