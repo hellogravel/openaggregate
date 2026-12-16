@@ -1,0 +1,28 @@
+---
+// Side-by-side gradation bands. Every column carries a footnote to its source.
+import { band, sieveLabel, sieveUnion } from '../lib/data.js';
+
+interface Col { label: string; gradation?: any; note?: number }
+const { cols, caption } = Astro.props as { cols: Col[]; caption?: string };
+const rows = sieveUnion(cols.map((c) => c.gradation));
+const cell = (c: Col, sieve: string) => c.gradation?.sieves.find((r: any) => r.sieve === sieve);
+---
+<div class="table-box">
+  <table class="t">
+    {caption && <caption>{caption}</caption>}
+    <thead>
+      <tr>
+        <th scope="col">Sieve</th>
+        {cols.map((c) => <th scope="col" class="num">{c.label}{c.note && <sup><a href={`#src-${c.note}`}>{c.note}</a></sup>}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((s) => (
+        <tr>
+          <th scope="row">{sieveLabel(s)}</th>
+          {cols.map((c) => <td class="num">{band(cell(c, s)) || <span class="muted" aria-label="not listed">·</span>}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

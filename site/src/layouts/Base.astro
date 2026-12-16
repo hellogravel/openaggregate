@@ -1,0 +1,98 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { CREDIT, REPO } from '../lib/data.js';
+
+interface Props {
+  title: string;
+  description: string;
+  section?: 'materials' | 'names' | 'diagrams' | 'standards' | 'data';
+  noindex?: boolean;
+  jsonld?: object | object[];
+  crumbs?: [string, string?][];
+}
+const { title, description, section, noindex = false, jsonld, crumbs } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | OpenAggregate`;
+const nav = [
+  ['materials', '/materials/', 'Materials'],
+  ['names', '/names/', 'Names'],
+  ['diagrams', '/diagrams/', 'Diagrams'],
+  ['standards', '/standards/', 'Standards'],
+  ['data', '/data/', 'Data'],
+];
+const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+if (crumbs?.length) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: new URL(href, Astro.site).href } : {}) })),
+  });
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenAggregate" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="OpenAggregate home">
+        <Logo />
+        <span class="brand-word"><span>Open</span>Aggregate</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        {nav.map(([key, href, label]) => <a href={href} aria-current={section === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <form class="search-form" action="/search/" method="get" role="search">
+        <label for="q-top" class="visually-hidden">Search</label>
+        <input id="q-top" name="q" type="search" placeholder="Search" />
+      </form>
+    </header>
+    {crumbs?.length && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {crumbs.map(([name, href], i) => (
+          <>
+            {i > 0 && ' / '}
+            {href && i < crumbs.length - 1 ? <a href={href}>{name}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{name}</span>}
+          </>
+        ))}
+      </nav>
+    )}
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Footer">
+        <a href="/objects/">Objects to print</a>
+        <a href="/about/">About</a>
+        <a href="/contribute/">Contribute</a>
+        <a href="/use/">Use it on your site</a>
+        <a href="/use/#license">License</a>
+        <a href={REPO}>GitHub</a>
+      </nav>
+      <div class="fine">
+        <p>Illustrative, not engineering. Where a state agency publishes a spec, the published spec prevails.</p>
+        <p>{CREDIT}. Data and pictures CC BY 4.0, code MIT.</p>
+      </div>
+    </footer>
+  </body>
+</html>

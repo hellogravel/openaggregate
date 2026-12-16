@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import GradationTable from '../../components/GradationTable.astro';
+import Sources from '../../components/Sources.astro';
+import { materials, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, READ_FROM, CREDIT, LICENSE_URL } from '../../lib/data.js';
+import { nameSlugForSpec } from '../../data/name-pages.js';
+import { DIAGRAMS } from '../../data/diagrams.js';
+import { picture } from '../../lib/gallery.js';
+
+export function getStaticPaths() {
+  return materials.map((m) => ({ params: { id: m.id }, props: { m } }));
+}
+const { m } = Astro.props;
+const name = primaryName(m);
+const Name = name.replace(/^./, (c) => c.toUpperCase());
+const specs = m.names.spec.map((s) => specEntry(m, s.key)).sort((a, b) => a.place.localeCompare(b.place) || a.designation.localeCompare(b.designation));
+const states = new Set(specs.map((s) => s.jurisdiction)).size;
+const graded = specs.filter((s) => s.gradation);
+
+// Example band: Virginia 21A for road base (the pilot record), else the first band.
+const example = graded.find((s) => s.key === 'us-va-21a') ?? graded[0];
+
+// Top sizes across all bands, coarsest first: as printed in each state's table.
+const tops = [...new Set(graded.map((s) => topSieve(s.gradation)))].sort((a, b) => sieveOrder(b) - sieveOrder(a));
+const topLabels = tops.map(sieveLabel); // finest first
+
+const usedIn = DIAGRAMS.filter((d) => d.layers?.some((l) => l.href === `/materials/${m.id}/`) && picture(d.pictures[0]));
+const texture = picture(m.id === 'dense-graded-base' ? 'texture-road-base' : `texture-${m.id}`);
+
+const sources = [example?.gradation?.citation].filter(Boolean);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${Name}: names and gradation bands by state`,
+  description: m.summary,
+  url: new URL(`/materials/${m.id}/`, Astro.site).href,
+  license: LICENSE_URL,
+  creditText: CREDIT,
+  creator: { '@type': 'Organization', name: 'OpenAggregate by Hello Gravel', url: 'https://openaggregate.org/' },
+  isAccessibleForFree: true,
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/downloads/openaggregate.json', Astro.site).href },
+    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/downloads/gradations.csv', Astro.site).href },
+  ],
+};
+---
+<Base title={`${Name} (${m.title.toLowerCase()})`} description={m.summary} section="materials" jsonld={jsonld} crumbs={[['Home', '/'], ['Materials', '/materials/'], [Name]]}>
+  <section class="section">
+    <div class="split">
+      <div class="main">
+        <h1>{Name} ({m.title.toLowerCase()})</h1>
+        <p class="lede">{m.summary}</p>
+        <div class="facts">
+          <div class="fact"><div class="k">Top size, as printed</div><div class="v">{topLabels[0]} to {topLabels[topLabels.length - 1]}, by state<sup><a href="#names">*</a></sup></div></div>
+          <div class="fact"><div class="k">States with a spec name</div><div class="v">{states}</div></div>
+          <div class="fact"><div class="k">Bands on file</div><div class="v">{graded.length}</div></div>
+          <div class="fact"><div class="k">Status</div><div class="v">{m.status === 'draft' ? 'Draft: checked by one person' : 'Reviewed'}</div></div>
+        </div>
+      </div>
+      <div class="side">
+        {texture ? (
+          <figure class="pic">
+            <img src={texture.svg} alt={texture.title} width={texture.width} height={texture.height} loading="eager" />
+            <figcaption>{texture.title}. <a href={texture.svg} download>SVG</a>{texture.png && <> · <a href={texture.png} download>PNG</a></>} · CC BY 4.0</figcaption>
+          </figure>
+        ) : (
+          <div class="pic-placeholder">True-scale texture picture coming with the diagram gallery.</div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {example && (
+    <section class="section" style="padding-top: 0">
+      <h2>Gradation: one example</h2>
+      <p>{example.place}'s {example.designation}: the {BASIS[example.gradation.basis]}, from {example.agency}, {example.citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band; pick a state in the table below or <a href="/standards/crosswalk/#dense-graded-base">compare them in the crosswalk</a>.</p>
+      <GradationTable cols={[{ label: `${example.designation} (${example.place})`, gradation: example.gradation, note: 1 }]} caption="Percent passing by weight." />
+    </section>
+  )}
+
+  <section class="section" id="names">
+    <h2>What it is called, by state</h2>
+    <p>Each row is the state's own spec name, read from its spec book. The same job does not mean the same grading. Open a band to see percent passing on each sieve.</p>
+    <div class="filters">
+      <label>State
+        <select id="state-filter" aria-controls="names-table">
+          <option value="">All states</option>
+          {[...new Set(specs.map((s) => s.place))].map((p) => <option value={p}>{p}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="table-box">
+      <table class="t" id="names-table">
+        <thead><tr><th scope="col">State</th><th scope="col">Spec name</th><th scope="col">Role</th><th scope="col">Top size</th><th scope="col">Band</th><th scope="col">Where in the book</th></tr></thead>
+        <tbody>
+          {specs.map((s) => {
+            const slug = nameSlugForSpec(s.key);
+            return (
+              <tr data-place={s.place}>
+                <td>{s.place}</td>
+                <td>{slug ? <a href={`/names/${slug}/`}>{s.designation}</a> : s.designation}</td>
+                <td class="small">{ROLE[s.role] ?? s.role}</td>
+                <td class="num">{s.gradation ? sieveLabel(topSieve(s.gradation)) : '·'}</td>
+                <td class="small">{s.gradation ? (
+                  <details><summary>Show</summary><ul style="margin: 6px 0 0; padding-left: 16px">{s.gradation.sieves.map((r) => <li>{sieveLabel(r.sieve)}: {band(r)}</li>)}</ul></details>
+                ) : '·'}</td>
+                <td class="small">
+                  {s.source ? <a href={s.source.url}>{s.citation.locator}</a> : s.citation.locator}
+                  {s.citation.read_from !== 'official-document' && <><br /><span class="badge warn">{READ_FROM[s.citation.read_from]}</span></>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">* Top size is the largest sieve the band passes 100 percent, as each state's table prints it. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>
+  </section>
+
+  {usedIn.length > 0 && (
+    <section class="section tint">
+      <h2>Used in</h2>
+      <div class="cards">
+        {usedIn.map((d) => <a class="card white" href={`/diagrams/${d.slug}/`}><h3>{d.short} diagram</h3><span class="small">{d.answer}</span></a>)}
+      </div>
+    </section>
+  )}
+
+  <Sources items={sources} />
+  <section class="section" style="padding-top: 0"><p class="notice">{m.notice}</p></section>
+  <script is:inline>
+    (() => {
+      const sel = document.getElementById('state-filter');
+      if (!sel) return;
+      sel.addEventListener('change', () => {
+        document.querySelectorAll('#names-table tbody tr').forEach((tr) => { tr.hidden = sel.value && tr.dataset.place !== sel.value; });
+      });
+    })();
+  </script>
+</Base>

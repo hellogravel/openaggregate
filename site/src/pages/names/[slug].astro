@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import GradationTable from '../../components/GradationTable.astro';
+import Sources from '../../components/Sources.astro';
+import { material, allSpecs, specEntry, BASIS, ROLE, READ_FROM } from '../../lib/data.js';
+import { division } from '../../lib/states.js';
+import { NAME_PAGES, nameSlugForSpec } from '../../data/name-pages.js';
+
+export function getStaticPaths() {
+  return NAME_PAGES.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const all = allSpecs();
+const find = (k) => all.find((s) => s.key === k);
+const main = p.specs.map(find).filter(Boolean);
+const related = p.related.map(find).filter(Boolean);
+const m = main[0].material;
+const states = [...new Set(main.map((s) => s.place))];
+
+// Columns: the name's own bands, then relatives from the same tables.
+const cols = [...main, ...related].filter((s) => s.gradation);
+const citations = cols.map((s) => s.gradation.citation);
+const colDefs = cols.map((s, i) => ({ label: `${s.designation} (${s.place})`, gradation: s.gradation, note: i + 1 }));
+
+// Same job elsewhere: the main base name of other states in the same Census division.
+const divs = new Set(main.map((s) => division(s.jurisdiction)));
+const mainStates = new Set(main.map((s) => s.jurisdiction));
+const nearby = all.filter((s) => s.material.id === m.id && s.role === 'base' && divs.has(division(s.jurisdiction)) && !mainStates.has(s.jurisdiction));
+
+const lead = main.length === 1
+  ? `${p.name} is ${main[0].agency}'s name for ${ROLE[main[0].role]}: ${main[0].designation}, ${main[0].spec_section}, ${main[0].citation.locator}.`
+  : `${p.name} is a spec name in ${states.join(' and ')}, and each state writes its own grading. ${main.map((s) => `${s.place}: ${s.designation}, ${s.citation.locator}`).join('. ')}.`;
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: p.name,
+  description: lead,
+  url: new URL(`/names/${p.slug}/`, Astro.site).href,
+  inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'OpenAggregate names by state', url: new URL('/names/', Astro.site).href },
+};
+---
+<Base title={`What is ${p.name} gravel?`} description={lead} section="names" jsonld={jsonld} crumbs={[['Home', '/'], ['Names', '/names/'], [p.name]]}>
+  <section class="section">
+    <div class="split">
+      <div class="main">
+        <h1>What is {p.name} gravel?</h1>
+        <p class="lede">{lead}</p>
+        {main.length > 1 && <p><strong>Same name, different gradings.</strong> Check which state's spec your job calls for.</p>}
+        <div class="btn-row">
+          <a class="btn" href={`/materials/${m.id}/`}>See {m.names.consumer[0].name}</a>
+          <a class="btn ghost" href={`/standards/#${main[0].citation.source}`}>{main.length > 1 ? 'Spec books' : `${main[0].agency.replace('Department of Transportation', 'DOT')} spec book`}</a>
+        </div>
+      </div>
+      <div class="side">
+        {main.map((s) => (
+          <div class="panel" style="margin-bottom: 12px">
+            <div class="k">Agency</div><div class="v">{s.agency}</div>
+            <div class="k">Where</div><div class="v">{s.spec_section}; {s.citation.locator}</div>
+            {s.source && <><div class="k">Edition</div><div class="v">{s.source.edition}</div></>}
+            <div class="k">Checked</div><div class="v">{s.citation.checked}</div>
+            {s.gradation && <><div class="k">Band type</div><div class="v">{BASIS[s.gradation.basis]}</div></>}
+            {s.citation.read_from !== 'official-document' && <><div class="k">Read from</div><div class="v">{READ_FROM[s.citation.read_from]}</div></>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {cols.length > 0 && (
+    <section class="section" style="padding-top: 0">
+      <h2>{p.name} {related.length ? 'next to its neighbours' : 'band'}</h2>
+      <p>Same job, own grading. Percent passing by weight, as each table prints it.</p>
+      <GradationTable cols={colDefs} />
+      {main.map((s) => s.note && <p class="small muted">{s.place}: {s.note}</p>)}
+    </section>
+  )}
+
+  {nearby.length > 0 && (
+    <section class="section tint">
+      <h2>Called something else nearby</h2>
+      <ul style="margin: 0; padding-left: 20px">
+        {nearby.map((s) => {
+          const slug = nameSlugForSpec(s.key);
+          return <li>{s.place}: {slug ? <a href={`/names/${slug}/`}>{s.designation}</a> : s.designation} <span class="small muted">({s.citation.locator})</span></li>;
+        })}
+      </ul>
+      <p><a href="/standards/crosswalk/#dense-graded-base"><strong>Open the crosswalk</strong></a></p>
+    </section>
+  )}
+
+  <Sources items={citations} />
+</Base>

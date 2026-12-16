@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { crosswalk, standard, allSpecs } from '../../lib/data.js';
+import { nameSlugForSpec } from '../../data/name-pages.js';
+import { placeName } from '../../lib/states.js';
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const concepts = [...new Set(crosswalk.map((r) => r.concept))];
+// Link dense-graded base rows to name pages and the material page where we hold the band.
+const specs = allSpecs();
+const specFor = (r) => specs.find((s) => s.citation.source === r.standard && s.designation === r.designation);
+const MATERIAL = { 'dense-graded base': '/materials/dense-graded-base/' };
+---
+<Base title="Standards crosswalk: what each system calls the same material" description="Road base, size numbers, concrete sand, masonry sand, riprap and sieves: what each state and standards system calls them, side by side. Same job is not the same grading." section="standards" crumbs={[['Home', '/'], ['Standards', '/standards/'], ['Crosswalk']]}>
+  <section class="section">
+    <h1>Standards crosswalk: what each system calls the same material</h1>
+    <p class="lede">Each row names a material or test in one system and links the document it comes from. A shared job never means a shared grading: compare the bands before you swap one for another.</p>
+    <nav aria-label="Concepts" class="btn-row">
+      {concepts.map((c) => <a class="btn ghost" href={`#${slug(c)}`}>{c[0].toUpperCase() + c.slice(1)} <span class="small muted" style="margin-left: 6px">{crosswalk.filter((r) => r.concept === c).length}</span></a>)}
+    </nav>
+  </section>
+  {concepts.map((c) => {
+    const rows = crosswalk.filter((r) => r.concept === c);
+    return (
+      <section class="section" id={slug(c)} style="padding-top: 0">
+        <h2>{c[0].toUpperCase() + c.slice(1)}</h2>
+        {MATERIAL[c] && <p>Bands for every row are on the <a href={MATERIAL[c]}>material page</a>.</p>}
+        <div class="table-box">
+          <table class="t">
+            <thead><tr><th scope="col">System</th><th scope="col">Designation</th><th scope="col">Document</th><th scope="col">Relationship</th></tr></thead>
+            <tbody>
+              {rows.map((r) => {
+                const doc = standard(r.standard);
+                const sp = specFor(r);
+                const ns = sp && nameSlugForSpec(sp.key);
+                return (
+                  <tr>
+                    <td>{r.system}</td>
+                    <td>{ns ? <a href={`/names/${ns}/`}>{r.designation}</a> : r.designation}{r.note && <div class="small muted">{r.note}</div>}</td>
+                    <td class="small">
+                      <a href={`/standards/#${r.standard}`}>{doc.designation ?? doc.title}</a>
+                      {r.locator && <>, {r.locator}</>}
+                      {' '}<span class={`badge ${doc.access}`}>{doc.access === 'free' ? 'Free' : doc.access === 'paid' ? 'Paid' : 'Not found yet'}</span>
+                    </td>
+                    <td class="small">{r.relationship}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  })}
+  <section class="section" style="padding-top: 0"><p class="notice">Equal purpose is not equal grading. The state's published spec prevails. <a href="/downloads/crosswalk.csv">crosswalk.csv</a></p></section>
+</Base>

@@ -1,0 +1,19 @@
+// Cloudflare Workers config for openaggregate.org.
+// Static assets only: no Worker script runs. Workers Builds (Git integration)
+// runs `npm run build:site` on every push to main, then `npx wrangler deploy`.
+{
+  "name": "openaggregate",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site/dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "openaggregate.org", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": true,
+  // Needed by `npx wrangler preview`, which Workers Builds runs for branches and PRs.
+  "previews": {}
+}

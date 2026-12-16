@@ -3,3 +3,6 @@ dist/
 .DS_Store
 *.log
 gallery/files/*.png
+site/dist/
+site/.astro/
+site/public/downloads/

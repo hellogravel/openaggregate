@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO } from '../lib/data.js';
+---
+<Base title="Contribute to OpenAggregate" description="Report a wrong number, add a state's spec name, or propose a new material." crumbs={[['Home', '/'], ['Contribute']]}>
+  <section class="section">
+    <h1>Contribute</h1>
+    <p class="lede">Found a newer spec edition, a wrong band, or a name we are missing? Every change goes through a pull request with its source.</p>
+    <div class="cards">
+      <a class="card" href={`${REPO}/issues/new`}><h2>Report a problem</h2><span>Open an issue with the page, the number and the source that disagrees.</span></a>
+      <a class="card" href={`${REPO}/blob/main/CONTRIBUTING.md`}><h2>Add data</h2><span>How records, sources and citations work, and how to run the validator.</span></a>
+    </div>
+  </section>
+</Base>
