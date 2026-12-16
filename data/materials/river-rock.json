@@ -21,6 +21,23 @@
         "name": "creek rock",
         "lang": "en"
       }
+    ],
+    "spec": [
+      {
+        "key": "us-wa-streambed-cobbles",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Streambed Cobbles",
+        "spec_section": "9-03.11(4) Streambed Cobbles",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.11(4) grading table (p. 9-21)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "For stream restoration. Naturally water-rounded gravel; quarry and ledge rock are not accepted (9-03.11). Five gradings from 4 inch to 12 inch cobbles, sized by the average of the three axes rather than by sieve, each with 10 percent maximum passing 3/4 inch."
+      }
     ]
   },
   "related": [
@@ -37,7 +54,32 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added angle of repose from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added WSDOT Streambed Cobbles as a partial overlap."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "angle_of_repose": [
+      {
+        "low": 32,
+        "high": 32,
+        "unit": "degrees",
+        "kind": "measured",
+        "scope": "Rounded gravel, 19 to 38 mm, stacked dry in air. Laboratory test on a screened sample.",
+        "citation": {
+          "source": "src-usbr-hyd-299",
+          "locator": "Table 15 (data from Hanson), row 19 - 38 mm rounded",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  }
 }

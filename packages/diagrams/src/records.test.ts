@@ -54,7 +54,8 @@ describe('Pictures drawn from material records', () => {
       const picked = pickBand(r);
       if (!picked) continue;
       const tex = textureFromBand(r.id, picked.gradation, sieves, MATERIAL_ART[r.id]);
-      expect(tex, r.id).toBeDefined();
+      // A band with a single sieve row cannot be drawn; the record then gets an illustrative texture.
+      if (picked.gradation.sieves.length >= 2) expect(tex, r.id).toBeDefined();
       if (!tex || tex.powder) continue;
       const curve = gradationCurve(tex.spec, tex.pxPerInch);
       // A patch big enough to hold a few hundred of the largest stones.
@@ -93,7 +94,8 @@ describe('Pictures drawn from material records', () => {
           // No scale bar, no coin, and no number in the words under the picture.
           expect(svg, r.id).not.toContain('data-scale-primitive');
           if (pic.kind === 'illustrative') {
-            expect(pickBand(r), r.id).toBeUndefined();
+            const picked = pickBand(r);
+            expect(picked && textureFromBand(r.id, picked.gradation, sieves, MATERIAL_ART[r.id]), r.id).toBeUndefined();
             expect(pic.description, r.id).not.toMatch(/\d/);
           }
         }

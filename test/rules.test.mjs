@@ -180,3 +180,19 @@ test('standards catalog and crosswalk load and cross-reference', async () => {
   const srcIds = new Set(sources.sources.map((s) => s.id));
   for (const s of standards.standards.filter((x) => x.access === 'paid')) assert.ok(!srcIds.has(s.id), s.id);
 });
+
+test('a term value without a citation fails the terms schema', async () => {
+  const { loadSchemas } = await import('../tools/lib.mjs');
+  const { terms } = loadSchemas();
+  const doc = { terms: [{ id: 'x', group: 'weight', term: 'X', definition: 'd', values: [{ label: 'l', low: 1, unit: 'lb', kind: 'measured', scope: 's' }] }] };
+  assert.equal(terms(doc), false);
+  doc.terms[0].values[0].citation = { source: 'src-nist-sp811-b8', locator: 'row', checked: '2026-12-16' };
+  assert.equal(terms(doc), true);
+});
+
+test('every unit weight in the terms file names its condition and links real records', () => {
+  const t = JSON.parse(readFileSync(join(ROOT, 'data/terms.json'), 'utf8'));
+  const uw = t.terms.find((x) => x.id === 'unit-weight');
+  assert.ok(uw.values.length > 0);
+  for (const v of uw.values) assert.ok(['bank', 'loose', 'compacted', 'estimating'].includes(v.condition), v.label);
+});

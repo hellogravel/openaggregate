@@ -17,6 +17,23 @@
         "name": "boulders",
         "lang": "en"
       }
+    ],
+    "spec": [
+      {
+        "key": "us-wa-streambed-boulders",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Streambed Boulders",
+        "spec_section": "9-03.11(5) Streambed Boulders",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.11(5) size table (p. 9-21)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "For stream restoration, not landscaping. Rounded to sub-angular; thickness over 60 percent of length. Sized by the average of length, width and thickness: Type One 12 to 18 inches up to Type Six 54 to 60 inches."
+      }
     ]
   },
   "related": [
@@ -29,6 +46,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added WSDOT Streambed Boulders as a partial overlap."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

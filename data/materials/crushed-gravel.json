@@ -65,7 +65,28 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added bulk density compacted from public agency sources; definitions on /data/terms/."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "bulk_density_compacted": [
+      {
+        "low": 4000,
+        "high": 4000,
+        "unit": "lb/yd3",
+        "kind": "specified",
+        "scope": "Crushed gravel (Ohio Item 304). Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+        "citation": {
+          "source": "src-odot-oh-cms-2023",
+          "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed gravel (read in the web file dated 01/16/2026)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  }
 }

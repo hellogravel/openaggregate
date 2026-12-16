@@ -2,10 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import GradationTable from '../../components/GradationTable.astro';
 import Sources from '../../components/Sources.astro';
-import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source } from '../../lib/data.js';
+import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source, PROPERTY, propertyLabel, unitText, valueText, KIND } from '../../lib/data.js';
 import { nameSlugForSpec } from '../../data/name-pages.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
+import { STATES } from '../../lib/states.js';
 
 export function getStaticPaths() {
   return materials.map((m) => ({ params: { id: m.id }, props: { m } }));
@@ -19,6 +20,9 @@ const states = new Set(specs.map((s) => s.jurisdiction)).size;
 const graded = specs.filter((s) => s.gradation);
 const hasRole = specs.some((s) => s.role);
 const category = CATEGORIES.find(([k]) => k === m.category);
+const ROUTE = { alias: 'Same product in this market', 'keep-distinct': 'Related, but ask for the sieve sheet', ambiguous: 'Means different things from different sellers' };
+const stateName = (j) => STATES[j.replace(/^US-/, '')]?.[0] ?? j;
+const trade = m.names.trade || [];
 const otherNames = m.names.consumer.filter((n) => n.name !== name).map((n) => n.name);
 
 // Example bands: Virginia 21A for road base (the pilot record); otherwise up to four bands side by side.
@@ -41,8 +45,10 @@ const related = (m.related || []).map((r) => ({ ...r, m: material(r.id) })).filt
 const RELATION = { 'finer-than': 'Finer than', 'coarser-than': 'Coarser than', 'often-confused-with': 'Often confused with', 'used-with': 'Used with', 'substitute-in-some-uses': 'Sometimes used instead of' };
 
 // Numbered sources: the example bands, then properties.
-const sources = [...example.map((s) => s.gradation.citation), ...props.map((q) => q.citation)];
-const note = (c) => sources.indexOf(c) + 1;
+const allCites = [...example.map((s) => s.gradation.citation), ...props.map((q) => q.citation)];
+const ck = (c) => `${c.source}|${c.locator}`;
+const sources = allCites.filter((c, i) => allCites.findIndex((x) => ck(x) === ck(c)) === i);
+const note = (c) => sources.findIndex((x) => ck(x) === ck(c)) + 1;
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -150,17 +156,41 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
     </section>
   )}
 
-  {props.length > 0 && (
-    <section class="section" style="padding-top: 0">
-      <h2>Numbers from the specs</h2>
+  {trade.length > 0 && (
+    <section class="section" id="trade-names" style="padding-top: 0">
+      <h2>Yard and trade names</h2>
+      <p>Names sellers and towns use that are not the state's spec name. Each one is listed with the evidence that it is used, not as proof that the product meets any spec.</p>
       <div class="table-box">
         <table class="t">
-          <thead><tr><th scope="col">Property</th><th scope="col" class="num">Value</th><th scope="col">Conditions</th></tr></thead>
+          <thead><tr><th scope="col">Name</th><th scope="col">Where</th><th scope="col">How to treat it</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            {trade.map((t) => (
+              <tr>
+                <td><strong>{t.name}</strong>{t.note && <div class="small">{t.note}</div>}</td>
+                <td>{t.jurisdictions.map(stateName).join(', ')}</td>
+                <td class="small">{ROUTE[t.route] ?? t.route}</td>
+                <td class="small">{t.evidence.map((e, i) => <>{i > 0 && '; '}{source(e.source) ? <a href={source(e.source).url}>{source(e.source).publisher}</a> : e.source}, {e.locator}</>)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {props.length > 0 && (
+    <section class="section" style="padding-top: 0">
+      <h2 id="numbers">Weight and other numbers</h2>
+      <p>Published by public agencies for estimating, paying or accepting this material. Each keeps the conditions its source attaches; a supplier's scale ticket and your project's spec govern. Definitions: <a href="/data/terms/">weight, volume and compaction terms</a>.</p>
+      <div class="table-box">
+        <table class="t">
+          <thead><tr><th scope="col">Property</th><th scope="col" class="num">Value</th><th scope="col">Type</th><th scope="col">Conditions</th></tr></thead>
           <tbody>
             {props.map((q) => (
               <tr>
-                <td>{q.key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())}</td>
-                <td class="num">{q.low !== undefined && q.high !== undefined && q.low !== q.high ? `${q.low} to ${q.high}` : q.low !== undefined ? `${q.kind === 'specified' && q.high === undefined ? 'at least ' : ''}${q.low}` : `at most ${q.high}`} {q.unit}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
+                <td>{PROPERTY[q.key] ? <a href={`/data/terms/#${PROPERTY[q.key][1]}`}>{propertyLabel(q.key)}</a> : propertyLabel(q.key)}</td>
+                <td class="num">{valueText(q)} {unitText(q.unit)}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
+                <td class="small">{KIND[q.kind || 'measured']}</td>
                 <td class="small">{q.scope}</td>
               </tr>
             ))}

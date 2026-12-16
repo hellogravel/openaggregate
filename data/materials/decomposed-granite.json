@@ -21,6 +21,24 @@
         "name": "crushed granite fines",
         "lang": "en"
       }
+    ],
+    "trade": [
+      {
+        "name": "crusher fines",
+        "jurisdictions": [
+          "US-CO"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-denver-parks-321540",
+            "locator": "Part 3, 3.4 A and 3.6 A; Part 2, 2.1 A",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Colorado name for fine crushed stone used as trail and path paving. Denver Parks specifies it as crushed granite stone or gravel, 3/8 inch maximum, so it is not always decomposed granite. Ask what rock it is made from."
+      }
     ]
   },
   "related": [
@@ -33,6 +51,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added trade name crusher fines (CO) with evidence."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

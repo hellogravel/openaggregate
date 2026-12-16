@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "shell-base",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Shell base material",
+  "summary": "Naturally deposited broken shell, coral and shell-bearing limestone, dug or dredged in Florida and used as road base. Not the same as decorative crushed oyster shell: Florida bars live or steamed shell and shellfish-industry by-product shell from base.",
+  "names": {
+    "consumer": [
+      {
+        "name": "shell rock",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "shell base",
+        "lang": "en"
+      },
+      {
+        "name": "coquina",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-fl-shell-dredged",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Shell (dredged shell)",
+        "spec_section": "Section 911 Base and Stabilized Base Materials",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-ss-911-2024",
+          "locator": "911-2.3 to 911-2.5; Tables 911-1 to 911-4, Shell, Shell-Rock and Cemented Coquina Shell rows (PDF pp. 4-6)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Shell dredged from ocean, bay or lake deposits (911-2.3.2). LBR lot average 100 minimum; non-plastic; carbonates 50 percent minimum."
+      },
+      {
+        "key": "us-fl-shell-bank-run",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Shell (bank-run shell)",
+        "spec_section": "Section 911 Base and Stabilized Base Materials",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-ss-911-2024",
+          "locator": "911-2.3 to 911-2.5; Tables 911-1 to 911-4, Shell, Shell-Rock and Cemented Coquina Shell rows (PDF pp. 4-6)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Shell from dry-land deposits (911-2.3.1). LBR lot average 100 minimum; non-plastic; carbonates 50 percent minimum."
+      },
+      {
+        "key": "us-fl-shell-rock",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Shell-Rock",
+        "spec_section": "Section 911 Base and Stabilized Base Materials",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-ss-911-2024",
+          "locator": "911-2.3 to 911-2.5; Tables 911-1 to 911-4, Shell, Shell-Rock and Cemented Coquina Shell rows (PDF pp. 4-6)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Limestone with layers of loose and cemented shell, including cemented sands (911-2.4). LBR lot average 100 minimum; non-plastic; carbonates 50 percent minimum."
+      },
+      {
+        "key": "us-fl-cemented-coquina",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Cemented Coquina Shell",
+        "spec_section": "Section 911 Base and Stabilized Base Materials",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-ss-911-2024",
+          "locator": "911-2.3 to 911-2.5; Tables 911-1 to 911-4, Shell, Shell-Rock and Cemented Coquina Shell rows (PDF pp. 4-6)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Dry-land shell deposits cemented by carbonates (911-2.5). LBR lot average 100 minimum; non-plastic; carbonates 50 percent minimum."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-fl-shell-dredged",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-ss-911-2024",
+        "locator": "911-2.3 to 911-2.5; Tables 911-1 to 911-4, Shell, Shell-Rock and Cemented Coquina Shell rows (PDF pp. 4-6)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-1-2",
+          "min": 97
+        },
+        {
+          "sieve": "no-4",
+          "max": 50
+        },
+        {
+          "sieve": "no-200",
+          "max": 7.5
+        }
+      ],
+      "note": "No. 200 by washing."
+    },
+    {
+      "spec": "us-fl-shell-bank-run",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-ss-911-2024",
+        "locator": "911-2.3 to 911-2.5; Tables 911-1 to 911-4, Shell, Shell-Rock and Cemented Coquina Shell rows (PDF pp. 4-6)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-1-2",
+          "min": 97
+        },
+        {
+          "sieve": "no-4",
+          "max": 80
+        },
+        {
+          "sieve": "no-200",
+          "max": 20
+        }
+      ],
+      "note": "No. 200 by washing."
+    },
+    {
+      "spec": "us-fl-shell-rock",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-ss-911-2024",
+        "locator": "911-2.3 to 911-2.5; Tables 911-1 to 911-4, Shell, Shell-Rock and Cemented Coquina Shell rows (PDF pp. 4-6)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-1-2",
+          "min": 97
+        },
+        {
+          "sieve": "no-4",
+          "max": 70
+        },
+        {
+          "sieve": "no-200",
+          "max": 20
+        }
+      ],
+      "note": "No. 200 by washing."
+    },
+    {
+      "spec": "us-fl-cemented-coquina",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-ss-911-2024",
+        "locator": "911-2.3 to 911-2.5; Tables 911-1 to 911-4, Shell, Shell-Rock and Cemented Coquina Shell rows (PDF pp. 4-6)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-1-2",
+          "min": 97
+        },
+        {
+          "sieve": "no-4",
+          "max": 70
+        },
+        {
+          "sieve": "no-200",
+          "max": 20
+        }
+      ],
+      "note": "No. 200 by washing."
+    }
+  ],
+  "related": [
+    {
+      "id": "crushed-shell",
+      "relation": "often-confused-with",
+      "note": "Decorative crushed shell is often shellfish by-product, which FDOT Section 911 does not allow in base."
+    },
+    {
+      "id": "limerock",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Values read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

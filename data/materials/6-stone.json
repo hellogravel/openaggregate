@@ -89,7 +89,28 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Bands read in the official agency documents cited."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added angle of repose from public agency sources; definitions on /data/terms/."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "angle_of_repose": [
+      {
+        "low": 33,
+        "high": 35,
+        "unit": "degrees",
+        "kind": "measured",
+        "scope": "Angular gravel, 9.5 to 19 mm, stacked dry in air. Laboratory tests on screened samples. 9.5 to 19 mm spans about the size No. 6 range.",
+        "citation": {
+          "source": "src-usbr-hyd-299",
+          "locator": "Table 15 (data from Hanson), rows 9.5 - 19 mm angular",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  }
 }

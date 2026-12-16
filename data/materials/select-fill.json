@@ -61,6 +61,21 @@
           "read_from": "official-document"
         },
         "note": "Up to 25 percent passing the No. 200 sieve is allowed if LL is under 25 and PI under 6 (table footnote 1)."
+      },
+      {
+        "key": "us-wa-select-borrow",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Select Borrow",
+        "spec_section": "9-03.14(2) Select Borrow",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.14(2) Select Borrow (p. 9-24)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Sand equivalent 30 minimum. In the top 2 feet of embankments, or where Method C compaction is required, 99 to 100 percent must pass 4 inch and 75 to 100 percent 2 inch."
       }
     ]
   },
@@ -145,6 +160,37 @@
           "max": 20
         }
       ]
+    },
+    {
+      "spec": "us-wa-select-borrow",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-03.14(2) Select Borrow (p. 9-24)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-6",
+          "min": 99,
+          "max": 100
+        },
+        {
+          "sieve": "in-3",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "no-40",
+          "max": 50
+        },
+        {
+          "sieve": "no-200",
+          "max": 10
+        }
+      ]
     }
   ],
   "related": [
@@ -161,6 +207,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Bands read in the official agency documents cited."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added WSDOT Select Borrow with its grading."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

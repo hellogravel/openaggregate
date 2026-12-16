@@ -97,6 +97,36 @@
           "read_from": "official-document"
         },
         "note": "Stone exposed to wave action must be igneous or metamorphic; riprap bedding is crushed stone, minimum Grade B. Class sizes are set elsewhere in the book and are not recorded here."
+      },
+      {
+        "key": "us-wa-heavy-loose-riprap",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Heavy Loose Riprap",
+        "spec_section": "9-13.1 Riprap and Quarry Spalls",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-13.1(2) Heavy Loose Riprap",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Graded by stone weight, not sieve: 30 to 90 percent 1 ton (1/2 cu yd) or larger; 60 to 90 percent from 300 lb (2 cu ft) to 1 ton; 10 to 30 percent spalls from 3 inch to 50 lb."
+      },
+      {
+        "key": "us-wa-light-loose-riprap",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Light Loose Riprap",
+        "spec_section": "9-13.1 Riprap and Quarry Spalls",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-13.1(3) Light Loose Riprap",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Graded by stone weight: 20 to 90 percent 300 lb to 1 ton; 15 to 80 percent 50 lb to 1 ton; 10 to 20 percent spalls from 3 inch to 50 lb."
       }
     ]
   },
@@ -142,13 +172,130 @@
     {
       "id": "boulders",
       "relation": "often-confused-with"
+    },
+    {
+      "id": "quarry-spalls",
+      "relation": "used-with"
     }
   ],
   "changelog": [
     {
       "date": "2026-12-16",
       "change": "Record created. Bands read in the official agency documents cited."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added bulk density bank, bulk density loose, bulk density compacted, estimating density, swell bank to loose, shrink bank to compacted from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added WSDOT Heavy and Light Loose Riprap (graded by weight, in notes)."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "bulk_density_bank": [
+      {
+        "low": 4500,
+        "high": 4500,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Riprap rock: in situ. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "bulk_density_loose": [
+      {
+        "low": 2610,
+        "high": 2610,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Riprap rock: loose. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "bulk_density_compacted": [
+      {
+        "low": 3150,
+        "high": 3150,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Riprap rock: in embankment. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "estimating_density": [
+      {
+        "low": 120,
+        "high": 120,
+        "unit": "lb/ft3",
+        "kind": "rule-of-thumb",
+        "scope": "Erosion stone (Iowa DOT). Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+        "citation": {
+          "source": "src-iowadot-design-manual-1b4",
+          "locator": "Table 2: Granular Material Densities, row Erosion Stone",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 110,
+        "high": 110,
+        "unit": "lb/ft3",
+        "kind": "rule-of-thumb",
+        "scope": "Class \"D\" and \"E\" revetment (Iowa DOT). Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+        "citation": {
+          "source": "src-iowadot-design-manual-1b4",
+          "locator": "Table 2: Granular Material Densities, row Class ″D″ Revetment and Class ″E″ Revetment",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "swell_bank_to_loose": [
+      {
+        "low": 72,
+        "high": 72,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Riprap rock: in situ to loose. Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "shrink_bank_to_compacted": [
+      {
+        "low": 43,
+        "high": 43,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Riprap rock: in situ to embankment. Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  }
 }

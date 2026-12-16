@@ -20,6 +20,10 @@
       {
         "name": "traffic-bound base",
         "lang": "en"
+      },
+      {
+        "name": "top course",
+        "lang": "en"
       }
     ],
     "spec": [
@@ -52,6 +56,36 @@
           "read_from": "official-document"
         },
         "note": "805.14: same uses as No. 610."
+      },
+      {
+        "key": "us-wa-cstc",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Crushed Surfacing Top Course",
+        "spec_section": "9-03.9(3) Crushed Surfacing",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.9(3) Crushed Surfacing table, Top Course and Keystone column",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Same column covers keystone. 75 percent minimum fracture, sand equivalent 40 minimum, Degradation Factor 25 minimum."
+      },
+      {
+        "key": "us-wa-maintenance-rock",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Maintenance Rock",
+        "spec_section": "9-03.9(4) Maintenance Rock",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.9(4) Maintenance Rock",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Meets crushed surfacing top course requirements except grading."
       }
     ]
   },
@@ -121,6 +155,80 @@
           "max": 30
         }
       ]
+    },
+    {
+      "spec": "us-wa-cstc",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-03.9(3) Crushed Surfacing table, Top Course and Keystone column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-4",
+          "min": 99,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 46,
+          "max": 66
+        },
+        {
+          "sieve": "no-40",
+          "min": 8,
+          "max": 24
+        },
+        {
+          "sieve": "no-200",
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-wa-maintenance-rock",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-03.9(4) Maintenance Rock",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-5-8",
+          "min": 99,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 45,
+          "max": 66
+        },
+        {
+          "sieve": "no-40",
+          "min": 10,
+          "max": 25
+        },
+        {
+          "sieve": "no-200",
+          "max": 7
+        }
+      ]
     }
   ],
   "related": [
@@ -133,7 +241,47 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Bands read in the official agency documents cited."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added bulk density compacted, estimating density from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added WSDOT Crushed Surfacing Top Course and Maintenance Rock with their gradings."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "bulk_density_compacted": [
+      {
+        "low": 3700,
+        "high": 3700,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Screened gravel surfacing (WSDOT): compacted on roadway. Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+        "citation": {
+          "source": "src-wsdot-design-manual-620",
+          "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Screened Gravel Surfacing (p. 620-1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "estimating_density": [
+      {
+        "low": 140,
+        "high": 140,
+        "unit": "lb/ft3",
+        "kind": "rule-of-thumb",
+        "scope": "Class \"A\" crushed stone (Iowa DOT). Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+        "citation": {
+          "source": "src-iowadot-design-manual-1b4",
+          "locator": "Table 2: Granular Material Densities, row Class ″A″ Crushed Stone",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  }
 }
