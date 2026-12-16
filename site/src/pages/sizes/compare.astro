@@ -287,8 +287,8 @@ const fmt = (v) => +v.toFixed(3);
     writeState();
   }
 
-  const saved = parseFloat(localStorage.getItem(STORE) ?? '');
-  if (saved > 0.5 && saved < 2) scale.value = String(saved);
+  const savedScale = parseFloat(localStorage.getItem(STORE) ?? '');
+  if (savedScale > 0.5 && savedScale < 2) scale.value = String(savedScale);
   readState();
   render();
 
@@ -304,15 +304,21 @@ const fmt = (v) => +v.toFixed(3);
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  $('sc-print').addEventListener('click', () => {
-    // Print at true size, whatever the screen scale.
-    const svg = figure.querySelector('svg')!;
-    const w = svg.style.width, h = svg.style.height;
+  // Print at true size whatever the screen scale, including Ctrl/Cmd+P and the browser menu.
+  let saved: [string, string] | null = null;
+  window.addEventListener('beforeprint', () => {
+    const svg = figure.querySelector('svg');
+    if (!svg) return;
+    saved = [svg.style.width, svg.style.height];
     svg.style.width = svg.getAttribute('width')!;
     svg.style.height = svg.getAttribute('height')!;
-    window.print();
-    svg.style.width = w; svg.style.height = h;
   });
+  window.addEventListener('afterprint', () => {
+    const svg = figure.querySelector('svg');
+    if (svg && saved) [svg.style.width, svg.style.height] = saved;
+    saved = null;
+  });
+  $('sc-print').addEventListener('click', () => window.print());
   $('sc-link').addEventListener('click', async () => {
     const btn = $('sc-link');
     try { await navigator.clipboard.writeText(location.href); btn.textContent = 'Link copied'; }
