@@ -1,0 +1,154 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { materials, primaryName, valueText, unitText, KIND, CREDIT, LICENSE_URL } from '../../lib/data.js';
+
+// Everything on this page is read from material records: no numbers live here.
+const Cap = (s) => s.replace(/^./, (c) => c.toUpperCase());
+const vals = (m, key) => (m.properties?.[key] || []);
+
+const citations = [];
+const ck = (c) => `${c.source}|${c.locator}`;
+const note = (c) => {
+  let i = citations.findIndex((x) => ck(x) === ck(c));
+  if (i < 0) { citations.push(c); i = citations.length - 1; }
+  return i + 1;
+};
+
+// Playground loose fill: records with a CPSC depth, deepest protection first.
+const play = materials
+  .filter((m) => vals(m, 'playground_min_depth').length)
+  .map((m) => ({ m, depth: vals(m, 'playground_min_depth')[0], fall: vals(m, 'playground_fall_height')[0] }))
+  .sort((a, b) => (b.fall?.high ?? -1) - (a.fall?.high ?? -1) || a.depth.low - b.depth.low);
+const compression = materials.flatMap((m) => vals(m, 'playground_compression'))[0];
+const initial = materials.flatMap((m) => vals(m, 'playground_initial_fill_depth'))[0];
+
+// Layer depths for sport, play and landscape uses.
+const USES = [
+  ['Golf', ['putting-green-rootzone-mix', 'intermediate-layer-sand', 'putting-green-gravel', 'bunker-sand']],
+  ['Football and soccer fields', ['athletic-field-rootzone-sand', 'bank-run-gravel']],
+  ['Baseball and softball infields', ['infield-mix', 'infield-conditioner']],
+  ['Riding arenas', ['arena-footing-sand']],
+  ['Volleyball courts', ['volleyball-sand']],
+  ['Landscape beds', ['wood-chips', 'shredded-wood-mulch', 'bark-mulch', 'pine-straw']],
+];
+const byId = Object.fromEntries(materials.map((m) => [m.id, m]));
+const uses = USES.map(([label, ids]) => ({
+  label,
+  rows: ids.map((id) => byId[id]).filter(Boolean).flatMap((m) => vals(m, 'layer_depth').map((q) => ({ m, q }))),
+})).filter((u) => u.rows.length);
+
+// Standards named by the cited documents. Listed by designation only.
+const group = materials.filter((m) => ['sport-surface', 'mulch'].includes(m.category));
+const standards = [];
+for (const m of group) for (const s of m.related_standards || []) {
+  const have = standards.find((x) => x.designation === s.designation);
+  if (have) have.materials.push(m);
+  else standards.push({ ...s, materials: [m] });
+}
+standards.sort((a, b) => a.designation.localeCompare(b.designation));
+
+// Number the sources in reading order before rendering.
+const INAPPROPRIATE = { source: 'src-cpsc-325-2015', locator: 'Section 2.4, Appropriate and Inappropriate Surfacing lists', checked: '2026-12-16', read_from: 'official-document' };
+if (compression) note(compression.citation);
+for (const r of play) { note(r.depth.citation); if (r.fall) note(r.fall.citation); }
+note(INAPPROPRIATE);
+for (const u of uses) for (const r of u.rows) note(r.q.citation);
+for (const s of standards) note(s.stated_by);
+
+const sport = materials.filter((m) => m.category === 'sport-surface').sort((a, b) => primaryName(a).localeCompare(primaryName(b)));
+const mulch = materials.filter((m) => m.category === 'mulch').sort((a, b) => primaryName(a).localeCompare(primaryName(b)));
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Playground loose-fill depths and sport surface layer depths',
+  description: 'Compressed depths and protected fall heights for playground loose fill, and placed depths for golf, field, infield, arena and court materials, each with its source.',
+  url: new URL('/materials/surfaces/', Astro.site).href,
+  license: LICENSE_URL,
+  creditText: CREDIT,
+  isAccessibleForFree: true,
+};
+---
+<Base title="Playground mulch depth and sport surface materials, with sources" description="How deep playground wood chips, mulch, rubber, sand and pea gravel must be for a given fall height, and the layer depths for golf greens, bunkers, sports fields, infields, arenas and volleyball courts. Every number sourced." section="materials" jsonld={jsonld} crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Playground and sport surfaces']]}>
+  <section class="section">
+    <h1>Playground and sport surface materials</h1>
+    <p class="lede">How deep loose fill must be under playground equipment, and how deep each layer of a golf green, bunker, sports field, infield, arena or volleyball court is built. Each number links to its source and to the material's own page.</p>
+    <p>Playground numbers come from the U.S. Consumer Product Safety Commission's public playground handbook. Few public agencies publish specs for sport surfaces, so most of those numbers come from extension services and each sport's governing body. They are guidance for planning. The project's own specification and the product's test data govern.</p>
+  </section>
+
+  <section class="section" style="padding-top: 0" id="playground">
+    <h2>Playground loose fill</h2>
+    <p>Minimum depth after the material has compressed from use and weathering, and the highest fall height that depth protects to.{compression && <> Loose fill compresses at least {valueText({ low: compression.low })} percent over time, so it goes in deeper: {initial && <>{initial.low} in of fill for 9 in compressed, in the handbook's example</>}.<sup><a href={`#src-${note(compression.citation)}`}>{note(compression.citation)}</a></sup></>}</p>
+    <div class="table-box">
+      <table class="t">
+        <thead><tr><th scope="col">Material</th><th scope="col" class="num">Compressed depth</th><th scope="col" class="num">Protects to fall height</th><th scope="col">Conditions</th></tr></thead>
+        <tbody>
+          {play.map(({ m, depth, fall }) => (
+            <tr>
+              <td><a href={`/materials/${m.id}/`}>{Cap(primaryName(m))}</a></td>
+              <td class="num">{valueText(depth)} {unitText(depth.unit)}<sup><a href={`#src-${note(depth.citation)}`}>{note(depth.citation)}</a></sup></td>
+              <td class="num">{fall ? <>{fall.high} {unitText(fall.unit)}<sup><a href={`#src-${note(fall.citation)}`}>{note(fall.citation)}</a></sup></> : 'From the maker\'s test data'}</td>
+              <td class="small">{depth.scope}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Engineered wood fiber and playground rubber products are rated by their makers from an impact test; ask for the critical height and fill depth. The handbook does not count grass, dirt, concrete or asphalt as protective surfacing.<sup><a href={`#src-${note(INAPPROPRIATE)}`}>{note(INAPPROPRIATE)}</a></sup></p>
+  </section>
+
+  <section class="section" style="padding-top: 0" id="layers">
+    <h2>Layer depths by use</h2>
+    <p>How deep each material is placed, as each source gives it. Read the conditions: a depth for a natural beach is not a depth for a built court.</p>
+    {uses.map((u) => (
+      <>
+        <h3>{u.label}</h3>
+        <div class="table-box">
+          <table class="t">
+            <thead><tr><th scope="col">Material</th><th scope="col" class="num">Depth</th><th scope="col">Type</th><th scope="col">Conditions</th></tr></thead>
+            <tbody>
+              {u.rows.map(({ m, q }) => (
+                <tr>
+                  <td><a href={`/materials/${m.id}/`}>{Cap(primaryName(m))}</a></td>
+                  <td class="num">{valueText(q)} {unitText(q.unit)}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
+                  <td class="small">{KIND[q.kind || 'measured']}</td>
+                  <td class="small">{q.scope}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))}
+  </section>
+
+  <section class="section" style="padding-top: 0" id="materials">
+    <h2>Materials on this page</h2>
+    <p><strong>Sport and play surfaces:</strong> {sport.map((m, i) => <>{i > 0 && ', '}<a href={`/materials/${m.id}/`}>{primaryName(m)}</a></>)}.</p>
+    <p><strong>Mulch:</strong> {mulch.map((m, i) => <>{i > 0 && ', '}<a href={`/materials/${m.id}/`}>{primaryName(m)}</a></>)}.</p>
+  </section>
+
+  {standards.length > 0 && (
+    <section class="section" style="padding-top: 0" id="standards">
+      <h2>Standards these sources name</h2>
+      <p>The documents cited above point to these paid standards. OpenAggregate lists them by designation only and takes no numbers from them.</p>
+      <div class="table-box">
+        <table class="t">
+          <thead><tr><th scope="col">Designation</th><th scope="col">Title</th><th scope="col">What the cited source says</th></tr></thead>
+          <tbody>
+            {standards.map((s) => (
+              <tr>
+                <td>{s.designation}</td>
+                <td class="small">{s.title}</td>
+                <td class="small">{s.relationship}<sup><a href={`#src-${note(s.stated_by)}`}>{note(s.stated_by)}</a></sup> ({s.materials.map((m, i) => <>{i > 0 && ', '}<a href={`/materials/${m.id}/`}>{primaryName(m)}</a></>)})</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <Sources items={citations} />
+</Base>

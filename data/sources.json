@@ -782,6 +782,106 @@
       "accessed": "2026-12-16"
     },
     {
+      "id": "src-cpsc-325-2015",
+      "title": "Public Playground Safety Handbook (Publication 325)",
+      "publisher": "U.S. Consumer Product Safety Commission",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "December 2015 (cover letter dated December 29, 2015)",
+      "url": "https://www.cpsc.gov/s3fs-public/325.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-usga-putting-green-2018",
+      "title": "USGA Recommendations for a Method of Putting Green Construction, 2018 Revision",
+      "publisher": "United States Golf Association",
+      "type": "other",
+      "edition": "2018 Revision",
+      "url": "https://archive.lib.msu.edu/tic/usgamisc/monos/2018recommendationsmethodputtinggreen.pdf",
+      "accessed": "2026-12-16",
+      "note": "Free publication of golf's US governing body. Read in the copy held by the Michigan State University Turfgrass Information Center, which the USGA's own Green Section Record links to."
+    },
+    {
+      "id": "src-usga-gsr-bunker-sand-2020",
+      "title": "A Guide To Selecting the Right Bunker Sand for Your Course (Green Section Record, Vol. 58, Issue 11)",
+      "publisher": "United States Golf Association",
+      "type": "other",
+      "edition": "June 5, 2020",
+      "url": "https://www.usga.org/content/usga/home-page/course-care/green-section-record/58/11/a-guide-to-selecting-the-right-bunker-sand-for-your-course-.html",
+      "accessed": "2026-12-16",
+      "note": "Agronomist article summarizing Brown and Thomas (1986) and later lab practice. Guidance, not a specification."
+    },
+    {
+      "id": "src-osu-pnw675",
+      "title": "Best management practices for construction of sand-based athletic fields for football and soccer (PNW 675)",
+      "publisher": "Oregon State University Extension Service (Pacific Northwest Extension)",
+      "jurisdiction": "US-OR",
+      "type": "extension",
+      "edition": "Published September 2015, reviewed 2024",
+      "url": "https://extension.oregonstate.edu/catalog/pnw-675-best-management-practices-construction-sand-based-athletic-fields-football-soccer",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-stma-skinned-infields-2015",
+      "title": "Management of Skinned Infields",
+      "publisher": "Sports Field Management Association (formerly Sports Turf Managers Association)",
+      "type": "other",
+      "edition": "2015, reviewed by the STMA Information Outreach Committee",
+      "url": "https://www.stma.org/wp-content/uploads/2017/11/65d68a00-150d-457e-8708-dcb12717eecc.pdf",
+      "accessed": "2026-12-16",
+      "note": "Free fact sheet from the professional association for sports field managers."
+    },
+    {
+      "id": "src-uky-id265",
+      "title": "Riding Arena Footing: Materials and Characteristics (ID-265)",
+      "publisher": "University of Kentucky Cooperative Extension Service",
+      "jurisdiction": "US-KY",
+      "type": "extension",
+      "edition": "ID-265 (no date printed in the copy read)",
+      "url": "https://publications.mgcafe.uky.edu/files/ID265.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-usav-beach-court",
+      "title": "How To Build a Beach Court",
+      "publisher": "USA Volleyball",
+      "type": "other",
+      "edition": "Web page, last modified 2021-01-18",
+      "url": "https://usavolleyball.org/resource/how-to-build-a-beach-court/",
+      "accessed": "2026-12-16",
+      "note": "Guidance from the US national governing body for volleyball."
+    },
+    {
+      "id": "src-clemson-hgic-mulch",
+      "title": "Mulch (Home & Garden Information Center fact sheet)",
+      "publisher": "Clemson Cooperative Extension",
+      "jurisdiction": "US-SC",
+      "type": "extension",
+      "edition": "Web fact sheet",
+      "url": "https://hgic.clemson.edu/factsheet/mulch/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-iastate-mulch",
+      "title": "Using Mulch in the Garden",
+      "publisher": "Iowa State University Extension and Outreach, Yard and Garden",
+      "jurisdiction": "US-IA",
+      "type": "extension",
+      "edition": "Web page",
+      "url": "https://yardandgarden.extension.iastate.edu/how-to/using-mulch-garden",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-epa-tire-crumb-qa",
+      "title": "Tire Crumb Questions and Answers",
+      "publisher": "U.S. Environmental Protection Agency",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "Web page, last updated March 10, 2026",
+      "url": "https://www.epa.gov/chemical-research/tire-crumb-questions-and-answers",
+      "accessed": "2026-12-16"
+    },
+    {
       "id": "src-usda-nrcs-soil-survey-manual-2017-ch3",
       "title": "Soil Survey Manual (USDA Handbook No. 18), Chapter 3: Examination and Description of Soil Profiles",
       "publisher": "U.S. Department of Agriculture, Natural Resources Conservation Service, Soil Science Division Staff",

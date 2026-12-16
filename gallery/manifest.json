@@ -615,6 +615,32 @@
       "height": 547
     },
     {
+      "id": "material-arena-footing-sand",
+      "group": "material",
+      "locale": "en",
+      "title": "Arena sand",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-arena-footing-sand.en.svg",
+      "png": "files/material-arena-footing-sand.en.png",
+      "svgBytes": 181227,
+      "pngBytes": 546476,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-athletic-field-rootzone-sand",
+      "group": "material",
+      "locale": "en",
+      "title": "Athletic field sand",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-athletic-field-rootzone-sand.en.svg",
+      "png": "files/material-athletic-field-rootzone-sand.en.png",
+      "svgBytes": 193320,
+      "pngBytes": 484298,
+      "width": 408,
+      "height": 474
+    },
+    {
       "id": "material-bank-run-gravel",
       "group": "material",
       "locale": "en",
@@ -637,6 +663,19 @@
       "png": "files/material-boulders.en.png",
       "svgBytes": 5437,
       "pngBytes": 66341,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-bunker-sand",
+      "group": "material",
+      "locale": "en",
+      "title": "Bunker sand",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-bunker-sand.en.svg",
+      "png": "files/material-bunker-sand.en.png",
+      "svgBytes": 181244,
+      "pngBytes": 547122,
       "width": 408,
       "height": 474
     },
@@ -810,6 +849,32 @@
       "height": 529
     },
     {
+      "id": "material-infield-mix",
+      "group": "material",
+      "locale": "en",
+      "title": "Infield mix",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-infield-mix.en.svg",
+      "png": "files/material-infield-mix.en.png",
+      "svgBytes": 184012,
+      "pngBytes": 548794,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-intermediate-layer-sand",
+      "group": "material",
+      "locale": "en",
+      "title": "Intermediate layer",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-intermediate-layer-sand.en.svg",
+      "png": "files/material-intermediate-layer-sand.en.png",
+      "svgBytes": 193284,
+      "pngBytes": 482471,
+      "width": 408,
+      "height": 474
+    },
+    {
       "id": "material-lava-rock",
       "group": "material",
       "locale": "en",
@@ -895,7 +960,7 @@
       "description": "Band: Mortar Sand, Kentucky Transportation Cabinet. Drawn at four times life size: the bar is 1/4 in. Source: Kentucky Transportation Cabinet, 804.05 Mortar Sand, gradation table (p. 804-4). Other agencies print other bands.",
       "svg": "files/material-mortar-sand.en.svg",
       "png": "files/material-mortar-sand.en.png",
-      "svgBytes": 155932,
+      "svgBytes": 155934,
       "pngBytes": 444820,
       "width": 408,
       "height": 529
@@ -908,7 +973,7 @@
       "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
       "svg": "files/material-natural-sand.en.svg",
       "png": "files/material-natural-sand.en.png",
-      "svgBytes": 191502,
+      "svgBytes": 191504,
       "pngBytes": 484523,
       "width": 408,
       "height": 474
@@ -921,7 +986,7 @@
       "description": "Band: Untreated Permeable Base, Coarse Aggregate (Modified Size 4), Hawaii Department of Transportation. Shown at true scale beside a U.S. quarter (0.955 in) and a 1 in bar when printed at 68 px per inch. Source: Hawaii Department of Transportation, Table 703.04-2, Coarse Aggregate Modified Size 4 column. Other agencies print other bands.",
       "svg": "files/material-open-graded-permeable-base.en.svg",
       "png": "files/material-open-graded-permeable-base.en.png",
-      "svgBytes": 18551,
+      "svgBytes": 18553,
       "pngBytes": 191907,
       "width": 408,
       "height": 566
@@ -934,7 +999,7 @@
       "description": "Band: Bedding Sand, City of Toronto. Drawn at four times life size: the bar is 1/4 in. Source: City of Toronto, TS 3.80.05.04, Table 1 Bedding sand gradation. Other agencies print other bands.",
       "svg": "files/material-paver-bedding-sand.en.svg",
       "png": "files/material-paver-bedding-sand.en.png",
-      "svgBytes": 140336,
+      "svgBytes": 140338,
       "pngBytes": 444528,
       "width": 408,
       "height": 510
@@ -947,7 +1012,7 @@
       "description": "Band: Joint Sand, City of Toronto. Drawn at four times life size: the bar is 1/4 in. Source: City of Toronto, TS 3.80.05.05, Table 2 Joint sand gradation. Other agencies print other bands.",
       "svg": "files/material-paver-joint-sand.en.svg",
       "png": "files/material-paver-joint-sand.en.png",
-      "svgBytes": 167522,
+      "svgBytes": 167524,
       "pngBytes": 519546,
       "width": 408,
       "height": 492
@@ -1001,6 +1066,32 @@
       "png": "files/material-polymeric-sand.en.png",
       "svgBytes": 182258,
       "pngBytes": 547713,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-putting-green-gravel",
+      "group": "material",
+      "locale": "en",
+      "title": "Putting green gravel",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-putting-green-gravel.en.svg",
+      "png": "files/material-putting-green-gravel.en.png",
+      "svgBytes": 131608,
+      "pngBytes": 324177,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-putting-green-rootzone-mix",
+      "group": "material",
+      "locale": "en",
+      "title": "Rootzone mix",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-putting-green-rootzone-mix.en.svg",
+      "png": "files/material-putting-green-rootzone-mix.en.png",
+      "svgBytes": 192187,
+      "pngBytes": 482811,
       "width": 408,
       "height": 474
     },
@@ -1146,6 +1237,19 @@
       "pngBytes": 377026,
       "width": 408,
       "height": 547
+    },
+    {
+      "id": "material-volleyball-sand",
+      "group": "material",
+      "locale": "en",
+      "title": "Volleyball sand",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-volleyball-sand.en.svg",
+      "png": "files/material-volleyball-sand.en.png",
+      "svgBytes": 191983,
+      "pngBytes": 481777,
+      "width": 408,
+      "height": 474
     },
     {
       "id": "name-21a",
@@ -1928,6 +2032,32 @@
       "height": 565
     },
     {
+      "id": "material-arena-footing-sand",
+      "group": "material",
+      "locale": "es",
+      "title": "Arena para picadero",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-arena-footing-sand.es.svg",
+      "png": "files/material-arena-footing-sand.es.png",
+      "svgBytes": 181323,
+      "pngBytes": 553569,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-athletic-field-rootzone-sand",
+      "group": "material",
+      "locale": "es",
+      "title": "Arena para campos deportivos",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-athletic-field-rootzone-sand.es.svg",
+      "png": "files/material-athletic-field-rootzone-sand.es.png",
+      "svgBytes": 193416,
+      "pngBytes": 492066,
+      "width": 408,
+      "height": 474
+    },
+    {
       "id": "material-bank-run-gravel",
       "group": "material",
       "locale": "es",
@@ -1950,6 +2080,19 @@
       "png": "files/material-boulders.es.png",
       "svgBytes": 5497,
       "pngBytes": 71087,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-bunker-sand",
+      "group": "material",
+      "locale": "es",
+      "title": "Arena para búnker",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-bunker-sand.es.svg",
+      "png": "files/material-bunker-sand.es.png",
+      "svgBytes": 181332,
+      "pngBytes": 553668,
       "width": 408,
       "height": 474
     },
@@ -2121,6 +2264,32 @@
       "pngBytes": 274740,
       "width": 408,
       "height": 529
+    },
+    {
+      "id": "material-infield-mix",
+      "group": "material",
+      "locale": "es",
+      "title": "Mezcla para cuadro de béisbol",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-infield-mix.es.svg",
+      "png": "files/material-infield-mix.es.png",
+      "svgBytes": 184148,
+      "pngBytes": 559389,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-intermediate-layer-sand",
+      "group": "material",
+      "locale": "es",
+      "title": "Arena de capa intermedia",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-intermediate-layer-sand.es.svg",
+      "png": "files/material-intermediate-layer-sand.es.png",
+      "svgBytes": 193368,
+      "pngBytes": 489615,
+      "width": 408,
+      "height": 474
     },
     {
       "id": "material-lava-rock",
@@ -2318,6 +2487,32 @@
       "height": 474
     },
     {
+      "id": "material-putting-green-gravel",
+      "group": "material",
+      "locale": "es",
+      "title": "Capa de grava para green de golf",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-putting-green-gravel.es.svg",
+      "png": "files/material-putting-green-gravel.es.png",
+      "svgBytes": 131881,
+      "pngBytes": 333349,
+      "width": 408,
+      "height": 502
+    },
+    {
+      "id": "material-putting-green-rootzone-mix",
+      "group": "material",
+      "locale": "es",
+      "title": "Mezcla para green de golf",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-putting-green-rootzone-mix.es.svg",
+      "png": "files/material-putting-green-rootzone-mix.es.png",
+      "svgBytes": 192297,
+      "pngBytes": 491236,
+      "width": 408,
+      "height": 474
+    },
+    {
       "id": "material-quarry-spalls",
       "group": "material",
       "locale": "es",
@@ -2459,6 +2654,19 @@
       "pngBytes": 382926,
       "width": 408,
       "height": 547
+    },
+    {
+      "id": "material-volleyball-sand",
+      "group": "material",
+      "locale": "es",
+      "title": "Arena para vóley playa",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-volleyball-sand.es.svg",
+      "png": "files/material-volleyball-sand.es.png",
+      "svgBytes": 192073,
+      "pngBytes": 488573,
+      "width": 408,
+      "height": 474
     },
     {
       "id": "name-21a",

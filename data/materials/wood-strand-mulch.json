@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "wood-strand-mulch",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "mulch",
+  "title": "Wood strand mulch",
+  "summary": "Long, thin, frayed wood strands laid on bare slopes to hold soil. A roadside erosion-control mulch, not a bed mulch.",
+  "names": {
+    "consumer": [
+      {
+        "name": "wood strand mulch",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "wood strands",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-wa-wood-strand-mulch",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Wood Strand Mulch",
+        "spec_section": "9-14.5(4) Wood Strand Mulch",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(4) Wood Strand Mulch",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "properties": {
+    "particle_length": [
+      {
+        "low": 2,
+        "high": 10,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "At least 95 percent of strands have lengths in this range. Wood strand mulch for erosion control.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(4) Wood Strand Mulch",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "particle_thickness": [
+      {
+        "low": 0.0625,
+        "high": 0.5,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Width and thickness over at least half of each strand's length; no strand wider or thicker than 1/2 in.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(4) Wood Strand Mulch",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

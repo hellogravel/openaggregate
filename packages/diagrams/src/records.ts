@@ -134,8 +134,21 @@ export const MATERIAL_ART: Readonly<Record<string, MaterialArt>> = {
   'structure-backfill': { shape: 'angular-with-fines', tone: 'stone', es: 'Relleno granular para estructuras', grain: 'graded' },
   'subbase-aggregate': { shape: 'angular-with-fines', tone: 'stone', es: 'Subbase granular', grain: 'graded' },
   'surface-aggregate': { shape: 'angular-with-fines', tone: 'stone', es: 'Grava para caminos', grain: 'graded' },
+  'putting-green-rootzone-mix': { shape: 'rounded-smooth', tone: 'sand', es: 'Mezcla para green de golf', grain: 'sand' },
+  'putting-green-gravel': { shape: 'rounded-smooth', tone: 'pebble', es: 'Capa de grava para green de golf', grain: 'chip' },
+  'intermediate-layer-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena de capa intermedia', grain: 'sand' },
+  'bunker-sand': { shape: 'angular-clean', tone: 'sand', es: 'Arena para búnker', grain: 'sand' },
+  'athletic-field-rootzone-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena para campos deportivos', grain: 'sand' },
+  'infield-mix': { shape: 'angular-with-fines', tone: 'sand', es: 'Mezcla para cuadro de béisbol', grain: 'sand' },
+  'arena-footing-sand': { shape: 'angular-clean', tone: 'sand', es: 'Arena para picadero', grain: 'sand' },
+  'volleyball-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena para vóley playa', grain: 'sand' },
 };
 
+/** Records that are not mineral aggregate (mulch, soil, rubber, geosynthetics): no stone-bed picture is drawn. */
+export const NOT_DRAWN_CATEGORIES: ReadonlySet<string> = new Set(['mulch', 'soil', 'geosynthetic']);
+export const NOT_DRAWN_IDS: ReadonlySet<string> = new Set(['crumb-rubber-infill', 'infield-conditioner']);
+export const isDrawn = (record: { readonly id: string; readonly category: string }): boolean =>
+  !NOT_DRAWN_CATEGORIES.has(record.category) && !NOT_DRAWN_IDS.has(record.id);
 /** Categories that are not loose particles (fabric, grid, cells): no stone-bed picture is drawn. */
 export const NO_PARTICLE_PICTURE: ReadonlySet<string> = new Set(['geosynthetic']);
 

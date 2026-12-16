@@ -26,7 +26,7 @@ Optional `read_from` says how the value was read: `official-document`, `older-ed
 
 - `id`: lowercase words joined by hyphens, for example `dense-graded-base` or `crushed-stone-no-57`. Stable forever. To retire a record, set `status: "deprecated"` and `replaced_by`.
 - `status`: `draft`, `reviewed` or `deprecated`.
-- `category`: one of crushed-stone, gravel, sand, base, recycled, riprap, drainage, fill, landscape, manufactured, soil, mulch, geosynthetic, other.
+- `category`: one of crushed-stone, gravel, sand, base, recycled, riprap, drainage, fill, landscape, manufactured, soil, mulch, sport-surface, geosynthetic, other.
 
 ## Names: the crosswalk
 
@@ -82,6 +82,24 @@ The validator checks sieve order, `min <= max`, and that a finer sieve does not 
 | `angle_of_repose` | Steepest stable slope of a loose pile | degrees |
 | `void_ratio` | Open space between pieces, as the source states it | ratio |
 | `fractured_faces` | Share of pieces with fractured faces | percent |
+| `layer_depth` | Depth the material is placed at for a stated use | in |
+| `playground_min_depth` | Compressed loose-fill depth under playground equipment | in |
+| `playground_fall_height` | Fall height that depth protects to | ft |
+| `playground_initial_fill_depth` | Depth to place before it compresses | in |
+| `playground_compression` | How much loose fill compresses over time | percent |
+| `particle_size` | Size range of the particles | mm, in |
+| `particle_size_fraction` | Share of the material in one size range; the range is in `scope` | percent |
+| `percent_passing` | Percent passing one sieve, when a source gives single rows rather than a band; the sieve is in `scope` | percent |
+| `loose_volume_percent_passing` | Percent passing by loose volume (mulch), not by weight | percent |
+| `particle_length`, `particle_thickness` | Size of strands or pieces | in |
+| `sand_content`, `silt_content`, `clay_content`, `silt_and_clay`, `silt_to_clay_ratio` | Soil texture shares | percent, ratio |
+| `coefficient_of_uniformity` | D60/D10 | ratio |
+| `total_porosity`, `air_filled_porosity`, `capillary_porosity` | Pore space of a rootzone mix | percent |
+| `saturated_hydraulic_conductivity`, `infiltration_rate` | How fast water moves through | in/h |
+| `organic_matter`, `organic_matter_by_volume`, `ph`, `carbon_to_nitrogen_ratio`, `soluble_salts`, `physical_contaminants`, `moisture_content` | Soil and compost quality | percent, pH, ratio, mmhos/cm |
+| `aggregate_content`, `max_particle_size`, `max_rock_size` | Stone allowed in soil | percent, in |
+| `surface_grade` | Slope of a finished surface for drainage | percent |
+| `replacement_interval` | How long a mulch lasts before more is needed | years |
 
 Each value has `low`, `high` or both, a `unit`, a `kind` (measured, specified, rule-of-thumb, derived), the source's `scope`, and a `citation`. Several values from different sources can coexist; the site shows each with its source rather than averaging them. Coverage at depth is derived from density on the site and is not stored. A `derived` value must say in its `scope` how it was computed.
 

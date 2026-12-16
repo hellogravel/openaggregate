@@ -51,6 +51,7 @@ const texture = textureId && picture(textureId);
 const textureEs = textureId && picture(textureId, 'es');
 
 const props = Object.entries(m.properties || {}).flatMap(([k, list]) => list.map((q) => ({ key: k, ...q })));
+const hasWeight = props.some((q) => PROPERTY[q.key]?.[1]);
 const related = (m.related || []).map((r) => ({ ...r, m: material(r.id) })).filter((r) => r.m);
 const RELATION = { 'finer-than': 'Finer than', 'coarser-than': 'Coarser than', 'often-confused-with': 'Often confused with', 'used-with': 'Used with', 'substitute-in-some-uses': 'Sometimes used instead of' };
 
@@ -171,7 +172,11 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
   ) : (
     <section class="section" id="names">
       <h2>Specs and numbers</h2>
-      <p>No public agency specification for this material has been read yet, so this page gives no numbers. Sizes and names vary by supplier; check the supplier's product sheet or the spec your project names. <a href="/contribute/">Report a public spec for it</a>.</p>
+      {props.length > 0 ? (
+        <p>No state specification name is on file for this material. The numbers below come from the sources cited with each one; check the spec your project names. <a href="/contribute/">Report a public spec for it</a>.</p>
+      ) : (
+        <p>No public agency specification for this material has been read yet, so this page gives no numbers. Sizes and names vary by supplier; check the supplier's product sheet or the spec your project names. <a href="/contribute/">Report a public spec for it</a>.</p>
+      )}
     </section>
   )}
 
@@ -199,15 +204,15 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
 
   {props.length > 0 && (
     <section class="section" style="padding-top: 0">
-      <h2 id="numbers">{props.some((q) => PROPERTY[q.key]) ? 'Weight and other numbers' : 'Numbers from the specs'}</h2>
-      <p>Published by public agencies for estimating, paying or accepting this material. Each keeps the conditions its source attaches; {props.some((q) => PROPERTY[q.key]) ? "a supplier's scale ticket and your project's spec govern. Definitions: " : "your project's spec governs."}{props.some((q) => PROPERTY[q.key]) && <a href="/data/terms/">weight, volume and compaction terms</a>}{props.some((q) => PROPERTY[q.key]) && '.'}{m.category === 'soil' && <> Soil texture names: <a href="/data/soil-texture/">USDA soil texture classes</a>.</>}</p>
+      <h2 id="numbers">{hasWeight ? 'Weight and other numbers' : 'Numbers'}</h2>
+      <p>{hasWeight ? 'Published by public agencies for estimating, paying or accepting this material.' : 'Published by public agencies, extension services or, where no agency publishes one, the sport\'s governing body.'} Each keeps the conditions its source attaches; your project's spec and the supplier's test report govern.{hasWeight && <> Definitions: <a href="/data/terms/">weight, volume and compaction terms</a>.</>}{m.category === 'sport-surface' || props.some((q) => q.key.startsWith('playground_')) ? <> Compare: <a href="/materials/surfaces/">playground and sport surface depths</a>.</> : ''}{m.category === 'soil' && <> Soil texture names: <a href="/data/soil-texture/">USDA soil texture classes</a>.</>}</p>
       <div class="table-box">
         <table class="t">
           <thead><tr><th scope="col">Property</th><th scope="col" class="num">Value</th><th scope="col">Type</th><th scope="col">Conditions</th></tr></thead>
           <tbody>
             {props.map((q) => (
               <tr>
-                <td>{PROPERTY[q.key] ? <a href={`/data/terms/#${PROPERTY[q.key][1]}`}>{propertyLabel(q.key)}</a> : propertyLabel(q.key)}</td>
+                <td>{PROPERTY[q.key]?.[1] ? <a href={`/data/terms/#${PROPERTY[q.key][1]}`}>{propertyLabel(q.key)}</a> : propertyLabel(q.key)}</td>
                 <td class="num">{q.unit === 'US sieve number' ? `No. ${q.low} sieve or finer` : `${valueText(q)} ${unitText(q.unit)}`}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
                 <td class="small">{KIND[q.kind || 'measured']}</td>
                 <td class="small">{q.scope}</td>

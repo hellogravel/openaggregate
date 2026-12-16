@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "volleyball-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Volleyball sand",
+  "summary": "Naturally weathered, rounded sand, not crushed rock, for beach volleyball courts. It must be free of rocks, shells and sharp particles and is sifted before events.",
+  "names": {
+    "consumer": [
+      {
+        "name": "volleyball sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "beach volleyball sand",
+        "lang": "en"
+      },
+      {
+        "name": "court sand",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "layer_depth": [
+      {
+        "low": 9,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Sand depth on a natural beach used for competition, free of rocks and gravel.",
+        "citation": {
+          "source": "src-usav-beach-court",
+          "locator": "First paragraph",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 12,
+        "high": 24,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Sand depth for a built (non-beach) court.",
+        "citation": {
+          "source": "src-usav-beach-court",
+          "locator": "Building a non-beach court paragraph",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "play-sand",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "bunker-sand",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "wood-chips",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "mulch",
+  "title": "Wood chips",
+  "summary": "Chipped tree and brush wood with bark, in mixed sizes. Used as landscape mulch and, at enough depth, as loose-fill playground surfacing.",
+  "names": {
+    "consumer": [
+      {
+        "name": "wood chips",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "wood chip mulch",
+        "lang": "en"
+      },
+      {
+        "name": "arborist chips",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-wa-bark-or-wood-chip-mulch",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Bark or Wood Chip Mulch",
+        "spec_section": "9-14.5(3) Bark or Wood Chip Mulch",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(3) Bark or Wood Chip Mulch",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "From fir, pine or hemlock. Sawdust and mulch made from finished wood products or construction debris are not allowed."
+      }
+    ]
+  },
+  "properties": {
+    "layer_depth": [
+      {
+        "low": 2,
+        "high": 4,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Landscape beds. Coarser mulches like wood chips go toward the high end; under mature trees it can be deeper.",
+        "citation": {
+          "source": "src-iastate-mulch",
+          "locator": "Mulch Depth",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 2,
+        "high": 3,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Layer of wood chips for weed control in landscape beds.",
+        "citation": {
+          "source": "src-clemson-hgic-mulch",
+          "locator": "Types of Organic Mulch, Wood Chips",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "loose_volume_percent_passing": [
+      {
+        "low": 95,
+        "high": 100,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Loose-volume gradation, percent passing the 2 in sieve (tested by WSDOT T 123; by volume, not by weight). Bark or wood chip mulch for roadside planting.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(3), gradation table, 2 in row",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 0,
+        "high": 30,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Loose-volume gradation, percent passing the No. 4 sieve (tested by WSDOT T 123; by volume, not by weight). Bark or wood chip mulch for roadside planting.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(3), gradation table, No. 4 row",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_min_depth": [
+      {
+        "low": 9,
+        "high": 9,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Compressed depth of wood chips under public playground equipment, kept at this level by maintenance. CPSC Table 2 pairs it with the fall height in the next row.",
+        "citation": {
+          "source": "src-cpsc-325-2015",
+          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_fall_height": [
+      {
+        "high": 10,
+        "unit": "ft",
+        "kind": "specified",
+        "scope": "Highest fall height that 9 in of compressed wood chips protects to (CPSC Table 2). Fall height is measured from the highest designated play surface; see the handbook.",
+        "citation": {
+          "source": "src-cpsc-325-2015",
+          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_initial_fill_depth": [
+      {
+        "low": 12,
+        "high": 12,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Initial fill for a playground that needs 9 in of compressed wood chips: the handbook example of allowing for 25 percent compression.",
+        "citation": {
+          "source": "src-cpsc-325-2015",
+          "locator": "Section 2.4.2.2, important tip 1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_compression": [
+      {
+        "low": 25,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Loose-fill playground surfacing compresses at least this much over time from use and weathering, so the initial fill must be deeper than the compressed depth in Table 2. Does not apply in the same way to shredded rubber.",
+        "citation": {
+          "source": "src-cpsc-325-2015",
+          "locator": "Section 2.4.2.2, important tip 1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "replacement_interval": [
+      {
+        "high": 2,
+        "unit": "years",
+        "kind": "rule-of-thumb",
+        "scope": "Wood chips are usually completely decomposed within this time.",
+        "citation": {
+          "source": "src-clemson-hgic-mulch",
+          "locator": "Types of Organic Mulch, Wood Chips",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "shredded-wood-mulch",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "engineered-wood-fiber",
+      "relation": "often-confused-with",
+      "note": "Engineered wood fiber is made and tested for playgrounds; ordinary wood chips are not."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

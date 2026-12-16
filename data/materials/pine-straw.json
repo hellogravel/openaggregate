@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "pine-straw",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "mulch",
+  "title": "Pine straw",
+  "summary": "Fallen pine needles sold in bales. Needles interlock, so pine straw stays on slopes better than most mulches.",
+  "names": {
+    "consumer": [
+      {
+        "name": "pine straw",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "pine needles",
+        "lang": "en"
+      },
+      {
+        "name": "pine needle mulch",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "layer_depth": [
+      {
+        "low": 2,
+        "high": 3,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Pine needles for acid-loving trees and shrubs; they interlock and stay in place on slopes.",
+        "citation": {
+          "source": "src-clemson-hgic-mulch",
+          "locator": "Types of Organic Mulch, Pine Needles",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "replacement_interval": [
+      {
+        "low": 2,
+        "high": 4,
+        "unit": "years",
+        "kind": "rule-of-thumb",
+        "scope": "Pine needles and bark mulches typically last this long before more is needed.",
+        "citation": {
+          "source": "src-clemson-hgic-mulch",
+          "locator": "Maintaining Mulch",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

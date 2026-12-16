@@ -1,0 +1,272 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "compost",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "soil",
+  "title": "Compost",
+  "summary": "Organic material broken down by controlled aerobic decomposition. Mixed into soil as an amendment or laid on slopes for erosion control; specs set organic matter, maturity, salts and contaminants.",
+  "names": {
+    "consumer": [
+      {
+        "name": "compost",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "screened compost",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-wa-fine-compost",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Fine compost",
+        "spec_section": "9-14.5(8) Compost",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Each grade has its own gradation; the fractions are not recorded here because the copy read printed them unclearly."
+      },
+      {
+        "key": "us-wa-medium-compost",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Medium compost",
+        "spec_section": "9-14.5(8) Compost",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Each grade has its own gradation; the fractions are not recorded here because the copy read printed them unclearly."
+      },
+      {
+        "key": "us-wa-coarse-compost",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Coarse compost",
+        "spec_section": "9-14.5(8) Compost",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Each grade has its own gradation; the fractions are not recorded here because the copy read printed them unclearly."
+      }
+    ]
+  },
+  "properties": {
+    "ph": [
+      {
+        "low": 6.0,
+        "high": 8.5,
+        "unit": "pH",
+        "kind": "specified",
+        "scope": "WSDOT compost, all grades (1:5 slurry pH).",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 4,
+        "high": 8,
+        "unit": "pH",
+        "kind": "specified",
+        "scope": "Compost used to amend a putting green rootzone mix.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Organic Matter Selection, Composts",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "organic_matter": [
+      {
+        "low": 40,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "WSDOT compost, dry weight basis (loss on ignition).",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 4",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 50,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Compost used to amend a putting green rootzone mix (loss on ignition).",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Organic Matter Selection, Composts",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "physical_contaminants": [
+      {
+        "high": 0.5,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Plastic, concrete, ceramics, metal and similar, by weight; must be less than this. WSDOT compost.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 3",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "soluble_salts": [
+      {
+        "high": 4.0,
+        "unit": "mmhos/cm",
+        "kind": "specified",
+        "scope": "Electrical conductivity; must be less than this. WSDOT compost.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 5",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "high": 6,
+        "unit": "dS/m",
+        "kind": "specified",
+        "scope": "Electrical conductivity of compost used to amend a putting green rootzone mix.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Organic Matter Selection, Composts",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "carbon_to_nitrogen_ratio": [
+      {
+        "high": 25,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "WSDOT fine compost: C:N less than 25:1.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 1, fine compost note",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 18,
+        "high": 35,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "WSDOT medium compost: C:N between 18:1 and 35:1.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 1, medium compost note",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 25,
+        "high": 35,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "WSDOT coarse compost: C:N between 25:1 and 35:1.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 1, coarse compost note",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 15,
+        "high": 30,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "Compost used to amend a putting green rootzone mix.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Organic Matter Selection, Composts",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "particle_length": [
+      {
+        "high": 4,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Maximum particle length, WSDOT fine and medium compost.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 1, fine and medium compost notes",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "high": 6,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Maximum particle length, WSDOT coarse compost.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.5(8) Compost, item 1, coarse compost note",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "moisture_content": [
+      {
+        "low": 30,
+        "high": 60,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Compost used to amend a putting green rootzone mix.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Organic Matter Selection, Composts",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "topsoil",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

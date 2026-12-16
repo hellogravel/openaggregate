@@ -1,0 +1,122 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "infield-mix",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Infield mix",
+  "summary": "Blend of sand, silt and clay for the skinned (bare) part of a baseball or softball infield. More sand drains and forgives rain; more clay plays firmer but needs more care.",
+  "names": {
+    "consumer": [
+      {
+        "name": "infield mix",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "infield clay",
+        "lang": "en"
+      },
+      {
+        "name": "infield dirt",
+        "lang": "en"
+      },
+      {
+        "name": "ballfield mix",
+        "lang": "en"
+      },
+      {
+        "name": "skinned infield mix",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "sand_content": [
+      {
+        "low": 70,
+        "high": 75,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Recreational-level infields.",
+        "citation": {
+          "source": "src-stma-skinned-infields-2015",
+          "locator": "Selecting an Infield Mix",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 55,
+        "high": 55,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Example professional mix, with silt and clay about 45 percent.",
+        "citation": {
+          "source": "src-stma-skinned-infields-2015",
+          "locator": "Selecting an Infield Mix",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "silt_and_clay": [
+      {
+        "low": 25,
+        "high": 30,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Recreational-level infields.",
+        "citation": {
+          "source": "src-stma-skinned-infields-2015",
+          "locator": "Selecting an Infield Mix",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "silt_to_clay_ratio": [
+      {
+        "low": 0.5,
+        "high": 1,
+        "unit": "ratio",
+        "kind": "rule-of-thumb",
+        "scope": "Recommended balance: never more silt than clay.",
+        "citation": {
+          "source": "src-stma-skinned-infields-2015",
+          "locator": "Components of an Infield Mix",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "surface_grade": [
+      {
+        "low": 0.5,
+        "high": 1,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Usually enough grade to move water off the skin, toward the outfield grass or foul territory.",
+        "citation": {
+          "source": "src-stma-skinned-infields-2015",
+          "locator": "Rainout Prevention",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "infield-conditioner",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

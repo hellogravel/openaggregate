@@ -19,7 +19,7 @@ import {
   DEFAULT_ART,
   LIFE_SIZE_PX_PER_IN,
   MATERIAL_ART,
-  NO_PARTICLE_PICTURE,
+  isDrawn,
   STATIC_DIAGRAM_IDS,
   getDiagramLabels,
   illustrativeTexture,
@@ -705,8 +705,8 @@ async function main(): Promise<void> {
     const chart = composeSizeChart(records, sieves, locale, `oa-size-chart-${locale}`);
     emit('size-chart', 'diagram', locale, chart.title, chart.description, chart.composed);
     for (const record of records) {
+      if (!isDrawn(record)) continue;
       if (!pickBand(record) && BORROWED_BAND_TEXTURE[record.id]) continue;
-      if (NO_PARTICLE_PICTURE.has(record.category)) continue;
       const id = `material-${record.id}`;
       const pic = composeRecordPicture(record, sieves, locale, `oa-${id}-${locale}`);
       if (pic) emit(id, 'material', locale, pic.title, pic.description, pic.composed);
