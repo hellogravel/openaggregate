@@ -3,9 +3,9 @@ name: Diagrams
 on:
   push:
     branches: [main]
-    paths: ['packages/diagrams/**', 'gallery/**', '.github/workflows/diagrams.yml']
+    paths: ['packages/diagrams/**', 'gallery/**', 'data/**', 'site/src/data/name-pages.js', '.github/workflows/diagrams.yml']
   pull_request:
-    paths: ['packages/diagrams/**', 'gallery/**', '.github/workflows/diagrams.yml']
+    paths: ['packages/diagrams/**', 'gallery/**', 'data/**', 'site/src/data/name-pages.js', '.github/workflows/diagrams.yml']
 
 permissions:
   contents: read

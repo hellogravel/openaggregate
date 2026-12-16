@@ -16,9 +16,11 @@ import {
 } from '../scale';
 import {
   STONE_SPECS,
+  type BandTextureSpec,
   type CleanStoneGrade,
   type MaterialTextureId,
   type StoneGradationSpec,
+  type TextureTone,
 } from '../specs';
 import { DIAGRAM_COLORS, DIAGRAM_VARS, MINERAL_SHADES } from '../tokens';
 
@@ -96,6 +98,31 @@ const ROUNDED_PEBBLE_SHADES = [
   '#CDBAA1',
   '#B8A58E',
 ] as const;
+
+/** A built-in material id, or a band read from a material record (see records.ts). */
+export type BandRef = StoneGradationSpec['id'] | BandTextureSpec;
+
+function resolveBand(ref: BandRef): BandTextureSpec {
+  return typeof ref === 'string' ? STONE_SPECS[ref] : ref;
+}
+
+function toneOf(spec: BandTextureSpec): TextureTone {
+  if (spec.tone) return spec.tone;
+  if (spec.id === 'crushed-concrete') return 'concrete';
+  if (spec.id === 'decomposed-granite') return 'granite';
+  return spec.shape === 'rounded-smooth' ? 'pebble' : 'stone';
+}
+
+/** Muted body shades for the tones only record-driven and illustrative textures use. */
+const EXTRA_TONE_SHADES: Partial<Record<TextureTone, { readonly body: readonly string[]; readonly facet: string; readonly backdrop: string }>> = {
+  sand: { body: ['#E6D3AE', '#D6C097', '#C7AE82', '#B99F76'], facet: '#F2E6CC', backdrop: '#A8926E' },
+  dark: { body: ['#4A4743', '#5A5651', '#3C3936', '#6A655F'], facet: '#8A847C', backdrop: '#2B2826' },
+  lava: { body: ['#7A4A3C', '#8C5847', '#663E33', '#9A6853'], facet: '#B88672', backdrop: '#3E2620' },
+  white: { body: ['#F2EFE9', '#E6E2DA', '#DAD5CC', '#ECE8E1'], facet: '#FBFAF7', backdrop: '#8E877C' },
+  shell: { body: ['#EFE6D6', '#E2D6C1', '#D5C7AE', '#F5EEE2'], facet: '#FAF6EE', backdrop: '#9A8D78' },
+  glass: { body: ['#C9D6CF', '#B4C6BF', '#D9E2DC', '#A3B8B1'], facet: '#EEF3F0', backdrop: '#5F6E69' },
+  slag: { body: ['#77736E', '#8A8680', '#64605C', '#9A958E'], facet: '#B5B0A8', backdrop: '#35322F' },
+};
 
 /** Shared stone styles. Class names are prefixed so inlined SVGs do not collide with page CSS. */
 const STONE_STYLE = `.oa-sl{stroke:${DIAGRAM_COLORS.ink};stroke-width:1.05;stroke-linejoin:round}.oa-sw{stroke-width:1.35}.oa-sf{fill-opacity:.62;stroke:none}.oa-sh{fill-opacity:.58;stroke:none}`;
@@ -204,8 +231,8 @@ const MIN_VISIBLE_PX = 3;
  * at each sieve). A zero point is added below the finest sieve: half its opening for clean
  * stone, or the material's typical minimum when the bands stop above the fines.
  */
-export function gradationCurve(specId: StoneGradationSpec['id'], pxPerInch: number): GradationCurve {
-  const spec = STONE_SPECS[specId];
+export function gradationCurve(specId: BandRef, pxPerInch: number): GradationCurve {
+  const spec = resolveBand(specId);
   const pts = spec.sieveLimits
     .map((l) => ({ d: l.openingIn, p: (l.minPercent + l.maxPercent) / 2 }))
     .sort((a, b) => a.d - b.d);
@@ -219,7 +246,7 @@ export function gradationCurve(specId: StoneGradationSpec['id'], pxPerInch: numb
   const top = pts[pts.length - 1];
   if (top.p < 100) pts.push({ d: top.d * 1.1, p: 100 });
 
-  const cutoffIn = Math.max(pts[0].d, MIN_VISIBLE_PX / pxPerInch, spec.hasFines ? 0.06 : 0);
+  const cutoffIn = Math.max(pts[0].d, MIN_VISIBLE_PX / pxPerInch, spec.hasFines ? (spec.finesFloorIn ?? 0.06) : 0);
   const pCutoff = percentPassingAt(pts, cutoffIn);
 
   // A plan view shows each size in proportion to its volume (a cut surface's area fraction
@@ -286,12 +313,14 @@ export function sampleSieveSizeIn(curve: GradationCurve, rng: () => number): num
  * can check the rendered geometry against the published percent passing.
  */
 export function generateStoneBedParticles(
-  specId: StoneGradationSpec['id'],
+  specId: BandRef,
   rect: Rect2D,
   pxPerInch: number,
   seed = 101,
 ): StoneParticle[] {
-  const spec = STONE_SPECS[specId];
+  const spec = resolveBand(specId);
+  const tone = toneOf(spec);
+  const extra = EXTRA_TONE_SHADES[tone];
   const rng = createRng(seed);
   const particles: StoneParticle[] = [];
 
@@ -329,8 +358,8 @@ export function generateStoneBedParticles(
           minorPx,
           rotationDeg,
           shape: spec.shape,
-          bodyFill: pick(ROUNDED_PEBBLE_SHADES, rng),
-          facetFill: MINERAL_SHADES.pebbleHighlight,
+          bodyFill: pick(extra ? extra.body : ROUNDED_PEBBLE_SHADES, rng),
+          facetFill: extra ? extra.facet : MINERAL_SHADES.pebbleHighlight,
           shadowFill: MINERAL_SHADES.stoneDeep,
         });
       } else {
@@ -342,11 +371,13 @@ export function generateStoneBedParticles(
           (rotationDeg * Math.PI) / 180,
           rng,
         );
-        const bodyPalette = spec.id === 'crushed-concrete'
-          ? CRUSHED_CONCRETE_SHADES
-          : spec.id === 'decomposed-granite'
-            ? DG_BODY_SHADES
-            : ANGULAR_BODY_SHADES;
+        const bodyPalette = extra
+          ? extra.body
+          : tone === 'concrete'
+            ? CRUSHED_CONCRETE_SHADES
+            : tone === 'granite'
+              ? DG_BODY_SHADES
+              : ANGULAR_BODY_SHADES;
         particles.push({
           cx,
           cy,
@@ -356,7 +387,7 @@ export function generateStoneBedParticles(
           rotationDeg,
           shape: spec.shape,
           bodyFill: pick(bodyPalette, rng),
-          facetFill: spec.id === 'decomposed-granite' ? MINERAL_SHADES.dgLight : pick(ANGULAR_FACET_SHADES, rng),
+          facetFill: extra ? extra.facet : tone === 'granite' ? MINERAL_SHADES.dgLight : pick(ANGULAR_FACET_SHADES, rng),
           shadowFill: MINERAL_SHADES.stoneDark,
           polygonPoints: poly.body,
           facetPoints: poly.facet,
@@ -371,26 +402,30 @@ export function generateStoneBedParticles(
 }
 
 function renderStoneBedMarkup(
-  specId: StoneGradationSpec['id'],
+  specId: BandRef,
   opts: MaterialPatchOptions,
 ): string {
   const { idPrefix, rect, pxPerInch, seed = 101 } = opts;
-  const spec = STONE_SPECS[specId];
+  const spec = resolveBand(specId);
+  const tone = toneOf(spec);
+  const extra = EXTRA_TONE_SHADES[tone];
   const particles = generateStoneBedParticles(specId, rect, pxPerInch, seed);
   const clipId = `${idPrefix}-clip`;
   const rng = createRng(seed + 7919);
 
   // Backdrop: clean angular stone shows deep drainage voids; road base sits in dense mineral fines;
   // rounded pea gravel / river rock shows warm shaded pebble bed depth.
-  const baseBackdrop = spec.id === 'crushed-concrete'
-    ? MINERAL_SHADES.crushedConcreteFines
-    : spec.id === 'decomposed-granite'
-      ? MINERAL_SHADES.dgBase
-      : spec.hasFines
-        ? MINERAL_SHADES.finesTop
-        : spec.shape === 'rounded-smooth'
-          ? '#6B5F52'
-          : MINERAL_SHADES.stoneVoid;
+  const baseBackdrop = extra
+    ? (spec.hasFines ? extra.body[1] : extra.backdrop)
+    : tone === 'concrete'
+      ? MINERAL_SHADES.crushedConcreteFines
+      : tone === 'granite'
+        ? MINERAL_SHADES.dgBase
+        : spec.hasFines
+          ? MINERAL_SHADES.finesTop
+          : spec.shape === 'rounded-smooth'
+            ? '#6B5F52'
+            : MINERAL_SHADES.stoneVoid;
 
   const layers: string[] = [];
   layers.push(`<rect x="${rect.x}" y="${rect.y}" width="${rect.width}" height="${rect.height}" fill="${baseBackdrop}"/>`);
@@ -459,7 +494,7 @@ function renderStoneBedMarkup(
     `<defs><clipPath id="${clipId}"><rect x="${rect.x}" y="${rect.y}" width="${rect.width}" height="${rect.height}"/></clipPath>`
       + `<filter id="${shadowId}" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="1.2" dy="1.6" stdDeviation="0" flood-color="${DIAGRAM_COLORS.ink}" flood-opacity="${shadowOpacity}"/></filter>`
       + `<style>${STONE_STYLE}</style></defs>`,
-    `<g clip-path="url(#${clipId})" data-material-texture="${specId}" data-px-per-inch="${pxPerInch}">${layers.join('')}</g>`,
+    `<g clip-path="url(#${clipId})" data-material-texture="${spec.id}" data-px-per-inch="${pxPerInch}">${layers.join('')}</g>`,
   ].join('');
 }
 
@@ -647,6 +682,36 @@ function renderMulchPatch(opts: MaterialPatchOptions): string {
     chips.join(''),
     '</g>',
   ].join('');
+}
+
+/** A material too fine to draw grain by grain: a flat bed with specks, in the tone's colors. */
+export function renderPowderPatch(opts: MaterialPatchOptions, tone: TextureTone = 'stone'): string {
+  const { idPrefix, rect, seed = 611 } = opts;
+  const rng = createRng(seed);
+  const clipId = `${idPrefix}-powder-clip`;
+  const extra = EXTRA_TONE_SHADES[tone];
+  const base = extra ? extra.body[0] : MINERAL_SHADES.finesTop;
+  const light = extra ? extra.facet : DIAGRAM_COLORS.panel;
+  const dark = extra ? extra.body[3] : MINERAL_SHADES.finesSpeck;
+  const specks: string[] = [];
+  const count = Math.min(420, Math.round((rect.width * rect.height) / 200));
+  for (let i = 0; i < count; i++) {
+    const gx = roundCoord(rect.x + rng() * rect.width, 1);
+    const gy = roundCoord(rect.y + rng() * rect.height, 1);
+    specks.push(`<circle cx="${gx}" cy="${gy}" r="${roundCoord(0.6 + rng() * 0.9, 1)}" fill="${rng() > 0.5 ? light : dark}" opacity="0.6"/>`);
+  }
+  return [
+    `<defs><clipPath id="${clipId}"><rect x="${rect.x}" y="${rect.y}" width="${rect.width}" height="${rect.height}"/></clipPath></defs>`,
+    `<g clip-path="url(#${clipId})" data-material-texture="powder">`,
+    `<rect x="${rect.x}" y="${rect.y}" width="${rect.width}" height="${rect.height}" fill="${base}"/>`,
+    compactDots(specks.join('')),
+    '</g>',
+  ].join('');
+}
+
+/** Renders a bed of stones drawn from one percent-passing band (see records.ts). */
+export function renderBandPatch(spec: BandTextureSpec, opts: MaterialPatchOptions): string {
+  return renderStoneBedMarkup(spec, opts);
 }
 
 /** Renders any of the 15 core catalog material textures inside the given bounding rectangle. */

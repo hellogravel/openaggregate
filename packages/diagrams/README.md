@@ -35,6 +35,8 @@ Six cross-sections each follow a single public guide, named in the caption: `dry
 
 ## Sources and tests
 
+The build also reads `data/materials/*.json` and draws one picture per material record from its cited band (`src/records.ts`), a size chart of every size number, and one picture per name page. A record with no band gets an illustrative texture with no scale and no size.
+
 Every number has a source in [`gallery/SOURCES.md`](../../gallery/SOURCES.md). `npm test` checks, among other things, that each stone texture, weighted back to mass, falls inside its published percent-passing band at every sieve, and that no picture carries Hello Gravel branding.
 
 Illustrative, not engineering. The state or project spec prevails.

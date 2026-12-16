@@ -27,6 +27,20 @@ Stone ladder and card ranges such as "#8 · 3/16 in to 3/8 in" restate where mos
 
 How the textures use these bands: each stone's sieve size is drawn from a curve through the middle of each band (`gradationCurve` and `sampleSieveSizeIn` in `packages/diagrams/src/primitives/materials.ts`). Material finer than about 3 px, or finer than 0.06 in for materials with fines, is shown as the fines matrix rather than as stones. Stones are drawn with count proportional to mass / d², so each size's share of the drawn plan area matches its share of the mass (a cut surface shows each size by volume). A test renders every material, borrowed bands included, weights each stone by the area it is actually drawn with, and checks that the result falls within 1 point of the band at every sieve above that cutoff.
 
+## Pictures drawn from material records (`material-*`, `name-*`, `size-chart`)
+
+These pictures carry no numbers of their own. Each one is drawn from a band in `data/materials/<id>.json`, and the picture names that band and its locator under the patch.
+
+| What | Numbers | Source | Status |
+| --- | --- | --- | --- |
+| Percent passing at each sieve | The band named in the picture | The record's own citation (agency, table, row), printed in the picture's caption | As the record states (`read_from`, `checked`) |
+| Sieve openings | As recorded in `data/sieves.json` | FHWA NHI-06-088, Table 2-3, p. 2-10, cited on each sieve in `data/sieves.json` | Checked 2026-12-16 |
+| Records with no band, or a band with one sieve row | No numbers, no scale bar, no coin | Labeled "Illustrative texture. Not to scale." | n/a |
+
+Which band a record is drawn with is a fixed rule (`pickBand` in `packages/diagrams/src/records.ts`): Virginia 21A for road base, as on its page; otherwise a band under the material's own designation, taking Kentucky, Virginia, Florida, South Carolina, then Hawaii; otherwise the first band in the record. The scale follows the band's top size: life size up to 2 in, half size up to 4 in, quarter size above that, and four times life size for sands, with the bar relabeled to match. A band that is mostly finer than the smallest grain that can be drawn (mineral filler) is shown as powder with no scale. A band's one-sided entries ("Min. 100", "Max. 5") are treated as open on the other side. The same area-weighted test runs on every record band, within 2 points.
+
+Pea gravel, river rock, decomposed granite and crushed concrete have no band on file; their pages keep the borrowed-band textures above.
+
 ## Scale references
 
 | Number | Source | Status |

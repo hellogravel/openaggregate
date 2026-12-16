@@ -20,3 +20,4 @@ export * from './diagrams/truck-access';
 export * from './diagrams/volume-scale';
 export * from './diagrams/guide-sections';
 export * from './registry';
+export * from './records';

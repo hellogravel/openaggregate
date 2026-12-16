@@ -15,6 +15,8 @@ const kb = (n: number): string => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFix
 
 const GROUP_LABELS = {
   diagram: { en: 'Diagrams', es: 'Diagramas' },
+  material: { en: 'Materials, drawn from their records', es: 'Materiales, dibujados a partir de sus registros' },
+  name: { en: 'Spec names', es: 'Nombres de especificación' },
   texture: { en: 'Material textures', es: 'Texturas de materiales' },
   reference: { en: 'Scale and props', es: 'Escala y accesorios' },
 } as const;
@@ -24,7 +26,7 @@ export function renderGalleryPage(items: readonly ManifestItem[], c: CreditInfo)
   const withLicense = `${c.credit}, ${c.license}, ${c.licenseUrl}`;
   const html = `<a href="https://openaggregate.org">OpenAggregate</a> (openaggregate.org), <a href="${c.licenseUrl}">${c.license}</a>`;
 
-  const sections = (['diagram', 'texture', 'reference'] as const).map((group) => {
+  const sections = (['diagram', 'material', 'name', 'texture', 'reference'] as const).map((group) => {
     const cards = items
       .filter((i) => i.group === group)
       .map((i) => `

@@ -33,7 +33,12 @@ const tops = [...new Set(graded.map((s) => topSieve(s.gradation)))].sort((a, b) 
 const topLabels = tops.map(sieveLabel); // finest first
 
 const usedIn = DIAGRAMS.filter((d) => d.layers?.some((l) => l.href === `/materials/${m.id}/`) && picture(d.pictures[0]));
-const texture = picture(isBase ? 'texture-road-base' : `texture-${m.id.replace(/-stone$/, '')}`) ?? picture(`texture-${m.id}`);
+// The picture drawn from this record's own band (or its labeled illustrative texture). Four trade
+// products keep the gallery texture drawn with a named borrowed band.
+const BORROWED = { 'pea-gravel': 'texture-pea-gravel', 'river-rock': 'texture-river-rock', 'decomposed-granite': 'texture-decomposed-granite', 'recycled-concrete-aggregate': 'texture-crushed-concrete' };
+const textureId = picture(`material-${m.id}`) ? `material-${m.id}` : BORROWED[m.id];
+const texture = textureId && picture(textureId);
+const textureEs = textureId && picture(textureId, 'es');
 
 const props = Object.entries(m.properties || {}).flatMap(([k, list]) => list.map((q) => ({ key: k, ...q })));
 const related = (m.related || []).map((r) => ({ ...r, m: material(r.id) })).filter((r) => r.m);
@@ -81,11 +86,11 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
       <div class="side">
         {texture ? (
           <figure class="pic">
-            <img src={texture.svg} alt={texture.title} width={texture.width} height={texture.height} loading="eager" />
-            <figcaption>{texture.title}. Download <a href={texture.svg} download>SVG</a>{texture.png && <> or <a href={texture.png} download>PNG</a></>}. CC BY 4.0.</figcaption>
+            <img src={texture.svg} alt={`${texture.title}. ${texture.description}`} width={texture.width} height={texture.height} loading="eager" />
+            <figcaption>Download <a href={texture.svg} download>SVG</a>{texture.png && <> or <a href={texture.png} download>PNG</a></>}{textureEs && <>. En español: <a href={textureEs.svg} download lang="es">SVG</a></>}. CC BY 4.0.</figcaption>
           </figure>
         ) : (
-          <div class="pic-placeholder">True-scale texture picture coming with the diagram gallery.</div>
+          <div class="pic-placeholder">No picture yet.</div>
         )}
       </div>
     </div>
