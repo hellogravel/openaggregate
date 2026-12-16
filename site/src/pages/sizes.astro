@@ -2,17 +2,20 @@
 import Base from '../layouts/Base.astro';
 import Sources from '../components/Sources.astro';
 import { picture } from '../lib/gallery.js';
-import { materials, specEntry, sieveLabel, sieveUnion, band, SIZE_ORDER, sizeNumber } from '../lib/data.js';
+import { materials, specEntry, sieveLabel, sieveUnion, band, bandGroups, placesOf, SIZE_ORDER, sizeNumber } from '../lib/data.js';
 
-// One row per standard size: the first agency band on file (Kentucky, then Virginia, then others).
+// One row per standard size: the band the most states print word for word (Kentucky, then Virginia,
+// break ties and lead the list). Modified sizes and by-reference names count as states on file, not as the band.
 const PREF = ['US-KY', 'US-VA', 'US-FL', 'US-SC'];
 const rows = SIZE_ORDER.map((n) => {
   const m = materials.find((x) => sizeNumber(x) === n);
   if (!m) return null;
-  const graded = (m.names.spec || []).map((s) => specEntry(m, s.key)).filter((s) => s.gradation && s.match === 'designated');
-  graded.sort((a, b) => PREF.indexOf(a.jurisdiction) - PREF.indexOf(b.jurisdiction));
-  return { n, m, s: graded[0], count: graded.length };
+  const groups = bandGroups(m, PREF, (s) => s.match === 'designated');
+  const same = groups[0] ? placesOf(groups[0]) : [];
+  const all = placesOf((m.names.spec || []).map((s) => specEntry(m, s.key)));
+  return { n, m, s: groups[0]?.[0], same, others: all.length - same.length, total: all.length };
 }).filter(Boolean);
+const statesOnFile = new Set(rows.flatMap((r) => (r.m.names.spec || []).map((s) => s.jurisdiction))).size;
 const withBand = rows.filter((r) => r.s);
 const sieves = sieveUnion(withBand.map((r) => r.s.gradation));
 // One footnote per table: drop the row part of each locator.
@@ -28,20 +31,21 @@ const cell = (r, sieve) => r.s?.gradation.sieves.find((x) => x.sieve === sieve);
     <h1>Stone size chart</h1>
     <p class="lede">Clean crushed stone and gravel is sold by size number. A size is not one stone size: it is a band of how much passes each sieve. Bigger number, smaller stone; a joined number like 57 spans sizes 5 to 7.</p>
     <p>To see a size at true size next to a quarter, a golf ball or a brick, use the <a href="/sizes/compare/">stone size check</a>.</p>
-    <p>Each row shows one state's printed band, with its source. Other states print their own bands, which can differ; open a size for every band on file.</p>
+    <p>Each state DOT prints its own size table. {statesOnFile} states are on file so far. Each row shows the band that the most states print with the same numbers, with one source; open a size to see every state's band, where it differs, and where each one is printed. The same size number does not mean the same band, or the same rules, in every state.</p>
   </section>
   <section class="section" style="padding-top: 0">
     <div class="table-box">
       <table class="t">
-        <caption>Percent passing by weight. "·" means the band does not list that sieve.</caption>
+        <caption>Percent passing by weight. "·" means the band does not list that sieve. States: every state on file that names the size, whatever its band.</caption>
         <thead>
-          <tr><th scope="col">Size</th><th scope="col">Band from</th>{sieves.map((s) => <th scope="col" class="num">{sieveLabel(s)}</th>)}</tr>
+          <tr><th scope="col">Size</th><th scope="col">Band from</th><th scope="col" class="num">States</th>{sieves.map((s) => <th scope="col" class="num">{sieveLabel(s)}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr>
               <th scope="row"><a href={`/materials/${r.m.id}/`}>#{r.n}</a></th>
-              <td class="small">{r.s ? <>{r.s.place}<sup><a href={`#src-${noteFor(r.s.gradation.citation)}`}>{noteFor(r.s.gradation.citation)}</a></sup>{r.count > 1 && <> +{r.count - 1}</>}</> : '·'}</td>
+              <td class="small">{r.s ? <>{r.s.place}<sup><a href={`#src-${noteFor(r.s.gradation.citation)}`}>{noteFor(r.s.gradation.citation)}</a></sup>{r.same.length > 1 && <span class="muted" title={`Same printed band: ${r.same.join(', ')}`}> and {r.same.length - 1} more</span>}</> : '·'}</td>
+              <td class="num small">{r.total > 0 ? <a href={`/materials/${r.m.id}/#names`} title={r.others > 0 ? `${r.others} print a different band or name the size without a table` : undefined}>{r.total}</a> : '·'}</td>
               {r.s ? sieves.map((s) => <td class="num">{band(cell(r, s)) || <span class="muted">·</span>}</td>) : <td colspan={sieves.length} class="small muted">No public agency band read yet.</td>}
             </tr>
           ))}

@@ -61,6 +61,33 @@ export function band(row) {
   return row.min === row.max ? `${row.min}` : `${row.min}–${row.max}`;
 }
 
+/** Band key: two bands with the same printed limits get the same key (a missing min reads 0, a missing max 100). */
+export const bandKey = (g) => g.sieves.map((r) => `${r.sieve}:${r.min ?? 0}-${r.max ?? 100}`).join(' ');
+
+/**
+ * A record's agency bands grouped by identical printed limits, largest group first.
+ * Identical numbers are a fact about the printed tables, not a claim that the specs are interchangeable.
+ * @param {string[]} pref jurisdictions to list first inside a group, and to break ties between groups
+ * @param {(s: any) => boolean} [keep] which spec entries to include
+ */
+export function bandGroups(m, pref = [], keep = () => true) {
+  const graded = (m.names.spec || []).map((s) => specEntry(m, s.key)).filter((s) => s.gradation && keep(s));
+  const groups = new Map();
+  for (const s of graded) {
+    const k = `${s.gradation.basis} ${bandKey(s.gradation)}`; // a design range never shares a column with acceptance limits
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(s);
+  }
+  const rank = (s) => (pref.includes(s.jurisdiction) ? pref.indexOf(s.jurisdiction) : pref.length);
+  const states = (g) => new Set(g.map((s) => s.jurisdiction)).size;
+  return [...groups.values()]
+    .map((g) => g.sort((a, b) => rank(a) - rank(b) || a.place.localeCompare(b.place)))
+    .sort((a, b) => states(b) - states(a) || rank(a[0]) - rank(b[0]));
+}
+
+/** Distinct places in a list of spec entries, in order. */
+export const placesOf = (specs) => [...new Set(specs.map((s) => s.place))];
+
 /** Union of sieves used by several gradations, coarsest first. */
 export function sieveUnion(gradations) {
   const ids = new Set(gradations.filter(Boolean).flatMap((g) => g.sieves.map((r) => r.sieve)));
@@ -116,7 +143,7 @@ export const CATEGORIES = [
 ];
 
 /** Sort key for size records like 57-stone: follows the standard size order. */
-export const SIZE_ORDER = ['1', '2', '3', '357', '4', '467', '5', '56', '57', '6', '67', '68', '7', '78', '8', '89', '9'];
+export const SIZE_ORDER = ['1', '2', '24', '3', '357', '4', '467', '5', '56', '57', '6', '67', '68', '7', '78', '8', '89', '9'];
 export const sizeNumber = (m) => (m.category === 'crushed-stone' && /^\d+-stone$/.test(m.id) ? m.id.split('-')[0] : null);
 
 export const BASIS = {
