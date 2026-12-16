@@ -1,196 +1,276 @@
 {
-  "note": "US Standard sieve designations, coarsest first. An inch sieve's designation is its opening. Numbered sieves carry the opening in millimeters as a public federal specification prints it beside the sieve number; a numbered sieve with no opening_mm has not been read yet and is not drawn.",
+  "note": "US Standard sieve designations, coarsest first. opening_in (and opening_mm for numbered sieves) is the square opening, cited to FHWA NHI-06-088 Table 2-3. Inch sieves are named by their opening. No. 80 is not in that table, so it has no opening yet.",
   "sieves": [
     {
       "id": "in-6",
       "label": "6 in",
       "system": "US",
-      "opening_in": 6.0
+      "opening_in": 6,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-4",
       "label": "4 in",
       "system": "US",
-      "opening_in": 4.0
+      "opening_in": 4,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-3-1-2",
       "label": "3 1/2 in",
       "system": "US",
-      "opening_in": 3.5
+      "opening_in": 3.5,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-3",
       "label": "3 in",
       "system": "US",
-      "opening_in": 3.0
+      "opening_in": 3,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-2-1-2",
       "label": "2 1/2 in",
       "system": "US",
-      "opening_in": 2.5
+      "opening_in": 2.5,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-2",
       "label": "2 in",
       "system": "US",
-      "opening_in": 2.0
+      "opening_in": 2,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-1-3-4",
       "label": "1 3/4 in",
       "system": "US",
-      "opening_in": 1.75
+      "opening_in": 1.75,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-1-1-2",
       "label": "1 1/2 in",
       "system": "US",
-      "opening_in": 1.5
+      "opening_in": 1.5,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-1-1-4",
       "label": "1 1/4 in",
       "system": "US",
-      "opening_in": 1.25
+      "opening_in": 1.25,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-1",
       "label": "1 in",
       "system": "US",
-      "opening_in": 1.0
+      "opening_in": 1,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-7-8",
       "label": "7/8 in",
       "system": "US",
-      "opening_in": 0.875
+      "opening_in": 0.875,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-3-4",
       "label": "3/4 in",
       "system": "US",
-      "opening_in": 0.75
+      "opening_in": 0.75,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-5-8",
       "label": "5/8 in",
       "system": "US",
-      "opening_in": 0.625
+      "opening_in": 0.625,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-1-2",
       "label": "1/2 in",
       "system": "US",
-      "opening_in": 0.5
+      "opening_in": 0.5,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-3-8",
       "label": "3/8 in",
       "system": "US",
-      "opening_in": 0.375
+      "opening_in": 0.375,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "in-1-4",
       "label": "1/4 in",
       "system": "US",
-      "opening_in": 0.25
+      "opening_in": 0.25,
+      "citation": {
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3 note 1, p. 2-10: sieves larger than No. 3 are named by their opening size",
+        "checked": "2026-12-16"
+      }
     },
     {
       "id": "no-4",
       "label": "No. 4",
       "system": "US",
+      "opening_in": 0.187,
       "opening_mm": 4.75,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-2, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 4",
+        "checked": "2026-12-16"
       }
     },
     {
       "id": "no-8",
       "label": "No. 8",
       "system": "US",
+      "opening_in": 0.0937,
       "opening_mm": 2.36,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-8, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 8",
+        "checked": "2026-12-16"
       }
     },
     {
       "id": "no-10",
       "label": "No. 10",
       "system": "US",
+      "opening_in": 0.0787,
       "opening_mm": 2.0,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-3, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 10",
+        "checked": "2026-12-16"
       }
     },
     {
       "id": "no-16",
       "label": "No. 16",
       "system": "US",
+      "opening_in": 0.0469,
       "opening_mm": 1.18,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-8, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 16",
+        "checked": "2026-12-16"
       }
     },
     {
       "id": "no-30",
       "label": "No. 30",
       "system": "US",
+      "opening_in": 0.0234,
       "opening_mm": 0.6,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-8, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 30",
+        "checked": "2026-12-16"
       }
     },
     {
       "id": "no-40",
       "label": "No. 40",
       "system": "US",
+      "opening_in": 0.0165,
       "opening_mm": 0.425,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-2, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 40",
+        "checked": "2026-12-16"
       }
     },
     {
       "id": "no-50",
       "label": "No. 50",
       "system": "US",
+      "opening_in": 0.0117,
       "opening_mm": 0.3,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-8, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 50",
+        "checked": "2026-12-16"
       }
     },
     {
       "id": "no-60",
       "label": "No. 60",
       "system": "US",
+      "opening_in": 0.0098,
       "opening_mm": 0.25,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 702-4, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 60",
+        "checked": "2026-12-16"
       }
     },
     {
@@ -202,24 +282,24 @@
       "id": "no-100",
       "label": "No. 100",
       "system": "US",
+      "opening_in": 0.0059,
       "opening_mm": 0.15,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-8, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 100",
+        "checked": "2026-12-16"
       }
     },
     {
       "id": "no-200",
       "label": "No. 200",
       "system": "US",
+      "opening_in": 0.0029,
       "opening_mm": 0.075,
       "citation": {
-        "source": "src-fhwa-fp-14",
-        "locator": "Table 703-2, sieve size column",
-        "checked": "2026-12-16",
-        "read_from": "official-document"
+        "source": "src-fhwa-nhi-06-088",
+        "locator": "Table 2-3, p. 2-10, row No. 200",
+        "checked": "2026-12-16"
       }
     }
   ]

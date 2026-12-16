@@ -1,0 +1,322 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { materials, primaryName, specEntry, sieves, source, CATEGORIES, CREDIT } from '../../lib/data.js';
+import { readBand, sieveSizeText, TOP_MIN_PASSING, BOTTOM_MAX_PASSING } from '../../lib/size-band.js';
+import { COMPARE_OBJECTS, DEFAULT_OBJECTS, drawnSize, sizeText } from '../../data/compare-objects.js';
+
+const sieveById = new Map(sieves.map((s) => [s.id, s]));
+const cap = (s) => s.replace(/^./, (c) => c.toUpperCase());
+
+// Every material with at least one band we can read, grouped like the materials index.
+const groups = CATEGORIES.map(([key, label]) => ({
+  label,
+  materials: materials
+    .filter((m) => m.category === key)
+    .map((m) => {
+      const bands = (m.names.spec || [])
+        .map((s) => specEntry(m, s.key))
+        .filter((s) => s.gradation)
+        .map((s) => {
+          const band = readBand(s.gradation, sieveById);
+          const src = source(s.gradation.citation.source);
+          return band && {
+            key: s.key,
+            label: `${s.place}: ${s.designation}`,
+            designation: s.designation,
+            place: s.place,
+            band: {
+              largest: { ...band.largest, text: sieveSizeText(band.largest) },
+              top: { ...band.top, text: sieveSizeText(band.top) },
+              bottom: band.bottom && { ...band.bottom, text: sieveSizeText(band.bottom) },
+            },
+            source: { publisher: src.publisher, title: src.title, url: src.url, locator: s.gradation.citation.locator },
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.label.localeCompare(b.label));
+      return { id: m.id, name: cap(primaryName(m)), bands };
+    })
+    .filter((m) => m.bands.length),
+})).filter((g) => g.materials.length);
+
+const objects = COMPARE_OBJECTS.map((o) => {
+  const d = drawnSize(o);
+  return { id: o.id, name: o.name, group: o.group, shape: o.shape, mark: o.mark, w: d.w, h: d.h, round: d.round, size: sizeText(o), citation: o.citation };
+});
+const objectGroups = [...new Set(objects.map((o) => o.group))];
+const sieveCitation = sieves.find((s) => s.id === 'no-4').citation;
+// One source line per document; a document used for several objects lists each locator.
+const bySource = new Map();
+for (const o of objects) {
+  const prev = bySource.get(o.citation.source);
+  bySource.set(o.citation.source, prev ? { ...prev, locator: `${prev.locator}; ${o.citation.locator}` } : { ...o.citation });
+}
+const items = [{ ...sieveCitation, locator: 'Table 2-3, p. 2-10 (sieve openings)' }, ...bySource.values()];
+const note = (c) => items.findIndex((x) => x.source === c.source) + 1;
+const data = { groups, objects, defaults: { material: '57-stone', band: 'us-ky-size-57', objects: DEFAULT_OBJECTS }, credit: CREDIT, rule: { top: TOP_MIN_PASSING, bottom: BOTTOM_MAX_PASSING } };
+const fmt = (v) => +v.toFixed(3);
+---
+<Base title="Stone size check: gravel next to a quarter, golf ball or brick" description="See any stone or gravel size at true scale next to a coin, golf ball, tennis ball or brick, and download the picture as an SVG that prints at true size. Sizes from state DOT sieve bands." section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], ['Size check']]}>
+  <section class="section">
+    <h1>Stone size check</h1>
+    <p class="lede">Pick a stone size and see it at true size next to a coin, a ball or a brick. Download the picture as an SVG; printed at 100 percent, it is true size on paper.</p>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <form class="filters" id="sc-form" onsubmit="return false">
+      <label>Material
+        <select id="sc-material">
+          {groups.map((g) => (
+            <optgroup label={g.label}>
+              {g.materials.map((m) => <option value={m.id}>{m.name}</option>)}
+            </optgroup>
+          ))}
+          <option value="custom">Type a size</option>
+        </select>
+      </label>
+      <label id="sc-band-wrap">Band from
+        <select id="sc-band"></select>
+      </label>
+      <label id="sc-custom-wrap" hidden>Size
+        <span style="display: flex; gap: 8px">
+          <input id="sc-custom" type="number" min="0.01" max="24" step="0.01" value="1" inputmode="decimal" style="width: 7em" />
+          <select id="sc-unit"><option value="in">in</option><option value="mm">mm</option></select>
+        </span>
+      </label>
+    </form>
+    <fieldset class="sc-objects">
+      <legend>Compare with</legend>
+      {objectGroups.map((g) => (
+        <div class="sc-group">
+          <span class="small muted">{g}</span>
+          {objects.filter((o) => o.group === g).map((o) => (
+            <label class="sc-check"><input type="checkbox" name="obj" value={o.id} checked={DEFAULT_OBJECTS.includes(o.id)} /> {o.name}</label>
+          ))}
+        </div>
+      ))}
+    </fieldset>
+  </section>
+
+  <section class="section" style="padding-top: 0" aria-labelledby="sc-out-h">
+    <h2 id="sc-out-h" class="visually-hidden">Picture</h2>
+    <p id="sc-summary"></p>
+    <div class="sc-figure" id="sc-figure"></div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="sc-download">Download SVG</button>
+      <button type="button" class="btn ghost" id="sc-print">Print</button>
+      <button type="button" class="btn ghost" id="sc-link">Copy link</button>
+    </div>
+    <details class="sc-calibrate">
+      <summary>Is it true size on your screen?</summary>
+      <p class="small">Screens differ, so the picture may be a little large or small on yours. Hold a real quarter over the circle and move the slider until they match. Your setting is kept in this browser. Prints and downloads are always true size.</p>
+      <div class="sc-cal-row">
+        <input id="sc-scale" type="range" min="0.6" max="1.6" step="0.005" value="1" aria-label="Screen scale" />
+        <span id="sc-cal-quarter" class="sc-cal-quarter" aria-hidden="true"></span>
+        <button type="button" class="btn ghost" id="sc-scale-reset">Reset</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <h2>How the stone sizes are drawn</h2>
+    <p>A stone size is a band: the percent that passes each sieve. We draw three stones from the band, each as wide as a sieve opening.</p>
+    <ul class="plain-list">
+      <li><strong>Largest piece:</strong> the finest sieve that 100 percent passes. Every piece fits through it.</li>
+      <li><strong>Top of the main range:</strong> the finest sieve that {TOP_MIN_PASSING} percent or more passes.</li>
+      <li><strong>Bottom of the main range:</strong> the coarsest sieve that {BOTTOM_MAX_PASSING} percent or less passes. Most pieces stay on it.</li>
+    </ul>
+    <p class="small muted">The {TOP_MIN_PASSING} and {BOTTOM_MAX_PASSING} percent cut-offs are how this page reads a band, not part of any spec. A stone passes a square opening by its middle dimension, so real pieces are often longer than drawn. Sizes finer than about 1/32 in are shown as a patch of specks, since one piece would be too small to see. The band and its source are named under the picture and in the download.</p>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <h2>Object sizes</h2>
+    <div class="table-box">
+      <table class="t">
+        <caption>Balls with a size range are drawn at the smallest size the rules allow.</caption>
+        <thead><tr><th scope="col">Object</th><th scope="col">Size in the rules</th><th scope="col" class="num">Drawn across</th></tr></thead>
+        <tbody>
+          {objects.map((o) => (
+            <tr>
+              <th scope="row">{o.name}</th>
+              <td>{o.size}<sup><a href={`#src-${note(o.citation)}`}>{note(o.citation)}</a></sup></td>
+              <td class="num">{o.round ? `${fmt(o.w)} in` : `${fmt(o.w)} x ${fmt(o.h)} in`}{o.id === 'baseball' || o.id === 'soccer-ball' ? ' (circumference ÷ π)' : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">More stone sizes: <a href="/sizes/">stone size chart</a>. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>
+  </section>
+  <Sources items={items} />
+
+  <script type="application/json" id="sc-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<style>
+  .sc-objects { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  .sc-objects legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 8px; }
+  .sc-group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+  .sc-group > span { flex-basis: 100%; }
+  .sc-check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+  .sc-check input { width: 18px; height: 18px; }
+  .sc-figure { overflow-x: auto; border-top: 1px solid var(--oa-line); border-bottom: 1px solid var(--oa-line); padding: 8px 0; }
+  .sc-figure :global(svg) { display: block; max-width: none; }
+  .sc-cal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .sc-cal-row input { width: 260px; max-width: 100%; }
+  .sc-cal-quarter { display: inline-block; border-radius: 50%; border: 2px solid var(--oa-ink); background: var(--oa-mist); }
+  .sc-calibrate summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  [hidden] { display: none !important; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media print {
+    :global(.site-header), :global(.crumbs), :global(footer), .filters, .sc-objects, .btn-row, .sc-calibrate, #sc-summary { display: none !important; }
+    :global(.section) { padding: 0 !important; }
+    :global(.section:not(:has(#sc-figure))) { display: none !important; }
+    .sc-figure { border: 0; overflow: visible; }
+  }
+</style>
+
+<script>
+  import { buildSizeCheckSvg, PX, type Item } from '../../lib/size-check-svg';
+
+  const data = JSON.parse(document.getElementById('sc-data')!.textContent!);
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const material = $<HTMLSelectElement>('sc-material');
+  const bandSel = $<HTMLSelectElement>('sc-band');
+  const bandWrap = $('sc-band-wrap');
+  const customWrap = $('sc-custom-wrap');
+  const custom = $<HTMLInputElement>('sc-custom');
+  const unit = $<HTMLSelectElement>('sc-unit');
+  const figure = $('sc-figure');
+  const summary = $('sc-summary');
+  const scale = $<HTMLInputElement>('sc-scale');
+  const calQuarter = $('sc-cal-quarter');
+  const checks = [...document.querySelectorAll<HTMLInputElement>('input[name="obj"]')];
+  const allMaterials = data.groups.flatMap((g: any) => g.materials);
+  const objById = new Map(data.objects.map((o: any) => [o.id, o]));
+  const QUARTER_IN = (objById.get('quarter') as any).w;
+  const STORE = 'oa-screen-scale';
+  let current = { svg: '', name: 'size-check' };
+
+  const fix = (v: number) => +v.toFixed(3);
+  const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+  function fillBands(id: string, wanted?: string) {
+    const m = allMaterials.find((x: any) => x.id === id);
+    bandSel.innerHTML = '';
+    for (const b of m?.bands ?? []) bandSel.add(new Option(b.label, b.key, false, b.key === wanted));
+    if (wanted && !m?.bands.some((b: any) => b.key === wanted)) bandSel.selectedIndex = 0;
+  }
+
+  function readState() {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('m') ?? data.defaults.material;
+    material.value = allMaterials.some((x: any) => x.id === m) || m === 'custom' ? m : data.defaults.material;
+    fillBands(material.value, q.get('b') ?? (material.value === data.defaults.material ? data.defaults.band : undefined));
+    if (q.get('in')) { custom.value = q.get('in')!; unit.value = 'in'; }
+    if (q.get('mm')) { custom.value = q.get('mm')!; unit.value = 'mm'; }
+    const objs = q.get('o') ? q.get('o')!.split(',') : data.defaults.objects;
+    for (const c of checks) c.checked = objs.includes(c.value);
+  }
+
+  function writeState() {
+    const q = new URLSearchParams();
+    q.set('m', material.value);
+    if (material.value === 'custom') q.set(unit.value, custom.value);
+    else q.set('b', bandSel.value);
+    q.set('o', checks.filter((c) => c.checked).map((c) => c.value).join(','));
+    history.replaceState(null, '', `${location.pathname}?${q}`);
+  }
+
+  function render() {
+    const isCustom = material.value === 'custom';
+    bandWrap.hidden = isCustom;
+    customWrap.hidden = !isCustom;
+    const items: Item[] = [];
+    let title: string;
+    let subtitle: string;
+    const caption: string[] = [];
+    let text: string;
+
+    if (isCustom) {
+      const v = Math.min(Math.max(parseFloat(custom.value) || 0, 0.01), unit.value === 'mm' ? 600 : 24);
+      const inches = unit.value === 'mm' ? v / 25.4 : v;
+      const label = unit.value === 'mm' ? `${v} mm (${fix(inches)} in)` : `${v} in (${fix(inches * 25.4)} mm)`;
+      items.push({ kind: 'stone', name: 'Your size', size: label, in: inches, seed: 11 });
+      title = `A ${label} stone at true size`;
+      subtitle = 'Drawn as wide as the size you typed.';
+      text = `${label} is drawn as one stone that wide.`;
+      current.name = `size-check-${v}${unit.value}`;
+    } else {
+      const m = allMaterials.find((x: any) => x.id === material.value);
+      const b = m.bands.find((x: any) => x.key === bandSel.value) ?? m.bands[0];
+      const { largest, top, bottom } = b.band;
+      items.push({ kind: 'stone', name: 'Largest piece', size: largest.text, in: largest.in, seed: seedOf(m.id + 'a') });
+      if (top.in < largest.in) items.push({ kind: 'stone', name: 'Top of main range', size: top.text, in: top.in, seed: seedOf(m.id + 'b') });
+      if (bottom) items.push({ kind: 'stone', name: bottom.in * PX < 3 ? 'Bottom of main range (specks)' : 'Bottom of main range', size: bottom.text, in: bottom.in, seed: seedOf(m.id + 'c') });
+      title = `${m.name} at true size`;
+      subtitle = `Band: ${b.designation}, ${b.place}. ${b.source.publisher}, ${b.source.title}, ${b.source.locator}.`;
+      const parts = [`every piece passes the ${largest.text} sieve`];
+      if (top.in < largest.in) parts.push(`${data.rule.top} percent or more passes ${top.text}`);
+      parts.push(bottom ? `${data.rule.bottom} percent or less passes ${bottom.text}, so most pieces are bigger than that` : 'the band sets no lower size that most pieces stay above');
+      text = `${m.name} (${b.designation}, ${b.place}): ${parts.join('; ')}. Source: `;
+      summary.innerHTML = '';
+      summary.append(text);
+      const a = document.createElement('a');
+      a.href = b.source.url;
+      a.textContent = `${b.source.publisher}, ${b.source.locator}`;
+      summary.append(a, '.');
+      caption.push('Stone widths are sieve openings from FHWA NHI-06-088, Table 2-3. Real pieces are often longer than drawn.');
+      current.name = `size-check-${m.id}-${b.key}`;
+    }
+    if (isCustom) summary.textContent = text;
+
+    const chosen = checks.filter((c) => c.checked).map((c) => objById.get(c.value) as any);
+    for (const o of chosen) items.push({ kind: 'object', id: o.id, shape: o.shape, name: o.name, size: o.size, w: o.w, h: o.h, mark: o.mark });
+    if (chosen.length) caption.push(`Objects: ${chosen.map((o: any) => `${o.name} ${o.size}`).join('; ')}. Sources at openaggregate.org/sizes/compare/. Balls with a range are drawn at the smallest allowed size.`);
+    caption.push(`True size when printed at 100 percent (turn off "fit to page"). Illustration, not for engineering. ${data.credit}, CC BY 4.0.`);
+
+    const out = buildSizeCheckSvg({ title, subtitle, items, caption });
+    current.svg = out.svg;
+    figure.innerHTML = out.svg;
+    const svg = figure.querySelector('svg')!;
+    const k = parseFloat(scale.value);
+    svg.style.width = `${out.widthIn * PX * k}px`;
+    svg.style.height = `${out.heightIn * PX * k}px`;
+    calQuarter.style.width = calQuarter.style.height = `${QUARTER_IN * PX * k}px`;
+    writeState();
+  }
+
+  const saved = parseFloat(localStorage.getItem(STORE) ?? '');
+  if (saved > 0.5 && saved < 2) scale.value = String(saved);
+  readState();
+  render();
+
+  material.addEventListener('change', () => { fillBands(material.value); render(); });
+  for (const el of [bandSel, custom, unit, ...checks]) el.addEventListener('input', render);
+  scale.addEventListener('input', () => { localStorage.setItem(STORE, scale.value); render(); });
+  $('sc-scale-reset').addEventListener('click', () => { scale.value = '1'; localStorage.removeItem(STORE); render(); });
+  $('sc-download').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([current.svg], { type: 'image/svg+xml' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${current.name}.svg`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $('sc-print').addEventListener('click', () => {
+    // Print at true size, whatever the screen scale.
+    const svg = figure.querySelector('svg')!;
+    const w = svg.style.width, h = svg.style.height;
+    svg.style.width = svg.getAttribute('width')!;
+    svg.style.height = svg.getAttribute('height')!;
+    window.print();
+    svg.style.width = w; svg.style.height = h;
+  });
+  $('sc-link').addEventListener('click', async () => {
+    const btn = $('sc-link');
+    try { await navigator.clipboard.writeText(location.href); btn.textContent = 'Link copied'; }
+    catch { btn.textContent = 'Copy the address bar'; }
+    setTimeout(() => (btn.textContent = 'Copy link'), 2000);
+  });
+</script>

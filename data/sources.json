@@ -42,6 +42,15 @@
       "accessed": "2026-12-04"
     },
     {
+      "id": "src-bia-technote-10",
+      "title": "Technical Note 10: Dimensioning and Estimating Brick Masonry",
+      "publisher": "Brick Industry Association",
+      "type": "other",
+      "edition": "Current edition (PDF)",
+      "url": "https://www.gobrick.com/media/file/10-dimensioning-and-estimating-brick-masonry.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
       "id": "src-caltrans-std-specs-2025",
       "title": "Standard Specifications, 2025",
       "publisher": "California Department of Transportation",
@@ -112,6 +121,18 @@
       "accessed": "2026-12-16"
     },
     {
+      "id": "src-fhwa-nhi-06-088",
+      "title": "Soils and Foundations Reference Manual, Volume I (NHI Course 132012)",
+      "publisher": "Federal Highway Administration",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "FHWA-NHI-06-088, December 2006",
+      "url": "https://www.fhwa.dot.gov/engineering/geotech/pubs/nhi06088.pdf",
+      "mirror_url": "https://rosap.ntl.bts.gov/view/dot/41551/dot_41551_DS1.pdf",
+      "accessed": "2026-12-16",
+      "note": "Read from the USDOT ROSA P copy of the same publication."
+    },
+    {
       "id": "src-gdot-sp-815-2026",
       "title": "Special Provision Section 815, Graded Aggregate (rev. 07 Oct 2026)",
       "publisher": "Georgia Department of Transportation",
@@ -140,6 +161,15 @@
       "edition": "2022 Edition (adopted 1 Jan 2022) with supplementals adopted 1 Jan 2026",
       "url": "https://idot.illinois.gov/doing-business/industry-marketplace/construction-services/standard-specifications.html",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-ifab-laws-law-2",
+      "title": "Laws of the Game, Law 2: The Ball",
+      "publisher": "The International Football Association Board (IFAB)",
+      "type": "other",
+      "edition": "Current Laws (web)",
+      "url": "https://www.theifab.com/laws/latest/the-ball/",
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-indot-aggregate-chart-2026",
@@ -190,6 +220,15 @@
       "edition": "2023 Edition with 2026 supplementals",
       "url": "https://apps.itd.idaho.gov/Apps/manuals/SpecBook/SpecBook23.pdf",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-itf-ball-approval-2025",
+      "title": "Procedures for Obtaining 2025 ITF Approval of Tennis Balls",
+      "publisher": "International Tennis Federation",
+      "type": "other",
+      "edition": "2025 (Rules of Tennis Appendix I, effective 1 January 2024)",
+      "url": "https://www.world.tennis/media/12819/2025-itf-ball-approval-procedures.pdf",
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-kdot-std-specs-2015-1104",
@@ -290,6 +329,15 @@
       "edition": "2025 Edition, book effective 25 June 2026",
       "url": "https://www.mdt.mt.gov/other/webdata/external/const/specifications/2025/2026-SPEC-BOOK-JUNE.pdf",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-mlb-official-baseball-rules-2025",
+      "title": "Official Baseball Rules",
+      "publisher": "Major League Baseball",
+      "type": "other",
+      "edition": "2025 Edition",
+      "url": "https://mktg.mlbstatic.com/mlb/official-information/2025-official-baseball-rules.pdf",
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-mndot-std-specs-2020",
@@ -532,6 +580,35 @@
       "accessed": "2026-12-16"
     },
     {
+      "id": "src-uscurrency-1-note",
+      "title": "$1 Note",
+      "publisher": "U.S. Currency Education Program (Federal Reserve Board)",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "Web page",
+      "url": "https://www.uscurrency.gov/denominations/1",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-usga-equipment-rules",
+      "title": "The Equipment Rules",
+      "publisher": "United States Golf Association",
+      "type": "other",
+      "edition": "Current edition (PDF)",
+      "url": "https://www.usga.org/content/dam/usga/pdf/Equipment/Equipment%20Rules%20Final.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-usmint-coin-specifications",
+      "title": "Coin Specifications",
+      "publisher": "United States Mint",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "Web page, 2026 circulating coins",
+      "url": "https://www.usmint.gov/learn/coins-and-medals/circulating-coins/coin-specifications",
+      "accessed": "2026-12-16"
+    },
+    {
       "id": "src-vdot-road-bridge-2020",
       "title": "Road and Bridge Specifications, 2020 Edition",
       "publisher": "Virginia Department of Transportation",
@@ -612,17 +689,6 @@
       "edition": "2021 Edition",
       "url": "https://www.dot.state.wy.us/files/live/sites/wydot/files/shared/Construction/2021%20Standard%20Specifications/Wyoming%202021%20Standard%20Specifications%20for%20Road%20and%20Bridge%20Construction.pdf",
       "accessed": "2026-12-04"
-    },
-    {
-      "id": "src-fhwa-fp-14",
-      "title": "Standard Specifications for Construction of Roads and Bridges on Federal Highway Projects, FP-14",
-      "publisher": "Federal Highway Administration, Federal Lands Highway",
-      "jurisdiction": "US",
-      "type": "government",
-      "edition": "FP-14 (2014)",
-      "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/docs/federal-lands/specs/12851/fp14.pdf",
-      "accessed": "2026-12-16",
-      "note": "Prints each sieve in U.S. customary and metric units. Used for sieve opening sizes only."
     },
     {
       "id": "src-fdot-ss-911-2024",

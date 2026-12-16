@@ -131,6 +131,19 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
   });
   for (const p of findUnsourcedNumbers(crosswalk)) err('data/crosswalk.json', `number at ${p}: the crosswalk holds no numbers`);
 
+  // Sieve openings follow the same rule as records: no source, no number.
+  for (const p of findUnsourcedNumbers(sieves)) err('data/sieves.json', `unsourced number at ${p} (no source, no number)`);
+  for (const [p, c] of citations(sieves)) {
+    if (!sourceIds.has(c.source)) err('data/sieves.json', `${p}: unknown source ${c.source}`);
+    if (c.checked > today) err('data/sieves.json', `${p}: checked date ${c.checked} is in the future`);
+  }
+  let prevOpening = Infinity;
+  for (const s of sieves.sieves || []) {
+    if (s.opening_in === undefined) continue;
+    if (!(s.opening_in > 0) || s.opening_in >= prevOpening) err('data/sieves.json', `${s.id}: opening_in must be positive and smaller than the sieve above it`);
+    prevOpening = s.opening_in;
+  }
+
   const sieveOrder = new Map((sieves.sieves || []).map((s, i) => [s.id, i]));
   const ids = new Set(materials.map((m) => m.record.id));
   const seen = new Set();
