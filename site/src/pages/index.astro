@@ -2,6 +2,10 @@
 import Base from '../layouts/Base.astro';
 import { material, specEntry, band, CREDIT } from '../lib/data.js';
 import { nameSlugForSpec } from '../data/name-pages.js';
+import { DIAGRAMS } from '../data/diagrams.js';
+import { picture } from '../lib/gallery.js';
+
+const featured = DIAGRAMS.filter((d) => d.group === 'Cross sections').map((d) => ({ d, pic: picture(d.pictures[0]) })).filter((x) => x.pic);
 
 const dgb = material('dense-graded-base');
 const trio = ['us-va-21a', 'us-il-ca-6', 'us-mn-class-5'].map((k) => {
@@ -31,6 +35,23 @@ const jsonld = {
       <button class="btn teal" type="submit">Search</button>
     </form>
   </section>
+
+  {featured.length > 0 && (
+    <section class="section">
+      <h2>Diagrams</h2>
+      <p class="muted">Free to download as SVG or PNG, in English and Spanish, under CC BY 4.0.</p>
+      <div class="diagram-grid">
+        {featured.map(({ d, pic }) => (
+          <a class="card" href={`/diagrams/${d.slug}/`}>
+            <img src={pic.svg} alt="" width={pic.width} height={pic.height} loading="lazy" />
+            <h3>{d.short}</h3>
+            <span class="small">{d.answer}</span>
+          </a>
+        ))}
+      </div>
+      <p><a href="/diagrams/">All diagrams, trucks and textures</a></p>
+    </section>
+  )}
 
   <section class="section">
     <h2 class="visually-hidden">Sections</h2>
