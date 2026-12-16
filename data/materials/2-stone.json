@@ -510,6 +510,10 @@
     {
       "date": "2026-12-16",
       "change": "Added void ratio from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added size bands and spec names read in more state DOT spec books (cited per band)."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
