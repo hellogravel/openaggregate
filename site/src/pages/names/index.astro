@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allSpecs, ROLE } from '../../lib/data.js';
+import { NAME_PAGES, nameSlugForSpec } from '../../data/name-pages.js';
+
+const specs = allSpecs().sort((a, b) => a.place.localeCompare(b.place) || a.designation.localeCompare(b.designation));
+---
+<Base title="Aggregate names by state: what road base is called where you are" description="Every state's spec name for road base and other aggregates, with the agency, the spec section and a link to the book." section="names" crumbs={[['Home', '/'], ['Names']]}>
+  <section class="section">
+    <h1>What it is called where you are</h1>
+    <p class="lede">The same road base is 21A in Virginia, CA 6 in Illinois and Class 5 in Minnesota. Each name below is read from a state's own spec book, with the section to find it in.</p>
+    <div class="btn-row">
+      {NAME_PAGES.map((p) => <a class="btn ghost" href={`/names/${p.slug}/`}>{p.name}</a>)}
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0">
+    <div class="filters">
+      <label>Find a name or state
+        <input id="name-q" type="search" placeholder="21A, Ohio, Class 5" aria-controls="all-names" />
+      </label>
+    </div>
+    <div class="table-box">
+      <table class="t" id="all-names">
+        <thead><tr><th scope="col">State</th><th scope="col">Name in the spec</th><th scope="col">Material</th><th scope="col">Role</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          {specs.map((s) => {
+            const slug = nameSlugForSpec(s.key);
+            return (
+              <tr data-text={`${s.place} ${s.designation} ${s.agency}`.toLowerCase()}>
+                <td>{s.place}</td>
+                <td>{slug ? <a href={`/names/${slug}/`}>{s.designation}</a> : s.designation}</td>
+                <td><a href={`/materials/${s.material.id}/`}>{s.material.names.consumer[0].name}</a></td>
+                <td class="small">{ROLE[s.role] ?? s.role}</td>
+                <td class="small">{s.source ? <a href={s.source.url}>{s.agency}</a> : s.agency}, {s.citation.locator}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Yard and trade names (crusher run, 3/4 minus, and so on) are added only with cited evidence of use. <a href="/downloads/names.csv">names.csv</a></p>
+  </section>
+  <script is:inline>
+    (() => {
+      const q = document.getElementById('name-q');
+      q?.addEventListener('input', () => {
+        const v = q.value.trim().toLowerCase();
+        document.querySelectorAll('#all-names tbody tr').forEach((tr) => { tr.hidden = v && !tr.dataset.text.includes(v); });
+      });
+    })();
+  </script>
+</Base>
