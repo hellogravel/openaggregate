@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DIAGRAMS, isIndexable } from '../../data/diagrams.js';
+import { picture } from '../../lib/gallery.js';
+import { CREDIT, LICENSE_URL } from '../../lib/data.js';
+import Picture from '../../components/Picture.astro';
+
+export function getStaticPaths() {
+  return DIAGRAMS.filter((d) => picture(d.pictures[0])).map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props;
+const pics = d.pictures.map((id) => ({ id, en: picture(id, 'en'), es: picture(id, 'es') })).filter((p) => p.en);
+const indexable = !d.layers || isIndexable(d);
+const lead = pics[0];
+const jsonld = pics.map((p) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ImageObject',
+  name: p.en.title,
+  description: p.en.description,
+  contentUrl: new URL(p.en.svg, Astro.site).href,
+  license: LICENSE_URL,
+  acquireLicensePage: new URL('/use/', Astro.site).href,
+  creditText: CREDIT,
+  copyrightNotice: CREDIT,
+  creator: { '@type': 'Organization', name: 'OpenAggregate by Hello Gravel' },
+}));
+---
+<Base title={d.title} description={`${d.answer} Free diagram, SVG and PNG, English and Spanish.`} section="diagrams" noindex={!indexable} jsonld={jsonld} crumbs={[['Home', '/'], ['Diagrams', '/diagrams/'], [d.short]]}>
+  <section class="section">
+    <div class="split">
+      <div class="main" style="flex-basis: 340px">
+        <h1>{d.title}</h1>
+        <p class="lede">{d.answer}</p>
+        {lead.es && (
+          <div class="btn-row" role="group" aria-label="Language of the pictures">
+            <button type="button" class="btn" data-locale="en" aria-pressed="true">English</button>
+            <button type="button" class="btn ghost" data-locale="es" aria-pressed="false">Español</button>
+          </div>
+        )}
+        <p class="small muted">Credit line on every file: {CREDIT}, CC BY 4.0.</p>
+      </div>
+      <div class="side" style="flex-basis: 560px">
+        <Picture p={lead} />
+      </div>
+    </div>
+  </section>
+
+  {d.layers && (
+    <section class="section" style="padding-top: 0">
+      <h2>Layers</h2>
+      <p>Depths stay blank on this page until each one is read from a public agency guide. No source, no number.</p>
+      <div class="table-box">
+        <table class="t">
+          <thead><tr><th scope="col">Layer</th><th scope="col">Material</th><th scope="col">Depth</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {d.layers.map((l) => (
+              <tr>
+                <td>{l.layer}</td>
+                <td>{l.href ? <a href={l.href}>{l.material}</a> : l.material}</td>
+                <td>{l.depth ?? <span class="badge warn">not yet cited</span>}</td>
+                <td class="small">{l.citation ?? 'agency guide, to cite'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {d.failures && (
+    <section class="section tint">
+      <h2>Why they fail</h2>
+      <div class="cards">
+        {d.failures.map(([h, t]) => <div class="card white"><h3>{h}</h3><span>{t}</span></div>)}
+      </div>
+    </section>
+  )}
+
+  {pics.length > 1 && (
+    <section class="section">
+      <h2>More pictures</h2>
+      <div class="thumbs">
+        {pics.slice(1).map((p) => <Picture p={p} small />)}
+      </div>
+    </section>
+  )}
+
+  <script is:inline>
+    (() => {
+      const btns = document.querySelectorAll('[data-locale]');
+      btns.forEach((b) => b.addEventListener('click', () => {
+        const loc = b.dataset.locale;
+        btns.forEach((x) => { const on = x.dataset.locale === loc; x.setAttribute('aria-pressed', String(on)); x.classList.toggle('ghost', !on); });
+        document.querySelectorAll('[data-locale-pane]').forEach((el) => { el.hidden = el.dataset.localePane !== loc; });
+      }));
+    })();
+  </script>
+</Base>
+

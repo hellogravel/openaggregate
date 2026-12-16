@@ -14,22 +14,48 @@ const RESTRICTED = /\b(ASTM|AASHTO)\b/i;
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
+// Small RFC 4180 CSV reader: returns one object per row, keyed by the header.
+export function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...body] = rows.filter((r) => r.length > 1 || r[0]);
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
+}
+
 export function loadSchemas(root = ROOT) {
   const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
   return {
     material: ajv.compile(readJson(join(root, 'schema/material.schema.json'))),
     sources: ajv.compile(readJson(join(root, 'schema/sources.schema.json'))),
+    standards: ajv.compile(readJson(join(root, 'schema/standards.schema.json'))),
+    crosswalk: ajv.compile(readJson(join(root, 'schema/crosswalk.schema.json'))),
   };
 }
 
 export function loadData(root = ROOT, materialsDir = join(root, 'data/materials')) {
   const sources = readJson(join(root, 'data/sources.json'));
   const sieves = readJson(join(root, 'data/sieves.json'));
+  const standards = readJson(join(root, 'data/standards.json'));
+  const crosswalk = readJson(join(root, 'data/crosswalk.json'));
   const materials = readdirSync(materialsDir)
     .filter((f) => f.endsWith('.json'))
     .sort()
     .map((f) => ({ file: join(materialsDir, f), record: readJson(join(materialsDir, f)) }));
-  return { sources, sieves, materials };
+  return { sources, sieves, standards, crosswalk, materials };
 }
 
 // Rule: no source, no number. Every JSON number must sit inside an object that
@@ -69,7 +95,7 @@ const fmtAjv = (errs) => (errs || []).map((e) => `${e.instancePath || '(root)'} 
 
 export function validateAll({ root = ROOT, materialsDir, today = new Date().toISOString().slice(0, 10) } = {}) {
   const schemas = loadSchemas(root);
-  const { sources, sieves, materials } = loadData(root, materialsDir);
+  const { sources, sieves, standards, crosswalk, materials } = loadData(root, materialsDir);
   const errors = [];
   const warnings = [];
   const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -84,6 +110,24 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
       err('data/sources.json', `${s.id}: ASTM/AASHTO publications are not accepted as sources; cite the public agency spec that adopts them`);
     }
   }
+
+  // The standards catalog may name ASTM/AASHTO (it lists them so readers can find them),
+  // but it carries no numbers and is never a citation target.
+  if (!schemas.standards(standards)) fmtAjv(schemas.standards.errors).forEach((m) => err('data/standards.json', m));
+  const standardIds = new Set();
+  for (const s of standards.standards || []) {
+    if (standardIds.has(s.id)) err('data/standards.json', `duplicate standard id ${s.id}`);
+    standardIds.add(s.id);
+    if (s.access !== 'unknown' && !s.url) err('data/standards.json', `${s.id}: a ${s.access} document needs a url (free: the document; paid: the store)`);
+    if (s.link_checked && s.link_checked > today) err('data/standards.json', `${s.id}: link_checked ${s.link_checked} is in the future`);
+    if (s.id.startsWith('src-') && !sourceIds.has(s.id)) err('data/standards.json', `${s.id}: src- ids must match a source in data/sources.json`);
+  }
+  for (const p of findUnsourcedNumbers(standards)) err('data/standards.json', `number at ${p}: the catalog holds no numbers (prices stay off the site)`);
+  if (!schemas.crosswalk(crosswalk)) fmtAjv(schemas.crosswalk.errors).forEach((m) => err('data/crosswalk.json', m));
+  (crosswalk.rows || []).forEach((r, i) => {
+    if (!standardIds.has(r.standard)) err('data/crosswalk.json', `rows[${i}]: unknown standard ${r.standard}`);
+  });
+  for (const p of findUnsourcedNumbers(crosswalk)) err('data/crosswalk.json', `number at ${p}: the crosswalk holds no numbers`);
 
   const sieveOrder = new Map((sieves.sieves || []).map((s, i) => [s.id, i]));
   const ids = new Set(materials.map((m) => m.record.id));

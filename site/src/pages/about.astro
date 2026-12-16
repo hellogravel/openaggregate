@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO } from '../lib/data.js';
+---
+<Base title="About OpenAggregate" description="OpenAggregate is an open reference for stone, sand and gravel, maintained by Hello Gravel." crumbs={[['Home', '/'], ['About']]}>
+  <section class="section">
+    <h1>About OpenAggregate</h1>
+    <p class="lede">OpenAggregate is an open reference for stone, sand and gravel: sizes, names and specs for every state, with free diagrams and open data.</p>
+    <h2>Rules we keep</h2>
+    <ul style="margin: 0; padding-left: 20px; display: grid; gap: 6px">
+      <li>Every number cites a public source, the place in it, and the date it was checked. No source, no number.</li>
+      <li>We cite the free state spec books. Paid national standards are listed with a store link and never quoted.</li>
+      <li>The same job does not mean the same grading. We never claim two states' materials are equal.</li>
+      <li>Illustrative, not engineering. The state's published spec prevails.</li>
+      <li>No prices, no "near me", no seller rankings.</li>
+    </ul>
+    <h2>Who maintains it</h2>
+    <p>Hello Gravel maintains OpenAggregate. The data, pictures and code are open, and anyone can propose a change on <a href={REPO}>GitHub</a>.</p>
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { materials, primaryName } from '../../lib/data.js';
+---
+<Base title="Types of aggregate: stone, sand and base" description="Every aggregate with a sourced record: what it is, its size band by state, and what it is called." section="materials" crumbs={[['Home', '/'], ['Materials']]}>
+  <section class="section">
+    <h1>Types of aggregate</h1>
+    <p class="lede">One page per material. Each shows what it is, its size band from the state specs, what it is called in each state, and where every number comes from.</p>
+  </section>
+  <section class="section" style="padding-top: 0">
+    <div class="cards">
+      {materials.map((m) => (
+        <a class="card" href={`/materials/${m.id}/`}>
+          <h2>{primaryName(m).replace(/^./, (c) => c.toUpperCase())}</h2>
+          <span>{m.summary}</span>
+          <span class="small muted">{m.names.spec.length} spec names in {new Set(m.names.spec.map((s) => s.jurisdiction)).size} states · {m.status === 'draft' ? 'Draft' : 'Reviewed'}</span>
+        </a>
+      ))}
+    </div>
+    <p class="small muted">More materials (coarse stone sizes, sands, riprap) are added as their records pass review. <a href="/contribute/">Help add one</a>.</p>
+  </section>
+</Base>

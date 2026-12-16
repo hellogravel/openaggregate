@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search materials, names, diagrams and standards." noindex>
+  <section class="section">
+    <h1>Search</h1>
+    <form class="search-form" action="/search/" method="get" role="search" style="max-width: 640px">
+      <label for="q-page" class="visually-hidden">Search</label>
+      <input id="q-page" name="q" type="search" placeholder='Try "21A", "Class 5" or "French drain"' style="flex: 1 1 auto; width: auto" />
+      <button class="btn teal" type="submit">Search</button>
+    </form>
+    <p id="s-status" class="small muted" aria-live="polite"></p>
+    <ol id="s-results" style="margin: 0; padding-left: 20px; display: grid; gap: 10px"></ol>
+    <noscript><p>Search needs JavaScript. Browse <a href="/materials/">Materials</a>, <a href="/names/">Names</a>, <a href="/diagrams/">Diagrams</a> or <a href="/standards/">Standards</a>.</p></noscript>
+  </section>
+  <script is:inline>
+    (async () => {
+      const q = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+      const input = document.getElementById('q-page'); input.value = q;
+      const status = document.getElementById('s-status'), list = document.getElementById('s-results');
+      if (!q) return;
+      const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const terms = norm(q).split(' ');
+      const squash = norm(q).replace(/ /g, '');
+      const items = await (await fetch('/search.json')).json();
+      const scored = items.map((it) => {
+        const t = norm(it.t), all = ` ${t} ${norm(it.x)} ${norm(it.k)} `;
+        if (!terms.every((w) => all.includes(` ${w}`)) && !t.replace(/ /g, '').includes(squash)) return null;
+        let s = 0;
+        if (t === norm(q)) s += 10;
+        if (t.replace(/ /g, '').includes(squash)) s += 5;
+        terms.forEach((w) => { if (t.includes(w)) s += 2; });
+        if (it.k === 'Name' || it.k === 'Material' || it.k === 'Diagram') s += 3;
+        return { it, s };
+      }).filter(Boolean).sort((a, b) => b.s - a.s);
+      const seen = new Set();
+      const out = scored.filter(({ it }) => !seen.has(it.u + it.t) && seen.add(it.u + it.t)).slice(0, 40);
+      status.textContent = out.length ? `${out.length} result${out.length > 1 ? 's' : ''} for "${q}"` : `Nothing found for "${q}".`;
+      for (const { it } of out) {
+        const li = document.createElement('li');
+        const a = document.createElement('a'); a.href = it.u; a.textContent = it.t;
+        const k = document.createElement('div'); k.className = 'small muted'; k.textContent = it.k;
+        li.append(a, k); list.append(li);
+      }
+    })();
+  </script>
+</Base>
