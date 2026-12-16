@@ -1,0 +1,153 @@
+// Shared loading and validation for OpenAggregate data. MIT licensed.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, basename, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Ajv2020 from 'ajv/dist/2020.js';
+
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const CREDIT = 'OpenAggregate by Hello Gravel (openaggregate.org)';
+export const DATA_LICENSE = 'CC-BY-4.0';
+export const ATTRIBUTION = `${CREDIT}. Data licensed ${DATA_LICENSE}: https://creativecommons.org/licenses/by/4.0/`;
+
+// Standards bodies whose text we never copy and whose names stay out of product names.
+const RESTRICTED = /\b(ASTM|AASHTO)\b/i;
+
+const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
+
+export function loadSchemas(root = ROOT) {
+  const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
+  return {
+    material: ajv.compile(readJson(join(root, 'schema/material.schema.json'))),
+    sources: ajv.compile(readJson(join(root, 'schema/sources.schema.json'))),
+  };
+}
+
+export function loadData(root = ROOT, materialsDir = join(root, 'data/materials')) {
+  const sources = readJson(join(root, 'data/sources.json'));
+  const sieves = readJson(join(root, 'data/sieves.json'));
+  const materials = readdirSync(materialsDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => ({ file: join(materialsDir, f), record: readJson(join(materialsDir, f)) }));
+  return { sources, sieves, materials };
+}
+
+// Rule: no source, no number. Every JSON number must sit inside an object that
+// carries a `citation`, or be nested under one (e.g. sieve rows under a gradation).
+export function findUnsourcedNumbers(node, path = '', cited = false) {
+  const out = [];
+  if (typeof node === 'number') {
+    if (!cited) out.push(path || '(root)');
+  } else if (Array.isArray(node)) {
+    node.forEach((v, i) => out.push(...findUnsourcedNumbers(v, `${path}[${i}]`, cited)));
+  } else if (node && typeof node === 'object') {
+    const here = cited || (node.citation && typeof node.citation === 'object');
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'citation') continue; // citations hold no numbers by schema
+      out.push(...findUnsourcedNumbers(v, path ? `${path}.${k}` : k, here));
+    }
+  }
+  return out;
+}
+
+function* citations(node, path = '') {
+  if (Array.isArray(node)) {
+    for (let i = 0; i < node.length; i++) yield* citations(node[i], `${path}[${i}]`);
+  } else if (node && typeof node === 'object') {
+    if (node.citation && typeof node.citation === 'object') yield [path, node.citation];
+    for (const [k, v] of Object.entries(node)) {
+      if (k !== 'citation') yield* citations(v, path ? `${path}.${k}` : k);
+    }
+    if (Array.isArray(node.evidence)) {
+      for (let i = 0; i < node.evidence.length; i++) yield [`${path}.evidence[${i}]`, node.evidence[i]];
+    }
+  }
+}
+
+const fmtAjv = (errs) => (errs || []).map((e) => `${e.instancePath || '(root)'} ${e.message}${e.params?.allowedValues ? ` (${e.params.allowedValues.join(', ')})` : ''}`);
+
+export function validateAll({ root = ROOT, materialsDir, today = new Date().toISOString().slice(0, 10) } = {}) {
+  const schemas = loadSchemas(root);
+  const { sources, sieves, materials } = loadData(root, materialsDir);
+  const errors = [];
+  const warnings = [];
+  const err = (where, msg) => errors.push(`${where}: ${msg}`);
+  const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+
+  if (!schemas.sources(sources)) fmtAjv(schemas.sources.errors).forEach((m) => err('data/sources.json', m));
+  const sourceIds = new Set();
+  for (const s of sources.sources || []) {
+    if (sourceIds.has(s.id)) err('data/sources.json', `duplicate source id ${s.id}`);
+    sourceIds.add(s.id);
+    if (RESTRICTED.test(s.publisher) || RESTRICTED.test(s.title)) {
+      err('data/sources.json', `${s.id}: ASTM/AASHTO publications are not accepted as sources; cite the public agency spec that adopts them`);
+    }
+  }
+
+  const sieveOrder = new Map((sieves.sieves || []).map((s, i) => [s.id, i]));
+  const ids = new Set(materials.map((m) => m.record.id));
+  const seen = new Set();
+
+  for (const { file, record } of materials) {
+    const where = `data/materials/${basename(file)}`;
+    if (!schemas.material(record)) {
+      fmtAjv(schemas.material.errors).forEach((m) => err(where, m));
+      continue;
+    }
+    if (`${record.id}.json` !== basename(file)) err(where, `file name must be ${record.id}.json`);
+    if (seen.has(record.id)) err(where, `duplicate id ${record.id}`);
+    seen.add(record.id);
+
+    for (const p of findUnsourcedNumbers(record)) err(where, `unsourced number at ${p} (no source, no number)`);
+
+    for (const [p, c] of citations(record)) {
+      if (!sourceIds.has(c.source)) err(where, `${p}: unknown source ${c.source}`);
+      if (c.checked > today) err(where, `${p}: checked date ${c.checked} is in the future`);
+    }
+
+    const names = [record.title, ...record.names.consumer.map((n) => n.name), ...(record.names.trade || []).map((n) => n.name)];
+    for (const n of names) if (RESTRICTED.test(n)) err(where, `"${n}": no ASTM/AASHTO in display, consumer or trade names`);
+
+    const specKeys = new Set();
+    for (const s of record.names.spec || []) {
+      if (specKeys.has(s.key)) err(where, `duplicate spec key ${s.key}`);
+      specKeys.add(s.key);
+    }
+
+    (record.gradations || []).forEach((g, gi) => {
+      const gp = `gradations[${gi}]`;
+      if (!specKeys.has(g.spec)) err(where, `${gp}.spec "${g.spec}" matches no names.spec key`);
+      let prevIdx = -1;
+      let prev = null;
+      const seenSieves = new Set();
+      g.sieves.forEach((row, ri) => {
+        const rp = `${gp}.sieves[${ri}]`;
+        if (!sieveOrder.has(row.sieve)) return err(where, `${rp}: unknown sieve ${row.sieve}`);
+        if (seenSieves.has(row.sieve)) err(where, `${rp}: sieve ${row.sieve} listed twice`);
+        seenSieves.add(row.sieve);
+        if (row.min !== undefined && row.max !== undefined && row.min > row.max) err(where, `${rp}: min ${row.min} > max ${row.max}`);
+        const idx = sieveOrder.get(row.sieve);
+        if (idx < prevIdx) err(where, `${rp}: list sieves coarsest first`);
+        // A finer sieve cannot pass more than a coarser one.
+        if (prev && row.min !== undefined && prev.max !== undefined && row.min > prev.max) {
+          err(where, `${rp}: min ${row.min}% passing exceeds coarser sieve ${prev.sieve} max ${prev.max}%`);
+        }
+        prevIdx = idx;
+        prev = row;
+      });
+    });
+
+    for (const [key, list] of Object.entries(record.properties || {})) {
+      list.forEach((q, i) => {
+        if (q.low !== undefined && q.high !== undefined && q.low > q.high) err(where, `properties.${key}[${i}]: low > high`);
+      });
+    }
+
+    for (const r of record.related || []) if (!ids.has(r.id)) err(where, `related id ${r.id} does not exist`);
+    if (record.status === 'deprecated' && !record.replaced_by) warn(where, 'deprecated without replaced_by');
+    if (record.replaced_by && !ids.has(record.replaced_by)) err(where, `replaced_by ${record.replaced_by} does not exist`);
+    if (!(record.names.spec || []).length) warn(where, 'no spec names yet');
+  }
+
+  return { errors, warnings, count: materials.length };
+}

@@ -1,0 +1,29 @@
+{
+  "name": "openaggregate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The open reference for stone, sand and gravel: data, pictures and printable objects.",
+  "homepage": "https://openaggregate.org",
+  "license": "MIT AND CC-BY-4.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "export": "node tools/export.mjs",
+    "build": "npm run validate && npm run export",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hellogravel/openaggregate.git"
+  }
+}

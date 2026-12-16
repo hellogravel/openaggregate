@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "dense-graded-base",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Dense-graded aggregate base",
+  "summary": "Crushed stone or gravel graded from coarse particles down to fines, so it packs tight when compacted. Used under driveways, roads, pavers and slabs. Sold under a different name in nearly every state.",
+  "names": {
+    "consumer": [
+      { "name": "road base", "lang": "en", "primary": true }
+    ],
+    "spec": [
+      {
+        "key": "us-va-21a",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Size No. 21A",
+        "spec_section": "Section 208, Subbase and Aggregate Base Material",
+        "match": "exact",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 208.03(a), Table II-9, Design Range for Dense-Graded Aggregates (pp. 183-186 of 1,065)",
+          "checked": "2026-12-16"
+        },
+        "note": "Section 208.02 sets Type I (crushed) and Type II (screenings, sand-clay-gravel and similar) aggregate base. Read the spec for which type a project calls for."
+      }
+    ],
+    "trade": []
+  },
+  "gradations": [
+    {
+      "spec": "us-va-21a",
+      "basis": "design-range",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 208.03(a), Table II-9, row 21A",
+        "checked": "2026-12-16"
+      },
+      "sieves": [
+        { "sieve": "in-2", "min": 100, "max": 100 },
+        { "sieve": "in-1", "min": 94, "max": 100 },
+        { "sieve": "in-3-8", "min": 63, "max": 72 },
+        { "sieve": "no-10", "min": 32, "max": 41 },
+        { "sieve": "no-40", "min": 14, "max": 24 },
+        { "sieve": "no-200", "min": 6, "max": 12 }
+      ],
+      "note": "Design range: the producer's job-mix formula must fall inside it, and delivered lots are then judged against that formula with the process tolerances in Table II-10."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "changelog": [
+    { "date": "2026-12-16", "change": "Created with the Virginia 21A row as the pilot." }
+  ]
+}

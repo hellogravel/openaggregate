@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openaggregate.org/schema/material.schema.json",
+  "title": "OpenAggregate material record",
+  "description": "One record per material concept. Every number sits inside an object that names a source (see tools/validate.mjs, rule 'no source, no number'). The state's published spec prevails over anything in a record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schema_version", "status", "category", "title", "summary", "names", "notice"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "description": "Stable ID. Never reused or renamed once published; deprecate instead.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "schema_version": { "const": "0.1" },
+    "status": {
+      "description": "draft: not checked by a second person. reviewed: checked against every cited source. deprecated: kept so old links resolve; see replaced_by.",
+      "enum": ["draft", "reviewed", "deprecated"]
+    },
+    "replaced_by": { "$ref": "#/$defs/id" },
+    "category": {
+      "enum": ["crushed-stone", "gravel", "sand", "base", "recycled", "riprap", "soil", "mulch", "geosynthetic", "other"]
+    },
+    "title": { "type": "string", "minLength": 1, "description": "Plain, neutral display name (no brands, no ASTM/AASHTO)." },
+    "summary": { "type": "string", "minLength": 1 },
+    "names": { "$ref": "#/$defs/names" },
+    "gradations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/gradation" }
+    },
+    "shape": { "$ref": "#/$defs/shape" },
+    "drainage": { "$ref": "#/$defs/drainage" },
+    "properties": {
+      "description": "Physical properties. Keys are snake_case property names (see docs/schema.md for the recommended list). Each value is a list so several sourced values can coexist.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "$ref": "#/$defs/quantity" }
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "relation"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "relation": { "enum": ["finer-than", "coarser-than", "often-confused-with", "used-with", "substitute-in-some-uses"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "notice": {
+      "description": "Shown on every record and every export.",
+      "const": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+    },
+    "changelog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "change"],
+        "properties": {
+          "date": { "$ref": "#/$defs/date" },
+          "change": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "source_ref": {
+      "description": "ID of an entry in data/sources.json.",
+      "type": "string",
+      "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "citation": {
+      "description": "Where in the source the fact appears, and when someone last checked it there.",
+      "type": "object",
+      "required": ["source", "locator", "checked"],
+      "properties": {
+        "source": { "$ref": "#/$defs/source_ref" },
+        "locator": { "type": "string", "minLength": 1, "description": "Section, table, page or heading." },
+        "checked": { "$ref": "#/$defs/date" }
+      }
+    },
+    "names": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Three tiers: spec names by jurisdiction, trade names used by sellers, and the plain consumer name.",
+      "required": ["consumer"],
+      "properties": {
+        "consumer": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "lang"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "lang": { "enum": ["en", "es"] },
+              "primary": { "type": "boolean" }
+            }
+          }
+        },
+        "spec": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/spec_name" }
+        },
+        "trade": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/trade_name" }
+        }
+      }
+    },
+    "jurisdiction": {
+      "description": "ISO 3166-2 code, e.g. US-VA, or US for national.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+    },
+    "spec_name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "jurisdiction", "agency", "designation", "match", "citation"],
+      "properties": {
+        "key": {
+          "description": "Unique within the record; gradation bands point at it.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "jurisdiction": { "$ref": "#/$defs/jurisdiction" },
+        "agency": { "type": "string", "minLength": 1 },
+        "designation": { "type": "string", "minLength": 1, "description": "The name exactly as the spec writes it." },
+        "spec_section": { "type": "string" },
+        "match": {
+          "description": "How well this spec product fits the record's concept. exact: same product. close: same family, gradation differs. partial: overlaps in some uses only.",
+          "enum": ["exact", "close", "partial"]
+        },
+        "citation": { "$ref": "#/$defs/citation" },
+        "note": { "type": "string" }
+      }
+    },
+    "trade_name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "jurisdictions", "route", "evidence"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "jurisdictions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/jurisdiction" } },
+        "route": {
+          "description": "alias: same product in this market. keep-distinct: related but a different product; ask the seller. ambiguous: the name means different things from different sellers.",
+          "enum": ["alias", "keep-distinct", "ambiguous"]
+        },
+        "evidence": {
+          "description": "What backs the mapping. A seller sheet shows one seller's usage, not a market-wide equivalence.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/citation" }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "sieve_ref": {
+      "description": "ID from data/sieves.json, e.g. in-3-8 or no-200.",
+      "type": "string",
+      "pattern": "^(in-[0-9]+(-[0-9]+)*|no-[0-9]+|mm-[0-9]+(-[0-9]+)?)$"
+    },
+    "percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "gradation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec", "basis", "system", "citation", "sieves"],
+      "properties": {
+        "spec": { "type": "string", "description": "key of a names.spec entry in this record." },
+        "basis": {
+          "description": "design-range: the band a job-mix formula must fall within. acceptance: limits a delivered sample must meet. typical: a reported example, not a requirement.",
+          "enum": ["design-range", "acceptance", "typical"]
+        },
+        "system": { "enum": ["US", "EN-12620"] },
+        "citation": { "$ref": "#/$defs/citation" },
+        "sieves": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sieve"],
+            "anyOf": [{ "required": ["min"] }, { "required": ["max"] }],
+            "description": "Percent passing by mass. Omit min or max when the spec gives a one-sided limit; set both equal for a single value.",
+            "properties": {
+              "sieve": { "$ref": "#/$defs/sieve_ref" },
+              "min": { "$ref": "#/$defs/percent" },
+              "max": { "$ref": "#/$defs/percent" }
+            }
+          }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "citation"],
+      "properties": {
+        "class": { "enum": ["angular", "subangular", "subrounded", "rounded", "mixed"] },
+        "citation": { "$ref": "#/$defs/citation" },
+        "note": { "type": "string", "description": "What the shape means for interlock and drainage." }
+      }
+    },
+    "drainage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "citation"],
+      "properties": {
+        "class": { "enum": ["free-draining", "moderate", "poor"] },
+        "citation": { "$ref": "#/$defs/citation" },
+        "note": { "type": "string" }
+      }
+    },
+    "quantity": {
+      "description": "A sourced number or range. Give low, high or both; equal bounds record one stated value.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "scope", "citation"],
+      "anyOf": [{ "required": ["low"] }, { "required": ["high"] }],
+      "properties": {
+        "low": { "type": "number" },
+        "high": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "description": "e.g. lb/ft3, t/yd3, degrees, ratio, percent, in." },
+        "kind": { "enum": ["measured", "specified", "rule-of-thumb", "derived"], "default": "measured" },
+        "scope": { "type": "string", "minLength": 1, "description": "The conditions the source attaches. Do not extend the number beyond them." },
+        "citation": { "$ref": "#/$defs/citation" }
+      }
+    }
+  }
+}

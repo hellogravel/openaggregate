@@ -1,0 +1,107 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ROOT, validateAll, findUnsourcedNumbers } from '../tools/lib.mjs';
+
+const base = () => JSON.parse(readFileSync(join(ROOT, 'test/fixtures/valid.json'), 'utf8'));
+
+function run(record, file = `${record.id}.json`) {
+  const dir = mkdtempSync(join(tmpdir(), 'oa-'));
+  try {
+    writeFileSync(join(dir, file), JSON.stringify(record));
+    return validateAll({ materialsDir: dir, today: '2026-12-16' });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+const has = (res, re) => res.errors.some((e) => re.test(e));
+
+test('the repository data is valid', () => {
+  const res = validateAll({ today: '2026-12-16' });
+  assert.deepEqual(res.errors, []);
+});
+
+test('valid fixture passes', () => {
+  assert.deepEqual(run(base()).errors, []);
+});
+
+test('a number without a citation is rejected by the walker', () => {
+  assert.deepEqual(findUnsourcedNumbers({ a: { b: 3 } }), ['a.b']);
+  assert.deepEqual(findUnsourcedNumbers({ citation: {}, rows: [{ v: 3 }] }), []);
+});
+
+test('a property without a citation is rejected', () => {
+  const r = base();
+  delete r.properties.angle_of_repose[0].citation;
+  assert.ok(has(run(r), /citation/));
+});
+
+test('a gradation without a citation is rejected', () => {
+  const r = base();
+  delete r.gradations[0].citation;
+  assert.ok(has(run(r), /citation/));
+});
+
+test('an unknown source id is rejected', () => {
+  const r = base();
+  r.gradations[0].citation.source = 'src-made-up';
+  assert.ok(has(run(r), /unknown source src-made-up/));
+});
+
+test('a spec name needs a citation', () => {
+  const r = base();
+  delete r.names.spec[0].citation;
+  assert.ok(has(run(r), /citation/));
+});
+
+test('ASTM or AASHTO in a display name is rejected', () => {
+  const r = base();
+  r.title = 'AASHTO base';
+  assert.ok(has(run(r), /ASTM\/AASHTO/));
+});
+
+test('gradation must point at a spec key', () => {
+  const r = base();
+  r.gradations[0].spec = 'us-zz-nope';
+  assert.ok(has(run(r), /matches no names.spec key/));
+});
+
+test('unknown sieve, reversed order and min > max are rejected', () => {
+  const r = base();
+  r.gradations[0].sieves = [
+    { sieve: 'no-4', min: 10, max: 20 },
+    { sieve: 'in-1', min: 90, max: 80 },
+    { sieve: 'in-7', min: 1, max: 2 },
+  ];
+  const res = run(r);
+  assert.ok(has(res, /coarsest first/));
+  assert.ok(has(res, /min 90 > max 80/));
+  assert.ok(has(res, /unknown sieve|pattern/));
+});
+
+test('a finer sieve passing more than a coarser one is rejected', () => {
+  const r = base();
+  r.gradations[0].sieves = [
+    { sieve: 'in-1', min: 40, max: 50 },
+    { sieve: 'no-4', min: 60, max: 70 },
+  ];
+  assert.ok(has(run(r), /exceeds coarser sieve/));
+});
+
+test('file name must match id', () => {
+  assert.ok(has(run(base(), 'other.json'), /file name must be/));
+});
+
+test('the spec-prevails notice is required verbatim', () => {
+  const r = base();
+  r.notice = 'whatever';
+  assert.ok(has(run(r), /notice/));
+});
+
+test('a future checked date is rejected', () => {
+  const r = base();
+  r.gradations[0].citation.checked = '2099-01-01';
+  assert.ok(has(run(r), /in the future/));
+});

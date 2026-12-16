@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+// Build dist/: one JSON bundle and flat CSV tables. Refuses to export invalid data.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT, ATTRIBUTION, CREDIT, DATA_LICENSE, loadData, validateAll } from './lib.mjs';
+
+const outDir = process.argv[2] || join(ROOT, 'dist');
+const { errors } = validateAll();
+if (errors.length) {
+  console.error(`Refusing to export: ${errors.length} validation error(s). Run npm run validate.`);
+  process.exit(1);
+}
+const { sources, sieves, materials } = loadData();
+const records = materials.map((m) => m.record);
+const sieveLabel = new Map(sieves.sieves.map((s) => [s.id, s.label]));
+const NOTICE = records[0]?.notice ?? '';
+
+const csvCell = (v) => {
+  if (v === undefined || v === null) return '';
+  const s = String(v);
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+function writeCsv(name, header, rows) {
+  const cols = [...header, 'attribution'];
+  const lines = [cols.join(','), ...rows.map((r) => [...header.map((h) => csvCell(r[h])), csvCell(ATTRIBUTION)].join(','))];
+  writeFileSync(join(outDir, name), lines.join('\n') + '\n');
+}
+
+mkdirSync(outDir, { recursive: true });
+
+writeFileSync(
+  join(outDir, 'openaggregate.json'),
+  JSON.stringify(
+    {
+      credit: CREDIT,
+      license: DATA_LICENSE,
+      license_url: 'https://creativecommons.org/licenses/by/4.0/',
+      notice: NOTICE,
+      generated: new Date().toISOString().slice(0, 10),
+      materials: records,
+      sources: sources.sources,
+      sieves: sieves.sieves,
+    },
+    null,
+    2,
+  ) + '\n',
+);
+
+writeCsv(
+  'materials.csv',
+  ['id', 'status', 'category', 'title', 'consumer_name', 'summary', 'shape', 'drainage'],
+  records.map((r) => ({
+    ...r,
+    consumer_name: (r.names.consumer.find((n) => n.primary) || r.names.consumer[0]).name,
+    shape: r.shape?.class,
+    drainage: r.drainage?.class,
+  })),
+);
+
+const srcUrl = new Map(sources.sources.map((s) => [s.id, s.url]));
+const names = [];
+for (const r of records) {
+  for (const n of r.names.consumer) names.push({ material_id: r.id, tier: 'consumer', name: n.name, lang: n.lang });
+  for (const n of r.names.spec || [])
+    names.push({
+      material_id: r.id, tier: 'spec', name: n.designation, lang: 'en', jurisdiction: n.jurisdiction, agency: n.agency,
+      spec_key: n.key, match: n.match, source_id: n.citation.source, source_url: srcUrl.get(n.citation.source), locator: n.citation.locator, checked: n.citation.checked,
+    });
+  for (const n of r.names.trade || [])
+    for (const ev of n.evidence)
+      names.push({
+        material_id: r.id, tier: 'trade', name: n.name, lang: 'en', jurisdiction: n.jurisdictions.join(' '), route: n.route,
+        source_id: ev.source, source_url: srcUrl.get(ev.source), locator: ev.locator, checked: ev.checked,
+      });
+}
+writeCsv('names.csv', ['material_id', 'tier', 'name', 'lang', 'jurisdiction', 'agency', 'spec_key', 'match', 'route', 'source_id', 'source_url', 'locator', 'checked'], names);
+
+const grad = [];
+for (const r of records)
+  for (const g of r.gradations || []) {
+    const spec = r.names.spec.find((s) => s.key === g.spec);
+    for (const row of g.sieves)
+      grad.push({
+        material_id: r.id, spec_key: g.spec, jurisdiction: spec.jurisdiction, designation: spec.designation, basis: g.basis, system: g.system,
+        sieve: row.sieve, sieve_label: sieveLabel.get(row.sieve), min_pct_passing: row.min, max_pct_passing: row.max,
+        source_id: g.citation.source, source_url: srcUrl.get(g.citation.source), locator: g.citation.locator, checked: g.citation.checked,
+      });
+  }
+writeCsv('gradations.csv', ['material_id', 'spec_key', 'jurisdiction', 'designation', 'basis', 'system', 'sieve', 'sieve_label', 'min_pct_passing', 'max_pct_passing', 'source_id', 'source_url', 'locator', 'checked'], grad);
+
+const props = [];
+for (const r of records)
+  for (const [key, list] of Object.entries(r.properties || {}))
+    for (const q of list)
+      props.push({ material_id: r.id, property: key, low: q.low, high: q.high, unit: q.unit, kind: q.kind || 'measured', scope: q.scope, source_id: q.citation.source, source_url: srcUrl.get(q.citation.source), locator: q.citation.locator, checked: q.citation.checked });
+writeCsv('properties.csv', ['material_id', 'property', 'low', 'high', 'unit', 'kind', 'scope', 'source_id', 'source_url', 'locator', 'checked'], props);
+
+writeCsv('sources.csv', ['id', 'title', 'publisher', 'jurisdiction', 'type', 'edition', 'url', 'accessed'], sources.sources);
+
+console.log(`Exported ${records.length} material(s), ${names.length} name row(s), ${grad.length} gradation row(s), ${props.length} property row(s) to ${outDir}`);

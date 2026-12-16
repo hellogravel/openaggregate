@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/sources.schema.json",
+  "sources": [
+    {
+      "id": "src-vdot-road-bridge-2020",
+      "title": "Road and Bridge Specifications, 2020 Edition",
+      "publisher": "Virginia Department of Transportation",
+      "jurisdiction": "US-VA",
+      "type": "state-dot-spec",
+      "edition": "2020 edition. Check later supplements and the contract's named edition before relying on it.",
+      "url": "https://www.vdot.virginia.gov/doing-business/technical-guidance-and-support/technical-guidance-documents/road-and-bridge-specifications/",
+      "mirror_url": "https://buildspec.codes/dot-specs/va/road-and-bridge-specifications/208",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

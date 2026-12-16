@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openaggregate.org/schema/sources.schema.json",
+  "title": "OpenAggregate source registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sources"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "publisher", "type", "edition", "url", "accessed"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "publisher": { "type": "string", "minLength": 1 },
+          "jurisdiction": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$" },
+          "type": {
+            "description": "Standards-body publications (ASTM, AASHTO) are not accepted as sources: cite the public agency document instead.",
+            "enum": ["state-dot-spec", "government", "extension", "academic", "manufacturer-sheet", "seller-sheet", "other"]
+          },
+          "edition": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" },
+          "mirror_url": { "type": "string", "pattern": "^https://", "description": "Optional unofficial copy used to read the source. The official url prevails." },
+          "accessed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

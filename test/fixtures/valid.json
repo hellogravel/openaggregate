@@ -1,0 +1,45 @@
+{
+  "id": "test-material",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Test material",
+  "summary": "Fixture for tests only. These numbers are made up and must never be copied into data/.",
+  "names": {
+    "consumer": [{ "name": "test stone", "lang": "en", "primary": true }],
+    "spec": [
+      {
+        "key": "us-va-test",
+        "jurisdiction": "US-VA",
+        "agency": "Test agency",
+        "designation": "Test size",
+        "match": "exact",
+        "citation": { "source": "src-vdot-road-bridge-2020", "locator": "test", "checked": "2026-12-16" }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-va-test",
+      "basis": "typical",
+      "system": "US",
+      "citation": { "source": "src-vdot-road-bridge-2020", "locator": "test", "checked": "2026-12-16" },
+      "sieves": [
+        { "sieve": "in-1", "min": 90, "max": 100 },
+        { "sieve": "no-4", "max": 10 }
+      ]
+    }
+  ],
+  "properties": {
+    "angle_of_repose": [
+      {
+        "low": 1,
+        "high": 2,
+        "unit": "degrees",
+        "scope": "test",
+        "citation": { "source": "src-vdot-road-bridge-2020", "locator": "test", "checked": "2026-12-16" }
+      }
+    ]
+  },
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}
