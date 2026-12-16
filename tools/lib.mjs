@@ -144,7 +144,22 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
     seenStates.add(s.jurisdiction);
     if (!sourceIds.has(s.citation.source)) err(ssw, `${s.jurisdiction}: unknown source ${s.citation.source}`);
     if (s.citation.checked > today) err(ssw, `${s.jurisdiction}: checked date ${s.citation.checked} is in the future`);
+    if (s.gradings) {
+      const g = s.gradings;
+      if (!sourceIds.has(g.citation.source)) err(ssw, `${s.jurisdiction}: gradings cite unknown source ${g.citation.source}`);
+      if (g.citation.checked > today) err(ssw, `${s.jurisdiction}: gradings checked date ${g.citation.checked} is in the future`);
+      const names = new Set();
+      for (const it of g.items) {
+        if (names.has(it.designation)) err(ssw, `${s.jurisdiction}: grading ${it.designation} listed twice`);
+        names.add(it.designation);
+        for (const r of it.sieves) {
+          if (!(sieves.sieves || []).some((x) => x.id === r.sieve)) err(ssw, `${s.jurisdiction} ${it.designation}: unknown sieve ${r.sieve}`);
+          if (r.min > r.max) err(ssw, `${s.jurisdiction} ${it.designation} ${r.sieve}: min above max`);
+        }
+      }
+    }
   }
+  for (const p of findUnsourcedNumbers(sizeSystems)) err(ssw, `unsourced number at ${p} (no source, no number)`);
 
   // Sieve openings follow the same rule as records: no source, no number.
   for (const p of findUnsourcedNumbers(sieves)) err('data/sieves.json', `unsourced number at ${p} (no source, no number)`);

@@ -1,7 +1,8 @@
 // Size bands by state: which band each state prints for each size number, and where it differs
 // from the band most states print. Build-time only. MIT licensed.
 import sizeSystemsFile from '../../../data/size-systems.json';
-import { materials, specEntry, bandGroups, sieveUnion, sizeNumber, SIZE_ORDER, isState, isMetric } from './data.js';
+import { materials, sieves, sieveLabel, specEntry, bandGroups, sieveUnion, sizeNumber, SIZE_ORDER, isState, isMetric } from './data.js';
+import { closestSizes } from './closest-size.js';
 import { STATES, placeName } from './states.js';
 
 /** Kentucky, then Virginia, lead ties: the same order the size chart uses. */
@@ -83,3 +84,37 @@ export function statesWithoutSize(m) {
 
 /** States with nothing on file for any size and no size-system entry. */
 export const statesNotRead = () => stateCodes.filter((c) => !sizeSystem(c) && !sizeMaterials.some((m) => (m.names.spec || []).some((s) => s.jurisdiction === c)));
+
+/** Each size number with the band most states print, for the closest-number comparison. */
+const sizeRefs = () =>
+  sizeMaterials.map((m) => ({ n: sizeLabel(m), sieves: commonBand(m)?.sieves })).filter((r) => r.sieves);
+const openings = new Map(sieves.filter((s) => s.opening_in).map((s) => [s.id, s.opening_in]));
+
+/** A state's own gradings, as printed, each with the size numbers whose bands are closest. */
+export function ownGradings(code) {
+  const g = sizeSystem(code)?.gradings;
+  if (!g) return [];
+  const refs = sizeRefs();
+  return g.items.map((it) => {
+    const near = closestSizes(it.sieves, refs, openings);
+    return { ...it, closest: near[0], next: near[1] };
+  });
+}
+
+/** Own gradings in any state whose closest printed number is n. */
+export function ownGradingsClosestTo(n) {
+  return sizeSystems.flatMap((s) =>
+    ownGradings(s.jurisdiction)
+      .filter((it) => it.closest?.n === n)
+      .map((it) => ({ code: s.jurisdiction, designation: it.designation, closest: it.closest })),
+  ).sort((a, b) => a.closest.gap - b.closest.gap || placeName(a.code).localeCompare(placeName(b.code)));
+}
+
+/** "same limits down to No. 8" or "about 4 points apart, most at 1/2 in". */
+export function gapText(c) {
+  if (!c) return '';
+  const pts = Math.round(c.gap);
+  if (c.gap < 0.05) return 'same limits down to No. 8';
+  const at = c.differs.length ? `, most at ${c.differs.map(sieveLabel).join(', ')}` : '';
+  return `${pts < 1 ? 'under 1 point' : `about ${pts} point${pts === 1 ? '' : 's'}`} apart${at}`;
+}

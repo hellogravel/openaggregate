@@ -5,30 +5,171 @@
   "description": "States whose spec book has no size-number band on the size records: they grade coarse stone their own way, or adopt the national sizes without naming any. States that print or name size numbers live on the size records instead.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["states"],
+  "required": [
+    "states"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "note": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
     "states": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["jurisdiction", "system", "citation", "note"],
+        "required": [
+          "jurisdiction",
+          "system",
+          "citation",
+          "note"
+        ],
         "properties": {
-          "jurisdiction": { "type": "string", "pattern": "^US-[A-Z]{2}$" },
-          "system": { "enum": ["own-numbering", "own-gradings", "adopts-without-naming"] },
+          "jurisdiction": {
+            "type": "string",
+            "pattern": "^US-[A-Z]{2}$"
+          },
+          "system": {
+            "enum": [
+              "own-numbering",
+              "own-gradings",
+              "adopts-without-naming"
+            ]
+          },
           "citation": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["source", "locator", "checked"],
+            "required": [
+              "source",
+              "locator",
+              "checked"
+            ],
             "properties": {
-              "source": { "type": "string" },
-              "locator": { "type": "string", "minLength": 1 },
-              "checked": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+              "source": {
+                "type": "string"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "checked": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
             }
           },
-          "note": { "type": "string", "minLength": 1 }
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gradings": {
+            "description": "The state's own coarse gradings, read from the table the citation names. Percent passing. Compared on the site with the band most states print for each size number, never as an equivalent.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "citation",
+              "items"
+            ],
+            "properties": {
+              "citation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "locator",
+                  "checked"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "locator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "checked": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "read_from": {
+                    "enum": [
+                      "official-document"
+                    ]
+                  }
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "designation",
+                    "sieves"
+                  ],
+                  "properties": {
+                    "designation": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sieves": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "sieve"
+                        ],
+                        "properties": {
+                          "sieve": {
+                            "type": "string",
+                            "pattern": "^(in|no)-[0-9-]+$"
+                          },
+                          "min": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "max": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "tolerance": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "description": "Plus or minus this many points around a percent the producer proposes (Caltrans X)."
+                          }
+                        },
+                        "oneOf": [
+                          {
+                            "required": [
+                              "min",
+                              "max"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "tolerance"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }
