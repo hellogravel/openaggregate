@@ -4,6 +4,7 @@ import { materials, primaryName, CREDIT } from '../lib/data.js';
 import { NAME_PAGES } from '../data/name-pages.js';
 import { DIAGRAMS, isIndexable } from '../data/diagrams.js';
 import { picture } from '../lib/gallery.js';
+import { objects } from '../lib/objects.js';
 
 const SITE = 'https://openaggregate.org';
 
@@ -32,6 +33,9 @@ export function GET() {
     '',
     '## Diagrams',
     ...DIAGRAMS.filter((d) => picture(d.pictures[0]) && (!d.layers || isIndexable(d))).map((d) => line(d.title, `/diagrams/${d.slug}/`, d.answer)),
+    '',
+    '## Objects to print',
+    ...objects.map((o) => line(o.name, `/objects/${o.id}/`, `${o.summary} One-page PDF, Letter and A4, English and Spanish.`)),
     '',
     '## Data',
     line('Data downloads', '/data/', 'how the files are built, plus the weight per cubic yard and coverage tables'),

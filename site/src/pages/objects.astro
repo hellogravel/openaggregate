@@ -1,10 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import { objects } from '../lib/objects.js';
 ---
-<Base title="Objects to print" description="Printable sizing cards, sieve gauges and sample trays. In progress." noindex crumbs={[['Home', '/'], ['Objects']]}>
+<Base title="Printable stone sizing card, size chart, depth gauge and slope card" description="Free paper tools for stone and gravel: a sizing card with sieve-size openings, a true-size stone size chart, a trench depth gauge and a slope card for a level. PDF, Letter and A4, English and Spanish." crumbs={[['Home', '/'], ['Objects']]}>
   <section class="section">
     <h1>Objects to print</h1>
-    <p class="lede">Printable sizing cards, sieve gauges and sample trays (STL and 3MF) are in progress. Each gets its own page when its print file exists.</p>
-    <p><a href="/diagrams/">Download the diagrams in the meantime</a>.</p>
+    <p class="lede">Paper tools built from the same sourced data as the rest of the site. Each is a one-page PDF in Letter and A4, in English and Spanish. Print at Actual size (100 percent) and check the scale bars on the page with a ruler before you rely on a size.</p>
+  </section>
+  <section class="section" style="padding-top: 0">
+    <ul class="obj-list">
+      {objects.map((o) => (
+        <li>
+          <a href={`/objects/${o.id}/`} class="obj-thumb"><img src={o.preview} alt={`${o.name}, page preview`} width={o.previewSize.w} height={o.previewSize.h} loading="lazy" /></a>
+          <div>
+            <h2><a href={`/objects/${o.id}/`}>{o.name}</a></h2>
+            <p>{o.summary}</p>
+            <p class="small">PDF: {o.downloads.filter((d) => d.lang === 'en').map((d, i) => <>{i > 0 && ', '}<a href={d.href} download>{d.paper === 'letter' ? 'Letter' : 'A4'}</a></>)}. <span lang="es">En español: {o.downloads.filter((d) => d.lang === 'es').map((d, i) => <>{i > 0 && ', '}<a href={d.href} download>{d.paper === 'letter' ? 'Carta' : 'A4'}</a></>)}</span>.</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="small muted">3D-printed versions (field sieves, gauges and models) come later, once printed openings have been checked for accuracy. Paper versions are licensed CC BY 4.0: print, share and change them with the credit OpenAggregate (openaggregate.org).</p>
   </section>
 </Base>
+<style>
+  .obj-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 32px; }
+  .obj-list li { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: start; border-top: 1px solid var(--oa-line); padding-top: 24px; }
+  .obj-list h2 { margin: 0 0 8px; font-size: 20px; }
+  .obj-thumb img { width: 180px; height: auto; border: 1px solid var(--oa-line); display: block; }
+  @media (max-width: 600px) { .obj-list li { grid-template-columns: 1fr; } }
+</style>
