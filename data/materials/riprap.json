@@ -148,6 +148,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Bands read in the official agency documents cited."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added bulk density bank, bulk density loose, bulk density compacted, estimating density, swell bank to loose, shrink bank to compacted from public agency sources; definitions on /data/terms/."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",

@@ -3870,6 +3870,10 @@
     {
       "date": "2026-12-16",
       "change": "Linked related records (crusher run, surfacing, subbase, permeable base, recycled concrete)."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added bulk density loose, bulk density compacted, estimating density, loose to compacted ratio, expansion compacted to loose from public agency sources; definitions on /data/terms/."
     }
   ],
   "related_standards": [
