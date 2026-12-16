@@ -242,5 +242,22 @@
       "change": "Record created. Bands read in the official agency documents cited."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "estimating_density": [
+      {
+        "low": 120,
+        "high": 120,
+        "unit": "lb/ft3",
+        "kind": "rule-of-thumb",
+        "scope": "Porous backfill (Iowa DOT). Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+        "citation": {
+          "source": "src-iowadot-design-manual-1b4",
+          "locator": "Table 2: Granular Material Densities, row Porous Backfill",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  }
 }

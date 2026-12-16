@@ -10,7 +10,7 @@ if (errors.length) {
   console.error(`Refusing to export: ${errors.length} validation error(s). Run npm run validate.`);
   process.exit(1);
 }
-const { sources, sieves, standards, crosswalk, materials } = loadData();
+const { sources, sieves, standards, crosswalk, terms, materials } = loadData();
 const records = materials.map((m) => m.record);
 const sieveLabel = new Map(sieves.sieves.map((s) => [s.id, s.label]));
 const NOTICE = records[0]?.notice ?? '';
@@ -43,6 +43,7 @@ writeFileSync(
       sieves: sieves.sieves,
       standards: standards.standards,
       crosswalk: crosswalk.rows,
+      terms: terms.terms,
     },
     null,
     2,
@@ -103,4 +104,13 @@ writeCsv('sources.csv', ['id', 'title', 'publisher', 'jurisdiction', 'type', 'ed
 writeCsv('standards.csv', ['id', 'scope', 'jurisdiction', 'publisher', 'designation', 'title', 'edition', 'covers', 'access', 'url', 'link_checked', 'note'], standards.standards);
 writeCsv('crosswalk.csv', ['concept', 'system', 'scope', 'designation', 'standard', 'locator', 'relationship', 'note'], crosswalk.rows);
 
-console.log(`Exported ${records.length} material(s), ${names.length} name row(s), ${grad.length} gradation row(s), ${props.length} property row(s) to ${outDir}`);
+const termRows = [];
+for (const t of terms.terms)
+  for (const q of t.values || [])
+    termRows.push({
+      term_id: t.id, term: t.term, group: t.group, label: q.label, condition: q.condition, low: q.low, high: q.high, unit: q.unit, kind: q.kind, scope: q.scope,
+      material_ids: (q.materials || []).join(' '), source_id: q.citation.source, source_url: srcUrl.get(q.citation.source), locator: q.citation.locator, checked: q.citation.checked, read_from: q.citation.read_from,
+    });
+writeCsv('terms.csv', ['term_id', 'term', 'group', 'label', 'condition', 'low', 'high', 'unit', 'kind', 'scope', 'material_ids', 'source_id', 'source_url', 'locator', 'checked', 'read_from'], termRows);
+
+console.log(`Exported ${records.length} material(s), ${names.length} name row(s), ${grad.length} gradation row(s), ${props.length} property row(s), ${termRows.length} term value row(s) to ${outDir}`);

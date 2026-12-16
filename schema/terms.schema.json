@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openaggregate.org/schema/terms.schema.json",
+  "title": "OpenAggregate terms: weight, volume change and compaction",
+  "description": "Plain definitions of the terms used to convert and place aggregate, with the numbers public agencies publish for each. Definitions are OpenAggregate's own words. Every number carries a citation and the conditions its source attaches.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["terms"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "note": { "type": "string" },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "group", "term", "definition"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable anchor on /data/terms/. Never reused." },
+          "group": { "enum": ["units", "states", "weight", "volume-change", "compaction", "particle"] },
+          "term": { "type": "string", "minLength": 1 },
+          "also_called": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "definition": { "type": "string", "minLength": 1, "description": "OpenAggregate's own words. Standards may be named by designation, never quoted." },
+          "note": { "type": "string" },
+          "see_also": { "type": "array", "items": { "type": "string" } },
+          "values": { "type": "array", "items": { "$ref": "#/$defs/value" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "locator", "checked"],
+      "properties": {
+        "source": { "type": "string", "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$" },
+        "locator": { "type": "string", "minLength": 1 },
+        "checked": { "$ref": "#/$defs/date" },
+        "read_from": { "enum": ["official-document", "older-edition", "agency-web-page", "unofficial-copy", "search-excerpt"] }
+      }
+    },
+    "value": {
+      "description": "One published number or range. Give low, high or both; equal bounds record one stated value. A value with only low is a minimum; only high, a maximum.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "unit", "kind", "scope", "citation"],
+      "anyOf": [{ "required": ["low"] }, { "required": ["high"] }],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "description": "What the number is for, in the source's terms." },
+        "condition": { "enum": ["bank", "loose", "compacted", "estimating"], "description": "For unit weights: the state the source attaches. estimating: the source gives a density for estimating without saying loose or compacted." },
+        "low": { "type": "number" },
+        "high": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["measured", "specified", "rule-of-thumb", "derived"], "description": "derived: OpenAggregate computed it from the cited numbers; the scope says how." },
+        "scope": { "type": "string", "minLength": 1, "description": "The conditions the source attaches. Do not extend the number beyond them." },
+        "materials": { "type": "array", "items": { "type": "string" }, "description": "Material record ids the value describes, when it maps to one." },
+        "citation": { "$ref": "#/$defs/citation" }
+      }
+    }
+  }
+}

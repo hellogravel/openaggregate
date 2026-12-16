@@ -87,5 +87,67 @@
       "change": "Record created. Names and description only: no public source read yet for its numbers."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "estimating_density": [
+      {
+        "low": 135,
+        "high": 135,
+        "unit": "lb/ft3",
+        "kind": "rule-of-thumb",
+        "scope": "Crushed concrete for subbase (Iowa DOT). Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+        "citation": {
+          "source": "src-iowadot-design-manual-1b4",
+          "locator": "Table 2: Granular Material Densities, row Crushed Concrete for use as Subbase",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "bulk_density_compacted": [
+      {
+        "low": 1.65,
+        "high": 1.75,
+        "unit": "t/yd3",
+        "kind": "measured",
+        "scope": "RCA base 1 1/4-inch (Wisconsin samples). Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+        "citation": {
+          "source": "src-wisdot-whrp-g22-05",
+          "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RCA Base 11/4-inch",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "loose_to_compacted_ratio": [
+      {
+        "low": 1.37,
+        "high": 1.6,
+        "unit": "ratio",
+        "kind": "derived",
+        "scope": "RCA base 1 1/4-inch (Wisconsin samples). One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+        "citation": {
+          "source": "src-wisdot-whrp-g22-05",
+          "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RCA Base 11/4-inch",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "expansion_compacted_to_loose": [
+      {
+        "low": 37,
+        "high": 60,
+        "unit": "percent",
+        "kind": "measured",
+        "scope": "RCA base 1 1/4-inch (Wisconsin samples). Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+        "citation": {
+          "source": "src-wisdot-whrp-g22-05",
+          "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RCA Base 11/4-inch",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  }
 }

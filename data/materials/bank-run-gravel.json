@@ -60,5 +60,253 @@
       "change": "Record created. Names and description only: no public source read yet for its numbers."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "bulk_density_bank": [
+      {
+        "low": 2980,
+        "high": 2980,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, uniformly graded: in situ. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 3280,
+        "high": 3280,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, average gradation: in situ. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 3680,
+        "high": 3680,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, well graded: in situ. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "bulk_density_loose": [
+      {
+        "low": 2700,
+        "high": 2700,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, uniformly graded: loose. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 2730,
+        "high": 2730,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, average gradation: loose. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 2770,
+        "high": 2770,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, well graded: loose. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "bulk_density_compacted": [
+      {
+        "low": 3150,
+        "high": 3150,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, uniformly graded: in embankment. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 3570,
+        "high": 3570,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, average gradation: in embankment. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 4130,
+        "high": 4130,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, well graded: in embankment. FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "swell_bank_to_loose": [
+      {
+        "low": 10,
+        "high": 10,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, uniformly graded: in situ to loose. Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 20,
+        "high": 20,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, average gradation: in situ to loose. Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 33,
+        "high": 33,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, well graded: in situ to loose. Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "shrink_bank_to_compacted": [
+      {
+        "low": -5,
+        "high": -5,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, uniformly graded: in situ to embankment. Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": -8,
+        "high": -8,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, average gradation: in situ to embankment. Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": -11,
+        "high": -11,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Gravel, dry, well graded: in situ to embankment. Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "loose_to_compacted_ratio": [
+      {
+        "low": 1.17,
+        "high": 1.17,
+        "unit": "ratio",
+        "kind": "derived",
+        "scope": "Gravel, dry, uniformly graded (FHWA). Embankment density 3,150 lb/yd3 divided by loose density 2,700 lb/yd3. Derived by OpenAggregate from FHWA estimating values.",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 1.31,
+        "high": 1.31,
+        "unit": "ratio",
+        "kind": "derived",
+        "scope": "Gravel, dry, average gradation (FHWA). Embankment density 3,570 lb/yd3 divided by loose density 2,730 lb/yd3. Derived by OpenAggregate from FHWA estimating values.",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 1.49,
+        "high": 1.49,
+        "unit": "ratio",
+        "kind": "derived",
+        "scope": "Gravel, dry, well graded (FHWA). Embankment density 4,130 lb/yd3 divided by loose density 2,770 lb/yd3. Derived by OpenAggregate from FHWA estimating values.",
+        "citation": {
+          "source": "src-fhwa-flh-earthwork-design",
+          "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  }
 }

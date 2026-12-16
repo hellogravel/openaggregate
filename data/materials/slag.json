@@ -108,6 +108,60 @@
           "read_from": "official-document"
         }
       }
+    ],
+    "bulk_density_compacted": [
+      {
+        "low": 3600,
+        "high": 3600,
+        "unit": "lb/yd3",
+        "kind": "specified",
+        "scope": "Crushed slag under 90 lb/ft3 (Ohio Item 304). Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+        "citation": {
+          "source": "src-odot-oh-cms-2023",
+          "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed slag, less than 90 lb/ft3 (read in the web file dated 01/16/2026)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 4000,
+        "high": 4000,
+        "unit": "lb/yd3",
+        "kind": "specified",
+        "scope": "Crushed slag 90 to 100 lb/ft3 (Ohio Item 304). Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+        "citation": {
+          "source": "src-odot-oh-cms-2023",
+          "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed slag, 90 to 100 lb/ft3 (read in the web file dated 01/16/2026)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 4500,
+        "high": 4500,
+        "unit": "lb/yd3",
+        "kind": "specified",
+        "scope": "Crushed slag over 100 lb/ft3 (Ohio Item 304). Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+        "citation": {
+          "source": "src-odot-oh-cms-2023",
+          "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed slag, more than 100 lb/ft3 (read in the web file dated 01/16/2026)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 2800,
+        "high": 2800,
+        "unit": "lb/yd3",
+        "kind": "specified",
+        "scope": "Granulated slag (Ohio Item 304). Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+        "citation": {
+          "source": "src-odot-oh-cms-2023",
+          "locator": "304.07 Method of Measurement, Table 304.07-1, row Granulated slag (read in the web file dated 01/16/2026)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
     ]
   },
   "related": [

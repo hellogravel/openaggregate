@@ -69,16 +69,25 @@ The validator checks sieve order, `min <= max`, and that a finer sieve does not 
 
 `properties` maps a snake_case name to a list of sourced values. Recommended names:
 
-| Key | Unit examples |
-| --- | --- |
-| `bulk_density_loose` | lb/ft3, t/yd3 |
-| `bulk_density_compacted` | lb/ft3, t/yd3 |
-| `angle_of_repose` | degrees |
-| `loose_to_compacted_ratio` | ratio |
-| `void_content` | percent |
-| `fractured_faces` | percent |
+| Key | What it holds | Unit examples |
+| --- | --- | --- |
+| `bulk_density_loose` | Unit weight in a truck or stockpile | lb/yd3, t/yd3 |
+| `bulk_density_compacted` | Unit weight rolled in place | lb/yd3, t/yd3 |
+| `bulk_density_bank` | Unit weight in the ground before digging | lb/yd3 |
+| `estimating_density` | A density for estimating whose source does not say loose or compacted | lb/ft3 |
+| `loose_to_compacted_ratio` | Loose volume needed per compacted volume | ratio |
+| `expansion_compacted_to_loose` | Growth from compacted to loose volume | percent |
+| `swell_bank_to_loose` | Growth from bank to loose volume | percent |
+| `shrink_bank_to_compacted` | Change from bank to compacted volume (negative is shrink) | percent |
+| `angle_of_repose` | Steepest stable slope of a loose pile | degrees |
+| `void_ratio` | Open space between pieces, as the source states it | ratio |
+| `fractured_faces` | Share of pieces with fractured faces | percent |
 
-Each value has `low`, `high` or both, a `unit`, a `kind` (measured, specified, rule-of-thumb, derived), the source's `scope`, and a `citation`. Several values from different sources can coexist; the site shows each with its source rather than averaging them. Coverage at depth is derived from density on the site and is not stored.
+Each value has `low`, `high` or both, a `unit`, a `kind` (measured, specified, rule-of-thumb, derived), the source's `scope`, and a `citation`. Several values from different sources can coexist; the site shows each with its source rather than averaging them. Coverage at depth is derived from density on the site and is not stored. A `derived` value must say in its `scope` how it was computed.
+
+## Terms
+
+`data/terms.json` (schema `schema/terms.schema.json`) defines the words used to weigh, convert and compact aggregate: units, bank, loose and compacted condition, unit weight, swell, shrink, loose-to-compacted ratio, percent compaction, optimum moisture, lift thickness, angle of repose and voids. Each term has an `id` (its anchor on `/data/terms/`), a `group`, a `definition` in our own words, and optional `values`. A value has the same fields as a property plus a `label`, a `condition` (bank, loose, compacted or estimating; required on unit weights) and `materials`, the record ids it describes. Values that map to a record are repeated in that record's `properties`. Test methods are named by designation and never reproduced. The exporter writes every value to `terms.csv`.
 
 ## Notice
 

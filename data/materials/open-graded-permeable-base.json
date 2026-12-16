@@ -149,5 +149,22 @@
       "change": "Record created. Bands read in the official agency documents cited."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "bulk_density_compacted": [
+      {
+        "low": 2800,
+        "high": 2800,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Permeable ballast (WSDOT): compacted on roadway. Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+        "citation": {
+          "source": "src-wsdot-design-manual-620",
+          "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Permeable Ballast (p. 620-1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  }
 }
