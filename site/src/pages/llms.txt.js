@@ -35,7 +35,7 @@ export function GET() {
     '## Diagrams',
     ...DIAGRAMS.filter((d) => picture(d.pictures[0]) && (!d.layers || isIndexable(d))).map((d) => line(d.title, `/diagrams/${d.slug}/`, d.answer)),
     '',
-    '## Objects to print',
+    '## Printables',
     ...objects.map((o) => line(o.name, `/objects/${o.id}/`, `${o.summary} One-page PDF, Letter and A4, English and Spanish.`)),
     '',
     '## Data',

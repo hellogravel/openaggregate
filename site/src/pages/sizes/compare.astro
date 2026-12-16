@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Sources from '../../components/Sources.astro';
+import PrintLinks from '../../components/PrintLinks.astro';
 import { materials, primaryName, specEntry, sieves, source, CATEGORIES, CREDIT } from '../../lib/data.js';
 import { readBand, sieveSizeText, TOP_MIN_PASSING, BOTTOM_MAX_PASSING } from '../../lib/size-band.js';
 import { COMPARE_OBJECTS, DEFAULT_OBJECTS, drawnSize, sizeText } from '../../data/compare-objects.js';
@@ -148,6 +149,7 @@ const fmt = (v) => +v.toFixed(3);
     </div>
     <p class="small muted">More stone sizes: <a href="/sizes/">stone size chart</a>. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>
   </section>
+  <PrintLinks ids={['stone-size-chart', 'stone-sizing-card']} />
   <Sources items={items} />
 
   <script type="application/json" id="sc-data" set:html={JSON.stringify(data)} />

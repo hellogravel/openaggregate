@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Sources from '../../components/Sources.astro';
+import PrintLinks from '../../components/PrintLinks.astro';
 import { terms, TERM_GROUPS, term as termById, material, primaryName, unitText, valueText, KIND, CONDITION, CREDIT, LICENSE_URL } from '../../lib/data.js';
 
 // One footnote per table or section: drop the row part of each locator.
@@ -68,6 +69,7 @@ const jsonld = {
   <section class="section" style="padding-top: 0">
     <p class="small muted">Every value: <a href="/downloads/terms.csv">terms.csv</a>, or <code>terms</code> in <a href="/downloads/openaggregate.json">openaggregate.json</a>. "Derived by us" means OpenAggregate computed it from the cited numbers; the conditions column says how. Test methods are named by designation only and not reproduced.</p>
   </section>
+  <PrintLinks ids={['depth-gauge']} />
   <Sources items={citations} />
   <section class="section" style="padding-top: 0"><p class="notice">{NOTICE}</p></section>
 </Base>

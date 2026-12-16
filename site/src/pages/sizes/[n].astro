@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Sources from '../../components/Sources.astro';
+import PrintLinks from '../../components/PrintLinks.astro';
 import SizePickers from '../../components/SizePickers.astro';
 import { band, sieveLabel, sieveUnion, specEntry } from '../../lib/data.js';
 import { placeName } from '../../lib/states.js';
@@ -114,5 +115,6 @@ const xOf = (si, gi) => PADL + si * W + 8 + gi * barW;
     </ul>
     <p class="small muted">Same numbers do not make two states' #{n} the same product: each state adds its own quality rules. The <a href={`/materials/${m.id}/`}>#{n} page</a> has every name and the quality notes; the <a href="/sizes/">size chart</a> has every size.</p>
   </section>
+  <PrintLinks ids={['stone-sizing-card', 'stone-size-chart']} />
   {citations.length > 0 && <Sources items={citations} />}
 </Base>

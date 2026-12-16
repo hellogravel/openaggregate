@@ -11,7 +11,7 @@ import { GA_ID } from '../lib/site.js';
 interface Props {
   title: string;
   description: string;
-  section?: 'materials' | 'names' | 'diagrams' | 'standards' | 'data';
+  section?: 'materials' | 'names' | 'diagrams' | 'standards' | 'data' | 'printables';
   noindex?: boolean;
   jsonld?: object | object[];
   crumbs?: [string, string?][];
@@ -38,6 +38,7 @@ const nav = [
   ['diagrams', '/diagrams/', 'Diagrams'],
   ['standards', '/standards/', 'Standards'],
   ['data', '/data/', 'Data'],
+  ['printables', '/objects/', 'Printables'],
 ];
 const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 if (crumbs?.length) {
@@ -116,7 +117,7 @@ if (crumbs?.length) {
     </main>
     <footer class="site-footer">
       <nav aria-label="Footer">
-        <a href="/objects/">Objects to print</a>
+        <a href="/objects/">Printables</a>
         <a href="/about/">About</a>
         <a href="/contribute/">Contribute</a>
         <a href="/use/">Reuse and credit</a>

@@ -8,7 +8,7 @@ export function getStaticPaths() {
 }
 const { o } = Astro.props;
 ---
-<Base title={`${o.name}: free printable PDF`} description={`${o.summary} Free PDF in Letter and A4, English and Spanish.`} crumbs={[['Home', '/'], ['Objects', '/objects/'], [o.name]]}>
+<Base title={`${o.name}: free printable PDF`} description={`${o.summary} Free PDF in Letter and A4, English and Spanish.`} section="printables" crumbs={[['Home', '/'], ['Printables', '/objects/'], [o.name]]}>
   <section class="section">
     <h1>{o.name}</h1>
     <p class="lede">{o.summary}</p>
