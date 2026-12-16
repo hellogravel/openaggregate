@@ -137,21 +137,23 @@ describe('Same-SVG 1:1 physical scale math', () => {
     }
   });
 
-  it('draws every stone texture from its published gradation band (mass-weighted percent passing)', () => {
+  it('draws every stone texture from its published gradation band (percent passing by drawn area)', () => {
     for (const id of Object.keys(STONE_SPECS) as (keyof typeof STONE_SPECS)[]) {
       const spec = STONE_SPECS[id];
       const curve = gradationCurve(id, STONE_SCALE_PX_PER_INCH);
       const particles = generateStoneBedParticles(id, { x: 0, y: 0, width: 1600, height: 1200 }, STONE_SCALE_PX_PER_INCH, 7);
       expect(particles.length).toBeGreaterThan(400);
-      // Stones are sampled by plan area (mass / d); weighting by d recovers the mass curve.
-      const total = particles.reduce((n, p) => n + p.sizeIn, 0);
+      // In a plan view each size's share of the drawn area stands for its share of the volume,
+      // so weight every stone by the area it is actually drawn with.
+      const area = (p: (typeof particles)[number]): number => p.sizePx * p.minorPx;
+      const total = particles.reduce((n, p) => n + area(p), 0);
       for (const sieve of spec.sieveLimits.filter((l) => l.openingIn > curve.cutoffIn)) {
-        const passing = (particles.reduce((n, p) => n + (p.sizeIn < sieve.openingIn ? p.sizeIn : 0), 0) / total) * 100;
+        const passing = (particles.reduce((n, p) => n + (p.sizeIn <= sieve.openingIn ? area(p) : 0), 0) / total) * 100;
         // Bands are restated for the drawn fraction only (stones coarser than the cutoff).
         const lo = Math.max(0, ((sieve.minPercent - curve.pCutoff) / (100 - curve.pCutoff)) * 100);
         const hi = Math.min(100, ((sieve.maxPercent - curve.pCutoff) / (100 - curve.pCutoff)) * 100);
-        expect(passing, `${id} at ${sieve.sieveLabel}`).toBeGreaterThanOrEqual(lo - 3);
-        expect(passing, `${id} at ${sieve.sieveLabel}`).toBeLessThanOrEqual(hi + 3);
+        expect(passing, `${id} at ${sieve.sieveLabel}`).toBeGreaterThanOrEqual(lo - 1);
+        expect(passing, `${id} at ${sieve.sieveLabel}`).toBeLessThanOrEqual(hi + 1);
       }
       for (const p of particles) {
         expect(p.sizeIn).toBeGreaterThanOrEqual(curve.cutoffIn - 0.001);
@@ -163,7 +165,7 @@ describe('Same-SVG 1:1 physical scale math', () => {
   it('keeps the clean-stone size order: #4 > #57 > #67 > #8', () => {
     const mean = (id: '4' | '57' | '67' | '8'): number => {
       const ps = generateStoneBedParticles(id, { x: 0, y: 0, width: 600, height: 600 }, STONE_SCALE_PX_PER_INCH, 3);
-      return ps.reduce((n, p) => n + p.sizeIn, 0) / ps.length;
+      return ps.reduce((n, p) => n + p.sizeIn ** 3, 0) / ps.reduce((n, p) => n + p.sizeIn ** 2, 0);
     };
     expect(mean('4')).toBeGreaterThan(mean('57'));
     expect(mean('57')).toBeGreaterThan(mean('67'));

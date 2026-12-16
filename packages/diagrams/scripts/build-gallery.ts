@@ -151,13 +151,18 @@ function footer(caption: string, locale: Locale, width: number, y: number): { sv
   const illSvg = textBlock(illLines, PAD, cy + 2, { size: 12, fill: DIAGRAM_COLORS.inkSoft, lead: 16 });
   cy += illLines.length * 16 + 10;
   const credit = `${CREDIT_LINE} · ${LICENSE_NAME}`;
+  // 0.62 em per character covers 600-weight text in the system fallback fonts, which run wider
+  // than Inter; when the line might not fit, the license goes on a second line.
+  const creditLines = credit.length * 12 * 0.62 > inner ? [CREDIT_LINE, LICENSE_NAME] : [credit];
   const creditSvg = [
     `<line x1="${PAD}" y1="${cy}" x2="${width - PAD}" y2="${cy}" stroke="${DIAGRAM_COLORS.rule}" stroke-width="1"/>`,
-    `<text x="${PAD}" y="${cy + 20}" font-family='${DIAGRAM_FONTS.body}' font-size="12" font-weight="600" fill="${DIAGRAM_COLORS.ink}" data-credit="">${esc(credit)}</text>`,
+    `<text x="${PAD}" y="${cy + 20}" font-family='${DIAGRAM_FONTS.body}' font-size="12" font-weight="600" fill="${DIAGRAM_COLORS.ink}" data-credit="">${creditLines
+      .map((l, i) => `<tspan x="${PAD}" dy="${i === 0 ? 0 : 16}">${esc(l)}</tspan>`)
+      .join('')}</text>`,
   ].join('');
   return {
     svg: `<line x1="${PAD}" y1="${y + 4}" x2="${width - PAD}" y2="${y + 4}" stroke="${DIAGRAM_COLORS.rule}" stroke-width="1"/>${capSvg}${illSvg}${creditSvg}`,
-    height: cy + 20 + PAD - y,
+    height: cy + 20 + (creditLines.length - 1) * 16 + PAD - y,
   };
 }
 

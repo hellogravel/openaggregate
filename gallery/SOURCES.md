@@ -24,7 +24,7 @@ Status key:
 
 Stone ladder and card ranges such as "#8 · 3/16 in to 3/8 in" restate where most of each band falls.
 
-How the textures use these bands: each stone's sieve size is drawn from a curve through the middle of each band (`gradationCurve` and `sampleSieveSizeIn` in `packages/diagrams/src/primitives/materials.ts`). Material finer than about 3 px, or finer than 0.06 in for materials with fines, is shown as the fines matrix rather than as stones. A test renders every material, borrowed bands included, and checks that the drawn stones, weighted back to mass, fall inside the band at every sieve above that cutoff.
+How the textures use these bands: each stone's sieve size is drawn from a curve through the middle of each band (`gradationCurve` and `sampleSieveSizeIn` in `packages/diagrams/src/primitives/materials.ts`). Material finer than about 3 px, or finer than 0.06 in for materials with fines, is shown as the fines matrix rather than as stones. Stones are drawn with count proportional to mass / d², so each size's share of the drawn plan area matches its share of the mass (a cut surface shows each size by volume). A test renders every material, borrowed bands included, weights each stone by the area it is actually drawn with, and checks that the result falls within 1 point of the band at every sieve above that cutoff.
 
 ## Scale references
 
