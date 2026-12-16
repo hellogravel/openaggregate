@@ -2,6 +2,456 @@
   "$schema": "../schema/sources.schema.json",
   "sources": [
     {
+      "id": "src-adot-std-specs-2021",
+      "title": "Standard Specifications for Road and Bridge Construction, 2021 Edition",
+      "publisher": "Arizona Department of Transportation",
+      "jurisdiction": "US-AZ",
+      "type": "state-dot-spec",
+      "edition": "2021 Edition",
+      "url": "https://azdot.gov/sites/default/files/media/2021/04/2021_Standard_Specifications_for_Road_and_Bridge_Construction_PC.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-akdot-sshc-2020",
+      "title": "Standard Specifications for Highway Construction, 2020 Edition",
+      "publisher": "Alaska Department of Transportation and Public Facilities",
+      "jurisdiction": "US-AK",
+      "type": "state-dot-spec",
+      "edition": "2020 Edition (Feb 2020); check Standard Modifications",
+      "url": "https://dot.alaska.gov/stwddes/dcsspecs/assets/pdf/hwyspecs/sshc2020.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-aldot-std-specs-2026",
+      "title": "Standard Specifications for Highway Construction, 2026 Edition",
+      "publisher": "Alabama Department of Transportation",
+      "jurisdiction": "US-AL",
+      "type": "state-dot-spec",
+      "edition": "2026 Edition",
+      "url": "https://www.dot.state.al.us/publications/Construction/pdf/Specifications/2026/SpecBookComplete2026.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-ardot-std-specs-2014",
+      "title": "Standard Specifications for Highway Construction, 2014 Edition",
+      "publisher": "Arkansas Department of Transportation",
+      "jurisdiction": "US-AR",
+      "type": "state-dot-spec",
+      "edition": "2014 Edition as published in the Code of Arkansas Rules; SS-303-1 (11/16/17) supplements Section 303; a 2027 edition is in review",
+      "url": "https://codeofarrules.arkansas.gov/Rules/PartDocument?partID=1400",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-caltrans-std-specs-2025",
+      "title": "Standard Specifications, 2025",
+      "publisher": "California Department of Transportation",
+      "jurisdiction": "US-CA",
+      "type": "state-dot-spec",
+      "edition": "2025 Edition",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2025_stdspecs.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-cdot-std-specs-2025",
+      "title": "Standard Specifications for Road and Bridge Construction, 2025",
+      "publisher": "Colorado Department of Transportation",
+      "jurisdiction": "US-CO",
+      "type": "state-dot-spec",
+      "edition": "2025 (Version 1)",
+      "url": "https://www.codot.gov/business/designsupport/construction-specifications/2025-construction-specifications/specs-book/2025-cdot-specs-book.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-ctdot-form-819-2024",
+      "title": "Standard Specifications for Roads, Bridges, Facilities and Incidental Construction, Form 819",
+      "publisher": "Connecticut Department of Transportation",
+      "jurisdiction": "US-CT",
+      "type": "state-dot-spec",
+      "edition": "Form 819 (2024) with Supplemental Specifications January 2026",
+      "url": "https://portal.ct.gov/dot/-/media/dot/aec/form_819-with-january-2026.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-deldot-std-specs-2026",
+      "title": "Standard Specifications for Road and Bridge Construction, 2026",
+      "publisher": "Delaware Department of Transportation",
+      "jurisdiction": "US-DE",
+      "type": "state-dot-spec",
+      "edition": "2026 Edition (Rev. 1, Jan 2026)",
+      "url": "https://engineeringsupport.deldot.gov/images/b/b1/2026_DelDOT_Standard_Specifications.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-fdot-std-specs-fy2026-27",
+      "title": "Standard Specifications for Road and Bridge Construction, FY 2026-27",
+      "publisher": "Florida Department of Transportation",
+      "jurisdiction": "US-FL",
+      "type": "state-dot-spec",
+      "edition": "FY 2026-27 eBook, effective 07/01/26",
+      "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/specifications/by-year/fy-2026-27/ebook/fy-2026-27-ebook(signed).pdf?sfvrsn=247dee0_1",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-gdot-sp-815-2026",
+      "title": "Special Provision Section 815, Graded Aggregate (rev. 07 Oct 2026)",
+      "publisher": "Georgia Department of Transportation",
+      "jurisdiction": "US-GA",
+      "type": "state-dot-spec",
+      "edition": "Special provision to the 2021 Standard Specifications, revised 7 Oct 2026",
+      "url": "https://www.dot.ga.gov/PartnerSmart/Business/Source/Spec_Revisions/sp815rev07oct2026.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-hdot-std-specs-2005-703",
+      "title": "Standard Specifications for Road and Bridge Construction 2005, Section 703 Aggregates",
+      "publisher": "Hawaii Department of Transportation",
+      "jurisdiction": "US-HI",
+      "type": "state-dot-spec",
+      "edition": "2005 Edition (section print PDF)",
+      "url": "https://www.hidot.hawaii.gov/highways/files/2013/01/703A__Aggregates__Print.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-idot-std-specs-2022",
+      "title": "Standard Specifications for Road and Bridge Construction, 2022",
+      "publisher": "Illinois Department of Transportation",
+      "jurisdiction": "US-IL",
+      "type": "state-dot-spec",
+      "edition": "2022 Edition (adopted 1 Jan 2022) with supplementals adopted 1 Jan 2026",
+      "url": "https://idot.illinois.gov/doing-business/industry-marketplace/construction-services/standard-specifications.html",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-indot-aggregate-chart-2026",
+      "title": "INDOT Aggregate Specifications chart, 2026",
+      "publisher": "Indiana Department of Transportation",
+      "jurisdiction": "US-IN",
+      "type": "state-dot-spec",
+      "edition": "2026 chart",
+      "url": "https://www.in.gov/indot/doing-business-with-indot/files/Aggregate_Specification_Chart.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-indot-std-specs-2026-div900",
+      "title": "2026 Standard Specifications, Division 900 Materials Details",
+      "publisher": "Indiana Department of Transportation",
+      "jurisdiction": "US-IN",
+      "type": "state-dot-spec",
+      "edition": "2026 Standard Specifications",
+      "url": "https://www.in.gov/dot/div/contracts/standards/book/sep25/900-2026.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-iowadot-gs-appendix",
+      "title": "Standard Specifications Series 2023, Appendix Table 4109.02-1 Aggregate Gradation Table",
+      "publisher": "Iowa Department of Transportation",
+      "jurisdiction": "US-IA",
+      "type": "state-dot-spec",
+      "edition": "Series 2023, appendix revised 10/20/2026",
+      "url": "https://ia.iowadot.gov/erl/current/GS/content/appendix.htm",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-itd-std-specs-2023",
+      "title": "Standard Specifications for Highway Construction, 2023",
+      "publisher": "Idaho Transportation Department",
+      "jurisdiction": "US-ID",
+      "type": "state-dot-spec",
+      "edition": "2023 Edition with 2026 supplementals",
+      "url": "https://apps.itd.idaho.gov/Apps/manuals/SpecBook/SpecBook23.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-kdot-std-specs-2015-1104",
+      "title": "Standard Specifications for State Road and Bridge Construction, Section 1104",
+      "publisher": "Kansas Department of Transportation",
+      "jurisdiction": "US-KS",
+      "type": "state-dot-spec",
+      "edition": "2015 Edition, Section 1104 PDF",
+      "url": "https://www.ksdot.gov/home/showpublisheddocument/8278/638942374032400000",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-kytc-std-specs-2026-div800",
+      "title": "Standard Specifications for Road and Bridge Construction, Edition of 2026, Division 800",
+      "publisher": "Kentucky Transportation Cabinet",
+      "jurisdiction": "US-KY",
+      "type": "state-dot-spec",
+      "edition": "Edition of 2026",
+      "url": "https://transportation.ky.gov/Construction/Standard%20amd%20Supplemental%20Specifications/800%20Material%20Details%202026.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-ladotd-lssrb-2026",
+      "title": "Louisiana Standard Specifications for Roads and Bridges, 2026",
+      "publisher": "Louisiana Department of Transportation and Development",
+      "jurisdiction": "US-LA",
+      "type": "state-dot-spec",
+      "edition": "2026 LSSRB",
+      "url": "https://www.dotd.louisiana.gov/media/s5lbix3y/2026-lssrb.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-mainedot-std-specs-2026",
+      "title": "Standard Specifications for Construction, March 2026",
+      "publisher": "Maine Department of Transportation",
+      "jurisdiction": "US-ME",
+      "type": "state-dot-spec",
+      "edition": "March 2026",
+      "url": "https://www.maine.gov/dot/sites/maine.gov.dot/files/inline-files/MaineDOT_Standard_Specifications_March_2026.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-massdot-std-specs-2026-div3",
+      "title": "Standard Specifications for Highways and Bridges, 2026, Division III Materials",
+      "publisher": "Massachusetts Department of Transportation",
+      "jurisdiction": "US-MA",
+      "type": "state-dot-spec",
+      "edition": "2026 Edition (E-26-001)",
+      "url": "https://www.mass.gov/doc/2026-standard-specifications-for-highways-and-bridges-division-iii-materials-specifications/download",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-mdot-mi-std-specs-2020",
+      "title": "Standard Specifications for Construction, 2020",
+      "publisher": "Michigan Department of Transportation",
+      "jurisdiction": "US-MI",
+      "type": "state-dot-spec",
+      "edition": "2020 Edition",
+      "url": "https://www.michigan.gov/mdot/-/media/Project/Websites/MDOT/Business/Construction/Standard-Specifications-Construction/2020-Standard-Specifications-Construction.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-mdot-ms-std-specs-2017",
+      "title": "Standard Specifications for Road and Bridge Construction, 2017",
+      "publisher": "Mississippi Department of Transportation",
+      "jurisdiction": "US-MS",
+      "type": "state-dot-spec",
+      "edition": "2017 Edition; special provisions amend it",
+      "url": "https://mdot.ms.gov/documents/Construction/Specifications/2017%20Standard%20Specifications.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-mdotsha-std-specs-2026",
+      "title": "Standard Specifications for Construction and Materials, 2026",
+      "publisher": "Maryland Department of Transportation State Highway Administration",
+      "jurisdiction": "US-MD",
+      "type": "state-dot-spec",
+      "edition": "2026 (July 2026)",
+      "url": "https://roads.maryland.gov/OCE/Specifications/2026%20Standard%20Specifications%20for%20Construction%20and%20Materials.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-mdt-std-specs-2025",
+      "title": "Standard Specifications for Road and Bridge Construction, 2025 Edition",
+      "publisher": "Montana Department of Transportation",
+      "jurisdiction": "US-MT",
+      "type": "state-dot-spec",
+      "edition": "2025 Edition, book effective 25 June 2026",
+      "url": "https://www.mdt.mt.gov/other/webdata/external/const/specifications/2025/2026-SPEC-BOOK-JUNE.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-mndot-std-specs-2020",
+      "title": "Standard Specifications for Construction, 2020 Edition",
+      "publisher": "Minnesota Department of Transportation",
+      "jurisdiction": "US-MN",
+      "type": "state-dot-spec",
+      "edition": "2020 Edition. The 2025 edition governs most projects let on or after 22 Oct 2025 and was not read.",
+      "url": "https://mdl.mndot.gov/_flysystem/fedora/2023-03/2020-standard-specifications-for-construction-volume-1.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-modot-std-specs-2025",
+      "title": "Missouri Standard Specifications for Highway Construction, 2025",
+      "publisher": "Missouri Department of Transportation",
+      "jurisdiction": "US-MO",
+      "type": "state-dot-spec",
+      "edition": "2025 Edition (July 2025)",
+      "url": "https://www.modot.org/sites/default/files/documents/2025%20Missouri%20Standard%20Specific%20-%20MHTC%20%28July%202025%29_Signed.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-ncdot-std-specs-2024",
+      "title": "Standard Specifications for Roads and Structures, 2024",
+      "publisher": "North Carolina Department of Transportation",
+      "jurisdiction": "US-NC",
+      "type": "state-dot-spec",
+      "edition": "January 2024",
+      "url": "https://connect.ncdot.gov/resources/Specifications/2024StandardSpecifications/2024%20Standard%20Specifications%20for%20Roads%20and%20Structures.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-nddot-std-specs-2026",
+      "title": "Standard Specifications for Road and Bridge Construction, 2026",
+      "publisher": "North Dakota Department of Transportation",
+      "jurisdiction": "US-ND",
+      "type": "state-dot-spec",
+      "edition": "2026 (adopted 1 Aug 2026)",
+      "url": "https://www.dot.nd.gov/sites/default/files/documents/Standard%20Specifications/2026-nddot-standard-specifications.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-ndot-ne-std-specs-2017-1033",
+      "title": "Standard Specifications for Highway Construction, 2017, Section 1033 Aggregates",
+      "publisher": "Nebraska Department of Transportation",
+      "jurisdiction": "US-NE",
+      "type": "state-dot-spec",
+      "edition": "2017 Edition",
+      "url": "https://das.nebraska.gov/materiel/purchasing/6749/Section%2010332%20Aggregates.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-ndot-nv-std-specs-2014",
+      "title": "Standard Specifications for Road and Bridge Construction, 2014",
+      "publisher": "Nevada Department of Transportation",
+      "jurisdiction": "US-NV",
+      "type": "state-dot-spec",
+      "edition": "2014 Edition (hosted by the Nevada State Library)",
+      "url": "https://epubs.nsla.nv.gov/statepubs/epubs/642529-2014.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-nhdot-std-specs-2026",
+      "title": "Standard Specifications for Road and Bridge Construction, 2026",
+      "publisher": "New Hampshire Department of Transportation",
+      "jurisdiction": "US-NH",
+      "type": "state-dot-spec",
+      "edition": "2026 Edition (projects advertised after 1 July 2026)",
+      "url": "https://www.dot.nh.gov/sites/g/files/ehbemt811/files/inline-documents/_2026-nhdot-specbook-working-final-v2-web.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-njdot-std-specs-2019",
+      "title": "Standard Specifications for Road and Bridge Construction, 2019",
+      "publisher": "New Jersey Department of Transportation",
+      "jurisdiction": "US-NJ",
+      "type": "state-dot-spec",
+      "edition": "2019 Edition, file dated 20261020",
+      "url": "https://dot.nj.gov/transportation/eng/specs/2019/pdf/StandSpecRoadBridge%202019%2020261020.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-nmdot-std-specs-2019",
+      "title": "Standard Specifications for Highway and Bridge Construction, 2019 Edition",
+      "publisher": "New Mexico Department of Transportation",
+      "jurisdiction": "US-NM",
+      "type": "state-dot-spec",
+      "edition": "2019 Edition (official copy is a sold book; text read from a county-hosted copy)",
+      "url": "https://www.dot.nm.gov/infrastructure/plans-specifications-estimates-pse-bureau/standards/",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-nysdot-std-specs-usc",
+      "title": "Standard Specifications (USC), Section 733-04 Subbase Course",
+      "publisher": "New York State Department of Transportation",
+      "jurisdiction": "US-NY",
+      "type": "state-dot-spec",
+      "edition": "USC specifications; Section 733 is in Volume 4, not read in the 2026 edition",
+      "url": "https://www.dot.ny.gov/main/business-center/engineering/specifications/english-spec-repository/2026_5_specs_usc_tc_vol2.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-odot-oh-cms-2023",
+      "title": "Construction and Material Specifications, 2023",
+      "publisher": "Ohio Department of Transportation",
+      "jurisdiction": "US-OH",
+      "type": "state-dot-spec",
+      "edition": "2023 Edition, web file dated 07/17/2026",
+      "url": "https://www.dot.state.oh.us/Divisions/ConstructionMgt/OnlineDocs/Specifications/2023_CMS_07172026_for_web_Letter%20size.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-odot-ok-std-specs-2019",
+      "title": "Standard Specifications for Highway Construction, 2019",
+      "publisher": "Oklahoma Department of Transportation",
+      "jurisdiction": "US-OK",
+      "type": "state-dot-spec",
+      "edition": "2019 Edition",
+      "url": "https://oklahoma.gov/content/dam/ok/en/odot/documents/c-manuals/specbook/2019-full-spec-web-version.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-odot-or-std-specs-2024",
+      "title": "Oregon Standard Specifications for Construction, 2024",
+      "publisher": "Oregon Department of Transportation",
+      "jurisdiction": "US-OR",
+      "type": "state-dot-spec",
+      "edition": "2024 Edition",
+      "url": "https://www.oregon.gov/odot/Business/Specs/2024_standard_specifications.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-penndot-pub408-2026",
+      "title": "Publication 408/2026, Highway Construction Specifications",
+      "publisher": "Pennsylvania Department of Transportation",
+      "jurisdiction": "US-PA",
+      "type": "state-dot-spec",
+      "edition": "408/2026 Initial Edition (10 Apr 2026); Change No. 1 (9 Oct 2026)",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/pubsforms/publications/pub_408/408_2026/408_2026_ie/408_2026_ie.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-ridot-blue-book-2026-08",
+      "title": "Standard Specifications for Road and Bridge Construction (Blue Book), August 2026",
+      "publisher": "Rhode Island Department of Transportation",
+      "jurisdiction": "US-RI",
+      "type": "state-dot-spec",
+      "edition": "August 2026",
+      "url": "https://www.dot.ri.gov/business/bluebook/docs/Blue_Book_08_2026.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-scdot-std-specs-2025",
+      "title": "Standard Specifications for Highway Construction, 2025",
+      "publisher": "South Carolina Department of Transportation",
+      "jurisdiction": "US-SC",
+      "type": "state-dot-spec",
+      "edition": "2025 Edition",
+      "url": "https://www.scdot.org/content/dam/scdot-legacy/business/pdf/2025_SCDOT_Standard_Specifications.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-sddot-std-specs-2025",
+      "title": "Standard Specifications for Roads and Bridges, Version 10-1-2025",
+      "publisher": "South Dakota Department of Transportation",
+      "jurisdiction": "US-SD",
+      "type": "state-dot-spec",
+      "edition": "Version 10-1-2025",
+      "url": "https://dot.sd.gov/media/035a1wt1/2025-sddot-specbook-final.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-tdot-std-specs-2026",
+      "title": "Standard Specifications for Road and Bridge Construction, April 1, 2026",
+      "publisher": "Tennessee Department of Transportation",
+      "jurisdiction": "US-TN",
+      "type": "state-dot-spec",
+      "edition": "April 1, 2026",
+      "url": "https://www.tn.gov/content/dam/tn/tdot/construction/2026-standard-specifications/April_1_2026_Standard_Specifications.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-txdot-item-247-2024",
+      "title": "Standard Specifications, Item 247 Flexible Base (2024)",
+      "publisher": "Texas Department of Transportation",
+      "jurisdiction": "US-TX",
+      "type": "state-dot-spec",
+      "edition": "2024 Standard Specifications",
+      "url": "https://ftp.txdot.gov/pub/txdot-info/cmd/cserve/specs/2024/standard/s247.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-udot-std-specs-2026",
+      "title": "Standard Specifications for Road and Bridge Construction, 2026",
+      "publisher": "Utah Department of Transportation",
+      "jurisdiction": "US-UT",
+      "type": "state-dot-spec",
+      "edition": "2026 (approved 1 Jan 2026); a 2027 book is posted",
+      "url": "https://connect.udot.utah.gov/business/standards/",
+      "accessed": "2026-12-04"
+    },
+    {
       "id": "src-vdot-road-bridge-2020",
       "title": "Road and Bridge Specifications, 2020 Edition",
       "publisher": "Virginia Department of Transportation",
@@ -11,6 +461,56 @@
       "url": "https://www.vdot.virginia.gov/doing-business/technical-guidance-and-support/technical-guidance-documents/road-and-bridge-specifications/",
       "mirror_url": "https://buildspec.codes/dot-specs/va/road-and-bridge-specifications/208",
       "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-vtrans-std-specs-2024",
+      "title": "Standard Specifications for Construction, 2024",
+      "publisher": "Vermont Agency of Transportation",
+      "jurisdiction": "US-VT",
+      "type": "state-dot-spec",
+      "edition": "2024 Edition",
+      "url": "https://vtrans.vermont.gov/sites/aot/files/documents/2024%20Standard%20Specifications%20for%20Construction%20%282024%20MUTCD%29_0.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-wisdot-std-specs-2025-305",
+      "title": "Standard Specifications, Section 305 Dense Graded Base (2025)",
+      "publisher": "Wisconsin Department of Transportation",
+      "jurisdiction": "US-WI",
+      "type": "state-dot-spec",
+      "edition": "2025 Standard Specifications",
+      "url": "https://wisconsindot.gov/rdwy/stndspec/ss-03-05.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-wsdot-m41-10-2027-div9",
+      "title": "Standard Specifications for Road, Bridge, and Municipal Construction M 41-10 (2027), Division 9",
+      "publisher": "Washington State Department of Transportation",
+      "jurisdiction": "US-WA",
+      "type": "state-dot-spec",
+      "edition": "2027 Edition",
+      "url": "https://wsdot.wa.gov/publications/manuals/fulltext/m41-10/division9.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-wvdoh-std-specs-2023",
+      "title": "Standard Specifications Roads and Bridges, 2023",
+      "publisher": "West Virginia Division of Highways",
+      "jurisdiction": "US-WV",
+      "type": "state-dot-spec",
+      "edition": "2023 Edition with 2026 Supplemental Specifications",
+      "url": "https://webapps.transportation.wv.gov/TWS/WVDOTDocumentStorageMigration/PDF/Transportation/highways/TechnicalSupport/specifications/Documents/2023_Standard_%2812-16-22%29.pdf",
+      "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-wydot-std-specs-2021",
+      "title": "Standard Specifications for Road and Bridge Construction, 2021 Edition",
+      "publisher": "Wyoming Department of Transportation",
+      "jurisdiction": "US-WY",
+      "type": "state-dot-spec",
+      "edition": "2021 Edition",
+      "url": "https://www.dot.state.wy.us/files/live/sites/wydot/files/shared/Construction/2021%20Standard%20Specifications/Wyoming%202021%20Standard%20Specifications%20for%20Road%20and%20Bridge%20Construction.pdf",
+      "accessed": "2026-12-04"
     }
   ]
 }
