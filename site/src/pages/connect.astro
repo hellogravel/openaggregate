@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { CREDIT, REPO } from '../lib/data.js';
+
+const API = 'https://openaggregate.org/api/v1';
+const endpoints = [
+  ['index.json', 'Endpoints, counts, credit and license'],
+  ['materials.json', 'Every material record, summarized'],
+  ['materials/{id}.json', 'One record: names, bands, properties, the sources it cites, chart links'],
+  ['names.json', 'Every consumer, spec (by state) and trade name, with its material'],
+  ['sieves.json', 'US sieve sizes with cited openings'],
+  ['terms.json', 'Weight, volume and compaction terms with cited values'],
+  ['sources.json', 'The public documents the data cites'],
+  ['standards.json', 'State DOT spec books and other standards, free or paid'],
+  ['crosswalk.json', 'What each standards system calls the same material'],
+  ['diagrams.json', 'Diagram and texture SVGs, English and Spanish'],
+  ['charts/{material}/{spec}.svg', 'Gradation chart for one band'],
+  ['openapi.json', 'OpenAPI 3.1 description'],
+];
+const tools = [
+  ['search', 'Find materials by consumer, spec or trade name'],
+  ['lookup_name', 'What a local name means: "21A" in VA, "CA 6" in IL'],
+  ['get_material', 'Names, bands and properties, optionally for one state'],
+  ['gradation_chart', 'Draw a gradation chart (SVG) for chosen bands'],
+  ['find_diagram', 'Cross sections, textures and trucks as SVG'],
+  ['get_terms', 'Tons per yard, swell, compaction, angle of repose'],
+  ['find_standards', 'Spec books and standards by state or topic'],
+  ['list_materials', 'Every record, by category'],
+];
+const packages = [
+  ['@openaggregate/diagrams', 'The SVG generator: cross sections, true-scale textures, trucks, scale cues'],
+  ['@openaggregate/charts', 'Gradation curve charts from any band, no dependencies'],
+  ['@openaggregate/mcp', 'The MCP server, run locally over stdio'],
+];
+const claudeCode = 'claude mcp add --transport http openaggregate https://openaggregate.org/mcp';
+const stdio = JSON.stringify({ mcpServers: { openaggregate: { command: 'npx', args: ['-y', '@openaggregate/mcp'] } } }, null, 2);
+const curl = `curl ${API}/materials/57-stone.json`;
+---
+<Base title="API, MCP server and packages" description="Read OpenAggregate data from code or an AI agent: a static JSON API, an MCP server at openaggregate.org/mcp, npm packages and an agent skill. No key." section="data" crumbs={[['Home', '/'], ['Data', '/data/'], ['Connect']]}>
+  <section class="section">
+    <h1>API, MCP server and packages</h1>
+    <p class="lede">The same data as the site and the downloads, for code and AI agents. Read-only, no key, open to any origin. Every number carries its source.</p>
+  </section>
+
+  <section class="section" style="padding-top: 0" id="api">
+    <h2>JSON API</h2>
+    <p>Static JSON files at <code>{API}/</code>, rebuilt from the repository on every change. Described in <a href="/api/v1/openapi.json">openapi.json</a>; records follow the <a href="/api/v1/schema/material.schema.json">material schema</a>.</p>
+    <div class="table-box">
+      <table class="t">
+        <thead><tr><th scope="col">Path</th><th scope="col">What is in it</th></tr></thead>
+        <tbody>{endpoints.map(([p, d]) => <tr><td>{p.includes('{') ? <code>{p}</code> : <a href={`/api/v1/${p}`}><code>{p}</code></a>}</td><td>{d}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <pre style="padding: 12px; white-space: pre-wrap; border: 1px solid var(--oa-line)"><code>{curl}</code></pre>
+    <p class="small muted">Material ids are the last part of each material page address, such as <code>57-stone</code> or <code>dense-graded-base</code>. Spec keys are in each record under <code>names.spec</code>.</p>
+  </section>
+
+  <section class="section" id="mcp">
+    <h2>MCP server</h2>
+    <p>For AI agents that speak the Model Context Protocol. Remote server (Streamable HTTP): <code>https://openaggregate.org/mcp</code></p>
+    <p>Claude: Settings, Connectors, Add custom connector, then paste the address. Claude Code:</p>
+    <pre style="padding: 12px; white-space: pre-wrap; border: 1px solid var(--oa-line)"><code>{claudeCode}</code></pre>
+    <p>Clients that run local servers over stdio:</p>
+    <pre style="padding: 12px; white-space: pre-wrap; border: 1px solid var(--oa-line)"><code>{stdio}</code></pre>
+    <div class="table-box">
+      <table class="t">
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+        <tbody>{tools.map(([t, d]) => <tr><td><code>{t}</code></td><td>{d}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="small muted">All tools are read-only. Answers come from the API files above, so an agent gets the same cited numbers as this site.</p>
+  </section>
+
+  <section class="section" id="skill">
+    <h2>Agent skill</h2>
+    <p>For agents without MCP: <a href={`${REPO}/tree/main/skills/openaggregate`}>skills/openaggregate</a> tells an agent how to read the API, cite sources and credit the data. Copy the folder into your agent's skills folder.</p>
+  </section>
+
+  <section class="section" id="packages">
+    <h2>npm packages</h2>
+    <div class="table-box">
+      <table class="t">
+        <thead><tr><th scope="col">Package</th><th scope="col">What it is</th></tr></thead>
+        <tbody>{packages.map(([p, d]) => <tr><td><a href={`https://www.npmjs.com/package/${p}`}><code>{p}</code></a></td><td>{d}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="small muted">Code is MIT. Source: <a href={`${REPO}/tree/main/packages`}>packages/ on GitHub</a>.</p>
+  </section>
+
+  <section class="section">
+    <h2>Credit and rules</h2>
+    <p>Data and pictures are CC BY 4.0. Credit: <strong>{CREDIT}</strong>. <a href="/use/">How to credit</a>.</p>
+    <p>Records are illustrative, not engineering. Where a state agency publishes a specification, the published specification prevails. Quote a number only with its source.</p>
+  </section>
+</Base>

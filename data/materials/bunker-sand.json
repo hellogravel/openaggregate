@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "bunker-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Bunker sand",
+  "summary": "Sand for golf course bunkers, chosen for particle size and shape so balls do not bury, faces hold and water drains. Angular, widely graded sands play firmer.",
+  "names": {
+    "consumer": [
+      {
+        "name": "bunker sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "sand trap sand",
+        "lang": "en"
+      },
+      {
+        "name": "golf bunker sand",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "particle_size_fraction": [
+      {
+        "low": 78,
+        "high": 100,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Between 0.1 and 1.0 mm (Brown and Thomas, 1986, as summarized by the USGA).",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Key Bunker Sand Characteristics, 1. Particle size",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 80,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Between 0.25 and 1 mm, at windy sites, with 10 to 20 percent from 1 to 2 mm.",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Common Scenarios, 3. Sand selection for wind-swept sites",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "silt_and_clay": [
+      {
+        "high": 3,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Above this, bunker sand is more prone to crusting or set-up.",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Key Bunker Sand Characteristics, 7. Crusting potential and set-up",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "high": 2,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Ideal for a wet climate.",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Common Scenarios, 1. Selecting bunker sand for a wet climate",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "coefficient_of_uniformity": [
+      {
+        "low": 2.0,
+        "high": 5.0,
+        "unit": "ratio",
+        "kind": "rule-of-thumb",
+        "scope": "Guideline for bunker sand; a rounded sand may still play soft at a high value.",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Key Bunker Sand Characteristics, 3. Uniformity coefficient",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "angle_of_repose": [
+      {
+        "low": 29,
+        "high": 34,
+        "unit": "degrees",
+        "kind": "measured",
+        "scope": "Common range for bunker sands in the lab test; a guide to the steepest bunker face the sand will hold.",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Key Bunker Sand Characteristics, 6. Angle of repose",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "infiltration_rate": [
+      {
+        "low": 20,
+        "unit": "in/h",
+        "kind": "rule-of-thumb",
+        "scope": "Minimum suggested by soil testing labs; the USGA author notes rates often fall well below it within a few years.",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Key Bunker Sand Characteristics, 4. Infiltration rate",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "layer_depth": [
+      {
+        "low": 4,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Minimum on bunker floors so golfers do not strike the liner or soil below.",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Frequently asked questions, 2. What is the recommended sand depth for bunkers?",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 8,
+        "high": 10,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Firmer, more angular sands may need 8 to 10 in, depending on the sand and the bunker design.",
+        "citation": {
+          "source": "src-usga-gsr-bunker-sand-2020",
+          "locator": "Determining sand depth in bunkers",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "putting-green-rootzone-mix",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "volleyball-sand",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

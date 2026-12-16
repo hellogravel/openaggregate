@@ -782,6 +782,149 @@
       "accessed": "2026-12-16"
     },
     {
+      "id": "src-cpsc-325-2015",
+      "title": "Public Playground Safety Handbook (Publication 325)",
+      "publisher": "U.S. Consumer Product Safety Commission",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "December 2015 (cover letter dated December 29, 2015)",
+      "url": "https://www.cpsc.gov/s3fs-public/325.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-usga-putting-green-2018",
+      "title": "USGA Recommendations for a Method of Putting Green Construction, 2018 Revision",
+      "publisher": "United States Golf Association",
+      "type": "other",
+      "edition": "2018 Revision",
+      "url": "https://archive.lib.msu.edu/tic/usgamisc/monos/2018recommendationsmethodputtinggreen.pdf",
+      "accessed": "2026-12-16",
+      "note": "Free publication of golf's US governing body. Read in the copy held by the Michigan State University Turfgrass Information Center, which the USGA's own Green Section Record links to."
+    },
+    {
+      "id": "src-usga-gsr-bunker-sand-2020",
+      "title": "A Guide To Selecting the Right Bunker Sand for Your Course (Green Section Record, Vol. 58, Issue 11)",
+      "publisher": "United States Golf Association",
+      "type": "other",
+      "edition": "June 5, 2020",
+      "url": "https://www.usga.org/content/usga/home-page/course-care/green-section-record/58/11/a-guide-to-selecting-the-right-bunker-sand-for-your-course-.html",
+      "accessed": "2026-12-16",
+      "note": "Agronomist article summarizing Brown and Thomas (1986) and later lab practice. Guidance, not a specification."
+    },
+    {
+      "id": "src-osu-pnw675",
+      "title": "Best management practices for construction of sand-based athletic fields for football and soccer (PNW 675)",
+      "publisher": "Oregon State University Extension Service (Pacific Northwest Extension)",
+      "jurisdiction": "US-OR",
+      "type": "extension",
+      "edition": "Published September 2015, reviewed 2024",
+      "url": "https://extension.oregonstate.edu/catalog/pnw-675-best-management-practices-construction-sand-based-athletic-fields-football-soccer",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-stma-skinned-infields-2015",
+      "title": "Management of Skinned Infields",
+      "publisher": "Sports Field Management Association (formerly Sports Turf Managers Association)",
+      "type": "other",
+      "edition": "2015, reviewed by the STMA Information Outreach Committee",
+      "url": "https://www.stma.org/wp-content/uploads/2017/11/65d68a00-150d-457e-8708-dcb12717eecc.pdf",
+      "accessed": "2026-12-16",
+      "note": "Free fact sheet from the professional association for sports field managers."
+    },
+    {
+      "id": "src-uky-id265",
+      "title": "Riding Arena Footing: Materials and Characteristics (ID-265)",
+      "publisher": "University of Kentucky Cooperative Extension Service",
+      "jurisdiction": "US-KY",
+      "type": "extension",
+      "edition": "ID-265 (no date printed in the copy read)",
+      "url": "https://publications.mgcafe.uky.edu/files/ID265.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-usav-beach-court",
+      "title": "How To Build a Beach Court",
+      "publisher": "USA Volleyball",
+      "type": "other",
+      "edition": "Web page, last modified 2021-01-18",
+      "url": "https://usavolleyball.org/resource/how-to-build-a-beach-court/",
+      "accessed": "2026-12-16",
+      "note": "Guidance from the US national governing body for volleyball."
+    },
+    {
+      "id": "src-clemson-hgic-mulch",
+      "title": "Mulch (Home & Garden Information Center fact sheet)",
+      "publisher": "Clemson Cooperative Extension",
+      "jurisdiction": "US-SC",
+      "type": "extension",
+      "edition": "Web fact sheet",
+      "url": "https://hgic.clemson.edu/factsheet/mulch/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-iastate-mulch",
+      "title": "Using Mulch in the Garden",
+      "publisher": "Iowa State University Extension and Outreach, Yard and Garden",
+      "jurisdiction": "US-IA",
+      "type": "extension",
+      "edition": "Web page",
+      "url": "https://yardandgarden.extension.iastate.edu/how-to/using-mulch-garden",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-epa-tire-crumb-qa",
+      "title": "Tire Crumb Questions and Answers",
+      "publisher": "U.S. Environmental Protection Agency",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "Web page, last updated March 10, 2026",
+      "url": "https://www.epa.gov/chemical-research/tire-crumb-questions-and-answers",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+      "title": "Soil Survey Manual (USDA Handbook No. 18), Chapter 3: Examination and Description of Soil Profiles",
+      "publisher": "U.S. Department of Agriculture, Natural Resources Conservation Service, Soil Science Division Staff",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "2017 edition, chapter PDF",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-uk-mchw-vol1-series-800-2021",
+      "title": "Manual of Contract Documents for Highway Works, Volume 1: Specification for Highway Works, Series 800 Road Pavements: Unbound, Cement and Other Hydraulically Bound Mixtures",
+      "publisher": "National Highways, for the UK Overseeing Organisations (Standards for Highways)",
+      "jurisdiction": "GB",
+      "type": "government",
+      "edition": "Amendment November 2021 (published 30 Nov 2021)",
+      "url": "https://www.standardsforhighways.co.uk/",
+      "mirror_url": "https://www.ecoblend.co.uk/wp-content/uploads/2024/09/MCHW-Vol-1-Series-800-Road-Pavements.pdf",
+      "accessed": "2026-12-16",
+      "note": "Read from a supplier-hosted copy of the official PDF, stamped \"Downloaded from https://www.standardsforhighways.co.uk on 30-Jul-2024, Series 0800, published: 30-Nov-2021\". An older copy on the Standards for Highways site is marked SUPERSEDED."
+    },
+    {
+      "id": "src-toronto-ts-1010-2024",
+      "title": "TS 1010: Amendment to OPSS.MUNI 1010 (Nov 2013), Material Specification for Aggregates: Base, Subbase, Select Subgrade, and Backfill Material",
+      "publisher": "City of Toronto, Engineering and Construction Services",
+      "jurisdiction": "CA-ON",
+      "type": "government",
+      "edition": "September 2024",
+      "url": "https://www.toronto.ca/wp-content/uploads/2024/10/8e00-ecs-specs-roadspecs-TS-1010-Sep2024.pdf",
+      "accessed": "2026-12-16",
+      "note": "Toronto's amendment reprints Table 2 of OPSS.MUNI 1010 with its own added column. Ontario's provincial OPSS.PROV 1010 was not read."
+    },
+    {
+      "id": "src-toronto-ts-3-80-2025",
+      "title": "TS 3.80: Construction Specification for Concrete Unit Pavers",
+      "publisher": "City of Toronto, Engineering and Construction Services",
+      "jurisdiction": "CA-ON",
+      "type": "government",
+      "edition": "September 2025",
+      "url": "https://www.toronto.ca/wp-content/uploads/2025/09/98d5-ecs-specs-roadspecs-TS-3.80-Sep2025.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
       "id": "src-penndot-pub-408-2026",
       "title": "Publication 408/2026, Specifications",
       "publisher": "Pennsylvania Department of Transportation",

@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "crumb-rubber-infill",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Crumb rubber infill",
+  "summary": "Granules of ground scrap tires spread into synthetic turf, often with sand, to cushion and weight the carpet. Federal agencies have studied its chemicals and exposures; see the EPA and CPSC reports.",
+  "names": {
+    "consumer": [
+      {
+        "name": "crumb rubber",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "tire crumb rubber",
+        "lang": "en"
+      },
+      {
+        "name": "rubber infill",
+        "lang": "en"
+      },
+      {
+        "name": "turf infill",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "steel_and_fabric_removed": [
+      {
+        "low": 99,
+        "unit": "percent",
+        "kind": "measured",
+        "scope": "Share of the steel and fabric in scrap tires removed when tire crumb rubber is made.",
+        "citation": {
+          "source": "src-epa-tire-crumb-qa",
+          "locator": "Q. How is tire crumb rubber produced?",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "rubber-mulch",
+      "relation": "often-confused-with"
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM D5644",
+      "title": "Standard Test Method for Rubber Compounding Materials—Determination of Particle Size Distribution of Recycled Vulcanizate Particulate Rubber",
+      "relationship": "EPA names it as the test method for particle size distribution of tire crumb rubber.",
+      "stated_by": {
+        "source": "src-epa-tire-crumb-qa",
+        "locator": "Q. How is tire crumb rubber produced?",
+        "checked": "2026-12-16",
+        "read_from": "agency-web-page"
+      }
+    },
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM D5603",
+      "title": "Standard Classification for Rubber Compounding Materials—Recycled Vulcanizate Particulate Rubber",
+      "relationship": "EPA says it classifies tire crumb rubber by particle size distribution and origin.",
+      "stated_by": {
+        "source": "src-epa-tire-crumb-qa",
+        "locator": "Q. How is tire crumb rubber produced?",
+        "checked": "2026-12-16",
+        "read_from": "agency-web-page"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

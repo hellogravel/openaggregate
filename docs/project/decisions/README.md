@@ -19,3 +19,5 @@ To propose a decision, copy [`template.md`](template.md) to the next number, ope
 | [0007](0007-credit-line-names-the-project.md) | Credit line names the project; Hello Gravel named as publisher in metadata | Accepted |
 | [0008](0008-match-labels-and-categories-beyond-base.md) | Match labels and categories for materials beyond base | Accepted |
 | [0009](0009-terms-and-conversion-values.md) | A terms file for weight, volume change and compaction, with cited values | Accepted |
+| [0010](0010-mulch-soil-and-sport-surfaces.md) | Mulch, soil and sport and play surfaces; governing-body guidance as a source for sport surfaces | Proposed |
+| [0011](0011-metric-bands-and-soil-texture.md) | Metric sieves and bands, never converted; related-layer records; USDA soil texture file | Proposed |

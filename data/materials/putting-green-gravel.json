@@ -1,0 +1,234 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "putting-green-gravel",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Putting green gravel layer",
+  "summary": "Clean, washed crushed stone or pea gravel spread at least 4 in deep under a putting green rootzone, sized so the sand above bridges on it and water drains to the pipes.",
+  "names": {
+    "consumer": [
+      {
+        "name": "putting green gravel",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "greens gravel",
+        "lang": "en"
+      },
+      {
+        "name": "drainage gravel layer",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "layer_depth": [
+      {
+        "low": 4,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Gravel layer over the whole subgrade, following finished grade within plus or minus 1 in.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, second paragraph",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "low": 1,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Gravel under drain pipe in the drainage trenches.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 3, drainage trench paragraph",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "particle_size": [
+      {
+        "low": 2,
+        "high": 9.5,
+        "unit": "mm",
+        "kind": "rule-of-thumb",
+        "scope": "General guideline for gravel to send to the lab when trying to skip the intermediate layer.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Selecting Gravel to Exclude the Intermediate Layer",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "particle_size_fraction": [
+      {
+        "high": 10,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Larger than 0.5 in (12.7 mm), when an intermediate layer is used.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 2. Particle Size Recommendations When the Intermediate Layer is Used",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "low": 65,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Between 0.25 in (6.4 mm) and 0.375 in (9.5 mm), when an intermediate layer is used.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 2. Particle Size Recommendations When the Intermediate Layer is Used",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 10,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Smaller than 2 mm, when an intermediate layer is used.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 2. Particle Size Recommendations When the Intermediate Layer is Used",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "percent_passing": [
+      {
+        "low": 100,
+        "high": 100,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Passing a 12 mm screen, gravel used without an intermediate layer.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 1. Rootzone and Gravel Performance Factors When Intermediate Layer is Not Required",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 10,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Passing a 2 mm screen, gravel used without an intermediate layer.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 1. Rootzone and Gravel Performance Factors When Intermediate Layer is Not Required",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 5,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Passing a 1 mm screen, gravel used without an intermediate layer.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 1. Rootzone and Gravel Performance Factors When Intermediate Layer is Not Required",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "bridging_factor": [
+      {
+        "high": 8,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "D15 of the gravel divided by D85 of the rootzone mix. At or below this, no intermediate layer is needed.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 1. Rootzone and Gravel Performance Factors When Intermediate Layer is Not Required",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "permeability_factor": [
+      {
+        "low": 5,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "D15 of the gravel divided by D15 of the rootzone mix, gravel used without an intermediate layer.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 1. Rootzone and Gravel Performance Factors When Intermediate Layer is Not Required",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "uniformity_factor": [
+      {
+        "high": 3,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "D90 divided by D15 of the gravel, used without an intermediate layer.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 1. Rootzone and Gravel Performance Factors When Intermediate Layer is Not Required",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "micro_deval_loss": [
+      {
+        "high": 18,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Loss in the Micro-Deval test; more is unacceptable. Soft limestone, sandstone and shale are not acceptable.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, third paragraph",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "putting-green-rootzone-mix",
+      "relation": "used-with"
+    },
+    {
+      "id": "pea-gravel",
+      "relation": "substitute-in-some-uses",
+      "note": "The USGA recommendations allow pea gravel or crushed stone if it meets the size factors."
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM D6928",
+      "title": "Standard Test Method for Resistance of Coarse Aggregate to Degradation by Abrasion in the Micro-Deval Apparatus",
+      "relationship": "The USGA recommendations name it for testing questionable gravel.",
+      "stated_by": {
+        "source": "src-usga-putting-green-2018",
+        "locator": "Step 4, third paragraph",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

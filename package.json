@@ -12,10 +12,12 @@
   "scripts": {
     "validate": "node tools/validate.mjs",
     "export": "node tools/export.mjs",
-    "build": "npm run validate && npm run export",
-    "test": "node --test test/*.test.mjs",
+    "print": "node tools/print.mjs",
+    "build": "npm run validate && npm run export && npm run api",
+    "test": "node --test test/*.test.mjs packages/charts/src/*.test.js",
     "gallery": "npm run build:gallery -w @openaggregate/diagrams",
-    "build:site": "npm ci --prefix site --no-audit --no-fund && npm run build --prefix site"
+    "build:site": "npm ci --prefix site --no-audit --no-fund && npm run build --prefix site",
+    "api": "node tools/api.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

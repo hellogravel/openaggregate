@@ -1,0 +1,41 @@
+name: Release
+
+# Publish one package to npm when a tag like `charts-v0.1.1` is pushed.
+# Uses npm trusted publishing (OIDC): no token is stored. Each package must list this
+# repository and workflow (release.yml) as its trusted publisher on npmjs.com.
+on:
+  push:
+    tags: ['diagrams-v*', 'charts-v*', 'mcp-v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm install -g npm@latest
+      - name: Check the tag matches the package version
+        id: pkg
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          pkg="${tag%-v*}"
+          version="${tag##*-v}"
+          actual=$(node -p "require('./packages/${pkg}/package.json').version")
+          if [ "$version" != "$actual" ]; then
+            echo "Tag $tag does not match packages/${pkg}/package.json version $actual" >&2
+            exit 1
+          fi
+          echo "name=@openaggregate/${pkg}" >> "$GITHUB_OUTPUT"
+      - run: sudo apt-get update && sudo apt-get install -y fonts-inter fonts-dejavu-core
+      - run: npm ci
+      - run: npm test
+      - run: npm test -w ${{ steps.pkg.outputs.name }}
+      - run: npm publish -w ${{ steps.pkg.outputs.name }} --access public

@@ -17,6 +17,23 @@
         "name": "bedding sand",
         "lang": "en"
       }
+    ],
+    "spec": [
+      {
+        "key": "ca-on-toronto-bedding-sand",
+        "jurisdiction": "CA-ON",
+        "agency": "City of Toronto",
+        "designation": "Bedding Sand",
+        "spec_section": "TS 3.80.05.04 Bedding Sand",
+        "match": "designated",
+        "citation": {
+          "source": "src-toronto-ts-3-80-2025",
+          "locator": "TS 3.80.05.04, Table 1 Bedding sand gradation",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Concrete unit pavers. Limestone screenings, stone dust, mason sand and joint-sand gradings are not allowed as bedding sand. Use the hardest sand practically available under vehicle traffic."
+      }
     ]
   },
   "related": [
@@ -27,13 +44,109 @@
     {
       "id": "dense-graded-base",
       "relation": "used-with"
+    },
+    {
+      "id": "paver-joint-sand",
+      "relation": "often-confused-with",
+      "note": "Joint sand is finer and is swept between pavers; it is not used as the bedding layer."
     }
   ],
   "changelog": [
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added the City of Toronto bedding sand band (metric sieves) and its nominal 25 mm layer thickness."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "gradations": [
+    {
+      "spec": "ca-on-toronto-bedding-sand",
+      "basis": "acceptance",
+      "system": "metric",
+      "citation": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "TS 3.80.05.04, Table 1 Bedding sand gradation",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "mm-10",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "mm-5",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "mm-2-5",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "mm-1-25",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "sieve": "mm-0-63",
+          "min": 25,
+          "max": 65
+        },
+        {
+          "sieve": "mm-0-315",
+          "min": 10,
+          "max": 35
+        },
+        {
+          "sieve": "mm-0-16",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "sieve": "mm-0-08",
+          "min": 0,
+          "max": 2
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "bedding_layer_thickness": [
+      {
+        "low": 25,
+        "high": 25,
+        "unit": "mm",
+        "kind": "specified",
+        "scope": "Nominal screeded thickness of bedding sand over the base, before pavers are vibrated in (City of Toronto concrete unit pavers).",
+        "citation": {
+          "source": "src-toronto-ts-3-80-2025",
+          "locator": "TS 3.80.07.03 Bedding Sand",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related_standards": [
+    {
+      "publisher": "CSA Group",
+      "designation": "CSA A23.1",
+      "title": "Concrete materials and methods of concrete construction (fine aggregate grading FA1)",
+      "relationship": "Toronto specifies bedding sand by the CSA A23.1 FA1 concrete sand grading and prints the band in Table 1.",
+      "spec": "ca-on-toronto-bedding-sand",
+      "stated_by": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "TS 3.80.05.04 Bedding Sand",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ]
 }

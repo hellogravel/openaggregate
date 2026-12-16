@@ -1,11 +1,15 @@
 // Cloudflare Workers config for openaggregate.org.
-// Static assets only: no Worker script runs. Workers Builds (Git integration)
-// runs `npm run build:site` on every push to main, then `npx wrangler deploy`.
+// Static assets serve every page and the JSON API (/api/v1/). The Worker script runs only
+// for /mcp (the MCP server for AI agents). Workers Builds (Git integration) runs
+// `npm run build:site` on every push to main, then `npx wrangler deploy`.
 {
   "name": "openaggregate",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/mcp", "/mcp/"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },

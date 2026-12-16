@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "arena-footing-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Arena footing sand",
+  "summary": "Sand used as the top layer of a horse riding arena, alone or with additives, over a compacted base. Hard, angular-to-rounded mineral sand that resists breaking down lasts longest.",
+  "names": {
+    "consumer": [
+      {
+        "name": "arena sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "footing sand",
+        "lang": "en"
+      },
+      {
+        "name": "riding arena footing",
+        "lang": "en"
+      },
+      {
+        "name": "equestrian sand",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "layer_depth": [
+      {
+        "low": 2,
+        "high": 6,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Top (riding) layer of arena footing, depending on use.",
+        "citation": {
+          "source": "src-uky-id265",
+          "locator": "Structure of Arena Surfaces Footing, Top",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 6,
+        "high": 8,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Compacted base layer under the footing, depending on arena use.",
+        "citation": {
+          "source": "src-uky-id265",
+          "locator": "Structure of Arena Surfaces Footing, Base",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "particle_size": [
+      {
+        "low": 2,
+        "high": 4.75,
+        "unit": "mm",
+        "kind": "rule-of-thumb",
+        "scope": "Coarse sand (No. 4 to No. 10 sieve), which most arenas use to drain and to limit dust.",
+        "citation": {
+          "source": "src-uky-id265",
+          "locator": "Footing Materials, Sand, Table 1. Sand size",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "surface_grade": [
+      {
+        "low": 1,
+        "high": 2,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Crown slope for outdoor arenas.",
+        "citation": {
+          "source": "src-uky-id265",
+          "locator": "Crown",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "concrete-sand",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

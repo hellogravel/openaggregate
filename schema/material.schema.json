@@ -54,6 +54,7 @@
         "fill",
         "landscape",
         "manufactured",
+        "sport-surface",
         "other"
       ]
     },
@@ -435,8 +436,10 @@
         "system": {
           "enum": [
             "US",
-            "EN-12620"
-          ]
+            "EN-12620",
+            "metric"
+          ],
+          "description": "US: US Standard sieves. metric: metric test sieves in mm or µm as the agency prints them (for example BS EN 933-2 or Ontario LS-602 sieves); never converted to US sieves. EN-12620 is kept for compatibility."
         },
         "citation": {
           "$ref": "#/$defs/citation"

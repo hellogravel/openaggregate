@@ -1,0 +1,41 @@
+{
+  "name": "@openaggregate/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for OpenAggregate: look up stone, sand and gravel by name and state, get cited gradation bands and properties, draw gradation charts, find diagrams. stdio, no API key.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "openaggregate-mcp": "./bin/openaggregate-mcp.js"
+  },
+  "exports": {
+    ".": "./src/core.js",
+    "./http": "./src/http.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "!src/**/*.test.js"
+  ],
+  "keywords": ["mcp", "model context protocol", "aggregate", "gravel", "gradation", "openaggregate"],
+  "homepage": "https://openaggregate.org/connect/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellogravel/openaggregate.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/hellogravel/openaggregate/issues",
+  "mcpName": "io.github.hellogravel/openaggregate",
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "dependencies": {
+    "@openaggregate/charts": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

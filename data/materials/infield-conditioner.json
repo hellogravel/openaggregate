@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "infield-conditioner",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Infield conditioner",
+  "summary": "Fired (calcined or vitrified) clay, expanded shale, brick dust or similar granules spread on an infield skin to manage moisture and keep clay off cleats. No industry standard defines it.",
+  "names": {
+    "consumer": [
+      {
+        "name": "infield conditioner",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "calcined clay",
+        "lang": "en"
+      },
+      {
+        "name": "vitrified clay",
+        "lang": "en"
+      },
+      {
+        "name": "infield topdressing",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "layer_depth": [
+      {
+        "low": 0.125,
+        "high": 0.125,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Typical topdressing layer of conditioner on a skinned infield.",
+        "citation": {
+          "source": "src-stma-skinned-infields-2015",
+          "locator": "The Use of Infield Conditioners",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "infield-mix",
+      "relation": "used-with"
+    },
+    {
+      "id": "lightweight-aggregate",
+      "relation": "often-confused-with",
+      "note": "Expanded shale is sold both ways."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

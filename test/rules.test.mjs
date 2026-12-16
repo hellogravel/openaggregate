@@ -196,3 +196,20 @@ test('every unit weight in the terms file names its condition and links real rec
   assert.ok(uw.values.length > 0);
   for (const v of uw.values) assert.ok(['bank', 'loose', 'compacted', 'estimating'].includes(v.condition), v.label);
 });
+
+test('a US band may not use a metric sieve, and a metric band may not use a US sieve', () => {
+  const r = base();
+  r.gradations[0].sieves = [{ sieve: 'mm-31-5', min: 100, max: 100 }];
+  assert.ok(has(run(r), /not a US sieve/));
+  r.gradations[0].system = 'metric';
+  assert.ok(!has(run(r), /not a (US|metric) sieve/));
+  r.gradations[0].sieves = [{ sieve: 'in-1', min: 100, max: 100 }];
+  assert.ok(has(run(r), /not a metric sieve/));
+});
+
+test('the soil texture file holds no unsourced number and lists the twelve USDA classes', async () => {
+  const { loadData, findUnsourcedNumbers: f } = await import('../tools/lib.mjs');
+  const { soilTexture } = loadData();
+  assert.deepEqual(f(soilTexture), []);
+  assert.equal(soilTexture.classes.length, 12);
+});

@@ -10,16 +10,23 @@ const groups = CATEGORIES.map(([key, label, blurb]) => ({
   key, label, blurb,
   items: materials.filter((m) => m.category === key).sort((a, b) => order(a) - order(b) || primaryName(a).localeCompare(primaryName(b))),
 })).filter((g) => g.items.length);
-const states = (m) => new Set((m.names.spec || []).map((s) => s.jurisdiction)).size;
+const places = (m) => {
+  const j = new Set((m.names.spec || []).map((s) => s.jurisdiction));
+  const st = [...j].filter((x) => x.startsWith('US-')).length;
+  const other = j.size - st;
+  return [st && `${st} ${st === 1 ? 'state' : 'states'}`, other && `${other} other ${other === 1 ? 'place' : 'places'}`].filter(Boolean).join(' and ');
+};
 const bands = (m) => (m.gradations || []).length;
+const nums = (m) => Object.values(m.properties || {}).reduce((n, l) => n + l.length, 0);
 const Cap = (s) => s.replace(/^./, (c) => c.toUpperCase());
 ---
-<Base title="Types of aggregate: stone, sand, gravel and base" description={`${materials.length} aggregate types with what each one is, its size band by state and what it is called. Every number sourced.`} section="materials" crumbs={[['Home', '/'], ['Materials']]}>
+<Base title="Types of aggregate: stone, sand, gravel and base" description={`${materials.length} aggregates and related materials with what each one is, its size band by state and what it is called. Every number sourced.`} section="materials" crumbs={[['Home', '/'], ['Materials']]}>
   <section class="section">
     <h1>Types of aggregate</h1>
-    <p class="lede">{materials.length} materials, one page each: what it is, its size band from the agency specs, what it is called in each state, and where every number comes from. Where no public spec has been read, the page has a description and no numbers.</p>
+    <p class="lede">{materials.length} materials, one page each: what it is, its size band from the agency specs, what it is called in each state, and where every number comes from. Where no public spec has been read, the page has a description and no numbers. Mulch, soil and the sand and gravel built into playgrounds and sports fields follow the aggregates.</p>
     <div class="btn-row">
       <a class="btn" href="/sizes/">Stone size chart</a>
+      <a class="btn" href="/materials/surfaces/">Playground and sport surfaces</a>
       {groups.map((g) => <a class="btn ghost" href={`#${g.key}`}>{g.label}</a>)}
     </div>
   </section>
@@ -32,7 +39,7 @@ const Cap = (s) => s.replace(/^./, (c) => c.toUpperCase());
           <a class="card" href={`/materials/${m.id}/`}>
             <h3>{Cap(primaryName(m))}</h3>
             <span>{m.summary}</span>
-            <span class="small muted">{(m.names.spec || []).length ? `${m.names.spec.length} spec ${m.names.spec.length === 1 ? 'name' : 'names'} in ${states(m)} ${states(m) === 1 ? 'state' : 'states'}, ${bands(m)} ${bands(m) === 1 ? 'band' : 'bands'}.` : 'Description only, no sourced numbers yet.'} {m.status === 'draft' ? 'Draft' : 'Reviewed'}.</span>
+            <span class="small muted">{(m.names.spec || []).length ? `${m.names.spec.length} spec ${m.names.spec.length === 1 ? 'name' : 'names'} in ${places(m)}, ${bands(m)} ${bands(m) === 1 ? 'band' : 'bands'}.` : nums(m) ? `${nums(m)} sourced ${nums(m) === 1 ? 'number' : 'numbers'}, no state spec name yet.` : 'Description only, no sourced numbers yet.'} {m.status === 'draft' ? 'Draft' : 'Reviewed'}.</span>
           </a>
         ))}
       </div>
