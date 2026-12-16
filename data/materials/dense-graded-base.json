@@ -8,27 +8,3516 @@
   "summary": "Crushed stone or gravel graded from coarse particles down to fines, so it packs tight when compacted. Used under driveways, roads, pavers and slabs. Sold under a different name in nearly every state.",
   "names": {
     "consumer": [
-      { "name": "road base", "lang": "en", "primary": true }
+      {
+        "name": "road base",
+        "lang": "en",
+        "primary": true
+      }
     ],
     "spec": [
+      {
+        "key": "us-al-825-type-b",
+        "jurisdiction": "US-AL",
+        "agency": "Alabama Department of Transportation",
+        "designation": "Crushed Aggregate Base, Type B",
+        "spec_section": "Section 825 Crushed Aggregate Base Materials",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-aldot-std-specs-2026",
+          "locator": "Art. 825.03, gradation table (book p. 694)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Type B: PI not over 6, LL not over 25, passing No. 200 not more than 2/3 of passing No. 40. 825.02 allows blending ALDOT sizes (about 50% No. 410 with 50% No. 810)."
+      },
+      {
+        "key": "us-al-825-type-a",
+        "jurisdiction": "US-AL",
+        "agency": "Alabama Department of Transportation",
+        "designation": "Crushed Aggregate Base, Type A",
+        "spec_section": "Section 825 Crushed Aggregate Base Materials",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-aldot-std-specs-2026",
+          "locator": "Art. 825.03, gradation table (book p. 694)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Type A fines: LL not over 25."
+      },
+      {
+        "key": "us-ak-d-1",
+        "jurisdiction": "US-AK",
+        "agency": "Alaska Department of Transportation and Public Facilities",
+        "designation": "Aggregate Base Course, Grading D-1",
+        "spec_section": "Subsection 703-2.03 Aggregate for Base and Surface Course",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-akdot-sshc-2020",
+          "locator": "703-2.03, gradation table, Grading D-1",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Table 703-1 quality: LA wear 50% max (base), fracture 70% min, PI 6 max. Check Standard Modifications to the 2020 book."
+      },
+      {
+        "key": "us-az-class-2",
+        "jurisdiction": "US-AZ",
+        "agency": "Arizona Department of Transportation",
+        "designation": "Aggregate Base, Class 2",
+        "spec_section": "Section 303 Aggregate Subbases and Aggregate Bases",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-adot-std-specs-2021",
+          "locator": "Table 303-1, Class 2",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "PI max 3. Table note: Classes 1 to 3 are bases, 4 to 6 subbases. Class is set by the plans or special provisions."
+      },
+      {
+        "key": "us-az-class-1",
+        "jurisdiction": "US-AZ",
+        "agency": "Arizona Department of Transportation",
+        "designation": "Aggregate Base, Class 1",
+        "spec_section": "Section 303 Aggregate Subbases and Aggregate Bases",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-adot-std-specs-2021",
+          "locator": "Table 303-1, Class 1",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "PI max 3."
+      },
+      {
+        "key": "us-ar-class-7",
+        "jurisdiction": "US-AR",
+        "agency": "Arkansas Department of Transportation",
+        "designation": "Aggregate Base Course, Class 7",
+        "spec_section": "Section 303 Aggregate Base Course",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-ardot-std-specs-2014",
+          "locator": "Table 303-1, Class 7 (book pp. 199-200)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Class 7 must be crushed ledge rock; PI 6 max; at least 90% crusher-run material. Class 6 has the same band. SS-303-1 (11/16/17) supplements Section 303 and was not compared row by row."
+      },
+      {
+        "key": "us-ca-class-2-ab-1-1-2",
+        "jurisdiction": "US-CA",
+        "agency": "California Department of Transportation",
+        "designation": "Class 2 aggregate base, 1-1/2 inch maximum",
+        "spec_section": "Section 26 Aggregate Bases",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-caltrans-std-specs-2025",
+          "locator": "26-1.02B, Class 2 AB gradation, 1-1/2 in maximum, contract compliance column",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Operating range (tighter): 1-1/2 in 90-100; 3/4 in 50-85; No. 4 25-45; No. 30 10-25; No. 200 2-9. R-value 78 min, sand equivalent 22 min (contract). The 3/4 in maximum column most yards sell as 'Class II base' was not captured: see gaps."
+      },
+      {
+        "key": "us-co-class-6",
+        "jurisdiction": "US-CO",
+        "agency": "Colorado Department of Transportation",
+        "designation": "Aggregate Base Course (Class 6)",
+        "spec_section": "Section 304 Aggregate Base Course; 703.03",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-cdot-std-specs-2025",
+          "locator": "Table 703-2, Class 6 (printed p. 703-2)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "LL not over 30, PI not over 6. Table 703-2 also lists Classes 1 to 5 and 7; Colorado 'Class 5' is a different band from Minnesota or North Dakota Class 5."
+      },
+      {
+        "key": "us-ct-processed-aggregate-base",
+        "jurisdiction": "US-CT",
+        "agency": "Connecticut Department of Transportation",
+        "designation": "Processed Aggregate Base",
+        "spec_section": "Section 3.04 Processed Aggregate Base; M.05.01",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-ctdot-form-819-2024",
+          "locator": "Table M.05.01-1, base grade",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Each course no more than 4 in after compaction."
+      },
+      {
+        "key": "us-de-gabc-type-b",
+        "jurisdiction": "US-DE",
+        "agency": "Delaware Department of Transportation",
+        "designation": "Graded Aggregate Base Course (GABC), Type B",
+        "spec_section": "Section 301 GABC; Section 1004 Table 1004.2-1",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-deldot-std-specs-2026",
+          "locator": "Table 1004.2-1, GABC Type B",
+          "checked": "2026-12-04",
+          "read_from": "agency-web-page"
+        },
+        "note": "Read from DelDOT's specification wiki table template, not the PDF. Recycled GABC uses Table 1004.2-2."
+      },
+      {
+        "key": "us-fl-gab",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Graded Aggregate Base",
+        "spec_section": "Section 204 Graded Aggregate Base",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-fdot-std-specs-fy2026-27",
+          "locator": "Table 204-1 (PDF p. 243, book p. 235)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "LBR 100 min. Florida's other base family is limerock (Section 911), specified by LBR and composition with no full sieve band."
+      },
+      {
+        "key": "us-ga-gab-group-i",
+        "jurisdiction": "US-GA",
+        "agency": "Georgia Department of Transportation",
+        "designation": "Graded Aggregate, Group I",
+        "spec_section": "Section 815 Graded Aggregate",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-gdot-sp-815-2026",
+          "locator": "SP 815 (rev. 7 Oct 2026), gradation table, Group I",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Group I with less than 37% passing No. 10 needs at least 9% passing No. 200. The Group II row was garbled in extraction and is left out."
+      },
+      {
+        "key": "us-hi-untreated-base-1-1-2",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Aggregate for Untreated Base, 1-1/2 inch maximum nominal size",
+        "spec_section": "Section 304 Aggregate Base Course; 703.06",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.06-2, 1-1/2 in column",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Spec says the 1-1/2 in size is furnished unless the contract says otherwise; 2-1/2 in and 3/4 in columns also exist."
+      },
+      {
+        "key": "us-id-3-4-b",
+        "jurisdiction": "US-ID",
+        "agency": "Idaho Transportation Department",
+        "designation": "Aggregate for Untreated Base, 3/4 inch Type B",
+        "spec_section": "Section 303 Aggregate Base; 703.04",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-itd-std-specs-2023",
+          "locator": "Table 703.04-1, 3/4 in B column",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Table note: use the B gradation unless otherwise specified. Fracture 60% min for untreated base; R-value 75 min."
+      },
+      {
+        "key": "us-il-ca-6",
+        "jurisdiction": "US-IL",
+        "agency": "Illinois Department of Transportation",
+        "designation": "Coarse aggregate gradation CA 6",
+        "spec_section": "Section 1004 Coarse Aggregates; Art. 1004.04 aggregate base course",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-idot-std-specs-2022",
+          "locator": "Art. 1004.01(c) gradation table, CA 6",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "IDOT prints CA 6 as target plus or minus tolerance (1 in 95\u00b15; 1/2 in 75\u00b115; No. 4 43\u00b113; No. 16 25\u00b115; No. 200 8\u00b14). Min and max here are those printed limits. CA 10 is also allowed for granular subbase Type A."
+      },
+      {
+        "key": "us-in-53",
+        "jurisdiction": "US-IN",
+        "agency": "Indiana Department of Transportation",
+        "designation": "Coarse Aggregate No. 53 (dense graded)",
+        "spec_section": "Section 301 Aggregate Base; 904.03",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-indot-std-specs-2026-div900",
+          "locator": "904.03(e) Sizes of Coarse Aggregates, Dense Graded column 53",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "No. 53 is placed as 'Compacted Aggregate, No. 53' and dense graded subbase. No. 73 is the 3/4 in dense-graded size."
+      },
+      {
+        "key": "us-ia-gradation-14",
+        "jurisdiction": "US-IA",
+        "agency": "Iowa Department of Transportation",
+        "designation": "Gradation No. 14 (modified subbase)",
+        "spec_section": "Section 4123 Modified Subbase Material",
+        "role": "subbase-used-as-base",
+        "match": "close",
+        "citation": {
+          "source": "src-iowadot-gs-appendix",
+          "locator": "Table 4109.02-1, Gradation No. 14",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Iowa has no 'dense-graded base' class by that name. Modified subbase is the dense crushed layer under pavement; Gradation 11 is granular surfacing; macadam stone base (Gradation 13a) is open, choked with 13b."
+      },
+      {
+        "key": "us-ks-ab-3",
+        "jurisdiction": "US-KS",
+        "agency": "Kansas Department of Transportation",
+        "designation": "Aggregate Base, Type AB-3",
+        "spec_section": "Section 1104 Aggregates for Aggregate Base Construction",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-kdot-std-specs-2015-1104",
+          "locator": "Table 1104-1, AB-3",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "KDOT prints percent RETAINED (AB-3: 2 in 0; 1-1/2 in 0-5; 3/4 in 5-30; No. 4 35-60; No. 8 45-70; No. 40 60-84; No. 200 80-92). Passing = 100 minus retained. AB-3 is at least 85% crushed limestone or dolomite; PI 1-8; LL 30 max."
+      },
+      {
+        "key": "us-ks-ab-1",
+        "jurisdiction": "US-KS",
+        "agency": "Kansas Department of Transportation",
+        "designation": "Aggregate Base, Type AB-1",
+        "spec_section": "Section 1104 Aggregates for Aggregate Base Construction",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-kdot-std-specs-2015-1104",
+          "locator": "Table 1104-1, AB-1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Printed as percent retained (2 in 0; 1-1/2 in 0-10; 3/4 in 5-40; No. 4 35-75; No. 8 54-85; No. 40 78-95; No. 200 90-98). PI 0-6; LL 25 max."
+      },
+      {
+        "key": "us-ky-dga",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Dense Graded Aggregate (DGA)",
+        "spec_section": "Section 302 Aggregate Base Courses; Section 805",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "Sizes of Coarse Aggregates table, row 'Dense Graded Aggregate' (p. 805-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Wet sieve (KM 64-620 or AASHTO T 11/T 27)."
+      },
+      {
+        "key": "us-ky-csb",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Crushed Stone Base (CSB)",
+        "spec_section": "Section 302 Aggregate Base Courses; Section 805",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "Sizes of Coarse Aggregates table, row 'Crushed Stone Base' (p. 805-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-la-stone-base",
+        "jurisdiction": "US-LA",
+        "agency": "Louisiana Department of Transportation and Development",
+        "designation": "Base Course Aggregates, Stone",
+        "spec_section": "Section 301 Class I Base Course; 1003.3.010",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-ladotd-lssrb-2026",
+          "locator": "Table 1003.3.010-1 (p. 944)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Minus No. 40: LL 25 max, PI 5 max. RPCC and blended calcium sulfate bases have their own tables."
+      },
+      {
+        "key": "us-me-703-06-type-a",
+        "jurisdiction": "US-ME",
+        "agency": "Maine Department of Transportation",
+        "designation": "Aggregate for Base, Type A",
+        "spec_section": "Section 703.06 Aggregate for Base and Subbase",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-mainedot-std-specs-2026",
+          "locator": "703.06, gradation table, Type A (printed pp. 7-14 to 7-15)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Gradation applies to the portion passing the 3 in sieve; Type A passes the 2 in square mesh. At least 50% of the plus No. 4 must have a fractured face. Type B (4 in top size) is also a base grade."
+      },
+      {
+        "key": "us-md-gab",
+        "jurisdiction": "US-MD",
+        "agency": "Maryland Department of Transportation State Highway Administration",
+        "designation": "Graded Aggregate Base (GAB)",
+        "spec_section": "Section 901 Aggregates",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-mdotsha-std-specs-2026",
+          "locator": "Table 901 A, GAB design range (footnote a)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "GAB tolerances: 1-1/2 in \u00b15; 3/4 in, 3/8 in, No. 4 \u00b18; No. 30 \u00b15; No. 200 \u00b13."
+      },
+      {
+        "key": "us-md-cr-6",
+        "jurisdiction": "US-MD",
+        "agency": "Maryland Department of Transportation State Highway Administration",
+        "designation": "CR-6",
+        "spec_section": "Section 901 Aggregates",
+        "role": "non-structural",
+        "match": "close",
+        "citation": {
+          "source": "src-mdotsha-std-specs-2026",
+          "locator": "Table 901 A, CR-6 (footnotes f, g)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Footnote f: CR-6 is not to be used in the structural part of any SHA project. It is the common Maryland yard name, but GAB is the state's structural base."
+      },
+      {
+        "key": "us-ma-dgcs",
+        "jurisdiction": "US-MA",
+        "agency": "Massachusetts Department of Transportation",
+        "designation": "Dense Graded Crushed Stone for Sub-base",
+        "spec_section": "M2.01.7; Section 402",
+        "role": "subbase-used-as-base",
+        "match": "close",
+        "citation": {
+          "source": "src-massdot-std-specs-2026-div3",
+          "locator": "Table M2.01.7-1",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Coarse aggregate is crushed trap rock only. Processed gravel for subbase (M1.03.1) is the gravel alternative."
+      },
+      {
+        "key": "us-mi-21aa",
+        "jurisdiction": "US-MI",
+        "agency": "Michigan Department of Transportation",
+        "designation": "Dense-Graded Aggregate 21AA",
+        "spec_section": "Section 302 Aggregate Base Course; 902",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-mdot-mi-std-specs-2020",
+          "locator": "Table 902-1, 21AA and 21A row (printed pp. 9-13 to 9-14)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "No. 200 value is MDOT's 'loss by washing' (LBW). 21AA and 21A share the band; 21AA needs 95% crushed (Table 902-2), 21A 25%."
+      },
+      {
+        "key": "us-mi-22a",
+        "jurisdiction": "US-MI",
+        "agency": "Michigan Department of Transportation",
+        "designation": "Dense-Graded Aggregate 22A",
+        "spec_section": "Section 307 shoulders; 902",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-mdot-mi-std-specs-2020",
+          "locator": "Table 902-1, 22A row",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "No. 200 value is loss by washing."
+      },
+      {
+        "key": "us-mn-class-5",
+        "jurisdiction": "US-MN",
+        "agency": "Minnesota Department of Transportation",
+        "designation": "Aggregate Base Class 5",
+        "spec_section": "Section 3138 Aggregate for Surface and Base Courses",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-mndot-std-specs-2020",
+          "locator": "Table 3138.2-3, Class 5",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "2020 text. The 2025 edition now governs most projects and was not read. Class 6 is the tighter base band."
+      },
+      {
+        "key": "us-mn-class-6",
+        "jurisdiction": "US-MN",
+        "agency": "Minnesota Department of Transportation",
+        "designation": "Aggregate Base Class 6",
+        "spec_section": "Section 3138",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-mndot-std-specs-2020",
+          "locator": "Table 3138.2-3, Class 6",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-ms-610",
+        "jurisdiction": "US-MS",
+        "agency": "Mississippi Department of Transportation",
+        "designation": "Crushed Stone Aggregate, Size No. 610",
+        "spec_section": "Section 304 Granular Courses; 703.04",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-mdot-ms-std-specs-2017",
+          "locator": "703.04.3 Table of Sizes and Gradation of Crushed Stone Aggregate, Size 610 (book p. 735)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "The same table has Size 825 B and a '3/4 inch and down' size. Special provisions amend the 2017 book."
+      },
+      {
+        "key": "us-ms-825-b",
+        "jurisdiction": "US-MS",
+        "agency": "Mississippi Department of Transportation",
+        "designation": "Crushed Stone Aggregate, Size No. 825 B",
+        "spec_section": "Section 304; 703.04",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-mdot-ms-std-specs-2017",
+          "locator": "703.04.3 table, Size 825 B (book p. 735)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-mo-type-5",
+        "jurisdiction": "US-MO",
+        "agency": "Missouri Department of Transportation",
+        "designation": "Type 5 Aggregate for Base",
+        "spec_section": "Section 304 Aggregate Base Course; 1007",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-modot-std-specs-2025",
+          "locator": "Sec 1007.3.2 (Type 5 = Type 1 gradation plus No. 200 limit)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Type 1 has the same band without the No. 200 limit; Type 7 is a 1-1/2 in band."
+      },
+      {
+        "key": "us-mo-type-7",
+        "jurisdiction": "US-MO",
+        "agency": "Missouri Department of Transportation",
+        "designation": "Type 7 Aggregate for Base",
+        "spec_section": "Section 304; 1007",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-modot-std-specs-2025",
+          "locator": "Sec 1007.4.2",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-mt-cbc-6a",
+        "jurisdiction": "US-MT",
+        "agency": "Montana Department of Transportation",
+        "designation": "Crushed Base Course Type A, Grade 6A",
+        "spec_section": "Section 301; 701.02.4",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-mdt-std-specs-2025",
+          "locator": "Table 701-8, Grade 6A (printed p. 701-7)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "LL 25 max, PI 6 max on the No. 40 fraction. Grades 5A (2 in) and 7A (3/4 in) are in the same table."
+      },
+      {
+        "key": "us-mt-cbc-5a",
+        "jurisdiction": "US-MT",
+        "agency": "Montana Department of Transportation",
+        "designation": "Crushed Base Course Type A, Grade 5A",
+        "spec_section": "Section 301; 701.02.4",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-mdt-std-specs-2025",
+          "locator": "Table 701-8, Grade 5A",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-mt-cbc-7a",
+        "jurisdiction": "US-MT",
+        "agency": "Montana Department of Transportation",
+        "designation": "Crushed Base Course Type A, Grade 7A",
+        "spec_section": "Section 301; 701.02.4",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-mdt-std-specs-2025",
+          "locator": "Table 701-8, Grade 7A",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-ne-crushed-rock-base",
+        "jurisdiction": "US-NE",
+        "agency": "Nebraska Department of Transportation",
+        "designation": "Crushed Rock for Base Course",
+        "spec_section": "Section 305 Crushed Rock Base Course; 1033.02 para 7",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-ndot-ne-std-specs-2017-1033",
+          "locator": "Table 1033.08, Crushed Rock for Base Course",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "NDOT prints target plus or minus tolerance: 3/4 in 80\u00b115; 3/8 in 53\u00b117; No. 10 20\u00b110; No. 200 5\u00b15. Min and max here are those limits. The 1-1/2 in row is from the HG read of the full PDF."
+      },
+      {
+        "key": "us-nv-type-2-class-a",
+        "jurisdiction": "US-NV",
+        "agency": "Nevada Department of Transportation",
+        "designation": "Type 2 Class A Aggregate Base",
+        "spec_section": "Section 302; 704.03.04",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-ndot-nv-std-specs-2014",
+          "locator": "704.03.04 Type 2 Class A",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Fractured faces 50% min, R-value 78 min. Type 1 Class A is the 1-1/2 in band."
+      },
+      {
+        "key": "us-nv-type-1-class-a",
+        "jurisdiction": "US-NV",
+        "agency": "Nevada Department of Transportation",
+        "designation": "Type 1 Class A Aggregate Base",
+        "spec_section": "Section 302; 704.03.02",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-ndot-nv-std-specs-2014",
+          "locator": "704.03.02 Type 1 Class A",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-nh-304-3",
+        "jurisdiction": "US-NH",
+        "agency": "New Hampshire Department of Transportation",
+        "designation": "Crushed Gravel (Item 304.3)",
+        "spec_section": "Section 304 Aggregate Base Course",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-nhdot-std-specs-2026",
+          "locator": "Table 304-1, Item 304.3",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "No. 200 limit is 0-12 of the SAND PORTION (fraction passing No. 4), not the total sample, so it is not stored as a band row. At least 50% of material on the 1 in sieve needs a fractured face."
+      },
+      {
+        "key": "us-nh-304-4",
+        "jurisdiction": "US-NH",
+        "agency": "New Hampshire Department of Transportation",
+        "designation": "Crushed Stone, Fine Gradation (Item 304.4)",
+        "spec_section": "Section 304 Aggregate Base Course",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-nhdot-std-specs-2026",
+          "locator": "Table 304-1, Item 304.4",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-nj-dga",
+        "jurisdiction": "US-NJ",
+        "agency": "New Jersey Department of Transportation",
+        "designation": "Dense-Graded Aggregate (DGA)",
+        "spec_section": "Section 302 Base Courses; 901.10",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-njdot-std-specs-2019",
+          "locator": "Table 901.10.01-1",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Minus No. 40 non-plastic; at least 90% of virgin DGA has one fractured face. Soil aggregate I-5 (901.11) is the alternative."
+      },
+      {
+        "key": "us-nm-type-i",
+        "jurisdiction": "US-NM",
+        "agency": "New Mexico Department of Transportation",
+        "designation": "Base Course, Type I",
+        "spec_section": "Section 303 Base Course",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-nmdot-std-specs-2019",
+          "locator": "Table 303.2.2:1",
+          "checked": "2026-12-04",
+          "read_from": "unofficial-copy"
+        },
+        "note": "Official book is sold; text read from a county-hosted copy of the 2019 edition. Type II band: 3/4 in 85-95; No. 4 40-70; No. 10 30-55; No. 200 6-15."
+      },
+      {
+        "key": "us-ny-subbase-type-2",
+        "jurisdiction": "US-NY",
+        "agency": "New York State Department of Transportation",
+        "designation": "Subbase Course, Type 2",
+        "spec_section": "Section 304 Subbase Course; 733-04",
+        "role": "subbase-used-as-base",
+        "match": "close",
+        "citation": {
+          "source": "src-nysdot-std-specs-usc",
+          "locator": "733-04 gradation table, Type 2",
+          "checked": "2026-12-04",
+          "read_from": "older-edition"
+        },
+        "note": "Read from an older metric volume (50 mm, 6.3 mm, 425 \u00b5m, 75 \u00b5m). Section 733 sits in Volume 4, which was not opened for the 2026 edition. Type 2 must be crushed ledge rock or blast furnace slag. Recheck before publishing."
+      },
+      {
+        "key": "us-nc-abc",
+        "jurisdiction": "US-NC",
+        "agency": "North Carolina Department of Transportation",
+        "designation": "Aggregate Base Course (ABC)",
+        "spec_section": "Section 520 Aggregate Base Course; 1005",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-ncdot-std-specs-2024",
+          "locator": "Table 1005-1, ABC row (printed p. 10-28)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Minus No. 40: LL 30 max, PI 4 max (5-6 triggers limits, over 6 rejected). ABC(M) is a separate row with 20-40% passing No. 4."
+      },
+      {
+        "key": "us-nd-class-5",
+        "jurisdiction": "US-ND",
+        "agency": "North Dakota Department of Transportation",
+        "designation": "Aggregate Base Course, Class 5",
+        "spec_section": "Section 302; 816.02",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-nddot-std-specs-2026",
+          "locator": "Table 816-01, Class 5",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Shale 12% max, LA 50% max, PI 0-6. North Dakota Class 5 is not the same band as Minnesota Class 5."
+      },
+      {
+        "key": "us-oh-item-304",
+        "jurisdiction": "US-OH",
+        "agency": "Ohio Department of Transportation",
+        "designation": "Aggregate Base (Item 304)",
+        "spec_section": "Item 304 Aggregate Base; 703.17",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-odot-oh-cms-2023",
+          "locator": "703.17 gradation (printed p. 729)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Fractured faces 90% min; minus No. 40 LL 25, PI 6."
+      },
+      {
+        "key": "us-ok-type-a",
+        "jurisdiction": "US-OK",
+        "agency": "Oklahoma Department of Transportation",
+        "designation": "Aggregate Base, Type A",
+        "spec_section": "Section 303; 703.01",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-odot-ok-std-specs-2019",
+          "locator": "Table 703:1, Type A (book p. 658)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Types B and C are also in Table 703:1; the plans name the type."
+      },
+      {
+        "key": "us-or-3-4-0",
+        "jurisdiction": "US-OR",
+        "agency": "Oregon Department of Transportation",
+        "designation": "Dense-Graded Base Aggregate, 3/4\"-0",
+        "spec_section": "Section 00641; 02630.10",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-odot-or-std-specs-2024",
+          "locator": "Table 02630-1, 3/4\"-0 column (printed p. 1133)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Footnote: of the fraction passing 1/4 in, 40-60% must pass No. 10. Other sizes in the table: 2 1/2\"-0, 2\"-0, 1 1/2\"-0, 1\"-0. Only the rows HG read are stored."
+      },
+      {
+        "key": "us-pa-2a",
+        "jurisdiction": "US-PA",
+        "agency": "Pennsylvania Department of Transportation",
+        "designation": "Coarse Aggregate No. 2A",
+        "spec_section": "Section 350 Subbase; 703.2",
+        "role": "subbase-used-as-base",
+        "match": "close",
+        "citation": {
+          "source": "src-penndot-pub408-2026",
+          "locator": "Section 703.2 Table C, No. 2A; Table D for No. 200",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Table C also lists No. 8 16-38 for asphalt mixtures only (left out). Table D: No. 200 is 10 max for No. 2A subbase. PennDOT places 2A as subbase under pavement."
+      },
+      {
+        "key": "us-ri-gravel-borrow-ia",
+        "jurisdiction": "US-RI",
+        "agency": "Rhode Island Department of Transportation",
+        "designation": "Gravel Borrow (M01.09 Table I, Column Ia)",
+        "spec_section": "Section 301 Aggregate and Gravel Base Courses; M01.09",
+        "role": "base-or-subbase",
+        "match": "partial",
+        "citation": {
+          "source": "src-ridot-blue-book-2026-08",
+          "locator": "M01.09 Table I, column Ia (p. M-4)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "RIDOT base courses combine gravel borrow (Column I) with crushed stone or gravel (Column II, an open-graded 1-1/2 in stone) and fillers. There is no single dense-graded crushed base row."
+      },
+      {
+        "key": "us-sc-macadam",
+        "jurisdiction": "US-SC",
+        "agency": "South Carolina Department of Transportation",
+        "designation": "Graded Aggregate Base, Macadam Base Course",
+        "spec_section": "Section 305 Graded Aggregate Base",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-scdot-std-specs-2025",
+          "locator": "305.2.6.1 composite mixture gradation table (PDF p. 212, book p. 300-14)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Marine limestone and recycled concrete base rows are in the same table. CR-14 is SCDOT's crusher run designation."
+      },
+      {
+        "key": "us-sd-base-course",
+        "jurisdiction": "US-SD",
+        "agency": "South Dakota Department of Transportation",
+        "designation": "Base Course",
+        "spec_section": "Section 260 Granular Bases and Surfacing; 882",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-sddot-std-specs-2025",
+          "locator": "Section 882 Table 1, Base Course column (p. 531)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "LL 25 max, PI 0-6, LA 40% max; passing No. 200 not over 2/3 of passing No. 40."
+      },
+      {
+        "key": "us-tn-type-a-grading-d",
+        "jurisdiction": "US-TN",
+        "agency": "Tennessee Department of Transportation",
+        "designation": "Mineral Aggregate Base, Type A (Grading D)",
+        "spec_section": "Section 303 Mineral Aggregate Base; 903.05",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-tdot-std-specs-2026",
+          "locator": "Table 903.05-2, Grading D",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Type A base uses Grading D, mixed in a stationary pugmill. Type B may use Grading C or D."
+      },
+      {
+        "key": "us-tx-247-grade-1-2",
+        "jurisdiction": "US-TX",
+        "agency": "Texas Department of Transportation",
+        "designation": "Flexible Base, Grade 1-2",
+        "spec_section": "Item 247 Flexible Base",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-txdot-item-247-2024",
+          "locator": "Table 1 Material Requirements, Grade 1-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "TxDOT prints cumulative percent RETAINED (2-1/2 in 0; 1-3/4 in 0-10; 7/8 in 10-35; 3/8 in 30-65; No. 4 45-75; No. 40 65-90; No. 200 85-95). The No. 200 row applies only to waive the compressive strength test. Types A to E (crushed stone, gravel, caliche, and others) share the grade bands."
+      },
+      {
+        "key": "us-ut-utbc",
+        "jurisdiction": "US-UT",
+        "agency": "Utah Department of Transportation",
+        "designation": "Untreated Base Course (UTBC)",
+        "spec_section": "Section 02721 Untreated Base Course",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-udot-std-specs-2026",
+          "locator": "Section 02721 Table 2, gradation limits",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Tolerances: 1 in to 3/8 in \u00b19; No. 4 \u00b17; No. 16 \u00b15; No. 200 \u00b13. Class A needs CBR 70 and 50% two fractured faces."
+      },
+      {
+        "key": "us-vt-704-06a",
+        "jurisdiction": "US-VT",
+        "agency": "Vermont Agency of Transportation",
+        "designation": "Dense Graded Crushed Stone for Subbase",
+        "spec_section": "Section 301 Subbase; 704.06",
+        "role": "subbase-used-as-base",
+        "match": "close",
+        "citation": {
+          "source": "src-vtrans-std-specs-2024",
+          "locator": "704.06A gradation table",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "VTrans places its dense crushed layer as subbase (pay item 301.3500)."
+      },
       {
         "key": "us-va-21a",
         "jurisdiction": "US-VA",
         "agency": "Virginia Department of Transportation",
         "designation": "Size No. 21A",
-        "spec_section": "Section 208, Subbase and Aggregate Base Material",
+        "spec_section": "Section 208 Subbase and Aggregate Base Material",
+        "role": "base",
         "match": "exact",
         "citation": {
           "source": "src-vdot-road-bridge-2020",
-          "locator": "Sec. 208.03(a), Table II-9, Design Range for Dense-Graded Aggregates (pp. 183-186 of 1,065)",
-          "checked": "2026-12-16"
+          "locator": "Sec. 208.03(a), Table II-9, row 21A",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
         },
-        "note": "Section 208.02 sets Type I (crushed) and Type II (screenings, sand-clay-gravel and similar) aggregate base. Read the spec for which type a project calls for."
+        "note": "Design range: the job-mix formula must fall inside it; delivered lots are judged against that formula with Table II-10 tolerances."
+      },
+      {
+        "key": "us-va-21b",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Size No. 21B",
+        "spec_section": "Section 208 Subbase and Aggregate Base Material",
+        "role": "base-alternate",
+        "match": "exact",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 208.03(a), Table II-9, row 21B",
+          "checked": "2026-12-16",
+          "read_from": "search-excerpt"
+        }
+      },
+      {
+        "key": "us-wa-csbc",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Crushed Surfacing Base Course (CSBC)",
+        "spec_section": "Section 4-04 Ballast and Crushed Surfacing; 9-03.9(3)",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.9(3) table, Base Course column",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "LA wear 35% max, degradation factor 15 min, sand equivalent 40 min. Crushed surfacing top course is the 3/4 in band."
+      },
+      {
+        "key": "us-wv-class-1",
+        "jurisdiction": "US-WV",
+        "agency": "West Virginia Division of Highways",
+        "designation": "Aggregate Base Course, Class 1",
+        "spec_section": "Section 307; 704.6",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-wvdoh-std-specs-2023",
+          "locator": "Table 704.6.2A, Class 1 (PDF p. 806)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "The pay item names the class. Class 3 has the same band with 4-12% passing No. 200; Class 2 is finer. The spec does not single out one class as 'the' base."
+      },
+      {
+        "key": "us-wi-1-1-4",
+        "jurisdiction": "US-WI",
+        "agency": "Wisconsin Department of Transportation",
+        "designation": "Base Aggregate Dense 1 1/4-Inch",
+        "spec_section": "Section 305 Dense Graded Base",
+        "role": "base",
+        "match": "exact",
+        "citation": {
+          "source": "src-wisdot-std-specs-2025-305",
+          "locator": "305.2.2.1(1) table, 1 1/4-inch column",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Default for base layers and always the top 4 in. No. 200 is 8.0 max between old and new pavement and 4-10 if 50% or more crushed gravel. 3/4-inch and 3-inch dense bases are also in the table."
+      },
+      {
+        "key": "us-wy-grading-w",
+        "jurisdiction": "US-WY",
+        "agency": "Wyoming Department of Transportation",
+        "designation": "Grading W",
+        "spec_section": "Section 301; 803.4.4",
+        "role": "base-or-subbase",
+        "match": "close",
+        "citation": {
+          "source": "src-wydot-std-specs-2021",
+          "locator": "Table 803.4.4-1 Gradation Requirements: Subbase and Base, Grading W",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        },
+        "note": "Table covers both subbase and base with gradings J, GR, L, K and W. Which grading is used as crushed base is set in the contract; this record does not claim W is the default."
       }
     ],
     "trade": []
   },
   "gradations": [
+    {
+      "spec": "us-al-825-type-b",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-aldot-std-specs-2026",
+        "locator": "Art. 825.03, gradation table (book p. 694)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 75,
+          "max": 98
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 55,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 40,
+          "max": 70
+        },
+        {
+          "sieve": "no-8",
+          "min": 28,
+          "max": 54
+        },
+        {
+          "sieve": "no-16",
+          "min": 19,
+          "max": 42
+        },
+        {
+          "sieve": "no-50",
+          "min": 9,
+          "max": 32
+        },
+        {
+          "sieve": "no-200",
+          "min": 7,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "spec": "us-al-825-type-a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-aldot-std-specs-2026",
+        "locator": "Art. 825.03, gradation table (book p. 694)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 86,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 26,
+          "max": 55
+        },
+        {
+          "sieve": "no-8",
+          "min": 15,
+          "max": 41
+        },
+        {
+          "sieve": "no-50",
+          "min": 3,
+          "max": 18
+        },
+        {
+          "sieve": "no-200",
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-ak-d-1",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-akdot-sshc-2020",
+        "locator": "703-2.03, gradation table, Grading D-1",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 65
+        },
+        {
+          "sieve": "no-8",
+          "min": 20,
+          "max": 50
+        },
+        {
+          "sieve": "no-50",
+          "min": 6,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "spec": "us-az-class-2",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-adot-std-specs-2021",
+        "locator": "Table 303-1, Class 2",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "no-8",
+          "min": 35,
+          "max": 55
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-az-class-1",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-adot-std-specs-2021",
+        "locator": "Table 303-1, Class 1",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "no-8",
+          "min": 35,
+          "max": 55
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-ar-class-7",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ardot-std-specs-2014",
+        "locator": "Table 303-1, Class 7 (book pp. 199-200)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 50,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 55
+        },
+        {
+          "sieve": "no-40",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-ca-class-2-ab-1-1-2",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-caltrans-std-specs-2025",
+        "locator": "26-1.02B, Class 2 AB gradation, 1-1/2 in maximum, contract compliance column",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 87,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 45,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 50
+        },
+        {
+          "sieve": "no-30",
+          "min": 6,
+          "max": 29
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-co-class-6",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-cdot-std-specs-2025",
+        "locator": "Table 703-2, Class 6 (printed p. 703-2)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 65
+        },
+        {
+          "sieve": "no-8",
+          "min": 25,
+          "max": 55
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-ct-processed-aggregate-base",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ctdot-form-819-2024",
+        "locator": "Table M.05.01-1, base grade",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 50,
+          "max": 75
+        },
+        {
+          "sieve": "in-1-4",
+          "min": 25,
+          "max": 45
+        },
+        {
+          "sieve": "no-40",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "sieve": "no-100",
+          "min": 2,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-de-gabc-type-b",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-deldot-std-specs-2026",
+        "locator": "Table 1004.2-1, GABC Type B",
+        "checked": "2026-12-04",
+        "read_from": "agency-web-page"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 50,
+          "max": 95
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 50
+        },
+        {
+          "sieve": "no-10",
+          "min": 15,
+          "max": 40
+        },
+        {
+          "sieve": "no-100",
+          "min": 2,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "spec": "us-fl-gab",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-std-specs-fy2026-27",
+        "locator": "Table 204-1 (PDF p. 243, book p. 235)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 65,
+          "max": 90
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 45,
+          "max": 75
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 60
+        },
+        {
+          "sieve": "no-10",
+          "min": 25,
+          "max": 45
+        },
+        {
+          "sieve": "no-50",
+          "min": 5,
+          "max": 25
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-ga-gab-group-i",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-gdot-sp-815-2026",
+        "locator": "SP 815 (rev. 7 Oct 2026), gradation table, Group I",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 60,
+          "max": 95
+        },
+        {
+          "sieve": "no-10",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "sieve": "no-60",
+          "min": 10,
+          "max": 35
+        },
+        {
+          "sieve": "no-200",
+          "min": 7,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-untreated-base-1-1-2",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.06-2, 1-1/2 in column",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 50,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 9
+        }
+      ]
+    },
+    {
+      "spec": "us-id-3-4-b",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-itd-std-specs-2023",
+        "locator": "Table 703.04-1, 3/4 in B column",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 40,
+          "max": 65
+        },
+        {
+          "sieve": "no-8",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 9
+        }
+      ]
+    },
+    {
+      "spec": "us-il-ca-6",
+      "basis": "acceptance",
+      "system": "US",
+      "derivation": "from-target-and-tolerance",
+      "citation": {
+        "source": "src-idot-std-specs-2022",
+        "locator": "Art. 1004.01(c) gradation table, CA 6",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 60,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 56
+        },
+        {
+          "sieve": "no-16",
+          "min": 10,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-in-53",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-indot-std-specs-2026-div900",
+        "locator": "904.03(e) Sizes of Coarse Aggregates, Dense Graded column 53",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 90
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 55,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 60
+        },
+        {
+          "sieve": "no-8",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "sieve": "no-30",
+          "min": 12,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 5,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "spec": "us-ia-gradation-14",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-iowadot-gs-appendix",
+        "locator": "Table 4109.02-1, Gradation No. 14",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 90
+        },
+        {
+          "sieve": "no-8",
+          "min": 10,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-ks-ab-3",
+      "basis": "acceptance",
+      "system": "US",
+      "derivation": "from-percent-retained",
+      "citation": {
+        "source": "src-kdot-std-specs-2015-1104",
+        "locator": "Table 1104-1, AB-3",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 95
+        },
+        {
+          "sieve": "no-4",
+          "min": 40,
+          "max": 65
+        },
+        {
+          "sieve": "no-8",
+          "min": 30,
+          "max": 55
+        },
+        {
+          "sieve": "no-40",
+          "min": 16,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 8,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "spec": "us-ks-ab-1",
+      "basis": "acceptance",
+      "system": "US",
+      "derivation": "from-percent-retained",
+      "citation": {
+        "source": "src-kdot-std-specs-2015-1104",
+        "locator": "Table 1104-1, AB-1",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 60,
+          "max": 95
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 65
+        },
+        {
+          "sieve": "no-8",
+          "min": 15,
+          "max": 46
+        },
+        {
+          "sieve": "no-40",
+          "min": 5,
+          "max": 22
+        },
+        {
+          "sieve": "no-200",
+          "min": 2,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-ky-dga",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "Sizes of Coarse Aggregates table, row 'Dense Graded Aggregate' (p. 805-16)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 65
+        },
+        {
+          "sieve": "no-30",
+          "min": 10,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "spec": "us-ky-csb",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "Sizes of Coarse Aggregates table, row 'Crushed Stone Base' (p. 805-16)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 60,
+          "max": 95
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 30,
+          "max": 70
+        },
+        {
+          "sieve": "no-4",
+          "min": 15,
+          "max": 55
+        },
+        {
+          "sieve": "no-30",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-la-stone-base",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ladotd-lssrb-2026",
+        "locator": "Table 1003.3.010-1 (p. 944)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 65
+        },
+        {
+          "sieve": "no-40",
+          "min": 12,
+          "max": 32
+        },
+        {
+          "sieve": "no-200",
+          "min": 5,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-me-703-06-type-a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mainedot-std-specs-2026",
+        "locator": "703.06, gradation table, Type A (printed pp. 7-14 to 7-15)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 45,
+          "max": 70
+        },
+        {
+          "sieve": "in-1-4",
+          "min": 30,
+          "max": 55
+        },
+        {
+          "sieve": "no-40",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "spec": "us-md-gab",
+      "basis": "design-range",
+      "system": "US",
+      "citation": {
+        "source": "src-mdotsha-std-specs-2026",
+        "locator": "Table 901 A, GAB design range (footnote a)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 92
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 50,
+          "max": 70
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 55
+        },
+        {
+          "sieve": "no-30",
+          "min": 12,
+          "max": 25
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-md-cr-6",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdotsha-std-specs-2026",
+        "locator": "Table 901 A, CR-6 (footnotes f, g)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 60,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 60
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-ma-dgcs",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-massdot-std-specs-2026-div3",
+        "locator": "Table M2.01.7-1",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 50,
+          "max": 85
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 55
+        },
+        {
+          "sieve": "no-50",
+          "min": 8,
+          "max": 24
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-mi-21aa",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdot-mi-std-specs-2020",
+        "locator": "Table 902-1, 21AA and 21A row (printed pp. 9-13 to 9-14)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 50,
+          "max": 75
+        },
+        {
+          "sieve": "no-8",
+          "min": 20,
+          "max": 45
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-mi-22a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdot-mi-std-specs-2020",
+        "locator": "Table 902-1, 22A row",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 65,
+          "max": 85
+        },
+        {
+          "sieve": "no-8",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-mn-class-5",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mndot-std-specs-2020",
+        "locator": "Table 3138.2-3, Class 5",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 45,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 80
+        },
+        {
+          "sieve": "no-10",
+          "min": 20,
+          "max": 65
+        },
+        {
+          "sieve": "no-40",
+          "min": 10,
+          "max": 35
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-mn-class-6",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mndot-std-specs-2020",
+        "locator": "Table 3138.2-3, Class 6",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 45,
+          "max": 85
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "no-10",
+          "min": 20,
+          "max": 55
+        },
+        {
+          "sieve": "no-40",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "spec": "us-ms-610",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdot-ms-std-specs-2017",
+        "locator": "703.04.3 Table of Sizes and Gradation of Crushed Stone Aggregate, Size 610 (book p. 735)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 62,
+          "max": 90
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 40,
+          "max": 65
+        },
+        {
+          "sieve": "no-40",
+          "min": 12,
+          "max": 26
+        },
+        {
+          "sieve": "no-200",
+          "min": 5,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-ms-825-b",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdot-ms-std-specs-2017",
+        "locator": "703.04.3 table, Size 825 B (book p. 735)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 60,
+          "max": 85
+        },
+        {
+          "sieve": "no-4",
+          "min": 40,
+          "max": 70
+        },
+        {
+          "sieve": "no-8",
+          "min": 28,
+          "max": 54
+        },
+        {
+          "sieve": "no-16",
+          "min": 19,
+          "max": 42
+        },
+        {
+          "sieve": "no-50",
+          "min": 9,
+          "max": 32
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "spec": "us-mo-type-5",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-modot-std-specs-2025",
+        "locator": "Sec 1007.3.2 (Type 5 = Type 1 gradation plus No. 200 limit)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 60,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 60
+        },
+        {
+          "sieve": "no-30",
+          "min": 10,
+          "max": 35
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-mo-type-7",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-modot-std-specs-2025",
+        "locator": "Sec 1007.4.2",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "no-8",
+          "min": 15,
+          "max": 50
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-mt-cbc-6a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdt-std-specs-2025",
+        "locator": "Table 701-8, Grade 6A (printed p. 701-7)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 74,
+          "max": 96
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 40,
+          "max": 76
+        },
+        {
+          "sieve": "no-4",
+          "min": 24,
+          "max": 60
+        },
+        {
+          "sieve": "no-40",
+          "min": 6,
+          "max": 34
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-mt-cbc-5a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdt-std-specs-2025",
+        "locator": "Table 701-8, Grade 5A",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 94,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 88
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 50,
+          "max": 70
+        },
+        {
+          "sieve": "no-4",
+          "min": 34,
+          "max": 58
+        },
+        {
+          "sieve": "no-40",
+          "min": 6,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-mt-cbc-7a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdt-std-specs-2025",
+        "locator": "Table 701-8, Grade 7A",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-4",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 57,
+          "max": 81
+        },
+        {
+          "sieve": "no-4",
+          "min": 36,
+          "max": 60
+        },
+        {
+          "sieve": "no-40",
+          "min": 6,
+          "max": 25
+        },
+        {
+          "sieve": "no-200",
+          "min": 2,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-ne-crushed-rock-base",
+      "basis": "acceptance",
+      "system": "US",
+      "derivation": "from-target-and-tolerance",
+      "citation": {
+        "source": "src-ndot-ne-std-specs-2017-1033",
+        "locator": "Table 1033.08, Crushed Rock for Base Course",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 65,
+          "max": 95
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 36,
+          "max": 70
+        },
+        {
+          "sieve": "no-10",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-nv-type-2-class-a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ndot-nv-std-specs-2014",
+        "locator": "704.03.04 Type 2 Class A",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 65
+        },
+        {
+          "sieve": "no-16",
+          "min": 15,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 2,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-nv-type-1-class-a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ndot-nv-std-specs-2014",
+        "locator": "704.03.02 Type 1 Class A",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 65
+        },
+        {
+          "sieve": "no-16",
+          "min": 15,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 2,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-nh-304-3",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-nhdot-std-specs-2026",
+        "locator": "Table 304-1, Item 304.3",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 55,
+          "max": 85
+        },
+        {
+          "sieve": "no-4",
+          "min": 27,
+          "max": 52
+        }
+      ]
+    },
+    {
+      "spec": "us-nh-304-4",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-nhdot-std-specs-2026",
+        "locator": "Table 304-1, Item 304.4",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 45,
+          "max": 75
+        },
+        {
+          "sieve": "no-4",
+          "min": 10,
+          "max": 45
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-nj-dga",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-njdot-std-specs-2019",
+        "locator": "Table 901.10.01-1",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 55,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "sieve": "no-50",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-nm-type-i",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-nmdot-std-specs-2019",
+        "locator": "Table 303.2.2:1",
+        "checked": "2026-12-04",
+        "read_from": "unofficial-copy"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 60
+        },
+        {
+          "sieve": "no-10",
+          "min": 20,
+          "max": 45
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-ny-subbase-type-2",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-nysdot-std-specs-usc",
+        "locator": "733-04 gradation table, Type 2",
+        "checked": "2026-12-04",
+        "read_from": "older-edition"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-4",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "no-40",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-nc-abc",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ncdot-std-specs-2024",
+        "locator": "Table 1005-1, ABC row (printed p. 10-28)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 75,
+          "max": 97
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 55,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 55
+        },
+        {
+          "sieve": "no-10",
+          "min": 25,
+          "max": 45
+        },
+        {
+          "sieve": "no-40",
+          "min": 14,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-nd-class-5",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-nddot-std-specs-2026",
+        "locator": "Table 816-01, Class 5",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "no-30",
+          "min": 16,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-oh-item-304",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-odot-oh-cms-2023",
+        "locator": "703.17 gradation (printed p. 729)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 50,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 60
+        },
+        {
+          "sieve": "no-30",
+          "min": 9,
+          "max": 33
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-ok-type-a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-odot-ok-std-specs-2019",
+        "locator": "Table 703:1, Type A (book p. 658)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 40,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 30,
+          "max": 75
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "no-10",
+          "min": 20,
+          "max": 43
+        },
+        {
+          "sieve": "no-40",
+          "min": 8,
+          "max": 26
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-or-3-4-0",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-odot-or-std-specs-2024",
+        "locator": "Table 02630-1, 3/4\"-0 column (printed p. 1133)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 55,
+          "max": 75
+        },
+        {
+          "sieve": "in-1-4",
+          "min": 40,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "spec": "us-pa-2a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-penndot-pub408-2026",
+        "locator": "Section 703.2 Table C, No. 2A; Table D for No. 200",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 52,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 36,
+          "max": 70
+        },
+        {
+          "sieve": "no-4",
+          "min": 24,
+          "max": 50
+        },
+        {
+          "sieve": "no-16",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-ri-gravel-borrow-ia",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ridot-blue-book-2026-08",
+        "locator": "M01.09 Table I, column Ia (p. M-4)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 50,
+          "max": 85
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 45,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 40,
+          "max": 75
+        },
+        {
+          "sieve": "no-40",
+          "min": 0,
+          "max": 45
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "spec": "us-sc-macadam",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-scdot-std-specs-2025",
+        "locator": "305.2.6.1 composite mixture gradation table (PDF p. 212, book p. 300-14)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 48,
+          "max": 75
+        },
+        {
+          "sieve": "no-4",
+          "min": 30,
+          "max": 60
+        },
+        {
+          "sieve": "no-30",
+          "min": 11,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-sd-base-course",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-sddot-std-specs-2025",
+        "locator": "Section 882 Table 1, Base Course column (p. 531)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 68,
+          "max": 91
+        },
+        {
+          "sieve": "no-4",
+          "min": 46,
+          "max": 70
+        },
+        {
+          "sieve": "no-8",
+          "min": 34,
+          "max": 58
+        },
+        {
+          "sieve": "no-40",
+          "min": 13,
+          "max": 35
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-tn-type-a-grading-d",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-tdot-std-specs-2026",
+        "locator": "Table 903.05-2, Grading D",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 60,
+          "max": 95
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 40,
+          "max": 65
+        },
+        {
+          "sieve": "no-16",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "sieve": "no-100",
+          "min": 9,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "spec": "us-tx-247-grade-1-2",
+      "basis": "acceptance",
+      "system": "US",
+      "derivation": "from-percent-retained",
+      "citation": {
+        "source": "src-txdot-item-247-2024",
+        "locator": "Table 1 Material Requirements, Grade 1-2",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-7-8",
+          "min": 65,
+          "max": 90
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 55
+        },
+        {
+          "sieve": "no-40",
+          "min": 10,
+          "max": 35
+        },
+        {
+          "sieve": "no-200",
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-ut-utbc",
+      "basis": "design-range",
+      "system": "US",
+      "citation": {
+        "source": "src-udot-std-specs-2026",
+        "locator": "Section 02721 Table 2, gradation limits",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 85
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 65,
+          "max": 80
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 55,
+          "max": 75
+        },
+        {
+          "sieve": "no-4",
+          "min": 40,
+          "max": 65
+        },
+        {
+          "sieve": "no-16",
+          "min": 25,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 7,
+          "max": 11
+        }
+      ]
+    },
+    {
+      "spec": "us-vt-704-06a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-vtrans-std-specs-2024",
+        "locator": "704.06A gradation table",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-2",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 30,
+          "max": 60
+        },
+        {
+          "sieve": "no-4",
+          "min": 15,
+          "max": 40
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 6
+        }
+      ]
+    },
     {
       "spec": "us-va-21a",
       "basis": "design-range",
@@ -36,21 +3525,266 @@
       "citation": {
         "source": "src-vdot-road-bridge-2020",
         "locator": "Sec. 208.03(a), Table II-9, row 21A",
-        "checked": "2026-12-16"
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
       },
       "sieves": [
-        { "sieve": "in-2", "min": 100, "max": 100 },
-        { "sieve": "in-1", "min": 94, "max": 100 },
-        { "sieve": "in-3-8", "min": 63, "max": 72 },
-        { "sieve": "no-10", "min": 32, "max": 41 },
-        { "sieve": "no-40", "min": 14, "max": 24 },
-        { "sieve": "no-200", "min": 6, "max": 12 }
-      ],
-      "note": "Design range: the producer's job-mix formula must fall inside it, and delivered lots are then judged against that formula with the process tolerances in Table II-10."
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 94,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 63,
+          "max": 72
+        },
+        {
+          "sieve": "no-10",
+          "min": 32,
+          "max": 41
+        },
+        {
+          "sieve": "no-40",
+          "min": 14,
+          "max": 24
+        },
+        {
+          "sieve": "no-200",
+          "min": 6,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-va-21b",
+      "basis": "design-range",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 208.03(a), Table II-9, row 21B",
+        "checked": "2026-12-16",
+        "read_from": "search-excerpt"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 85,
+          "max": 95
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 50,
+          "max": 69
+        },
+        {
+          "sieve": "no-10",
+          "min": 20,
+          "max": 36
+        },
+        {
+          "sieve": "no-40",
+          "min": 9,
+          "max": 19
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "spec": "us-wa-csbc",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-03.9(3) table, Base Course column",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-4",
+          "min": 99,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "in-5-8",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 45
+        },
+        {
+          "sieve": "no-40",
+          "min": 3,
+          "max": 18
+        },
+        {
+          "sieve": "no-200",
+          "max": 7.5
+        }
+      ]
+    },
+    {
+      "spec": "us-wv-class-1",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wvdoh-std-specs-2023",
+        "locator": "Table 704.6.2A, Class 1 (PDF p. 806)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 50,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 50
+        },
+        {
+          "sieve": "no-40",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "spec": "us-wi-1-1-4",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wisdot-std-specs-2025-305",
+        "locator": "305.2.2.1(1) table, 1 1/4-inch column",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-4",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 93
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 42,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 63
+        },
+        {
+          "sieve": "no-10",
+          "min": 16,
+          "max": 48
+        },
+        {
+          "sieve": "no-40",
+          "min": 8,
+          "max": 28
+        },
+        {
+          "sieve": "no-200",
+          "min": 2,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-wy-grading-w",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wydot-std-specs-2021",
+        "locator": "Table 803.4.4-1 Gradation Requirements: Subbase and Base, Grading W",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 60,
+          "max": 85
+        },
+        {
+          "sieve": "no-4",
+          "min": 45,
+          "max": 65
+        },
+        {
+          "sieve": "no-8",
+          "min": 33,
+          "max": 53
+        },
+        {
+          "sieve": "no-200",
+          "min": 3,
+          "max": 12
+        }
+      ]
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
   "changelog": [
-    { "date": "2026-12-16", "change": "Created with the Virginia 21A row as the pilot." }
+    {
+      "date": "2026-12-16",
+      "change": "Created with the Virginia 21A row as the pilot."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added spec names and gradation bands for all 50 states (64 bands) from state DOT specifications. Added role, derivation and read_from fields."
+    }
   ]
 }
