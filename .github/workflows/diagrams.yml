@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck -w @openaggregate/diagrams
       - run: npm test -w @openaggregate/diagrams
+      - run: npm run build -w @openaggregate/diagrams
+      - run: npm pack --dry-run -w @openaggregate/diagrams
       - run: npm run build:gallery -w @openaggregate/diagrams
       # The committed SVGs must match what the generator builds (PNG sizes vary with installed fonts).
       - run: git diff --exit-code -- 'gallery/files/*.svg'
