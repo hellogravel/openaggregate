@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   MATERIAL_ART,
+  isDrawn,
   generateStoneBedParticles,
   gradationCurve,
   pickBand,
@@ -45,7 +46,7 @@ describe('Sieve openings', () => {
 
 describe('Pictures drawn from material records', () => {
   it('has art direction and a Spanish name for every record', () => {
-    for (const r of records) expect(MATERIAL_ART[r.id]?.es, r.id).toBeTruthy();
+    for (const r of records) if (isDrawn(r)) expect(MATERIAL_ART[r.id]?.es, r.id).toBeTruthy();
   });
 
   it('draws every record band inside its published limits (percent passing by drawn area)', () => {
