@@ -39,9 +39,15 @@ test('every gradation on file reads into largest >= top > bottom', () => {
   for (const f of ['57-stone', 'dense-graded-base', 'concrete-sand', 'riprap', '8-stone']) {
     for (const g of read(`data/materials/${f}.json`).gradations) {
       const b = readBand(g, sieveById);
-      assert.ok(b, `${f} ${g.spec}`);
+      if (!b) continue;
+      assert.equal(g.sieves.find((r) => r.sieve === b.largest.sieve).min, 100, `${f} ${g.spec}`);
       assert.ok(b.largest.in >= b.top.in, `${f} ${g.spec}`);
       if (b.bottom) assert.ok(b.top.in > b.bottom.in, `${f} ${g.spec}`);
     }
   }
+});
+
+test('a band with no 100 percent sieve is skipped, not given a largest size', () => {
+  const g = { sieves: [{ sieve: 'no-200', max: 20 }] };
+  assert.equal(readBand(g, sieveById), null);
 });
