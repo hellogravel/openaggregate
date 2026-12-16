@@ -1,0 +1,52 @@
+// llms.txt (https://llmstxt.org): a plain-text map of the site for language models.
+// Lists only indexable pages, plus the open data files and the credit rule.
+import { materials, primaryName, CREDIT } from '../lib/data.js';
+import { NAME_PAGES } from '../data/name-pages.js';
+import { DIAGRAMS, isIndexable } from '../data/diagrams.js';
+import { picture } from '../lib/gallery.js';
+
+const SITE = 'https://openaggregate.org';
+
+export function GET() {
+  const line = (title, path, note) => `- [${title}](${SITE}${path})${note ? `: ${note}` : ''}`;
+  const out = [
+    '# OpenAggregate',
+    '',
+    '> The open reference for stone, sand and gravel: sizes, names and specs for every US state, with free diagrams and open data. Every number cites a public source, mostly state DOT spec books. Illustrative, not engineering: where a state agency publishes a spec, the published spec prevails.',
+    '',
+    `Data and pictures are CC BY 4.0, code is MIT. Credit line: "${CREDIT}". Paid standards (ASTM, AASHTO, EN) are cited by designation only and never quoted.`,
+    '',
+    '## Reference',
+    line('Materials', '/materials/', 'every aggregate type, what it is, size band by state and its names'),
+    line('Size chart', '/sizes/', 'crushed stone sizes #1 to #10 with percent passing by sieve'),
+    line('Names by state', '/names/', 'what each state calls road base and other aggregates, with spec section'),
+    line('Standards', '/standards/', 'every state DOT spec book plus federal and international standards, free or paid'),
+    line('Standards crosswalk', '/standards/crosswalk/', 'what each system calls the same material'),
+    line('Diagrams', '/diagrams/', 'cross sections, trucks and true-scale textures, SVG and PNG'),
+    '',
+    '## Materials',
+    ...materials.map((m) => line(primaryName(m), `/materials/${m.id}/`, m.status === 'draft' ? `${m.summary} (draft, not yet reviewed)` : m.summary)),
+    '',
+    '## Names',
+    ...NAME_PAGES.map((p) => line(`${p.name} gravel`, `/names/${p.slug}/`)),
+    '',
+    '## Diagrams',
+    ...DIAGRAMS.filter((d) => picture(d.pictures[0]) && (!d.layers || isIndexable(d))).map((d) => line(d.title, `/diagrams/${d.slug}/`, d.answer)),
+    '',
+    '## Data',
+    line('Data downloads', '/data/', 'how the files are built and what each column means'),
+    line('openaggregate.json', '/downloads/openaggregate.json', 'everything in one JSON bundle'),
+    line('gradations.csv', '/downloads/gradations.csv', 'every band, one row per sieve, with its source'),
+    line('names.csv', '/downloads/names.csv', 'every spec and consumer name with agency, section and source'),
+    line('sources.csv', '/downloads/sources.csv', 'the public documents the numbers cite'),
+    line('standards.csv', '/downloads/standards.csv', 'the standards catalog'),
+    '',
+    '## Optional',
+    line('Reuse and credit', '/use/'),
+    line('About', '/about/'),
+    line('Contribute', '/contribute/'),
+    '- [Source repository](https://github.com/hellogravel/openaggregate)',
+    '',
+  ];
+  return new Response(out.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

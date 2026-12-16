@@ -6,6 +6,7 @@ import '@fontsource/space-grotesk/700.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { CREDIT, REPO } from '../lib/data.js';
+import { GA_ID } from '../lib/site.js';
 
 interface Props {
   title: string;
@@ -14,8 +15,21 @@ interface Props {
   noindex?: boolean;
   jsonld?: object | object[];
   crumbs?: [string, string?][];
+  /** Social preview image: a path under the site, or a built asset URL. Defaults to /og/default.png. */
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  ogType?: 'website' | 'article';
 }
-const { title, description, section, noindex = false, jsonld, crumbs } = Astro.props;
+const {
+  title, description, section, noindex = false, jsonld, crumbs,
+  image, imageAlt, imageWidth, imageHeight, ogType = 'website',
+} = Astro.props;
+const og = image
+  ? { src: image, alt: imageAlt ?? title, w: imageWidth, h: imageHeight }
+  : { src: '/og/default.png', alt: 'OpenAggregate: the open reference for stone, sand and gravel', w: 1200, h: 630 };
+const imageUrl = new URL(og.src, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = Astro.url.pathname === '/' ? title : `${title} | OpenAggregate`;
 const nav = [
@@ -44,12 +58,38 @@ if (crumbs?.length) {
     <link rel="canonical" href={canonical.href} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#fcfdfc" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="OpenAggregate" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={imageUrl} />
+    {og.w && <meta property="og:image:width" content={String(og.w)} />}
+    {og.h && <meta property="og:image:height" content={String(og.h)} />}
+    <meta property="og:image:alt" content={og.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={og.alt} />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    {GA_ID && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+        <script is:inline define:vars={{ GA_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          // No Google signals and no ad personalisation: page views and referrers only.
+          gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        </script>
+      </>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
