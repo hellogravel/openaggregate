@@ -52,6 +52,21 @@
           "read_from": "official-document"
         },
         "note": "Gravel, stone, lava rock, coral or cinders; pit run material is acceptable."
+      },
+      {
+        "key": "us-wa-gravel-borrow",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Gravel Borrow",
+        "spec_section": "9-03.14(1) Gravel Borrow",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.14(1) Gravel Borrow",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Naturally occurring or processed granular material; sand equivalent 50 minimum. Ballast may be substituted for embankment construction."
       }
     ]
   },
@@ -88,6 +103,42 @@
           "max": 15
         }
       ]
+    },
+    {
+      "spec": "us-wa-gravel-borrow",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-03.14(1) Gravel Borrow",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-4",
+          "min": 99,
+          "max": 100
+        },
+        {
+          "sieve": "in-2",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "sieve": "no-40",
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "max": 7
+        }
+      ]
     }
   ],
   "related": [
@@ -108,6 +159,10 @@
     {
       "date": "2026-12-16",
       "change": "Added estimating density, bulk density compacted, loose to compacted ratio, expansion compacted to loose from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added WSDOT Gravel Borrow with its grading."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",

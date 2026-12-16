@@ -6,6 +6,7 @@ import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, to
 import { nameSlugForSpec } from '../../data/name-pages.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
+import { STATES } from '../../lib/states.js';
 
 export function getStaticPaths() {
   return materials.map((m) => ({ params: { id: m.id }, props: { m } }));
@@ -19,6 +20,9 @@ const states = new Set(specs.map((s) => s.jurisdiction)).size;
 const graded = specs.filter((s) => s.gradation);
 const hasRole = specs.some((s) => s.role);
 const category = CATEGORIES.find(([k]) => k === m.category);
+const ROUTE = { alias: 'Same product in this market', 'keep-distinct': 'Related, but ask for the sieve sheet', ambiguous: 'Means different things from different sellers' };
+const stateName = (j) => STATES[j.replace(/^US-/, '')]?.[0] ?? j;
+const trade = m.names.trade || [];
 const otherNames = m.names.consumer.filter((n) => n.name !== name).map((n) => n.name);
 
 // Example bands: Virginia 21A for road base (the pilot record); otherwise up to four bands side by side.
@@ -144,6 +148,28 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
     <section class="section" id="names">
       <h2>Specs and numbers</h2>
       <p>No public agency specification for this material has been read yet, so this page gives no numbers. Sizes and names vary by supplier; check the supplier's product sheet or the spec your project names. <a href="/contribute/">Report a public spec for it</a>.</p>
+    </section>
+  )}
+
+  {trade.length > 0 && (
+    <section class="section" id="trade-names" style="padding-top: 0">
+      <h2>Yard and trade names</h2>
+      <p>Names sellers and towns use that are not the state's spec name. Each one is listed with the evidence that it is used, not as proof that the product meets any spec.</p>
+      <div class="table-box">
+        <table class="t">
+          <thead><tr><th scope="col">Name</th><th scope="col">Where</th><th scope="col">How to treat it</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            {trade.map((t) => (
+              <tr>
+                <td><strong>{t.name}</strong>{t.note && <div class="small">{t.note}</div>}</td>
+                <td>{t.jurisdictions.map(stateName).join(', ')}</td>
+                <td class="small">{ROUTE[t.route] ?? t.route}</td>
+                <td class="small">{t.evidence.map((e, i) => <>{i > 0 && '; '}{source(e.source) ? <a href={source(e.source).url}>{source(e.source).publisher}</a> : e.source}, {e.locator}</>)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   )}
 

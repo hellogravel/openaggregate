@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "caliche",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Caliche",
+  "summary": "A natural, calcium-carbonate-cemented soil and rock dug in the arid Southwest, used for base and for unpaved roads, pads and driveways. Texas allows it as a flexible base material type; the grade on the plans still sets the band it must meet.",
+  "names": {
+    "consumer": [
+      {
+        "name": "caliche",
+        "lang": "en",
+        "primary": true
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-tx-247-type-e",
+        "jurisdiction": "US-TX",
+        "agency": "Texas Department of Transportation",
+        "designation": "Type E (caliche, iron ore, or as otherwise shown on the plans)",
+        "spec_section": "Item 247 Flexible Base",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-txdot-item-247-2024",
+          "locator": "2.1.2.5 Type E",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "In Item 247, Type describes what the base is made of and Grade (Table 1) sets the band and plasticity. Caliche used as Type E must meet the grade shown on the plans."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "dense-graded-base",
+      "relation": "substitute-in-some-uses",
+      "note": "TxDOT Item 247 lists caliche as flexible base Type E, when the plans call for it."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Name and material type read in the official agency document cited; no band of its own."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

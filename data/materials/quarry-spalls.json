@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "quarry-spalls",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "riprap",
+  "title": "Quarry spalls",
+  "summary": "Broken stone from a few inches up to about 8 inches with little fine material, used as a stable, free-draining layer: construction entrances, bedding and filler under and between riprap, and erosion control. Washington State calls it by this name.",
+  "names": {
+    "consumer": [
+      {
+        "name": "quarry spalls",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "spalls",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-wa-quarry-spalls",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Quarry Spalls",
+        "spec_section": "9-13.1 Riprap and Quarry Spalls",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-13.1(5) Quarry Spalls, grading table; quality in 9-13.1(1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "100 percent passes the 8 inch sieve. Broken stone or broken concrete rubble, free of rock fines and soil; Degradation Factor 15 minimum and bulk specific gravity (SSD) 2.55 minimum (9-13.1(1))."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-wa-quarry-spalls",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-13.1(5) Quarry Spalls, grading table; quality in 9-13.1(1)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "max": 40
+        },
+        {
+          "sieve": "in-3-4",
+          "max": 10
+        }
+      ],
+      "note": "The 8 inch limit (100 percent passing) is in the spec note: this record has no 8 inch sieve."
+    }
+  ],
+  "related": [
+    {
+      "id": "riprap",
+      "relation": "used-with",
+      "note": "WSDOT has supplemental spall material placed when riprap has too few spalls (9-13.1(1))."
+    },
+    {
+      "id": "gabion-stone",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Values read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

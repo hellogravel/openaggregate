@@ -67,6 +67,21 @@
           "read_from": "official-document"
         },
         "note": "Not allowed for untreated base."
+      },
+      {
+        "key": "us-fl-rca-base",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Recycled Concrete Aggregate (RCA)",
+        "spec_section": "Section 911 Base and Stabilized Base Materials",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-ss-911-2024",
+          "locator": "911-2.7; Tables 911-1, 911-2 and 911-4, RCA rows (PDF pp. 5-6)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Crushed hard portland cement concrete, asbestos free. LBR individual results 150 minimum; non-plastic. Limits: bituminous concrete, bricks, glass and ceramics 1 percent each; wood, steel, plaster 0.1 percent each."
       }
     ]
   },
@@ -89,6 +104,10 @@
     {
       "date": "2026-12-16",
       "change": "Added estimating density, bulk density compacted, loose to compacted ratio, expansion compacted to loose from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added the Florida RCA base band from FDOT Section 911."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
@@ -153,5 +172,55 @@
         }
       }
     ]
-  }
+  },
+  "gradations": [
+    {
+      "spec": "us-fl-rca-base",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-ss-911-2024",
+        "locator": "911-2.7; Tables 911-1, 911-2 and 911-4, RCA rows (PDF pp. 5-6)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 65,
+          "max": 95
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 40,
+          "max": 85
+        },
+        {
+          "sieve": "no-4",
+          "min": 25,
+          "max": 65
+        },
+        {
+          "sieve": "no-10",
+          "min": 20,
+          "max": 50
+        },
+        {
+          "sieve": "no-50",
+          "min": 5,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    }
+  ]
 }

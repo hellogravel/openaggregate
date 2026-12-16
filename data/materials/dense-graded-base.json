@@ -1047,7 +1047,126 @@
         "note": "Table covers both subbase and base with gradings J, GR, L, K and W. Which grading is used as crushed base is set in the contract; this record does not claim W is the default."
       }
     ],
-    "trade": []
+    "trade": [
+      {
+        "name": "quarry process",
+        "jurisdictions": [
+          "US-NJ"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-njdot-aggregates-glossary",
+            "locator": "DGABC entry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          },
+          {
+            "source": "src-franklin-nj-code-ch67",
+            "locator": "§ 67-13A to 67-13C",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "NJDOT says its Dense Graded Aggregate Base Course was formerly called Q.P. (\"Quarry Process\"). Yards still sell QP in 3/4 and 1 1/2 inch blends, and Franklin Township lists \"1 1/2 inch quarry process (blend)\" beside soil aggregate and dense graded aggregate. Ask for the sieve sheet before treating a QP as NJDOT DGA."
+      },
+      {
+        "name": "QP",
+        "jurisdictions": [
+          "US-NJ"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-njdot-aggregates-glossary",
+            "locator": "DGABC entry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Short for quarry process."
+      },
+      {
+        "name": "Item 4",
+        "jurisdictions": [
+          "US-NY"
+        ],
+        "route": "ambiguous",
+        "evidence": [
+          {
+            "source": "src-marbletown-ny-code-a206",
+            "locator": "§ A206-23H and § A206-41D(7)",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Common New York yard and town name. It is not a current NYSDOT designation (NYSDOT uses Subbase Course Types 1 to 4), and towns use it loosely: Marbletown writes \"gravel or Item #4\" and \"Item 4 or 400 fines\". Ask which band the seller means."
+      },
+      {
+        "name": "2A modified",
+        "jurisdictions": [
+          "US-PA"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-palmer-pa-code-ch160",
+            "locator": "§ 160-1D(1)(a) and § 160-6",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "A Pennsylvania supplier and municipal name; PennDOT Publication 408 defines No. 2A, not \"2A modified\". Palmer Township requires \"No. 2A Modified\" under sidewalks and driveway aprons. Its band can differ from PennDOT 2A; ask for the sieve sheet."
+      },
+      {
+        "name": "crushed miscellaneous base",
+        "jurisdictions": [
+          "US-CA"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-brea-std-plan-102",
+            "locator": "Sheet 1, Case 2 local streets backfill note",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Southern California name, often written CMB, for a crushed base that may include recycled concrete and asphalt. Brea lists it as an alternative to crushed aggregate base (CAB) for trench backfill. It is not a Caltrans designation."
+      },
+      {
+        "name": "CMB",
+        "jurisdictions": [
+          "US-CA"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-brea-std-plan-102",
+            "locator": "Sheet 1, Case 2 local streets backfill note",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Short for crushed miscellaneous base."
+      },
+      {
+        "name": "flex base",
+        "jurisdictions": [
+          "US-TX"
+        ],
+        "route": "alias",
+        "evidence": [
+          {
+            "source": "src-txdot-flex-base-guide",
+            "locator": "Title and Material Type section",
+            "checked": "2026-12-16",
+            "read_from": "search-excerpt"
+          }
+        ],
+        "note": "Texas short name for Item 247 Flexible Base, used by TxDOT itself. The grade and type on the plans still decide the band."
+      }
+    ]
   },
   "gradations": [
     {
@@ -3874,6 +3993,10 @@
     {
       "date": "2026-12-16",
       "change": "Added bulk density loose, bulk density compacted, estimating density, loose to compacted ratio, expansion compacted to loose from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added trade names with evidence: quarry process / QP (NJ), Item 4 (NY), 2A modified (PA), crushed miscellaneous base / CMB (CA), flex base (TX)."
     }
   ],
   "related_standards": [

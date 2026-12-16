@@ -41,6 +41,21 @@
           "read_from": "official-document"
         },
         "note": "Hawaii accepts pit run material as granular embankment material if it meets Table 703.24-1."
+      },
+      {
+        "key": "us-wa-bank-run-trench",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Bank Run Gravel for Trench Backfill",
+        "spec_section": "9-03.19 Bank Run Gravel for Trench Backfill",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.19",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Meets Aggregate for Gravel Base (9-03.10), except 100 percent must pass a 2 1/2 inch screen. WSDOT Foundation Material Class C (9-03.18) is also clean bank run sand and gravel."
       }
     ]
   },
@@ -62,6 +77,10 @@
     {
       "date": "2026-12-16",
       "change": "Added bulk density bank, bulk density loose, bulk density compacted, swell bank to loose, shrink bank to compacted, loose to compacted ratio from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added the WSDOT Bank Run Gravel for Trench Backfill designation."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
