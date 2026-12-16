@@ -61,7 +61,7 @@ const jsonld = {
         {texture ? (
           <figure class="pic">
             <img src={texture.svg} alt={texture.title} width={texture.width} height={texture.height} loading="eager" />
-            <figcaption>{texture.title}. <a href={texture.svg} download>SVG</a>{texture.png && <> · <a href={texture.png} download>PNG</a></>} · CC BY 4.0</figcaption>
+            <figcaption>{texture.title}. Download <a href={texture.svg} download>SVG</a>{texture.png && <> or <a href={texture.png} download>PNG</a></>}. CC BY 4.0.</figcaption>
           </figure>
         ) : (
           <div class="pic-placeholder">True-scale texture picture coming with the diagram gallery.</div>
@@ -72,15 +72,15 @@ const jsonld = {
 
   {example && (
     <section class="section" style="padding-top: 0">
-      <h2>Gradation: one example</h2>
-      <p>{example.place}'s {example.designation}: the {BASIS[example.gradation.basis]}, from {example.agency}, {example.citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band; pick a state in the table below or <a href="/standards/crosswalk/#dense-graded-base">compare them in the crosswalk</a>.</p>
+      <h2>Example gradation</h2>
+      <p>{example.place}'s {example.designation}: the {BASIS[example.gradation.basis]}, from {example.agency}, {example.citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band. The table below lists every state, and the <a href="/standards/crosswalk/#dense-graded-base">crosswalk</a> lists them side by side.</p>
       <GradationTable cols={[{ label: `${example.designation} (${example.place})`, gradation: example.gradation, note: 1 }]} caption="Percent passing by weight." />
     </section>
   )}
 
   <section class="section" id="names">
-    <h2>What it is called, by state</h2>
-    <p>Each row is the state's own spec name, read from its spec book. The same job does not mean the same grading. Open a band to see percent passing on each sieve.</p>
+    <h2>Spec names by state</h2>
+    <p>Each row is a state's spec name, read from its spec book. Gradings differ between states. Open a band to see percent passing on each sieve.</p>
     <div class="filters">
       <label>State
         <select id="state-filter" aria-controls="names-table">
@@ -119,9 +119,9 @@ const jsonld = {
 
   {usedIn.length > 0 && (
     <section class="section tint">
-      <h2>Used in</h2>
+      <h2>Diagrams that use this material</h2>
       <div class="cards">
-        {usedIn.map((d) => <a class="card white" href={`/diagrams/${d.slug}/`}><h3>{d.short} diagram</h3><span class="small">{d.answer}</span></a>)}
+        {usedIn.map((d) => <a class="card" href={`/diagrams/${d.slug}/`}><h3>{d.short} diagram</h3><span class="small">{d.answer}</span></a>)}
       </div>
     </section>
   )}

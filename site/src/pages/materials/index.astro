@@ -11,12 +11,12 @@ import { materials, primaryName } from '../../lib/data.js';
     <div class="cards">
       {materials.map((m) => (
         <a class="card" href={`/materials/${m.id}/`}>
-          <h2>{primaryName(m).replace(/^./, (c) => c.toUpperCase())}</h2>
+          <h3>{primaryName(m).replace(/^./, (c) => c.toUpperCase())}</h3>
           <span>{m.summary}</span>
-          <span class="small muted">{m.names.spec.length} spec names in {new Set(m.names.spec.map((s) => s.jurisdiction)).size} states · {m.status === 'draft' ? 'Draft' : 'Reviewed'}</span>
+          <span class="small muted">{m.names.spec.length} spec names in {new Set(m.names.spec.map((s) => s.jurisdiction)).size} states. {m.status === 'draft' ? 'Draft' : 'Reviewed'}.</span>
         </a>
       ))}
     </div>
-    <p class="small muted">More materials (coarse stone sizes, sands, riprap) are added as their records pass review. <a href="/contribute/">Help add one</a>.</p>
+    <p class="small muted">More materials (coarse stone sizes, sands, riprap) are added as their records pass review. <a href="/contribute/">How to add one</a>.</p>
   </section>
 </Base>

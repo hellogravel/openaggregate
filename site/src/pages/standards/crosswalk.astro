@@ -11,12 +11,12 @@ const specs = allSpecs();
 const specFor = (r) => specs.find((s) => s.citation.source === r.standard && s.designation === r.designation);
 const MATERIAL = { 'dense-graded base': '/materials/dense-graded-base/' };
 ---
-<Base title="Standards crosswalk: what each system calls the same material" description="Road base, size numbers, concrete sand, masonry sand, riprap and sieves: what each state and standards system calls them, side by side. Same job is not the same grading." section="standards" crumbs={[['Home', '/'], ['Standards', '/standards/'], ['Crosswalk']]}>
+<Base title="Standards crosswalk: what each system calls the same material" description="Road base, size numbers, concrete sand, masonry sand, riprap and sieves: what each state and standards system calls them, side by side. The same purpose does not mean the same grading." section="standards" crumbs={[['Home', '/'], ['Standards', '/standards/'], ['Crosswalk']]}>
   <section class="section">
     <h1>Standards crosswalk: what each system calls the same material</h1>
-    <p class="lede">Each row names a material or test in one system and links the document it comes from. A shared job never means a shared grading: compare the bands before you swap one for another.</p>
-    <nav aria-label="Concepts" class="btn-row">
-      {concepts.map((c) => <a class="btn ghost" href={`#${slug(c)}`}>{c[0].toUpperCase() + c.slice(1)} <span class="small muted" style="margin-left: 6px">{crosswalk.filter((r) => r.concept === c).length}</span></a>)}
+    <p class="lede">Each row names a material or test in one system and links the document it comes from. Materials with the same purpose can have different gradings. Compare the bands before substituting one for another.</p>
+    <nav aria-label="Concepts">
+      <ul class="inline-links">{concepts.map((c) => <li><a href={`#${slug(c)}`}>{c[0].toUpperCase() + c.slice(1)}</a> <span class="small muted">({crosswalk.filter((r) => r.concept === c).length})</span></li>)}</ul>
     </nav>
   </section>
   {concepts.map((c) => {
@@ -52,5 +52,5 @@ const MATERIAL = { 'dense-graded base': '/materials/dense-graded-base/' };
       </section>
     );
   })}
-  <section class="section" style="padding-top: 0"><p class="notice">Equal purpose is not equal grading. The state's published spec prevails. <a href="/downloads/crosswalk.csv">crosswalk.csv</a></p></section>
+  <section class="section" style="padding-top: 0"><p class="notice">The same purpose does not mean the same grading. The state's published spec prevails. <a href="/downloads/crosswalk.csv">crosswalk.csv</a></p></section>
 </Base>

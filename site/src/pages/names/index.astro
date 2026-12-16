@@ -7,11 +7,11 @@ const specs = allSpecs().sort((a, b) => a.place.localeCompare(b.place) || a.desi
 ---
 <Base title="Aggregate names by state: what road base is called where you are" description="Every state's spec name for road base and other aggregates, with the agency, the spec section and a link to the book." section="names" crumbs={[['Home', '/'], ['Names']]}>
   <section class="section">
-    <h1>What it is called where you are</h1>
-    <p class="lede">The same road base is 21A in Virginia, CA 6 in Illinois and Class 5 in Minnesota. Each name below is read from a state's own spec book, with the section to find it in.</p>
-    <div class="btn-row">
-      {NAME_PAGES.map((p) => <a class="btn ghost" href={`/names/${p.slug}/`}>{p.name}</a>)}
-    </div>
+    <h1>Aggregate names by state</h1>
+    <p class="lede">Each state names its materials in its own spec book. Dense-graded base, for example, is Size No. 21A in Virginia, CA 6 in Illinois and Class 5 in Minnesota, each with its own grading. Every name below links to the section it was read from.</p>
+    <ul class="inline-links" aria-label="Name pages">
+      {NAME_PAGES.map((p) => <li><a href={`/names/${p.slug}/`}>{p.name}</a></li>)}
+    </ul>
   </section>
   <section class="section" style="padding-top: 0">
     <div class="filters">
