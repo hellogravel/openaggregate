@@ -82,4 +82,4 @@ Full field guide: [docs/schema.md](docs/schema.md).
 
 ## Status
 
-Phase 1 pilot. Dense-graded base is mapped across all 50 states: 64 spec names and gradation bands, each cited to the state DOT specification. All records are `draft` until a second person checks every cited value against the official document. What comes next is in the [roadmap](docs/project/roadmap.md).
+Phase 1 pilot. Dense-graded base is mapped across all 50 states: 65 spec names and gradation bands, each cited to the state DOT specification. All records are `draft` until every cited value has been checked against the official document. A working draft of the [reference specification](docs/reference-specification.md) is open for comment; it is not released and not citable. What comes next is in the [roadmap](docs/project/roadmap.md).

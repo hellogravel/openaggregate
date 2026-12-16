@@ -49,7 +49,7 @@
       "type": "state-dot-spec",
       "edition": "2025 Edition",
       "url": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2025_stdspecs.pdf",
-      "accessed": "2026-12-04"
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-cdot-std-specs-2025",
@@ -79,7 +79,7 @@
       "type": "state-dot-spec",
       "edition": "2026 Edition (Rev. 1, Jan 2026)",
       "url": "https://engineeringsupport.deldot.gov/images/b/b1/2026_DelDOT_Standard_Specifications.pdf",
-      "accessed": "2026-12-04"
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-fdot-std-specs-fy2026-27",
@@ -260,6 +260,16 @@
       "edition": "2020 Edition. The 2025 edition governs most projects let on or after 22 Oct 2025 and was not read.",
       "url": "https://mdl.mndot.gov/_flysystem/fedora/2023-03/2020-standard-specifications-for-construction-volume-1.pdf",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-mndot-std-specs-2025",
+      "title": "Standard Specifications for Construction, 2025 Edition",
+      "publisher": "Minnesota Department of Transportation",
+      "jurisdiction": "US-MN",
+      "type": "state-dot-spec",
+      "edition": "2025 Edition, effective for most projects let on or after Oct. 22, 2025",
+      "url": "https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=38774551",
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-modot-std-specs-2025",
@@ -458,7 +468,7 @@
       "jurisdiction": "US-VA",
       "type": "state-dot-spec",
       "edition": "2020 edition. Check later supplements and the contract's named edition before relying on it.",
-      "url": "https://www.vdot.virginia.gov/doing-business/technical-guidance-and-support/technical-guidance-documents/road-and-bridge-specifications/",
+      "url": "https://www.vdot.virginia.gov/business/resources/const/VDOT_2020_RB_Specs_acc071522.pdf",
       "mirror_url": "https://buildspec.codes/dot-specs/va/road-and-bridge-specifications/208",
       "accessed": "2026-12-16"
     },

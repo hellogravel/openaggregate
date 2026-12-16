@@ -13,3 +13,6 @@ To propose a decision, copy [`template.md`](template.md) to the next number, ope
 | [0001](0001-licenses.md) | MIT for code, CC BY 4.0 for data, art, print files and docs | Accepted |
 | [0002](0002-public-agency-sources-only.md) | Cite public agency documents; refuse ASTM and AASHTO publications as sources | Accepted |
 | [0003](0003-records-start-as-draft.md) | Records stay draft until a second person checks every value | Accepted |
+| [0004](0004-reviewed-means-official-reread.md) | Reviewed means every value re-read in the official document (replaces 0003) | Proposed |
+| [0005](0005-related-standards-by-reference.md) | Cite ASTM and AASHTO by reference only, where the agency document states the link | Proposed |
+| [0006](0006-match-labels-record-designation.md) | Match labels record designation, not equivalence | Proposed |

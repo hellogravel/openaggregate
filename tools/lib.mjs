@@ -58,6 +58,7 @@ function* citations(node, path = '') {
     for (const [k, v] of Object.entries(node)) {
       if (k !== 'citation') yield* citations(v, path ? `${path}.${k}` : k);
     }
+    if (node.stated_by && typeof node.stated_by === 'object') yield [`${path}.stated_by`, node.stated_by];
     if (Array.isArray(node.evidence)) {
       for (let i = 0; i < node.evidence.length; i++) yield [`${path}.evidence[${i}]`, node.evidence[i]];
     }
@@ -141,6 +142,24 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
       list.forEach((q, i) => {
         if (q.low !== undefined && q.high !== undefined && q.low > q.high) err(where, `properties.${key}[${i}]: low > high`);
       });
+    }
+
+    (record.related_standards || []).forEach((rs, i) => {
+      if (rs.spec && !specKeys.has(rs.spec)) err(where, `related_standards[${i}].spec "${rs.spec}" matches no names.spec key`);
+    });
+
+    (record.review || []).forEach((rv, i) => {
+      for (const s of rv.sources) if (!sourceIds.has(s)) err(where, `review[${i}]: unknown source ${s}`);
+      if (rv.date > today) err(where, `review[${i}]: date ${rv.date} is in the future`);
+    });
+
+    // Decision 0004: reviewed means every cited value was re-read in the official document.
+    if (record.status === 'reviewed') {
+      if (!(record.review || []).length) err(where, 'status reviewed needs a review entry (decision 0004)');
+      for (const [p, c] of citations(record)) {
+        if (p.endsWith('stated_by') || p.includes('.evidence[')) continue; // trade-name evidence and related-standard pointers are not spec values
+        if (c.read_from !== 'official-document') err(where, `${p}: status reviewed needs read_from official-document (decision 0004)`);
+      }
     }
 
     for (const r of record.related || []) if (!ids.has(r.id)) err(where, `related id ${r.id} does not exist`);

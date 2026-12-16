@@ -31,7 +31,7 @@ This is the most common change: "In Ohio this is called Item 304."
    - `key`: `us-<state>-<designation>`, lowercase with hyphens, for example `us-oh-304`. It never changes once merged.
    - `jurisdiction`: `US-` plus the two-letter state code.
    - `agency`, `designation` (exactly as the spec writes it), `spec_section`.
-   - `match`: `exact` if it is the same material, `close` if it is the same family with a different gradation, `partial` if it overlaps only in part.
+   - `match`: how the spec designates it. `designated-base` if the spec designates it for an aggregate base course, `designated-other-layer` for subbase or a combined base-and-subbase table, `restricted-use` if the spec limits it, `partial-overlap` if it overlaps only in some uses. Never use it to say two products are the same or interchangeable.
    - `citation`: `source`, `locator` (section, table and page), `checked` (today's date, `YYYY-MM-DD`).
 3. If the spec prints a gradation table, add a band to `gradations` with `spec` set to your key. Copy each sieve's limits exactly. Use sieve ids from `data/sieves.json`, coarsest first. Set `basis` to `design-range`, `acceptance` or `typical` as the spec describes the table.
 4. Add a line to `changelog` with the date and what you added.
