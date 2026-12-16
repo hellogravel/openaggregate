@@ -127,3 +127,20 @@ test('MCP over HTTP: POST answers, notifications get 202, GET gets 405', async (
   const r4 = await h(new Request('https://openaggregate.org/mcp', { method: 'POST', body: '{nope' }));
   assert.equal(r4.status, 400);
 });
+
+test('MCP gradation_chart refuses states with no spec instead of drawing every band', async () => {
+  const r = await call('gradation_chart', { material_id: 'riprap', states: ['AK'] });
+  assert.equal(r.isError, true);
+});
+
+test('MCP get_material keeps spec notes (requirements stated outside a band)', async () => {
+  const { materials } = read('materials.json');
+  for (const m of materials) {
+    const rec = read(`materials/${m.id}.json`).material;
+    const withNote = (rec.names.spec || []).find((x) => x.note);
+    if (!withNote) continue;
+    const r = body(await call('get_material', { id: m.id, state: withNote.jurisdiction.slice(3) }));
+    assert.equal(r.names.spec.find((x) => x.key === withNote.key).note, withNote.note);
+    return;
+  }
+});

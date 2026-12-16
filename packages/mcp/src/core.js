@@ -203,6 +203,7 @@ export function createServer({ fetchJson, apiBase = DEFAULT_API }) {
             source: { title: src?.title, url: src?.url, locator: n.locator },
             band: g ? g.sieves.map((row) => ({ sieve: label.get(row.sieve) ?? row.sieve, min_pct_passing: row.min, max_pct_passing: row.max })) : null,
             band_note: g?.note,
+            spec_note: r?.names?.spec?.find((x) => x.key === n.spec_key)?.note,
             chart: doc.charts?.find((c) => c.spec === n.spec_key)?.svg,
           });
         } else if (n.tier === 'trade') Object.assign(out, { jurisdictions: n.jurisdictions, note: 'Trade name: used by suppliers, not defined by a spec. Check the supplier\'s own grading.' });
@@ -241,7 +242,7 @@ export function createServer({ fetchJson, apiBase = DEFAULT_API }) {
         id: r.id, title: r.title, status: r.status, category: r.category, summary: r.summary, page: doc.page, notice: r.notice,
         names: {
           consumer: r.names.consumer.map((n) => n.name),
-          spec: specs.map((s) => ({ key: s.key, jurisdiction: s.jurisdiction, agency: s.agency, designation: s.designation, spec_section: s.spec_section, match: s.match, source: s.citation })),
+          spec: specs.map((s) => ({ key: s.key, jurisdiction: s.jurisdiction, agency: s.agency, designation: s.designation, spec_section: s.spec_section, match: s.match, ...(s.note ? { note: s.note } : {}), source: s.citation })),
           trade: (r.names.trade || []).map((t) => ({ name: t.name, jurisdictions: t.jurisdictions })),
         },
         ...(want && !specs.length ? { state_note: `No ${want} spec name for this material is on file.` } : {}),
@@ -262,6 +263,7 @@ export function createServer({ fetchJson, apiBase = DEFAULT_API }) {
       if (!keys.length && states.length) {
         const want = new Set(states.map(stateCode));
         keys = (r.names.spec || []).filter((s) => want.has(s.jurisdiction)).map((s) => s.key);
+        if (!keys.length) throw new UserError(`${material_id} has no spec name on file for ${states.join(', ')}.`);
       }
       const bands = bandsFromRecord(r, { specs: keys, sources: doc.sources }).slice(0, 8);
       if (!bands.length) throw new UserError(`${material_id} has no gradation band${keys.length ? ` for ${keys.join(', ')}` : ''} on file.`);
