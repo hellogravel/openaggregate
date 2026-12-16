@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GradationTable from '../../components/GradationTable.astro';
 import Sources from '../../components/Sources.astro';
-import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source, PROPERTY, propertyLabel, unitText, valueText, KIND } from '../../lib/data.js';
+import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, bandGroups, placesOf, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source, PROPERTY, propertyLabel, unitText, valueText, KIND } from '../../lib/data.js';
 import { nameSlugForSpec } from '../../data/name-pages.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
@@ -26,7 +26,14 @@ const trade = m.names.trade || [];
 const otherNames = m.names.consumer.filter((n) => n.name !== name).map((n) => n.name);
 
 // Example bands: Virginia 21A for road base (the pilot record); otherwise up to four bands side by side.
-const example = isBase ? [graded.find((s) => s.key === 'us-va-21a') ?? graded[0]].filter(Boolean) : graded.slice(0, 4);
+// Elsewhere, bands with the same printed numbers share a column, most states first, up to four columns.
+const groups = isBase ? [] : bandGroups(m, ['US-KY', 'US-VA']);
+const example = isBase ? [graded.find((s) => s.key === 'us-va-21a') ?? graded[0]].filter(Boolean) : groups.slice(0, 4).map((g) => g[0]);
+const groupOf = (s) => groups.find((g) => g[0] === s) ?? [s];
+const colLabel = (s) => {
+  const n = placesOf(groupOf(s)).length;
+  return n > 1 ? `${s.designation} (${s.place} + ${n - 1} more)` : `${s.designation} (${s.place})`;
+};
 
 // Top sizes across all bands, coarsest first: as printed in each state's table.
 const tops = [...new Set(graded.map((s) => topSieve(s.gradation)))].sort((a, b) => sieveOrder(b) - sieveOrder(a));
@@ -102,9 +109,14 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
       {isBase ? (
         <p>{example[0].place}'s {example[0].designation}: the {BASIS[example[0].gradation.basis]}, from {example[0].agency}, {example[0].citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band. The table below lists every state, and the <a href="/standards/crosswalk/#dense-graded-base">crosswalk</a> lists them side by side.</p>
       ) : (
-        <p>Percent passing each sieve, as each agency prints it. {graded.length > 1 ? 'The bands differ from place to place; use the one your spec or supplier names.' : 'One agency band is on file so far.'}{graded.length > example.length && ` ${graded.length - example.length} more ${graded.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}</p>
+        <p>Percent passing each sieve, as each agency prints it. {graded.length > 1 ? (groups.length > 1 ? `${graded.length} bands from ${placesOf(graded).length} states are on file, with ${groups.length} different sets of numbers. States that print the same numbers share a column. The same numbers do not make the specs interchangeable: use the band your spec or supplier names.` : `${graded.length} bands from ${placesOf(graded).length} states are on file, all with the same printed numbers. Each state's own spec still governs.`) : 'One agency band is on file so far.'}{groups.length > example.length && ` ${groups.length - example.length} more ${groups.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}</p>
       )}
-      <GradationTable cols={example.map((s) => ({ label: `${s.designation} (${s.place})`, gradation: s.gradation, note: note(s.gradation.citation) }))} caption="Percent passing by weight." />
+      <GradationTable cols={example.map((s) => ({ label: isBase ? `${s.designation} (${s.place})` : colLabel(s), gradation: s.gradation, note: note(s.gradation.citation) }))} caption="Percent passing by weight." />
+      {!isBase && example.some((s) => groupOf(s).length > 1) && (
+        <ul class="small muted">
+          {example.filter((s) => groupOf(s).length > 1).map((s) => <li>Same numbers as {s.place}'s {s.designation}: {groupOf(s).slice(1).map((x) => `${x.place} (${x.designation})`).join(', ')}.</li>)}
+        </ul>
+      )}
       <p class="small"><a href={`/sizes/compare/?m=${m.id}&b=${example[0].key}`}>See {name} at true size</a> next to a quarter, a golf ball or a brick.</p>
     </section>
   )}

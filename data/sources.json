@@ -780,6 +780,26 @@
       "edition": "As posted on ftp.txdot.gov, undated",
       "url": "https://ftp.txdot.gov/pub/txdot-info/cst/tips/flex-base-guidelines.pdf",
       "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-penndot-pub-408-2026",
+      "title": "Publication 408/2026, Specifications",
+      "publisher": "Pennsylvania Department of Transportation",
+      "jurisdiction": "US-PA",
+      "type": "state-dot-spec",
+      "edition": "2026 Edition",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/pubsforms/publications/pub_408/408_2026/408_2026_ie/408_2026_ie.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-tdot-std-specs-2021",
+      "title": "Standard Specifications for Road and Bridge Construction, January 1, 2021",
+      "publisher": "Tennessee Department of Transportation",
+      "jurisdiction": "US-TN",
+      "type": "state-dot-spec",
+      "edition": "January 1, 2021",
+      "url": "https://www.tn.gov/content/dam/tn/tdot/construction/2021-standard-specifications/January_1_2021_Standard_Specifications.pdf",
+      "accessed": "2026-12-16"
     }
   ]
 }

@@ -1,0 +1,306 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "24-stone",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "crushed-stone",
+  "title": "Size No. 24 coarse aggregate",
+  "summary": "A large, coarse stone with a wide spread of sizes and almost no fines. It runs from the top of size 2 down to the bottom of size 4. Fewer states print it than the common sizes; each one that does prints its own band.",
+  "names": {
+    "consumer": [
+      {
+        "name": "#24 stone",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "no. 24 stone",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-al-size-24",
+        "jurisdiction": "US-AL",
+        "agency": "Alabama Department of Transportation",
+        "designation": "Size No. 24",
+        "spec_section": "Section 801.11(d) Table of ALDOT Coarse Aggregate Sizes (PDF p. 678)",
+        "match": "designated",
+        "citation": {
+          "source": "src-aldot-std-specs-2026",
+          "locator": "Sec. 801.11(d) Table of ALDOT Coarse Aggregate Sizes (PDF p. 678), row 24",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-fl-size-24",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Size No. 24",
+        "spec_section": "Section 901",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-std-specs-fy2026-27",
+          "locator": "Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004), row 24",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-oh-size-24",
+        "jurisdiction": "US-OH",
+        "agency": "Ohio Department of Transportation",
+        "designation": "Size No. 24",
+        "spec_section": "Subsection 703.01",
+        "match": "designated",
+        "citation": {
+          "source": "src-odot-oh-cms-2023",
+          "locator": "Subsection 703.01, Table 703.01-1 Size of Coarse Aggregate (AASHTO M 43) (p. 716, PDF p. 716), row 24",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-tn-size-24",
+        "jurisdiction": "US-TN",
+        "agency": "Tennessee Department of Transportation",
+        "designation": "Size No. 24",
+        "spec_section": "Subsection 903.22",
+        "match": "designated",
+        "citation": {
+          "source": "src-tdot-std-specs-2021",
+          "locator": "Subsection 903.22, Table 903.22-1 Standard Sizes of Processed Aggregate (printed p. 926, PDF p. 935), row 24",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-wv-size-24",
+        "jurisdiction": "US-WV",
+        "agency": "West Virginia Division of Highways",
+        "designation": "Size No. 24",
+        "spec_section": "Subsection 703.4",
+        "match": "designated",
+        "citation": {
+          "source": "src-wvdoh-std-specs-2023",
+          "locator": "Subsection 703.4, Table 703.4 Standard Sizes of Coarse Aggregates (AASHTO M 43) (PDF p. 804), row 24",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-al-size-24",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-aldot-std-specs-2026",
+        "locator": "Sec. 801.11(d) Table of ALDOT Coarse Aggregate Sizes (PDF p. 678), row 24",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-fl-size-24",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-std-specs-fy2026-27",
+        "locator": "Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004), row 24",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-oh-size-24",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-odot-oh-cms-2023",
+        "locator": "Subsection 703.01, Table 703.01-1 Size of Coarse Aggregate (AASHTO M 43) (p. 716, PDF p. 716), row 24",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "The table title cites AASHTO M 43; the table is printed in the ODOT book as an image and was read from the page image."
+    },
+    {
+      "spec": "us-tn-size-24",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-tdot-std-specs-2021",
+        "locator": "Subsection 903.22, Table 903.22-1 Standard Sizes of Processed Aggregate (printed p. 926, PDF p. 935), row 24",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Subsection 903.22 says to meet AASHTO M 43; TDOT prints the table. Image in book, read from page image. Size 10 is labelled screenings."
+    },
+    {
+      "spec": "us-wv-size-24",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wvdoh-std-specs-2023",
+        "locator": "Subsection 703.4, Table 703.4 Standard Sizes of Coarse Aggregates (AASHTO M 43) (PDF p. 804), row 24",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Table title cites AASHTO M 43; WVDOH prints the table. No. 200 limits for concrete in 703.4 text."
+    }
+  ],
+  "related": [
+    {
+      "id": "2-stone",
+      "relation": "finer-than"
+    },
+    {
+      "id": "3-stone",
+      "relation": "coarser-than"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

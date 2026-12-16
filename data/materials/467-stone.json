@@ -32,6 +32,232 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         }
+      },
+      {
+        "key": "us-ak-size-467",
+        "jurisdiction": "US-AK",
+        "agency": "Alaska Department of Transportation and Public Facilities",
+        "designation": "Size No. 467",
+        "match": "designated",
+        "citation": {
+          "source": "src-akdot-sshc-2020",
+          "locator": "Table 501-3 Coarse Aggregate Gradation Requirements (PDF p. 179)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "DOT&PF names AASHTO M 43 size numbers; the book prints no size table for them. No band is recorded here, because this site does not copy the AASHTO table."
+      },
+      {
+        "key": "us-al-size-467",
+        "jurisdiction": "US-AL",
+        "agency": "Alabama Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Section 801.11(d) Table of ALDOT Coarse Aggregate Sizes (PDF p. 678)",
+        "match": "designated",
+        "citation": {
+          "source": "src-aldot-std-specs-2026",
+          "locator": "Sec. 801.11(d) Table of ALDOT Coarse Aggregate Sizes (PDF p. 678), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-az-size-467",
+        "jurisdiction": "US-AZ",
+        "agency": "Arizona Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Subsection 1006-2.03(C) Coarse Aggregate (printed p. 1154",
+        "match": "designated",
+        "citation": {
+          "source": "src-adot-std-specs-2021",
+          "locator": "Subsection 1006-2.03(C) Coarse Aggregate (printed p. 1154, PDF p. 1160)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "ADOT names the size number and requires the AASHTO M 43 grading for it; the book prints no size table. No band is recorded here, because this site does not copy the AASHTO table."
+      },
+      {
+        "key": "us-co-size-467",
+        "jurisdiction": "US-CO",
+        "agency": "Colorado Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Section 703.00",
+        "match": "designated",
+        "citation": {
+          "source": "src-cdot-std-specs-2025",
+          "locator": "Sec. 703.00, Table 703-1 Concrete Aggregate Gradation Table (p. 703-1, PDF p. 859), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-fl-size-467",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Section 901",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-std-specs-fy2026-27",
+          "locator": "Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-ga-size-467",
+        "jurisdiction": "US-GA",
+        "agency": "Georgia Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Section 800.2",
+        "match": "designated",
+        "citation": {
+          "source": "src-gdot-su-800",
+          "locator": "Sec. 800.2, Table 800.1 Sizes of Coarse Aggregates (PDF pp. 4-5), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-ms-size-467",
+        "jurisdiction": "US-MS",
+        "agency": "Mississippi Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Subsection 703.03",
+        "match": "designated",
+        "citation": {
+          "source": "src-mdot-ms-std-specs-2017",
+          "locator": "Subsection 703.03, Table of Sizes and Gradation of Coarse Aggregate for Hydraulic Cement Concrete (PDF p. 749), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-mt-size-no-1",
+        "jurisdiction": "US-MT",
+        "agency": "Montana Department of Transportation",
+        "designation": "No. 1",
+        "spec_section": "Subsection 701.01.2",
+        "match": "designated",
+        "citation": {
+          "source": "src-mdt-std-specs-2025",
+          "locator": "Subsection 701.01.2, Table 701-4 Table of Gradations - Coarse Aggregate for Concrete (p. 701-3, PDF p. 465), row No. 1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-nc-size-467m",
+        "jurisdiction": "US-NC",
+        "agency": "North Carolina Department of Transportation",
+        "designation": "467M",
+        "spec_section": "Section 1005",
+        "match": "designated-modified",
+        "citation": {
+          "source": "src-ncdot-std-specs-2024",
+          "locator": "Sec. 1005, Table 1005-1 Aggregate Gradation - Coarse Aggregate (p. 10-28, PDF p. 444), row 467M",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "North Carolina Department of Transportation's own variant of size 467: its band differs from other states' size 467."
+      },
+      {
+        "key": "us-nh-size-467",
+        "jurisdiction": "US-NH",
+        "agency": "New Hampshire Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Section 703",
+        "match": "designated",
+        "citation": {
+          "source": "src-nhdot-std-specs-2026",
+          "locator": "Sec. 703, Table 703-1 Required Grading, Graded Coarse Aggregates (PDF p. 473), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-oh-size-467",
+        "jurisdiction": "US-OH",
+        "agency": "Ohio Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Subsection 703.01",
+        "match": "designated",
+        "citation": {
+          "source": "src-odot-oh-cms-2023",
+          "locator": "Subsection 703.01, Table 703.01-1 Size of Coarse Aggregate (AASHTO M 43) (p. 716, PDF p. 716), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-or-size-467",
+        "jurisdiction": "US-OR",
+        "agency": "Oregon Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Subsection 02690.20(e)",
+        "match": "designated",
+        "citation": {
+          "source": "src-odot-or-std-specs-2024",
+          "locator": "Subsection 02690.20(e), Table 02690-1 Gradation of Coarse Aggregates (printed p. 1138, PDF p. 1204), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-pa-size-467",
+        "jurisdiction": "US-PA",
+        "agency": "Pennsylvania Department of Transportation",
+        "designation": "No. 467",
+        "spec_section": "Section 703.2(c)",
+        "match": "designated",
+        "citation": {
+          "source": "src-penndot-pub-408-2026",
+          "locator": "Section 703.2(c), Table C Size and Grading Requirements for Coarse Aggregates (PDF p. 656), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-tn-size-467",
+        "jurisdiction": "US-TN",
+        "agency": "Tennessee Department of Transportation",
+        "designation": "Size No. 467",
+        "spec_section": "Subsection 903.22",
+        "match": "designated",
+        "citation": {
+          "source": "src-tdot-std-specs-2021",
+          "locator": "Subsection 903.22, Table 903.22-1 Standard Sizes of Processed Aggregate (printed p. 926, PDF p. 935), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-wa-size-aashto-grading-no-467",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "AASHTO Grading No. 467",
+        "spec_section": "Subsection 9-03.1(4)C Grading",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "Subsection 9-03.1(4)C Grading, coarse aggregate for concrete table (division9.pdf p. 10), row AASHTO Grading No. 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-wv-size-467",
+        "jurisdiction": "US-WV",
+        "agency": "West Virginia Division of Highways",
+        "designation": "Size No. 467",
+        "spec_section": "Subsection 703.4",
+        "match": "designated",
+        "citation": {
+          "source": "src-wvdoh-std-specs-2023",
+          "locator": "Subsection 703.4, Table 703.4 Standard Sizes of Coarse Aggregates (AASHTO M 43) (PDF p. 804), row 467",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
       }
     ]
   },
@@ -73,6 +299,548 @@
           "max": 5
         }
       ]
+    },
+    {
+      "spec": "us-al-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-aldot-std-specs-2026",
+        "locator": "Sec. 801.11(d) Table of ALDOT Coarse Aggregate Sizes (PDF p. 678), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-co-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-cdot-std-specs-2025",
+        "locator": "Sec. 703.00, Table 703-1 Concrete Aggregate Gradation Table (p. 703-1, PDF p. 859), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Table heading says the coarse sizes are from AASHTO M 43; the table is printed in the CDOT book."
+    },
+    {
+      "spec": "us-fl-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-std-specs-fy2026-27",
+        "locator": "Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-ga-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-gdot-su-800",
+        "locator": "Sec. 800.2, Table 800.1 Sizes of Coarse Aggregates (PDF pp. 4-5), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-ms-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdot-ms-std-specs-2017",
+        "locator": "Subsection 703.03, Table of Sizes and Gradation of Coarse Aggregate for Hydraulic Cement Concrete (PDF p. 749), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Table notes: Size No. 467 is allowed only in concrete pavements (Section 501); a tolerance note on Size No. 67 does not apply to Class F and FX concrete."
+    },
+    {
+      "spec": "us-mt-size-no-1",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-mdt-std-specs-2025",
+        "locator": "Subsection 701.01.2, Table 701-4 Table of Gradations - Coarse Aggregate for Concrete (p. 701-3, PDF p. 465), row No. 1",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "MDT numbers these sizes No. 1 to No. 4; the table note says Nos. 1, 2, 3 and 4 correspond to AASHTO/ASTM designations 467, 67, 4 and 7."
+    },
+    {
+      "spec": "us-nc-size-467m",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ncdot-std-specs-2024",
+        "locator": "Sec. 1005, Table 1005-1 Aggregate Gradation - Coarse Aggregate (p. 10-28, PDF p. 444), row 467M",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 0,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "NCDOT marks its modified sizes with M (467M, 57M, 6M, 78M, 9M). No. 200 limits are set by Subarticle 1005-4(A)."
+    },
+    {
+      "spec": "us-nh-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-nhdot-std-specs-2026",
+        "locator": "Sec. 703, Table 703-1 Required Grading, Graded Coarse Aggregates (PDF p. 473), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-oh-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-odot-oh-cms-2023",
+        "locator": "Subsection 703.01, Table 703.01-1 Size of Coarse Aggregate (AASHTO M 43) (p. 716, PDF p. 716), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "The table title cites AASHTO M 43; the table is printed in the ODOT book as an image and was read from the page image."
+    },
+    {
+      "spec": "us-or-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-odot-or-std-specs-2024",
+        "locator": "Subsection 02690.20(e), Table 02690-1 Gradation of Coarse Aggregates (printed p. 1138, PDF p. 1204), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Image in book, read from rendered page. * on 357 and 467: use two or more separated sizes combined to meet the limits."
+    },
+    {
+      "spec": "us-pa-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-penndot-pub-408-2026",
+        "locator": "Section 703.2(c), Table C Size and Grading Requirements for Coarse Aggregates (PDF p. 656), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Table lists AASHTO numbers; No. 200 limits in Table D. Note A allows a No. 7 + No. 5 blend for No. 57."
+    },
+    {
+      "spec": "us-tn-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-tdot-std-specs-2021",
+        "locator": "Subsection 903.22, Table 903.22-1 Standard Sizes of Processed Aggregate (printed p. 926, PDF p. 935), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Subsection 903.22 says to meet AASHTO M 43; TDOT prints the table. Image in book, read from page image. Size 10 is labelled screenings."
+    },
+    {
+      "spec": "us-wa-size-aashto-grading-no-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "Subsection 9-03.1(4)C Grading, coarse aggregate for concrete table (division9.pdf p. 10), row AASHTO Grading No. 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 99,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "WSDOT sets the top sieve at 99-100 percent passing. Where 467 is used it may be furnished in two or more separate sizes."
+    },
+    {
+      "spec": "us-wv-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wvdoh-std-specs-2023",
+        "locator": "Subsection 703.4, Table 703.4 Standard Sizes of Coarse Aggregates (AASHTO M 43) (PDF p. 804), row 467",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Table title cites AASHTO M 43; WVDOH prints the table. No. 200 limits for concrete in 703.4 text."
     }
   ],
   "related": [
