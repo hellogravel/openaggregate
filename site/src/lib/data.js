@@ -107,7 +107,6 @@ export const CATEGORIES = [
   ['riprap', 'Riprap and erosion stone', 'Large stone for slopes, channels and gabions.'],
   ['recycled', 'Recycled aggregate', 'Crushed concrete, asphalt and glass, where the governing spec allows them.'],
   ['manufactured', 'Manufactured aggregate', 'Slag and kiln-expanded lightweight aggregate.'],
-  ['soil', 'Soil', 'Topsoil and other soil used with aggregate. Soil is named by texture class, not by a stone gradation; see the soil texture classes.'],
   ['geosynthetic', 'Fabric, grid and cells', 'Geotextile fabric, geogrid and geocell placed with stone to separate, filter, stabilize or confine it. Agencies specify them by strength and opening size.'],
   ['landscape', 'Landscape stone', 'Decorative stone sold mostly by appearance. Few public specs exist, so most of these have names and descriptions only.'],
   ['other', 'Other', 'Fillers and other materials.'],

@@ -2,7 +2,7 @@
 description: Adds metric sieves and metric bands without converting them, and a USDA soil texture reference file beside the material records.
 ---
 
-# 0010: Metric bands, related layers and soil texture
+# 0011: Metric bands, related layers and soil texture
 
 - Status: Proposed
 - Date: 2026-12-16
@@ -13,7 +13,7 @@ Gradations gain `system: metric`. Metric test sieves get their own ids (`mm-31-5
 
 A metric spec name sits on the record for the closest concept (UK Type 1 on dense-graded base, Toronto Granular O on open-graded base) with a `match` label, as US names do. The label never means the products are the same.
 
-Related layers that are not aggregate (topsoil, geotextile, geogrid, geocell, joint and polymeric sand) are ordinary material records in the existing `soil`, `geosynthetic` and `sand` categories, with the same rule: no source, no number.
+Related layers that are not aggregate (geotextile, geogrid, geocell, joint and polymeric sand) are ordinary material records in the existing `geosynthetic` and `sand` categories (topsoil arrives with decision 0010), with the same rule: no source, no number.
 
 `data/soil-texture.json` holds the USDA particle-size separates and the twelve soil texture classes, quoted from the USDA Soil Survey Manual (public domain), with its own schema.
 

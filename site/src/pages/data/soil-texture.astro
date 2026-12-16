@@ -2,7 +2,8 @@
 // USDA soil separates and texture classes, quoted from the Soil Survey Manual. MIT licensed (code); data CC BY 4.0.
 import Base from '../../layouts/Base.astro';
 import Sources from '../../components/Sources.astro';
-import { soilTexture, CREDIT, LICENSE_URL } from '../../lib/data.js';
+import { soilTexture, material, CREDIT, LICENSE_URL } from '../../lib/data.js';
+const topsoil = material('topsoil');
 
 const { separates, classes } = soilTexture;
 const cites = [...separates, ...classes].map((x) => x.citation);
@@ -26,7 +27,7 @@ const jsonld = {
   <section class="section">
     <h1>Soil texture classes</h1>
     <p class="lede">A soil is named by how much sand, silt and clay it holds, by weight, in the part finer than 2 mm. The US Department of Agriculture sorts every mix into twelve classes, from sand to clay.</p>
-    <p>Stone, sand and gravel are sold by sieve size. Soil under them, and the topsoil over them, is described by texture instead. Topsoil specs, for example, set limits on sand, silt and clay; see <a href="/materials/topsoil/">topsoil</a>. Other systems draw the sand, silt and clay limits at different sizes, so a soil named one way in one system is not the same class in another.</p>
+    <p>Stone, sand and gravel are sold by sieve size. Soil under them, and the topsoil over them, is described by texture instead. Topsoil specs, for example, can set limits on sand, silt and clay{topsoil && <>; see <a href="/materials/topsoil/">topsoil</a></>}. Other systems draw the sand, silt and clay limits at different sizes, so a soil named one way in one system is not the same class in another.</p>
   </section>
 
   <section class="section" style="padding-top: 0" id="separates">
