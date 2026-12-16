@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "data": "node ../tools/export.mjs public/downloads && node ../tools/api.mjs public/api/v1",
+    "data": "node ../tools/export.mjs public/downloads && node ../tools/print.mjs public/downloads/objects && node ../tools/api.mjs public/api/v1",
     "dev": "npm run data && astro dev",
     "build": "npm run data && astro build",
     "preview": "astro preview"

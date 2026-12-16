@@ -12,6 +12,7 @@
   "scripts": {
     "validate": "node tools/validate.mjs",
     "export": "node tools/export.mjs",
+    "print": "node tools/print.mjs",
     "build": "npm run validate && npm run export && npm run api",
     "test": "node --test test/*.test.mjs packages/charts/src/*.test.js",
     "gallery": "npm run build:gallery -w @openaggregate/diagrams",
