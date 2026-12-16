@@ -21,7 +21,7 @@ const specs = allSpecs().sort((a, b) => a.place.localeCompare(b.place) || a.desi
     </div>
     <div class="table-box">
       <table class="t" id="all-names">
-        <thead><tr><th scope="col">State</th><th scope="col">Name in the spec</th><th scope="col">Material</th><th scope="col">How the spec uses it</th><th scope="col">Where</th></tr></thead>
+        <thead><tr><th scope="col">Place</th><th scope="col">Name in the spec</th><th scope="col">Material</th><th scope="col">How the spec uses it</th><th scope="col">Where</th></tr></thead>
         <tbody>
           {specs.map((s) => {
             const slug = nameSlugForSpec(s.key);

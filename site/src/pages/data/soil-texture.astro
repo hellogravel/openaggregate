@@ -1,0 +1,81 @@
+---
+// USDA soil separates and texture classes, quoted from the Soil Survey Manual. MIT licensed (code); data CC BY 4.0.
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { soilTexture, CREDIT, LICENSE_URL } from '../../lib/data.js';
+
+const { separates, classes } = soilTexture;
+const cites = [...separates, ...classes].map((x) => x.citation);
+const key = (c) => `${c.source}|${c.locator}`;
+const items = cites.filter((c, i) => cites.findIndex((x) => key(x) === key(c)) === i);
+const note = (c) => items.findIndex((x) => key(x) === key(c)) + 1;
+const FRACTION = { 'rock-fragment': 'Rock fragment', sand: 'Sand', silt: 'Silt', clay: 'Clay' };
+const mm = (v) => (v === undefined ? '' : String(v));
+const NOTICE = 'Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'USDA soil texture classes and particle-size separates',
+  url: new URL('/data/soil-texture/', Astro.site).href,
+  license: LICENSE_URL,
+  creditText: CREDIT,
+  hasDefinedTerm: classes.map((c) => ({ '@type': 'DefinedTerm', name: c.name, description: c.definition, url: new URL(`/data/soil-texture/#${c.id}`, Astro.site).href })),
+};
+---
+<Base title="Soil texture classes: sand, silt, clay and loam, by the USDA definitions" description="The twelve USDA soil texture classes and the particle sizes of sand, silt, clay and gravel, quoted from the USDA Soil Survey Manual with the page they come from." section="data" jsonld={jsonld} crumbs={[['Home', '/'], ['Data', '/data/'], ['Soil texture']]}>
+  <section class="section">
+    <h1>Soil texture classes</h1>
+    <p class="lede">A soil is named by how much sand, silt and clay it holds, by weight, in the part finer than 2 mm. The US Department of Agriculture sorts every mix into twelve classes, from sand to clay.</p>
+    <p>Stone, sand and gravel are sold by sieve size. Soil under them, and the topsoil over them, is described by texture instead. Topsoil specs, for example, set limits on sand, silt and clay; see <a href="/materials/topsoil/">topsoil</a>. Other systems draw the sand, silt and clay limits at different sizes, so a soil named one way in one system is not the same class in another.</p>
+  </section>
+
+  <section class="section" style="padding-top: 0" id="separates">
+    <h2>Particle sizes</h2>
+    <p>The USDA size names for soil particles. Sand, silt and clay are the fine earth; gravel and larger pieces are rock fragments and are not part of the texture class.</p>
+    <div class="table-box">
+      <table class="t">
+        <thead><tr><th scope="col">Name</th><th scope="col">Part of</th><th scope="col" class="num">From, mm</th><th scope="col" class="num">To, mm</th><th scope="col">As printed</th></tr></thead>
+        <tbody>
+          {separates.map((x) => (
+            <tr id={x.id}>
+              <td>{x.name}</td>
+              <td class="small">{FRACTION[x.fraction]}</td>
+              <td class="num">{mm(x.min_mm)}</td>
+              <td class="num">{mm(x.max_mm)}<sup><a href={`#src-${note(x.citation)}`}>{note(x.citation)}</a></sup></td>
+              <td class="small">{x.range_as_printed}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0" id="classes">
+    <h2>The twelve texture classes</h2>
+    <p>Each definition is quoted from the Soil Survey Manual.<sup><a href={`#src-${note(classes[0].citation)}`}>{note(classes[0].citation)}</a></sup> Percentages are of the fine earth by weight.</p>
+    <div class="table-box">
+      <table class="t">
+        <thead><tr><th scope="col">Class</th><th scope="col">Definition</th></tr></thead>
+        <tbody>
+          {classes.map((c) => (
+            <tr id={c.id}>
+              <td><strong>{c.name}</strong></td>
+              <td>
+                {c.definition}
+                {c.subclasses && (
+                  <details><summary class="small">Subclasses by sand size</summary>
+                    <ul class="small" style="margin: 6px 0 0; padding-left: 16px">{c.subclasses.map((s) => <li><em>{s.name}.</em> {s.definition}</li>)}</ul>
+                  </details>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Download: <a href="/downloads/soil-texture-classes.csv">soil-texture-classes.csv</a>, <a href="/downloads/soil-texture-separates.csv">soil-texture-separates.csv</a>.</p>
+  </section>
+
+  <Sources items={items} />
+  <section class="section" style="padding-top: 0"><p class="notice">{NOTICE}</p></section>
+</Base>

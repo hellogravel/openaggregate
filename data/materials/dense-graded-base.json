@@ -1045,6 +1045,37 @@
           "read_from": "official-document"
         },
         "note": "Table covers both subbase and base with gradings J, GR, L, K and W. Which grading is used as crushed base is set in the contract; this record does not claim W is the default."
+      },
+      {
+        "key": "gb-shw-type-1",
+        "jurisdiction": "GB",
+        "agency": "National Highways (Specification for Highway Works)",
+        "designation": "Type 1 unbound mixture",
+        "spec_section": "Clause 803 Type 1 Unbound Mixtures",
+        "match": "designated-other-layer",
+        "citation": {
+          "source": "src-uk-mchw-vol1-series-800-2021",
+          "locator": "Clause 803 Type 1 Unbound Mixtures; Table 8/1",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        },
+        "note": "UK highway subbase. Designation 0/31,5 under BS EN 13285 (Table 8/1). Crushed rock, slag, concrete, recycled or manufactured aggregate, or burnt shale; up to 10% natural sand passing 4 mm. Fraction passing 0.425 mm non-plastic. Table 8/6b gives a finer Type 1 F (0/20) for trench reinstatement only."
+      },
+      {
+        "key": "ca-on-toronto-granular-a",
+        "jurisdiction": "CA-ON",
+        "agency": "City of Toronto (TS 1010, amending OPSS.MUNI 1010)",
+        "designation": "Granular A",
+        "spec_section": "OPSS 1010.05 / TS 1010 Table 2",
+        "match": "designated-base",
+        "citation": {
+          "source": "src-toronto-ts-1010-2024",
+          "locator": "Table 2 Gradation requirements, percent passing",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Dense-graded aggregate for granular base (TS 1010 definitions). Band shown is the main column; slag sources take the starred limits (19 mm 87-100, 13.2 mm 75-95, 9.5 mm 60-83, 4.75 mm 40-60) and quarry or slag sources may have 2.0-10.0 passing 75 µm. Toronto's amendment of the municipal OPSS; the provincial OPSS.PROV 1010 was not read.",
+        "role": "base"
       }
     ],
     "trade": [
@@ -3947,6 +3978,113 @@
           "max": 12
         }
       ]
+    },
+    {
+      "spec": "gb-shw-type-1",
+      "basis": "acceptance",
+      "system": "metric",
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Clause 803.2, Table 8/6a (11/21), overall grading range column",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      },
+      "sieves": [
+        {
+          "sieve": "mm-63",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "mm-31-5",
+          "min": 75,
+          "max": 99
+        },
+        {
+          "sieve": "mm-16",
+          "min": 43,
+          "max": 81
+        },
+        {
+          "sieve": "mm-8",
+          "min": 23,
+          "max": 66
+        },
+        {
+          "sieve": "mm-4",
+          "min": 12,
+          "max": 53
+        },
+        {
+          "sieve": "mm-2",
+          "min": 6,
+          "max": 42
+        },
+        {
+          "sieve": "mm-1",
+          "min": 3,
+          "max": 32
+        },
+        {
+          "sieve": "mm-0-063",
+          "min": 0,
+          "max": 9
+        }
+      ],
+      "note": "Overall grading range. The table also sets a supplier declared value range and tolerance on the 16 mm to 1 mm sieves, and limits on the difference between adjacent sieves in each batch."
+    },
+    {
+      "spec": "ca-on-toronto-granular-a",
+      "basis": "acceptance",
+      "system": "metric",
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Granular A column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "mm-26-5",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "mm-19",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "mm-13-2",
+          "min": 65,
+          "max": 90
+        },
+        {
+          "sieve": "mm-9-5",
+          "min": 50,
+          "max": 73
+        },
+        {
+          "sieve": "mm-4-75",
+          "min": 35,
+          "max": 55
+        },
+        {
+          "sieve": "mm-1-18",
+          "min": 15,
+          "max": 40
+        },
+        {
+          "sieve": "mm-0-3",
+          "min": 5,
+          "max": 22
+        },
+        {
+          "sieve": "mm-0-075",
+          "min": 2,
+          "max": 8
+        }
+      ]
     }
   ],
   "related": [
@@ -3997,6 +4135,10 @@
     {
       "date": "2026-12-16",
       "change": "Added trade names with evidence: quarry process / QP (NJ), Item 4 (NY), 2A modified (PA), crushed miscellaneous base / CMB (CA), flex base (TX)."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added metric spec names and bands: UK Specification for Highway Works Type 1, and City of Toronto Granular A. Metric sieves, not converted."
     }
   ],
   "related_standards": [

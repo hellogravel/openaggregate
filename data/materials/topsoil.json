@@ -1,0 +1,256 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "topsoil",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "soil",
+  "title": "Topsoil",
+  "summary": "The fertile top layer of soil, stripped and screened for lawns, planting beds and slope dressing. Agencies specify it by texture, organic matter and pH rather than by a stone gradation.",
+  "names": {
+    "consumer": [
+      {
+        "name": "topsoil",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "screened topsoil",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-fhwa-topsoil",
+        "jurisdiction": "US",
+        "agency": "Federal Highway Administration, Office of Federal Lands Highway",
+        "designation": "Topsoil (provided topsoil)",
+        "spec_section": "713.01 Topsoil",
+        "match": "designated",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a) Provided topsoil",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Fertile, friable, free-draining sandy loam, free of subsoil, refuse, stumps, roots, brush, weeds and rocks larger than 1 inch. Conserved (salvaged) topsoil follows 204.02(c) instead."
+      },
+      {
+        "key": "us-wa-topsoil-a",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Topsoil Type A",
+        "spec_section": "9-14.2(1) Topsoil Type A",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2(1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "As specified in the Special Provisions of each contract."
+      },
+      {
+        "key": "us-wa-topsoil-b",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Topsoil Type B",
+        "spec_section": "9-14.2(2) Topsoil Type B",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2(2)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Native topsoil from within the project limits or from strippings of borrow, pit or quarry sites; vegetation under 4 feet tall becomes part of it."
+      },
+      {
+        "key": "us-wa-topsoil-c",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Topsoil Type C",
+        "spec_section": "9-14.2(3) Topsoil Type C",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2(3)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Native topsoil meeting Type B, from a contractor source outside the agency right of way."
+      }
+    ]
+  },
+  "properties": {
+    "organic_matter": [
+      {
+        "low": 3.0,
+        "high": 10.0,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(1)(a)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "sand_content": [
+      {
+        "low": 20,
+        "high": 70,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects. Sand, silt and clay are soil separates; see the USDA texture classes.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(1)(b)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "silt_content": [
+      {
+        "low": 10,
+        "high": 60,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(1)(c)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "clay_content": [
+      {
+        "low": 5,
+        "high": 30,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(1)(d)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "ph": [
+      {
+        "low": 6.0,
+        "high": 8.0,
+        "unit": "pH",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(2)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "max_particle_size": [
+      {
+        "high": 1,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Provided topsoil: free of rocks larger than 1 inch (FHWA federal lands projects).",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "high": 2,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Aggregate in WSDOT topsoil may not be larger than two inches in diameter.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2 Topsoil",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "aggregate_content": [
+      {
+        "high": 10,
+        "unit": "percent by volume",
+        "kind": "specified",
+        "scope": "Aggregate may not make up more than 10 percent of WSDOT topsoil by volume.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2 Topsoil",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "select-fill",
+      "relation": "often-confused-with",
+      "note": "Fill builds grade; topsoil is the growing layer on top."
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "AASHTO",
+      "designation": "AASHTO T 267",
+      "title": "Determination of Organic Content in Soils by Loss on Ignition",
+      "relationship": "Test for the organic matter limit.",
+      "spec": "us-fhwa-topsoil",
+      "stated_by": {
+        "source": "src-fhwa-fp-24",
+        "locator": "713.01(a)(1)(a)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "publisher": "AASHTO",
+      "designation": "AASHTO T 88",
+      "title": "Particle Size Analysis of Soils",
+      "relationship": "Test for the sand, silt and clay limits.",
+      "spec": "us-fhwa-topsoil",
+      "stated_by": {
+        "source": "src-fhwa-fp-24",
+        "locator": "713.01(a)(1)(b)-(d)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "publisher": "AASHTO",
+      "designation": "AASHTO T 289",
+      "title": "Determining pH of Soil for Use in Corrosion Testing",
+      "relationship": "Test for the pH limit.",
+      "spec": "us-fhwa-topsoil",
+      "stated_by": {
+        "source": "src-fhwa-fp-24",
+        "locator": "713.01(a)(2)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created: FHWA FP-24 provided topsoil limits and WSDOT topsoil types."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

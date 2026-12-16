@@ -36,6 +36,8 @@ export function GET() {
     '## Data',
     line('Data downloads', '/data/', 'how the files are built, plus the weight per cubic yard and coverage tables'),
     line('Weight, volume and compaction terms', '/data/terms/', 'tons per cubic yard loose and compacted, swell, shrink, percent compaction, lift thickness, angle of repose, each number with its source'),
+    line('Soil texture classes', '/data/soil-texture/', 'the twelve USDA soil texture classes and the sand, silt, clay and gravel size limits, quoted with their source'),
+    line('Metric gradings', '/standards/metric/', 'UK Specification for Highway Works Type 1, 2 and 3 and Toronto Granular A, B and O bands on metric sieves, not converted'),
     line('terms.csv', '/downloads/terms.csv', 'every weight, swell, shrink and compaction value with its conditions and source'),
     line('openaggregate.json', '/downloads/openaggregate.json', 'everything in one JSON bundle'),
     line('gradations.csv', '/downloads/gradations.csv', 'every band, one row per sieve, with its source'),

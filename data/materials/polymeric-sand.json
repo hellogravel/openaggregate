@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "polymeric-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sand",
+  "title": "Polymeric sand",
+  "summary": "Joint sand blended with a polymer binder. Swept into paver joints and wetted, it sets firm to resist washout, weeds and ants. Sold bagged by brand; agencies name it but rarely grade it.",
+  "names": {
+    "consumer": [
+      {
+        "name": "polymeric sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "poly sand",
+        "lang": "en"
+      },
+      {
+        "name": "polymeric jointing sand",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "ca-on-toronto-polymeric-sand",
+        "jurisdiction": "CA-ON",
+        "agency": "City of Toronto",
+        "designation": "Polymeric Sand – High Strength",
+        "spec_section": "TS 3.80.05.06 Polymeric Sand – High Strength",
+        "match": "designated",
+        "citation": {
+          "source": "src-toronto-ts-3-80-2025",
+          "locator": "TS 3.80.05.06",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Blended native sand mixed with synthetic polymers for pavement joint stabilization; used only where the contract documents call for it. No gradation printed."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "paver-joint-sand",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "paver-bedding-sand",
+      "relation": "used-with",
+      "note": "Not a bedding sand."
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM C144",
+      "title": "Standard Specification for Aggregate for Masonry Mortar",
+      "relationship": "Toronto names this sand specification for the base sand in polymeric sand.",
+      "spec": "ca-on-toronto-polymeric-sand",
+      "stated_by": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "TS 3.80.05.06",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Name and definition only: the one agency spec read prints no gradation for it."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}
