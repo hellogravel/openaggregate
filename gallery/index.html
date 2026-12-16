@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" data-locale="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagram gallery · OpenAggregate</title>
+<meta name="description" content="Free diagrams and true-scale material textures for stone, sand and gravel. SVG and PNG, English and Spanish. CC BY 4.0.">
+<style>
+  :root { --ink:#1B1B1A; --soft:#5C5C59; --rule:#CFCFCB; --paper:#F5F5F3; --accent:#1F9A8A; --accent-ink:#167567; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.5 Inter, "Helvetica Neue", Arial, system-ui, sans-serif; color:var(--ink); background:#fff; }
+  header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 32px; }
+  h1 { font-size: 30px; line-height:1.2; margin: 0 0 8px; }
+  .lede { color: var(--soft); max-width: 70ch; margin: 0 0 20px; }
+  .credit { border:1px solid var(--rule); background:var(--paper); border-radius:10px; padding:16px; margin: 0 0 24px; }
+  .credit p { margin:0 0 10px; }
+  .credit code { display:block; font: 14px/1.4 Menlo, Consolas, monospace; background:#fff; border:1px solid var(--rule); border-radius:6px; padding:8px 10px; margin: 0 0 8px; overflow-x:auto; white-space: pre-wrap; word-break: break-word; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button { font: inherit; font-size: 14px; border:1px solid var(--ink); background:#fff; color:var(--ink); border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button[aria-pressed="true"] { background: var(--ink); color:#fff; }
+  button.copied { border-color: var(--accent-ink); color: var(--accent-ink); }
+  .toolbar { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 32px 0 12px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { border:1px solid var(--rule); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+  .thumb { display:block; background: var(--paper); padding: 8px; }
+  .thumb img { width:100%; height:auto; display:block; }
+  .card h3 { font-size: 15px; line-height:1.35; margin: 10px 12px 6px; }
+  .dl { display:flex; gap:8px; padding: 0 12px 12px; margin-top:auto; }
+  .dl a { flex:1; text-align:center; text-decoration:none; color:var(--ink); border:1px solid var(--ink); border-radius:6px; padding:6px 0; font-weight:600; font-size:14px; }
+  .dl a span { font-weight:400; color: var(--soft); }
+  .dl a:hover, .dl a:focus { background: var(--ink); color:#fff; }
+  .dl a:hover span, .dl a:focus span { color:#ddd; }
+  [data-locale="en"] .card[data-locale="es"], [data-locale="es"] .card[data-locale="en"] { display:none; }
+  [data-locale="en"] [lang="es"], [data-locale="es"] [lang="en"] { display:none; }
+  footer { color: var(--soft); font-size: 14px; padding-top: 32px; padding-bottom: 48px; }
+  a { color: var(--accent-ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1><span lang="en">Diagram gallery</span><span lang="es">Galería de diagramas</span></h1>
+  <p class="lede"><span lang="en">Free pictures of stone, sand and gravel for websites, quotes, signs, classes and guidance. Every file is free to use, change and sell with, as long as you give credit. Pictures are illustrative, not engineering: the state or project spec prevails.</span><span lang="es">Imágenes gratuitas de piedra, arena y grava para sitios web, cotizaciones, letreros, clases y guías. Puede usarlas, modificarlas y venderlas siempre que dé crédito. Son ilustrativas, no de ingeniería: prevalece la especificación del estado o del proyecto.</span></p>
+  <div class="credit">
+    <p><strong><span lang="en">Copy the credit line</span><span lang="es">Copie la línea de crédito</span></strong> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <code id="c-plain">OpenAggregate by Hello Gravel (openaggregate.org)</code>
+    <code id="c-license">OpenAggregate by Hello Gravel (openaggregate.org), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/</code>
+    <code id="c-html">&lt;a href=&quot;https://openaggregate.org&quot;&gt;OpenAggregate&lt;/a&gt; by Hello Gravel (openaggregate.org), &lt;a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot;&gt;CC BY 4.0&lt;/a&gt;</code>
+    <div class="row">
+      <button type="button" data-copy="c-plain"><span lang="en">Copy credit</span><span lang="es">Copiar crédito</span></button>
+      <button type="button" data-copy="c-license"><span lang="en">Copy with license</span><span lang="es">Copiar con licencia</span></button>
+      <button type="button" data-copy="c-html"><span lang="en">Copy HTML</span><span lang="es">Copiar HTML</span></button>
+    </div>
+  </div>
+  <div class="toolbar" role="group" aria-label="Language">
+    <div class="row">
+      <button type="button" data-set-locale="en" aria-pressed="true">English</button>
+      <button type="button" data-set-locale="es" aria-pressed="false">Español</button>
+    </div>
+  </div>
+</header>
+<main>
+    <section data-group="diagram">
+      <h2><span lang="en">Diagrams</span><span lang="es">Diagramas</span></h2>
+      <div class="grid">
+      <article class="card" data-locale="en" id="driveway-cross-section-en">
+        <a class="thumb" href="files/driveway-cross-section.en.png"><img src="files/driveway-cross-section.en.svg" alt="Driveway gravel build: top-off vs. new driveway" loading="lazy" width="824" height="580"></a>
+        <h3>Driveway gravel build: top-off vs. new driveway</h3>
+        <div class="dl">
+          <a href="files/driveway-cross-section.en.svg" download>SVG <span>89 KB</span></a>
+          <a href="files/driveway-cross-section.en.png" download>PNG <span>347 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="driveway-stone-scale-en">
+        <a class="thumb" href="files/driveway-stone-scale.en.png"><img src="files/driveway-stone-scale.en.svg" alt="Driveway stone comparison at true 1:1 scale" loading="lazy" width="920" height="514"></a>
+        <h3>Driveway stone comparison at true 1:1 scale</h3>
+        <div class="dl">
+          <a href="files/driveway-stone-scale.en.svg" download>SVG <span>167 KB</span></a>
+          <a href="files/driveway-stone-scale.en.png" download>PNG <span>665 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="stone-size-ladder-en">
+        <a class="thumb" href="files/stone-size-ladder.en.png"><img src="files/stone-size-ladder.en.svg" alt="Stone size numbers at true 1:1 scale (#4 to #8)" loading="lazy" width="624" height="864"></a>
+        <h3>Stone size numbers at true 1:1 scale (#4 to #8)</h3>
+        <div class="dl">
+          <a href="files/stone-size-ladder.en.svg" download>SVG <span>188 KB</span></a>
+          <a href="files/stone-size-ladder.en.png" download>PNG <span>812 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="french-drain-en">
+        <a class="thumb" href="files/french-drain.en.png"><img src="files/french-drain.en.svg" alt="French drain build: trench wrap and 1% slope" loading="lazy" width="824" height="598"></a>
+        <h3>French drain build: trench wrap and 1% slope</h3>
+        <div class="dl">
+          <a href="files/french-drain.en.svg" download>SVG <span>52 KB</span></a>
+          <a href="files/french-drain.en.png" download>PNG <span>268 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="paver-base-en">
+        <a class="thumb" href="files/paver-base.en.png"><img src="files/paver-base.en.svg" alt="Paver base build: patio vs. driveway" loading="lazy" width="824" height="598"></a>
+        <h3>Paver base build: patio vs. driveway</h3>
+        <div class="dl">
+          <a href="files/paver-base.en.svg" download>SVG <span>47 KB</span></a>
+          <a href="files/paver-base.en.png" download>PNG <span>305 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="retaining-wall-en">
+        <a class="thumb" href="files/retaining-wall.en.png"><img src="files/retaining-wall.en.svg" alt="Retaining wall base and drainage backfill" loading="lazy" width="468" height="662"></a>
+        <h3>Retaining wall base and drainage backfill</h3>
+        <div class="dl">
+          <a href="files/retaining-wall.en.svg" download>SVG <span>49 KB</span></a>
+          <a href="files/retaining-wall.en.png" download>PNG <span>207 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="truck-access-en">
+        <a class="thumb" href="files/truck-access.en.png"><img src="files/truck-access.en.svg" alt="Dump truck access and where the pile goes" loading="lazy" width="824" height="580"></a>
+        <h3>Dump truck access and where the pile goes</h3>
+        <div class="dl">
+          <a href="files/truck-access.en.svg" download>SVG <span>11 KB</span></a>
+          <a href="files/truck-access.en.png" download>PNG <span>193 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="volume-scale-en">
+        <a class="thumb" href="files/volume-scale.en.png"><img src="files/volume-scale.en.svg" alt="How big is a cubic yard — and a 5-ton load?" loading="lazy" width="824" height="598"></a>
+        <h3>How big is a cubic yard — and a 5-ton load?</h3>
+        <div class="dl">
+          <a href="files/volume-scale.en.svg" download>SVG <span>27 KB</span></a>
+          <a href="files/volume-scale.en.png" download>PNG <span>228 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="driveway-cross-section-es">
+        <a class="thumb" href="files/driveway-cross-section.es.png"><img src="files/driveway-cross-section.es.svg" alt="Capas de grava para entrada: renovación vs. entrada nueva" loading="lazy" width="824" height="580"></a>
+        <h3>Capas de grava para entrada: renovación vs. entrada nueva</h3>
+        <div class="dl">
+          <a href="files/driveway-cross-section.es.svg" download>SVG <span>90 KB</span></a>
+          <a href="files/driveway-cross-section.es.png" download>PNG <span>359 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="driveway-stone-scale-es">
+        <a class="thumb" href="files/driveway-stone-scale.es.png"><img src="files/driveway-stone-scale.es.svg" alt="Comparación de piedra para entrada a escala real 1:1" loading="lazy" width="920" height="514"></a>
+        <h3>Comparación de piedra para entrada a escala real 1:1</h3>
+        <div class="dl">
+          <a href="files/driveway-stone-scale.es.svg" download>SVG <span>167 KB</span></a>
+          <a href="files/driveway-stone-scale.es.png" download>PNG <span>677 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="stone-size-ladder-es">
+        <a class="thumb" href="files/stone-size-ladder.es.png"><img src="files/stone-size-ladder.es.svg" alt="Números de tamaño de piedra a escala real 1:1 (#4 a #8)" loading="lazy" width="624" height="892"></a>
+        <h3>Números de tamaño de piedra a escala real 1:1 (#4 a #8)</h3>
+        <div class="dl">
+          <a href="files/stone-size-ladder.es.svg" download>SVG <span>188 KB</span></a>
+          <a href="files/stone-size-ladder.es.png" download>PNG <span>820 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="french-drain-es">
+        <a class="thumb" href="files/french-drain.es.png"><img src="files/french-drain.es.svg" alt="Drenaje francés: envoltura de zanja y pendiente 1%" loading="lazy" width="824" height="598"></a>
+        <h3>Drenaje francés: envoltura de zanja y pendiente 1%</h3>
+        <div class="dl">
+          <a href="files/french-drain.es.svg" download>SVG <span>52 KB</span></a>
+          <a href="files/french-drain.es.png" download>PNG <span>273 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="paver-base-es">
+        <a class="thumb" href="files/paver-base.es.png"><img src="files/paver-base.es.svg" alt="Base para adoquines: patio vs. entrada de autos" loading="lazy" width="824" height="598"></a>
+        <h3>Base para adoquines: patio vs. entrada de autos</h3>
+        <div class="dl">
+          <a href="files/paver-base.es.svg" download>SVG <span>47 KB</span></a>
+          <a href="files/paver-base.es.png" download>PNG <span>314 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="retaining-wall-es">
+        <a class="thumb" href="files/retaining-wall.es.png"><img src="files/retaining-wall.es.svg" alt="Base y drenaje trasero para muro de contención" loading="lazy" width="468" height="680"></a>
+        <h3>Base y drenaje trasero para muro de contención</h3>
+        <div class="dl">
+          <a href="files/retaining-wall.es.svg" download>SVG <span>49 KB</span></a>
+          <a href="files/retaining-wall.es.png" download>PNG <span>199 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="truck-access-es">
+        <a class="thumb" href="files/truck-access.es.png"><img src="files/truck-access.es.svg" alt="Acceso del camión de volteo y lugar de descarga" loading="lazy" width="824" height="598"></a>
+        <h3>Acceso del camión de volteo y lugar de descarga</h3>
+        <div class="dl">
+          <a href="files/truck-access.es.svg" download>SVG <span>12 KB</span></a>
+          <a href="files/truck-access.es.png" download>PNG <span>203 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="volume-scale-es">
+        <a class="thumb" href="files/volume-scale.es.png"><img src="files/volume-scale.es.svg" alt="¿Qué tamaño tiene 1 yarda cúbica — y una carga de 5 toneladas?" loading="lazy" width="824" height="616"></a>
+        <h3>¿Qué tamaño tiene 1 yarda cúbica — y una carga de 5 toneladas?</h3>
+        <div class="dl">
+          <a href="files/volume-scale.es.svg" download>SVG <span>27 KB</span></a>
+          <a href="files/volume-scale.es.png" download>PNG <span>242 KB</span></a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section data-group="texture">
+      <h2><span lang="en">Material textures</span><span lang="es">Texturas de materiales</span></h2>
+      <div class="grid">
+      <article class="card" data-locale="en" id="texture-4-en">
+        <a class="thumb" href="files/texture-4.en.png"><img src="files/texture-4.en.svg" alt="#4 stone" loading="lazy" width="408" height="474"></a>
+        <h3>#4 stone</h3>
+        <div class="dl">
+          <a href="files/texture-4.en.svg" download>SVG <span>15 KB</span></a>
+          <a href="files/texture-4.en.png" download>PNG <span>152 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-57-en">
+        <a class="thumb" href="files/texture-57.en.png"><img src="files/texture-57.en.svg" alt="#57 stone" loading="lazy" width="408" height="474"></a>
+        <h3>#57 stone</h3>
+        <div class="dl">
+          <a href="files/texture-57.en.svg" download>SVG <span>41 KB</span></a>
+          <a href="files/texture-57.en.png" download>PNG <span>219 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-67-en">
+        <a class="thumb" href="files/texture-67.en.png"><img src="files/texture-67.en.svg" alt="#67 stone" loading="lazy" width="408" height="474"></a>
+        <h3>#67 stone</h3>
+        <div class="dl">
+          <a href="files/texture-67.en.svg" download>SVG <span>54 KB</span></a>
+          <a href="files/texture-67.en.png" download>PNG <span>247 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-8-en">
+        <a class="thumb" href="files/texture-8.en.png"><img src="files/texture-8.en.svg" alt="#8 stone" loading="lazy" width="408" height="474"></a>
+        <h3>#8 stone</h3>
+        <div class="dl">
+          <a href="files/texture-8.en.svg" download>SVG <span>107 KB</span></a>
+          <a href="files/texture-8.en.png" download>PNG <span>363 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-road-base-en">
+        <a class="thumb" href="files/texture-road-base.en.png"><img src="files/texture-road-base.en.svg" alt="Dense-graded base" loading="lazy" width="408" height="474"></a>
+        <h3>Dense-graded base</h3>
+        <div class="dl">
+          <a href="files/texture-road-base.en.svg" download>SVG <span>59 KB</span></a>
+          <a href="files/texture-road-base.en.png" download>PNG <span>265 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-pea-gravel-en">
+        <a class="thumb" href="files/texture-pea-gravel.en.png"><img src="files/texture-pea-gravel.en.svg" alt="Pea gravel" loading="lazy" width="408" height="474"></a>
+        <h3>Pea gravel</h3>
+        <div class="dl">
+          <a href="files/texture-pea-gravel.en.svg" download>SVG <span>90 KB</span></a>
+          <a href="files/texture-pea-gravel.en.png" download>PNG <span>308 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-river-rock-en">
+        <a class="thumb" href="files/texture-river-rock.en.png"><img src="files/texture-river-rock.en.svg" alt="River rock" loading="lazy" width="408" height="474"></a>
+        <h3>River rock</h3>
+        <div class="dl">
+          <a href="files/texture-river-rock.en.svg" download>SVG <span>14 KB</span></a>
+          <a href="files/texture-river-rock.en.png" download>PNG <span>125 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-crushed-concrete-en">
+        <a class="thumb" href="files/texture-crushed-concrete.en.png"><img src="files/texture-crushed-concrete.en.svg" alt="Crushed concrete" loading="lazy" width="408" height="474"></a>
+        <h3>Crushed concrete</h3>
+        <div class="dl">
+          <a href="files/texture-crushed-concrete.en.svg" download>SVG <span>45 KB</span></a>
+          <a href="files/texture-crushed-concrete.en.png" download>PNG <span>266 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-decomposed-granite-en">
+        <a class="thumb" href="files/texture-decomposed-granite.en.png"><img src="files/texture-decomposed-granite.en.svg" alt="Decomposed granite" loading="lazy" width="408" height="474"></a>
+        <h3>Decomposed granite</h3>
+        <div class="dl">
+          <a href="files/texture-decomposed-granite.en.svg" download>SVG <span>107 KB</span></a>
+          <a href="files/texture-decomposed-granite.en.png" download>PNG <span>399 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-washed-sand-en">
+        <a class="thumb" href="files/texture-washed-sand.en.png"><img src="files/texture-washed-sand.en.svg" alt="Washed sand" loading="lazy" width="408" height="456"></a>
+        <h3>Washed sand</h3>
+        <div class="dl">
+          <a href="files/texture-washed-sand.en.svg" download>SVG <span>14 KB</span></a>
+          <a href="files/texture-washed-sand.en.png" download>PNG <span>73 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-topsoil-en">
+        <a class="thumb" href="files/texture-topsoil.en.png"><img src="files/texture-topsoil.en.svg" alt="Screened topsoil" loading="lazy" width="408" height="456"></a>
+        <h3>Screened topsoil</h3>
+        <div class="dl">
+          <a href="files/texture-topsoil.en.svg" download>SVG <span>30 KB</span></a>
+          <a href="files/texture-topsoil.en.png" download>PNG <span>70 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-mulch-en">
+        <a class="thumb" href="files/texture-mulch.en.png"><img src="files/texture-mulch.en.svg" alt="Shredded mulch" loading="lazy" width="408" height="456"></a>
+        <h3>Shredded mulch</h3>
+        <div class="dl">
+          <a href="files/texture-mulch.en.svg" download>SVG <span>22 KB</span></a>
+          <a href="files/texture-mulch.en.png" download>PNG <span>109 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-subgrade-soil-en">
+        <a class="thumb" href="files/texture-subgrade-soil.en.png"><img src="files/texture-subgrade-soil.en.svg" alt="Subgrade soil" loading="lazy" width="408" height="456"></a>
+        <h3>Subgrade soil</h3>
+        <div class="dl">
+          <a href="files/texture-subgrade-soil.en.svg" download>SVG <span>6 KB</span></a>
+          <a href="files/texture-subgrade-soil.en.png" download>PNG <span>58 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-geotextile-fabric-en">
+        <a class="thumb" href="files/texture-geotextile-fabric.en.png"><img src="files/texture-geotextile-fabric.en.svg" alt="Geotextile fabric" loading="lazy" width="408" height="456"></a>
+        <h3>Geotextile fabric</h3>
+        <div class="dl">
+          <a href="files/texture-geotextile-fabric.en.svg" download>SVG <span>6 KB</span></a>
+          <a href="files/texture-geotextile-fabric.en.png" download>PNG <span>51 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="texture-poured-concrete-en">
+        <a class="thumb" href="files/texture-poured-concrete.en.png"><img src="files/texture-poured-concrete.en.svg" alt="Poured concrete" loading="lazy" width="408" height="456"></a>
+        <h3>Poured concrete</h3>
+        <div class="dl">
+          <a href="files/texture-poured-concrete.en.svg" download>SVG <span>5 KB</span></a>
+          <a href="files/texture-poured-concrete.en.png" download>PNG <span>55 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-4-es">
+        <a class="thumb" href="files/texture-4.es.png"><img src="files/texture-4.es.svg" alt="Piedra #4" loading="lazy" width="408" height="492"></a>
+        <h3>Piedra #4</h3>
+        <div class="dl">
+          <a href="files/texture-4.es.svg" download>SVG <span>15 KB</span></a>
+          <a href="files/texture-4.es.png" download>PNG <span>158 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-57-es">
+        <a class="thumb" href="files/texture-57.es.png"><img src="files/texture-57.es.svg" alt="Piedra #57" loading="lazy" width="408" height="492"></a>
+        <h3>Piedra #57</h3>
+        <div class="dl">
+          <a href="files/texture-57.es.svg" download>SVG <span>42 KB</span></a>
+          <a href="files/texture-57.es.png" download>PNG <span>225 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-67-es">
+        <a class="thumb" href="files/texture-67.es.png"><img src="files/texture-67.es.svg" alt="Piedra #67" loading="lazy" width="408" height="492"></a>
+        <h3>Piedra #67</h3>
+        <div class="dl">
+          <a href="files/texture-67.es.svg" download>SVG <span>54 KB</span></a>
+          <a href="files/texture-67.es.png" download>PNG <span>253 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-8-es">
+        <a class="thumb" href="files/texture-8.es.png"><img src="files/texture-8.es.svg" alt="Piedra #8" loading="lazy" width="408" height="492"></a>
+        <h3>Piedra #8</h3>
+        <div class="dl">
+          <a href="files/texture-8.es.svg" download>SVG <span>108 KB</span></a>
+          <a href="files/texture-8.es.png" download>PNG <span>369 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-road-base-es">
+        <a class="thumb" href="files/texture-road-base.es.png"><img src="files/texture-road-base.es.svg" alt="Base de granulometría densa" loading="lazy" width="408" height="492"></a>
+        <h3>Base de granulometría densa</h3>
+        <div class="dl">
+          <a href="files/texture-road-base.es.svg" download>SVG <span>59 KB</span></a>
+          <a href="files/texture-road-base.es.png" download>PNG <span>273 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-pea-gravel-es">
+        <a class="thumb" href="files/texture-pea-gravel.es.png"><img src="files/texture-pea-gravel.es.svg" alt="Gravilla redonda" loading="lazy" width="408" height="492"></a>
+        <h3>Gravilla redonda</h3>
+        <div class="dl">
+          <a href="files/texture-pea-gravel.es.svg" download>SVG <span>91 KB</span></a>
+          <a href="files/texture-pea-gravel.es.png" download>PNG <span>316 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-river-rock-es">
+        <a class="thumb" href="files/texture-river-rock.es.png"><img src="files/texture-river-rock.es.svg" alt="Piedra de río" loading="lazy" width="408" height="492"></a>
+        <h3>Piedra de río</h3>
+        <div class="dl">
+          <a href="files/texture-river-rock.es.svg" download>SVG <span>14 KB</span></a>
+          <a href="files/texture-river-rock.es.png" download>PNG <span>132 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-crushed-concrete-es">
+        <a class="thumb" href="files/texture-crushed-concrete.es.png"><img src="files/texture-crushed-concrete.es.svg" alt="Concreto triturado" loading="lazy" width="408" height="492"></a>
+        <h3>Concreto triturado</h3>
+        <div class="dl">
+          <a href="files/texture-crushed-concrete.es.svg" download>SVG <span>45 KB</span></a>
+          <a href="files/texture-crushed-concrete.es.png" download>PNG <span>272 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-decomposed-granite-es">
+        <a class="thumb" href="files/texture-decomposed-granite.es.png"><img src="files/texture-decomposed-granite.es.svg" alt="Granito descompuesto" loading="lazy" width="408" height="492"></a>
+        <h3>Granito descompuesto</h3>
+        <div class="dl">
+          <a href="files/texture-decomposed-granite.es.svg" download>SVG <span>107 KB</span></a>
+          <a href="files/texture-decomposed-granite.es.png" download>PNG <span>404 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-washed-sand-es">
+        <a class="thumb" href="files/texture-washed-sand.es.png"><img src="files/texture-washed-sand.es.svg" alt="Arena lavada" loading="lazy" width="408" height="456"></a>
+        <h3>Arena lavada</h3>
+        <div class="dl">
+          <a href="files/texture-washed-sand.es.svg" download>SVG <span>14 KB</span></a>
+          <a href="files/texture-washed-sand.es.png" download>PNG <span>75 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-topsoil-es">
+        <a class="thumb" href="files/texture-topsoil.es.png"><img src="files/texture-topsoil.es.svg" alt="Tierra negra cernida" loading="lazy" width="408" height="456"></a>
+        <h3>Tierra negra cernida</h3>
+        <div class="dl">
+          <a href="files/texture-topsoil.es.svg" download>SVG <span>30 KB</span></a>
+          <a href="files/texture-topsoil.es.png" download>PNG <span>74 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-mulch-es">
+        <a class="thumb" href="files/texture-mulch.es.png"><img src="files/texture-mulch.es.svg" alt="Mantillo triturado" loading="lazy" width="408" height="456"></a>
+        <h3>Mantillo triturado</h3>
+        <div class="dl">
+          <a href="files/texture-mulch.es.svg" download>SVG <span>22 KB</span></a>
+          <a href="files/texture-mulch.es.png" download>PNG <span>112 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-subgrade-soil-es">
+        <a class="thumb" href="files/texture-subgrade-soil.es.png"><img src="files/texture-subgrade-soil.es.svg" alt="Suelo de subrasante" loading="lazy" width="408" height="456"></a>
+        <h3>Suelo de subrasante</h3>
+        <div class="dl">
+          <a href="files/texture-subgrade-soil.es.svg" download>SVG <span>6 KB</span></a>
+          <a href="files/texture-subgrade-soil.es.png" download>PNG <span>62 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-geotextile-fabric-es">
+        <a class="thumb" href="files/texture-geotextile-fabric.es.png"><img src="files/texture-geotextile-fabric.es.svg" alt="Tela geotextil" loading="lazy" width="408" height="456"></a>
+        <h3>Tela geotextil</h3>
+        <div class="dl">
+          <a href="files/texture-geotextile-fabric.es.svg" download>SVG <span>6 KB</span></a>
+          <a href="files/texture-geotextile-fabric.es.png" download>PNG <span>53 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="texture-poured-concrete-es">
+        <a class="thumb" href="files/texture-poured-concrete.es.png"><img src="files/texture-poured-concrete.es.svg" alt="Concreto colado" loading="lazy" width="408" height="456"></a>
+        <h3>Concreto colado</h3>
+        <div class="dl">
+          <a href="files/texture-poured-concrete.es.svg" download>SVG <span>5 KB</span></a>
+          <a href="files/texture-poured-concrete.es.png" download>PNG <span>56 KB</span></a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section data-group="reference">
+      <h2><span lang="en">Scale and props</span><span lang="es">Escala y accesorios</span></h2>
+      <div class="grid">
+      <article class="card" data-locale="en" id="scale-references-en">
+        <a class="thumb" href="files/scale-references.en.png"><img src="files/scale-references.en.svg" alt="Scale references" loading="lazy" width="768" height="388"></a>
+        <h3>Scale references</h3>
+        <div class="dl">
+          <a href="files/scale-references.en.svg" download>SVG <span>8 KB</span></a>
+          <a href="files/scale-references.en.png" download>PNG <span>111 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="en" id="trucks-and-props-en">
+        <a class="thumb" href="files/trucks-and-props.en.png"><img src="files/trucks-and-props.en.svg" alt="Trucks and props" loading="lazy" width="848" height="480"></a>
+        <h3>Trucks and props</h3>
+        <div class="dl">
+          <a href="files/trucks-and-props.en.svg" download>SVG <span>18 KB</span></a>
+          <a href="files/trucks-and-props.en.png" download>PNG <span>148 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="scale-references-es">
+        <a class="thumb" href="files/scale-references.es.png"><img src="files/scale-references.es.svg" alt="Referencias de escala" loading="lazy" width="768" height="388"></a>
+        <h3>Referencias de escala</h3>
+        <div class="dl">
+          <a href="files/scale-references.es.svg" download>SVG <span>8 KB</span></a>
+          <a href="files/scale-references.es.png" download>PNG <span>121 KB</span></a>
+        </div>
+      </article>
+      <article class="card" data-locale="es" id="trucks-and-props-es">
+        <a class="thumb" href="files/trucks-and-props.es.png"><img src="files/trucks-and-props.es.svg" alt="Camiones y accesorios" loading="lazy" width="848" height="480"></a>
+        <h3>Camiones y accesorios</h3>
+        <div class="dl">
+          <a href="files/trucks-and-props.es.svg" download>SVG <span>18 KB</span></a>
+          <a href="files/trucks-and-props.es.png" download>PNG <span>149 KB</span></a>
+        </div>
+      </article>
+      </div>
+    </section>
+</main>
+<footer>
+  <p><span lang="en">Every SVG carries the credit line in the picture and in its metadata. If you change a picture, say so, for example "adapted from OpenAggregate by Hello Gravel (openaggregate.org)". Credit does not mean endorsement by anyone named.</span><span lang="es">Cada SVG lleva la línea de crédito en la imagen y en sus metadatos. Si modifica una imagen, indíquelo, por ejemplo "adaptado de OpenAggregate by Hello Gravel (openaggregate.org)". El crédito no implica respaldo de nadie mencionado.</span></p>
+  <p><span lang="en">Sources for every number are listed in</span><span lang="es">Las fuentes de cada número están en</span> <a href="SOURCES.md">SOURCES.md</a>. <span lang="en">Generator code (MIT):</span><span lang="es">Código del generador (MIT):</span> <a href="https://github.com/hellogravel/openaggregate/tree/main/packages/diagrams">packages/diagrams</a>.</p>
+</footer>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.getAttribute('data-copy')).textContent;
+      navigator.clipboard.writeText(t).then(function () {
+        b.classList.add('copied');
+        setTimeout(function () { b.classList.remove('copied'); }, 1500);
+      });
+    });
+  });
+  function setLocale(l) {
+    document.documentElement.setAttribute('data-locale', l);
+    document.documentElement.setAttribute('lang', l);
+    document.querySelectorAll('[data-set-locale]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-locale') === l));
+    });
+  }
+  document.querySelectorAll('[data-set-locale]').forEach(function (b) {
+    b.addEventListener('click', function () { setLocale(b.getAttribute('data-set-locale')); });
+  });
+  if ((navigator.language || '').slice(0, 2) === 'es') setLocale('es');
+</script>
+</body>
+</html>
