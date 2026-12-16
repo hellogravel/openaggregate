@@ -13,5 +13,7 @@
     { "pattern": "openaggregate.org", "custom_domain": true }
   ],
   "workers_dev": false,
-  "preview_urls": true
+  "preview_urls": true,
+  // Needed by `npx wrangler preview`, which Workers Builds runs for branches and PRs.
+  "previews": {}
 }
