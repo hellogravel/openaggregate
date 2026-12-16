@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "riprap",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "riprap",
+  "title": "Riprap",
+  "summary": "Large, angular stone placed on slopes, channels and shorelines to stop erosion. Sold by class; each state sets its own class sizes.",
+  "names": {
+    "consumer": [
+      {
+        "name": "riprap",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "rip rap",
+        "lang": "en"
+      },
+      {
+        "name": "rip-rap",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-cyclopean-riprap",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Cyclopean Stone Riprap and Channel Lining, Class III",
+        "spec_section": "805.13 Slope Protection and Channel Lining",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.13.01",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "100 percent passes a 16 by 16 inch square opening; no more than 20 percent passes an 8 by 8 inch opening. Smaller stones allowed to fill voids in the surface."
+      },
+      {
+        "key": "us-ky-channel-lining-2",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Channel Lining, Class II",
+        "spec_section": "805.13 Slope Protection and Channel Lining",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.13.04",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Crushed stone: 100 percent passes the 9 inch sieve; no more than 20 percent passes 5 by 5 inch square openings."
+      },
+      {
+        "key": "us-ky-channel-lining-1a",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Channel Lining, Class IA",
+        "spec_section": "805.13 Slope Protection and Channel Lining",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.13.03",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Crushed stone: 100 percent passes the 5 inch sieve; no more than 20 percent passes 1 1/2 by 1 1/2 inch square openings."
+      },
+      {
+        "key": "us-ky-slope-protection",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Crushed Aggregate Slope Protection",
+        "spec_section": "805.13 Slope Protection and Channel Lining",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.13.02, gradation table",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Sizes No. 1 and No. 2 conform to this requirement."
+      },
+      {
+        "key": "us-va-riprap-stone",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Stone for riprap and bedding",
+        "spec_section": "Section 204 Stone for Masonry, Riprap, Porous Backfill, and Gabions",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 204.02(b) (Section 204 starts printed p. 148)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Stone exposed to wave action must be igneous or metamorphic; riprap bedding is crushed stone, minimum Grade B. Class sizes are set elsewhere in the book and are not recorded here."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-slope-protection",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "805.13.02, gradation table",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-4",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2-1-2",
+          "min": 25,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "gabion-stone",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "1-stone",
+      "relation": "coarser-than"
+    },
+    {
+      "id": "boulders",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

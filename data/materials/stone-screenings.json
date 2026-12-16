@@ -1,0 +1,199 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "stone-screenings",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "crushed-stone",
+  "title": "Stone screenings",
+  "summary": "The fine material left when crushed stone is screened: sand-size particles and dust. Packs firm when compacted. Used for paths, as a setting bed and as blotter or filler.",
+  "names": {
+    "consumer": [
+      {
+        "name": "stone dust",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "screenings",
+        "lang": "en"
+      },
+      {
+        "name": "crusher dust",
+        "lang": "en"
+      },
+      {
+        "name": "#10 screenings",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-size-10",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Size No. 10",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "Sizes of Coarse Aggregates table, row 10 (p. 805-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "KYTC footnote: sizes 10 and 11 are shown for convenience and are not considered coarse aggregates."
+      },
+      {
+        "key": "us-va-size-10",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Size No. 10",
+        "spec_section": "Section 203 Coarse Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates, row 10 (Section 203 starts printed p. 146)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-hi-crusher-screenings",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Crusher Screenings (fine aggregate, islands of Hawaii and Kauai)",
+        "spec_section": "703.01 Fine Aggregate for Concrete",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.01-3, Crusher Screenings column (p. 703-3)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "An alternate fine aggregate grading for concrete on Hawaii and Kauai."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-size-10",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "Sizes of Coarse Aggregates table, row 10 (p. 805-16)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-8",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "no-100",
+          "min": 10,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "spec": "us-va-size-10",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates, row 10 (Section 203 starts printed p. 146)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-8",
+          "min": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "no-100",
+          "min": 10,
+          "max": 30
+        }
+      ],
+      "note": "Table II-3 prints 'Min. 100' and 'Max.' entries; they are recorded as a one-sided minimum or maximum."
+    },
+    {
+      "spec": "us-hi-crusher-screenings",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.01-3, Crusher Screenings column (p. 703-3)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-8",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "no-8",
+          "min": 50,
+          "max": 85
+        },
+        {
+          "sieve": "no-30",
+          "min": 32,
+          "max": 60
+        },
+        {
+          "sieve": "no-50",
+          "min": 15,
+          "max": 30
+        },
+        {
+          "sieve": "no-100",
+          "min": 5,
+          "max": 20
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "9-stone",
+      "relation": "finer-than"
+    },
+    {
+      "id": "manufactured-sand",
+      "relation": "often-confused-with",
+      "note": "Manufactured sand is crushed and processed to a sand grading; screenings are what falls through the screen."
+    },
+    {
+      "id": "decomposed-granite",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

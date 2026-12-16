@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "manufactured-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sand",
+  "title": "Manufactured sand",
+  "summary": "Sand made by crushing rock or gravel, then screening and often washing it. Grains are angular, so it locks together more than natural sand.",
+  "names": {
+    "consumer": [
+      {
+        "name": "manufactured sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "crushed sand",
+        "lang": "en"
+      },
+      {
+        "name": "stone sand",
+        "lang": "en"
+      },
+      {
+        "name": "M-sand",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-crushed-sand",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Crushed Sand",
+        "spec_section": "Section 804 Fine Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "804.01.02 Crushed Sand (p. 804-1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-va-stone-sand",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Stone sand",
+        "spec_section": "Section 202 Fine Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 202.02 Materials (Section 202 starts printed p. 144)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Crushed particles of approved Grade A stone with sharp edges and corners removed."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "natural-sand",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "stone-screenings",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

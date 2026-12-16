@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "fill-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sand",
+  "title": "Fill sand",
+  "summary": "Unwashed or lightly screened sand used to raise grade and fill holes. Its grading varies by pit; check the supplier sheet or the governing spec.",
+  "names": {
+    "consumer": [
+      {
+        "name": "fill sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "structural fill sand",
+        "lang": "en"
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "select-fill",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

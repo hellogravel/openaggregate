@@ -2,6 +2,11 @@
   "note": "US Standard sieve designations, coarsest first. Labels only: opening sizes will be added with a cited public source before any picture uses them.",
   "sieves": [
     {
+      "id": "in-6",
+      "label": "6 in",
+      "system": "US"
+    },
+    {
       "id": "in-4",
       "label": "4 in",
       "system": "US"

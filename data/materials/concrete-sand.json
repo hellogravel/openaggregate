@@ -1,0 +1,224 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "concrete-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sand",
+  "title": "Fine aggregate for concrete",
+  "summary": "Clean, coarse sand graded for mixing into concrete. Coarser and sharper than mason sand. Also sold for paver bedding and under pools.",
+  "names": {
+    "consumer": [
+      {
+        "name": "concrete sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "washed concrete sand",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-concrete-sand",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Fine aggregate for concrete",
+        "spec_section": "Section 804 Fine Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "804.03 Concrete, item 8 Gradation (p. 804-2)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Natural, crushed or conglomerate sand; natural or conglomerate sand only in concrete used as a traffic wearing surface."
+      },
+      {
+        "key": "us-hi-fine-aggregate",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Fine Aggregate for Concrete",
+        "spec_section": "703.01 Fine Aggregate for Concrete",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.01-2 Fine Aggregate Grading Requirements (p. 703-3)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-va-fine-aggregate-a",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Fine Aggregate, Grading A",
+        "spec_section": "Section 202 Fine Aggregate",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 202.03(a), Table II-1, Grading A (Section 202 starts printed p. 144)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Section 202 covers fine aggregate for concrete, mortar, asphalt and surface treatments; the use decides which grading (A, B or C) applies."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-concrete-sand",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "804.03 Concrete, item 8 Gradation (p. 804-2)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-8",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "no-16",
+          "min": 45,
+          "max": 85
+        },
+        {
+          "sieve": "no-50",
+          "min": 5,
+          "max": 25
+        },
+        {
+          "sieve": "no-100",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-fine-aggregate",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.01-2 Fine Aggregate Grading Requirements (p. 703-3)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-8",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "no-8",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "no-16",
+          "min": 50,
+          "max": 85
+        },
+        {
+          "sieve": "no-30",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "no-50",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-100",
+          "min": 2,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "spec": "us-va-fine-aggregate-a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 202.03(a), Table II-1, Grading A (Section 202 starts printed p. 144)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-8",
+          "min": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "no-8",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "no-16",
+          "min": 50,
+          "max": 85
+        },
+        {
+          "sieve": "no-30",
+          "min": 25,
+          "max": 60
+        },
+        {
+          "sieve": "no-50",
+          "min": 5,
+          "max": 30
+        },
+        {
+          "sieve": "no-100",
+          "max": 10
+        }
+      ],
+      "note": "Table II-1 prints 'Min. 100' and 'Max.' entries; they are recorded as a one-sided minimum or maximum."
+    }
+  ],
+  "related": [
+    {
+      "id": "mortar-sand",
+      "relation": "coarser-than"
+    },
+    {
+      "id": "natural-sand",
+      "relation": "used-with"
+    },
+    {
+      "id": "paver-bedding-sand",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

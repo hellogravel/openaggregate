@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "crushed-shell",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "landscape",
+  "title": "Crushed shell",
+  "summary": "Oyster, clam or other shell crushed and screened for driveways, paths and landscape cover in coastal areas.",
+  "names": {
+    "consumer": [
+      {
+        "name": "crushed shell",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "shell",
+        "lang": "en"
+      },
+      {
+        "name": "crushed oyster shell",
+        "lang": "en"
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "surface-aggregate",
+      "relation": "substitute-in-some-uses"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

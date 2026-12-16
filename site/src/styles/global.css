@@ -134,6 +134,12 @@ figure.pic figcaption { padding: 8px 12px; font-size: 14px; color: var(--oa-mute
 .section-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; }
 .section-grid .card { border-top: 0; padding-top: 0; gap: 8px; }
 .section-grid .card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border: 1px solid var(--oa-line); background: var(--oa-paper); }
+.section-grid .preview { aspect-ratio: 4 / 3; border: 1px solid var(--oa-line); padding: 12px 16px; overflow: hidden; color: var(--oa-ink); display: flex; align-items: center; }
+.section-grid .preview table.t td { padding: 6px 12px 6px 0; }
+.uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 32px; margin: 0; }
+.uses > div { padding: 12px 0; border-top: 1px solid var(--oa-line); }
+.uses dt { font-weight: 600; }
+.uses dd { margin: 0; color: var(--oa-muted); }
 .thumbs .card img { width: 100%; height: auto; border: 1px solid var(--oa-line); background: var(--oa-paper); }
 
 /* Footer */
@@ -147,3 +153,6 @@ figure.pic figcaption { padding: 8px 12px; font-size: 14px; color: var(--oa-mute
   .site-header .search-form { flex: 1 1 100%; }
   .hero { padding-top: 40px; }
 }
+
+.related { columns: 2 280px; padding-left: 18px; }
+.related li { margin-bottom: 6px; break-inside: avoid; }

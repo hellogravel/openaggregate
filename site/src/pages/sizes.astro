@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Sources from '../components/Sources.astro';
+import { materials, specEntry, sieveLabel, sieveUnion, band, SIZE_ORDER, sizeNumber } from '../lib/data.js';
+
+// One row per standard size: the first agency band on file (Kentucky, then Virginia, then others).
+const PREF = ['US-KY', 'US-VA', 'US-FL', 'US-SC'];
+const rows = SIZE_ORDER.map((n) => {
+  const m = materials.find((x) => sizeNumber(x) === n);
+  if (!m) return null;
+  const graded = (m.names.spec || []).map((s) => specEntry(m, s.key)).filter((s) => s.gradation && s.match === 'designated');
+  graded.sort((a, b) => PREF.indexOf(a.jurisdiction) - PREF.indexOf(b.jurisdiction));
+  return { n, m, s: graded[0], count: graded.length };
+}).filter(Boolean);
+const withBand = rows.filter((r) => r.s);
+const sieves = sieveUnion(withBand.map((r) => r.s.gradation));
+// One footnote per table: drop the row part of each locator.
+const tableOf = (c) => ({ ...c, locator: c.locator.replace(/,? row [^ ,(]+/, '') });
+const citations = [...new Map(withBand.map((r) => [r.s.gradation.citation.source, tableOf(r.s.gradation.citation)])).values()];
+const noteFor = (c) => citations.findIndex((x) => x.source === c.source) + 1;
+const cell = (r, sieve) => r.s?.gradation.sieves.find((x) => x.sieve === sieve);
+---
+<Base title="Gravel and stone size chart: #1 to #10 by sieve" description="Standard crushed stone sizes from #1 to #10 with percent passing on each sieve, read from state DOT specs. Every number sourced." section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart']]}>
+  <section class="section">
+    <h1>Stone size chart</h1>
+    <p class="lede">Clean crushed stone and gravel is sold by size number. A size is not one stone size: it is a band of how much passes each sieve. Bigger number, smaller stone; a joined number like 57 spans sizes 5 to 7.</p>
+    <p>Each row shows one state's printed band, with its source. Other states print their own bands, which can differ; open a size for every band on file.</p>
+  </section>
+  <section class="section" style="padding-top: 0">
+    <div class="table-box">
+      <table class="t">
+        <caption>Percent passing by weight. "·" means the band does not list that sieve.</caption>
+        <thead>
+          <tr><th scope="col">Size</th><th scope="col">Band from</th>{sieves.map((s) => <th scope="col" class="num">{sieveLabel(s)}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row"><a href={`/materials/${r.m.id}/`}>#{r.n}</a></th>
+              <td class="small">{r.s ? <>{r.s.place}<sup><a href={`#src-${noteFor(r.s.gradation.citation)}`}>{noteFor(r.s.gradation.citation)}</a></sup>{r.count > 1 && <> +{r.count - 1}</>}</> : '·'}</td>
+              {r.s ? sieves.map((s) => <td class="num">{band(cell(r, s)) || <span class="muted">·</span>}</td>) : <td colspan={sieves.length} class="small muted">No public agency band read yet.</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Finer than #9: <a href="/materials/stone-screenings/">stone screenings (#10)</a>. Graded with fines: <a href="/materials/dense-graded-base/">road base</a>. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>
+  </section>
+  <Sources items={citations} />
+</Base>

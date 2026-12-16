@@ -1,16 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
-import { material, specEntry, band, CREDIT } from '../lib/data.js';
-import { nameSlugForSpec } from '../data/name-pages.js';
+import { material, materials, standards, allSpecs, specEntry, band, CREDIT } from '../lib/data.js';
+import { NAME_PAGES, nameSlugForSpec } from '../data/name-pages.js';
+import { placeName } from '../lib/states.js';
 import { picture } from '../lib/gallery.js';
 
-const sections = [
-  ['/materials/', 'Materials', 'Size bands, names and sources for each stone, sand and base.', 'stone-size-ladder'],
-  ['/names/', 'Names', 'The spec name each state uses for a material, with the section of its spec book.', 'texture-road-base'],
-  ['/diagrams/', 'Diagrams', 'Cross sections of driveways, French drains, patios and walls, in English and Spanish.', 'driveway-cross-section'],
-  ['/standards/', 'Standards', 'State spec books and federal, national and international standards. Free documents are linked; paid ones are marked.', 'texture-57'],
-].map(([href, title, text, pic]) => ({ href, title, text, pic: picture(pic) }));
-const uses = ['Quotes and bids', 'Customer handouts and order pages', 'Supplier and contractor websites', 'City, county and extension guides', 'Classes and crew training', 'Apps, spreadsheets and AI tools'];
+const ladder = picture('stone-size-ladder');
+const drive = picture('driveway-cross-section');
+
+// Names preview: the first spec name of each name page, with its state.
+const specs = allSpecs();
+const nameRows = NAME_PAGES.slice(0, 5).map((p) => ({ p, s: specs.find((x) => x.key === p.specs[0]) })).filter((x) => x.s);
+const nameStates = new Set(specs.map((s) => s.jurisdiction)).size;
+
+// Standards preview: counts by access.
+const count = (f) => standards.filter(f).length;
+const bookStates = new Set(standards.filter((s) => s.scope === 'state' && s.jurisdiction.startsWith('US-') && s.access !== 'unknown').map((s) => s.jurisdiction)).size;
+
+const uses = [
+  ['Quotes and bids', 'show the customer the layers and the stone the price is for.'],
+  ['Customer handouts and order pages', 'what a material is and how it is placed, before delivery.'],
+  ['Supplier and contractor websites', 'product and service pages, with the credit line.'],
+  ['City, county and extension guides', 'driveway, drainage and permit handouts for residents.'],
+  ['Classes and crew training', 'sizes, names and cross sections in English and Spanish.'],
+  ['Apps, spreadsheets and AI tools', 'the JSON and CSV files, each number with its source.'],
+];
 
 const dgb = material('dense-graded-base');
 const trio = ['us-va-21a', 'us-il-ca-6', 'us-mn-class-5'].map((k) => {
@@ -44,13 +58,39 @@ const jsonld = {
   <section class="section">
     <h2 class="visually-hidden">Sections</h2>
     <div class="section-grid">
-      {sections.map(({ href, title, text, pic }) => (
-        <a class="card" href={href}>
-          {pic && <img src={pic.svg} alt="" width={pic.width} height={pic.height} loading="eager" />}
-          <h3>{title}</h3>
-          <span>{text}</span>
-        </a>
-      ))}
+      <a class="card" href="/materials/">
+        {ladder ? <img src={ladder.svg} alt="" width={ladder.width} height={ladder.height} loading="eager" /> : <div class="preview" />}
+        <h3>Materials</h3>
+        <span>{materials.length} stones, sands, bases and more, from #57 stone to riprap. Size bands, names and sources for each.</span>
+      </a>
+      <a class="card" href="/names/">
+        <div class="preview">
+          <table class="t small">
+            <tbody>{nameRows.map(({ p, s }) => <tr><td>{p.name}</td><td>{placeName(s.jurisdiction)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <h3>Names</h3>
+        <span>The spec name each state uses for a material, with the section of its spec book. {specs.length} names in {nameStates} states.</span>
+      </a>
+      <a class="card" href="/diagrams/">
+        {drive ? <img src={drive.svg} alt="" width={drive.width} height={drive.height} loading="eager" /> : <div class="preview" />}
+        <h3>Diagrams</h3>
+        <span>Cross sections of driveways, French drains, patios and walls, in English and Spanish.</span>
+      </a>
+      <a class="card" href="/standards/">
+        <div class="preview">
+          <table class="t small">
+            <tbody>
+              <tr><td>Documents listed</td><td class="num">{standards.length}</td></tr>
+              <tr><td>US states with a spec book</td><td class="num">{bookStates}</td></tr>
+              <tr><td>Free</td><td class="num">{count((s) => s.access === 'free')}</td></tr>
+              <tr><td>Paid, listed with a store link</td><td class="num">{count((s) => s.access === 'paid')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Standards</h3>
+        <span>State spec books and federal, national and international standards. Free documents are linked; paid ones are marked.</span>
+      </a>
     </div>
   </section>
 
@@ -75,13 +115,17 @@ const jsonld = {
     <p><a href="/standards/crosswalk/#dense-graded-base">All {states} states in the crosswalk</a></p>
   </section>
 
+  <section class="section" id="uses">
+    <h2>Where to use the pictures and data</h2>
+    <p style="max-width: 720px">Every picture and data file is free to reuse, including commercially, with the credit line.</p>
+    <dl class="uses">
+      {uses.map(([t, d]) => <div><dt>{t}</dt><dd>{d.charAt(0).toUpperCase() + d.slice(1)}</dd></div>)}
+    </dl>
+  </section>
+
   <section class="section" id="data">
     <h2>Downloads and license</h2>
     <p style="max-width: 720px">Pictures are available as SVG and PNG in English and Spanish. Data is available as JSON and CSV. Data and pictures are licensed CC BY 4.0 and code is MIT. Credit line: {CREDIT}.</p>
-    <p>People use the pictures and data in:</p>
-    <ul class="plain-list">
-      {uses.map((u) => <li>{u}</li>)}
-    </ul>
     <ul class="inline-links">
       <li><a href="/data/">Data and downloads</a></li>
       <li><a href="/diagrams/">All diagrams</a></li>

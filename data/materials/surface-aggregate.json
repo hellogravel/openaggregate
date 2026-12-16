@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "surface-aggregate",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Aggregate surfacing",
+  "summary": "Crushed stone with enough fines to bind, spread as the top layer of a gravel road, shoulder or driveway that traffic rides on.",
+  "names": {
+    "consumer": [
+      {
+        "name": "driveway gravel",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "surface gravel",
+        "lang": "en"
+      },
+      {
+        "name": "traffic-bound base",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-size-610",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Size No. 610",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "Sizes of Coarse Aggregates table, row 610 (p. 805-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "805.14: for aggregate surfacing, traffic-bound base and maintenance, with no more than 12 percent finer than the No. 200 sieve."
+      },
+      {
+        "key": "us-ky-size-710",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Size No. 710",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "Sizes of Coarse Aggregates table, row 710 (p. 805-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "805.14: same uses as No. 610."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-size-610",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "Sizes of Coarse Aggregates table, row 610 (p. 805-16)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 40,
+          "max": 75
+        },
+        {
+          "sieve": "no-4",
+          "min": 15,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "spec": "us-ky-size-710",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "Sizes of Coarse Aggregates table, row 710 (p. 805-16)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 30,
+          "max": 75
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 30
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "dense-graded-base",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "marble-chips",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "landscape",
+  "title": "Marble chips",
+  "summary": "White or colored crushed marble screened to chip size, used as decorative landscape stone.",
+  "names": {
+    "consumer": [
+      {
+        "name": "marble chips",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "white marble chips",
+        "lang": "en"
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "river-rock",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "68-stone",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "crushed-stone",
+  "title": "Size No. 68 coarse aggregate",
+  "summary": "A mid-size stone that spans sizes 6 and 8, with a little more small material than size 67. Sold as washed or clean stone; each state prints its own band.",
+  "names": {
+    "consumer": [
+      {
+        "name": "#68 stone",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "no. 68 stone",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-size-68",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Size No. 68",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "Sizes of Coarse Aggregates table, row 68 (p. 805-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-va-size-68",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Size No. 68",
+        "spec_section": "Section 203 Coarse Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates, row 68 (Section 203 starts printed p. 146)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-size-68",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "Sizes of Coarse Aggregates table, row 68 (p. 805-16)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 30,
+          "max": 65
+        },
+        {
+          "sieve": "no-4",
+          "min": 5,
+          "max": 25
+        },
+        {
+          "sieve": "no-8",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "no-16",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-va-size-68",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates, row 68 (Section 203 starts printed p. 146)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 30,
+          "max": 65
+        },
+        {
+          "sieve": "no-4",
+          "min": 5,
+          "max": 25
+        },
+        {
+          "sieve": "no-8",
+          "max": 10
+        },
+        {
+          "sieve": "no-16",
+          "max": 5
+        }
+      ],
+      "note": "Table II-3 prints 'Min. 100' and 'Max.' entries; they are recorded as a one-sided minimum or maximum."
+    }
+  ],
+  "related": [
+    {
+      "id": "67-stone",
+      "relation": "finer-than"
+    },
+    {
+      "id": "7-stone",
+      "relation": "coarser-than"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GradationTable from '../../components/GradationTable.astro';
 import Sources from '../../components/Sources.astro';
-import { materials, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, READ_FROM, CREDIT, LICENSE_URL } from '../../lib/data.js';
+import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source } from '../../lib/data.js';
 import { nameSlugForSpec } from '../../data/name-pages.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
@@ -13,49 +13,64 @@ export function getStaticPaths() {
 const { m } = Astro.props;
 const name = primaryName(m);
 const Name = name.replace(/^./, (c) => c.toUpperCase());
-const specs = m.names.spec.map((s) => specEntry(m, s.key)).sort((a, b) => a.place.localeCompare(b.place) || a.designation.localeCompare(b.designation));
+const isBase = m.id === 'dense-graded-base';
+const specs = (m.names.spec || []).map((s) => specEntry(m, s.key)).sort((a, b) => a.place.localeCompare(b.place) || a.designation.localeCompare(b.designation));
 const states = new Set(specs.map((s) => s.jurisdiction)).size;
 const graded = specs.filter((s) => s.gradation);
+const hasRole = specs.some((s) => s.role);
+const category = CATEGORIES.find(([k]) => k === m.category);
+const otherNames = m.names.consumer.filter((n) => n.name !== name).map((n) => n.name);
 
-// Example band: Virginia 21A for road base (the pilot record), else the first band.
-const example = graded.find((s) => s.key === 'us-va-21a') ?? graded[0];
+// Example bands: Virginia 21A for road base (the pilot record); otherwise up to four bands side by side.
+const example = isBase ? [graded.find((s) => s.key === 'us-va-21a') ?? graded[0]].filter(Boolean) : graded.slice(0, 4);
 
 // Top sizes across all bands, coarsest first: as printed in each state's table.
 const tops = [...new Set(graded.map((s) => topSieve(s.gradation)))].sort((a, b) => sieveOrder(b) - sieveOrder(a));
 const topLabels = tops.map(sieveLabel); // finest first
 
 const usedIn = DIAGRAMS.filter((d) => d.layers?.some((l) => l.href === `/materials/${m.id}/`) && picture(d.pictures[0]));
-const texture = picture(m.id === 'dense-graded-base' ? 'texture-road-base' : `texture-${m.id}`);
+const texture = picture(isBase ? 'texture-road-base' : `texture-${m.id.replace(/-stone$/, '')}`) ?? picture(`texture-${m.id}`);
 
-const sources = [example?.gradation?.citation].filter(Boolean);
+const props = Object.entries(m.properties || {}).flatMap(([k, list]) => list.map((q) => ({ key: k, ...q })));
+const related = (m.related || []).map((r) => ({ ...r, m: material(r.id) })).filter((r) => r.m);
+const RELATION = { 'finer-than': 'Finer than', 'coarser-than': 'Coarser than', 'often-confused-with': 'Often confused with', 'used-with': 'Used with', 'substitute-in-some-uses': 'Sometimes used instead of' };
+
+// Numbered sources: the example bands, then properties.
+const sources = [...example.map((s) => s.gradation.citation), ...props.map((q) => q.citation)];
+const note = (c) => sources.indexOf(c) + 1;
+
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: `${Name}: names and gradation bands by state`,
+  name: specs.length ? `${Name}: names and gradation bands by state` : `${Name}: what it is and what it is called`,
   description: m.summary,
   url: new URL(`/materials/${m.id}/`, Astro.site).href,
   license: LICENSE_URL,
   creditText: CREDIT,
-  creator: { '@type': 'Organization', name: 'OpenAggregate', url: 'https://openaggregate.org/' }, publisher: { '@type': 'Organization', name: 'Hello Gravel' },
+  creator: { '@type': 'Organization', name: 'OpenAggregate', url: 'https://openaggregate.org/' },
   isAccessibleForFree: true,
   distribution: [
     { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/downloads/openaggregate.json', Astro.site).href },
     { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/downloads/gradations.csv', Astro.site).href },
   ],
 };
+const heading = isBase ? `${Name} (${m.title.toLowerCase()})` : Name;
+const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLowerCase() ? 'what it is' : m.title.toLowerCase()}${graded.length ? ', sizes and specs' : ''}`;
 ---
-<Base title={`${Name} (${m.title.toLowerCase()})`} description={m.summary} section="materials" jsonld={jsonld} crumbs={[['Home', '/'], ['Materials', '/materials/'], [Name]]}>
+<Base title={title} description={m.summary} section="materials" jsonld={jsonld} crumbs={[['Home', '/'], ['Materials', '/materials/'], [Name]]}>
   <section class="section">
     <div class="split">
       <div class="main">
-        <h1>{Name} ({m.title.toLowerCase()})</h1>
+        <h1>{heading}</h1>
         <p class="lede">{m.summary}</p>
+        {otherNames.length > 0 && <p class="small">Also called: {otherNames.join(', ')}.</p>}
         <div class="facts">
-          <div class="fact"><div class="k">Top size, as printed</div><div class="v">{topLabels[0]} to {topLabels[topLabels.length - 1]}, by state<sup><a href="#names">*</a></sup></div></div>
-          <div class="fact"><div class="k">States with a spec name</div><div class="v">{states}</div></div>
+          {graded.length > 0 && <div class="fact"><div class="k">Top size, as printed</div><div class="v">{topLabels.length > 1 ? `${topLabels[0]} to ${topLabels[topLabels.length - 1]}, by spec` : topLabels[0]}<sup><a href="#names">*</a></sup></div></div>}
+          <div class="fact"><div class="k">Spec names on file</div><div class="v">{specs.length ? `${specs.length} in ${states} ${states === 1 ? 'state' : 'states'}` : 'None yet'}</div></div>
           <div class="fact"><div class="k">Bands on file</div><div class="v">{graded.length}</div></div>
-          <div class="fact"><div class="k">Status</div><div class="v">{m.status === 'draft' ? 'Draft: checked by one person' : 'Reviewed'}</div></div>
+          <div class="fact"><div class="k">Status</div><div class="v">{m.status === 'draft' ? 'Draft: not yet reviewed' : 'Reviewed'}</div></div>
         </div>
+        {category && <p class="small muted">Group: <a href={`/materials/#${category[0]}`}>{category[1]}</a></p>}
       </div>
       <div class="side">
         {texture ? (
@@ -70,52 +85,104 @@ const jsonld = {
     </div>
   </section>
 
-  {example && (
+  {example.length > 0 && (
     <section class="section" style="padding-top: 0">
-      <h2>Example gradation</h2>
-      <p>{example.place}'s {example.designation}: the {BASIS[example.gradation.basis]}, from {example.agency}, {example.citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band. The table below lists every state, and the <a href="/standards/crosswalk/#dense-graded-base">crosswalk</a> lists them side by side.</p>
-      <GradationTable cols={[{ label: `${example.designation} (${example.place})`, gradation: example.gradation, note: 1 }]} caption="Percent passing by weight." />
+      <h2>{isBase ? 'Example gradation' : 'Gradation'}</h2>
+      {isBase ? (
+        <p>{example[0].place}'s {example[0].designation}: the {BASIS[example[0].gradation.basis]}, from {example[0].agency}, {example[0].citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band. The table below lists every state, and the <a href="/standards/crosswalk/#dense-graded-base">crosswalk</a> lists them side by side.</p>
+      ) : (
+        <p>Percent passing each sieve, as each agency prints it. {graded.length > 1 ? 'The bands differ from place to place; use the one your spec or supplier names.' : 'One agency band is on file so far.'}{graded.length > example.length && ` ${graded.length - example.length} more ${graded.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}</p>
+      )}
+      <GradationTable cols={example.map((s) => ({ label: `${s.designation} (${s.place})`, gradation: s.gradation, note: note(s.gradation.citation) }))} caption="Percent passing by weight." />
     </section>
   )}
 
-  <section class="section" id="names">
-    <h2>Spec names by state</h2>
-    <p>Each row is a state's spec name, read from its spec book. Gradings differ between states. Open a band to see percent passing on each sieve.</p>
-    <div class="filters">
-      <label>State
-        <select id="state-filter" aria-controls="names-table">
-          <option value="">All states</option>
-          {[...new Set(specs.map((s) => s.place))].map((p) => <option value={p}>{p}</option>)}
-        </select>
-      </label>
-    </div>
-    <div class="table-box">
-      <table class="t" id="names-table">
-        <thead><tr><th scope="col">State</th><th scope="col">Spec name</th><th scope="col">Role</th><th scope="col">Top size</th><th scope="col">Band</th><th scope="col">Where in the book</th></tr></thead>
-        <tbody>
-          {specs.map((s) => {
-            const slug = nameSlugForSpec(s.key);
-            return (
-              <tr data-place={s.place}>
-                <td>{s.place}</td>
-                <td>{slug ? <a href={`/names/${slug}/`}>{s.designation}</a> : s.designation}</td>
-                <td class="small">{ROLE[s.role] ?? s.role}</td>
-                <td class="num">{s.gradation ? sieveLabel(topSieve(s.gradation)) : '·'}</td>
-                <td class="small">{s.gradation ? (
-                  <details><summary>Show</summary><ul style="margin: 6px 0 0; padding-left: 16px">{s.gradation.sieves.map((r) => <li>{sieveLabel(r.sieve)}: {band(r)}</li>)}</ul></details>
-                ) : '·'}</td>
-                <td class="small">
-                  {s.source ? <a href={s.source.url}>{s.citation.locator}</a> : s.citation.locator}
-                  {s.citation.read_from !== 'official-document' && <><br /><span class="badge warn">{READ_FROM[s.citation.read_from]}</span></>}
-                </td>
+  {specs.length > 0 ? (
+    <section class="section" id="names">
+      <h2>Spec names by state</h2>
+      <p>Each row is the agency's own name, read from its spec book. {isBase ? 'Gradings differ between states.' : 'A shared name does not mean the same grading or the same rules.'} Open a band to see percent passing on each sieve.</p>
+      {states > 1 && (
+        <div class="filters">
+          <label>State
+            <select id="state-filter" aria-controls="names-table">
+              <option value="">All states</option>
+              {[...new Set(specs.map((s) => s.place))].map((p) => <option value={p}>{p}</option>)}
+            </select>
+          </label>
+        </div>
+      )}
+      <div class="table-box">
+        <table class="t" id="names-table">
+          <thead><tr><th scope="col">State</th><th scope="col">Spec name</th><th scope="col">{hasRole ? 'Role' : 'How the spec uses it'}</th><th scope="col">Top size</th><th scope="col">Band</th><th scope="col">Where in the book</th></tr></thead>
+          <tbody>
+            {specs.map((s) => {
+              const slug = nameSlugForSpec(s.key);
+              return (
+                <tr data-place={s.place}>
+                  <td>{s.place}</td>
+                  <td>{slug ? <a href={`/names/${slug}/`}>{s.designation}</a> : s.designation}{s.note && <div class="small muted">{s.note}</div>}</td>
+                  <td class="small">{s.role ? (ROLE[s.role] ?? s.role) : (MATCH[s.match] ?? s.match)}</td>
+                  <td class="num">{s.gradation ? sieveLabel(topSieve(s.gradation)) : '·'}</td>
+                  <td class="small">{s.gradation ? (
+                    <details><summary>Show</summary><ul style="margin: 6px 0 0; padding-left: 16px">{s.gradation.sieves.map((r) => <li>{sieveLabel(r.sieve)}: {band(r)}</li>)}</ul></details>
+                  ) : '·'}</td>
+                  <td class="small">
+                    {s.source ? <a href={s.source.url}>{s.citation.locator}</a> : s.citation.locator}
+                    {s.citation.read_from !== 'official-document' && <><br /><span class="badge warn">{READ_FROM[s.citation.read_from]}</span></>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">* Top size is the largest sieve the band passes 100 percent, as each table prints it. "·" means the spec names the material but no band is recorded. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>
+    </section>
+  ) : (
+    <section class="section" id="names">
+      <h2>Specs and numbers</h2>
+      <p>No public agency specification for this material has been read yet, so this page gives no numbers. Sizes and names vary by supplier; check the supplier's product sheet or the spec your project names. <a href="/contribute/">Report a public spec for it</a>.</p>
+    </section>
+  )}
+
+  {props.length > 0 && (
+    <section class="section" style="padding-top: 0">
+      <h2>Numbers from the specs</h2>
+      <div class="table-box">
+        <table class="t">
+          <thead><tr><th scope="col">Property</th><th scope="col" class="num">Value</th><th scope="col">Conditions</th></tr></thead>
+          <tbody>
+            {props.map((q) => (
+              <tr>
+                <td>{q.key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())}</td>
+                <td class="num">{q.low !== undefined && q.high !== undefined && q.low !== q.high ? `${q.low} to ${q.high}` : q.low !== undefined ? `${q.kind === 'specified' && q.high === undefined ? 'at least ' : ''}${q.low}` : `at most ${q.high}`} {q.unit}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
+                <td class="small">{q.scope}</td>
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted">* Top size is the largest sieve the band passes 100 percent, as each state's table prints it. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>
-  </section>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="section" style="padding-top: 0">
+      <h2>Related materials</h2>
+      <ul class="related">
+        {related.map((r) => <li>{RELATION[r.relation]} <a href={`/materials/${r.m.id}/`}>{primaryName(r.m)}</a>{r.note && <span class="small muted">: {r.note}</span>}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {(m.related_standards || []).length > 0 && (
+    <section class="section" style="padding-top: 0">
+      <h2>Standards the specs point to</h2>
+      <p class="small">Listed by designation only. No number on this page comes from them. <a href="/standards/">About standards</a></p>
+      <ul>
+        {m.related_standards.map((rs) => <li><strong>{rs.designation}</strong>, {rs.title}. {rs.relationship} <span class="small muted">({source(rs.stated_by.source)?.publisher ?? rs.stated_by.source}, {rs.stated_by.locator})</span></li>)}
+      </ul>
+    </section>
+  )}
 
   {usedIn.length > 0 && (
     <section class="section tint">
@@ -126,7 +193,7 @@ const jsonld = {
     </section>
   )}
 
-  <Sources items={sources} />
+  {sources.length > 0 && <Sources items={sources} />}
   <section class="section" style="padding-top: 0"><p class="notice">{m.notice}</p></section>
   <script is:inline>
     (() => {

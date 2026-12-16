@@ -1,0 +1,262 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "structure-backfill",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "fill",
+  "title": "Granular backfill",
+  "summary": "Granular material placed and compacted against walls, culverts, bridge abutments and in trenches.",
+  "names": {
+    "consumer": [
+      {
+        "name": "granular backfill",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "structural backfill",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-structure-backfill",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Structure Granular Backfill",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.11, gradation table",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "805.12 reinforced fill uses this grading and also needs an angle of internal friction of 34 degrees or more."
+      },
+      {
+        "key": "us-hi-structure-backfill-a",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Structure Backfill Material A",
+        "spec_section": "703.20 Structure Backfill Material",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.20-1 (p. 703-15)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Sand equivalent 20 minimum; no RAP."
+      },
+      {
+        "key": "us-hi-structure-backfill-b",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Structure Backfill Material B",
+        "spec_section": "703.20 Structure Backfill Material",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.20-1 (p. 703-15)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-hi-trench-backfill-a",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Trench Backfill Material A",
+        "spec_section": "703.21 Trench Backfill Material",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.21-1 (p. 703-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Sandy material; no RAP."
+      },
+      {
+        "key": "us-hi-trench-backfill-b",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Trench Backfill Material B",
+        "spec_section": "703.21 Trench Backfill Material",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.21-1 (p. 703-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-structure-backfill",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "805.11, gradation table",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-4",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-structure-backfill-a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.20-1, Material A column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 75
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-structure-backfill-b",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.20-1, Material B column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-trench-backfill-a",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.21-1, Material A column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-trench-backfill-b",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.21-1, Material B column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 100
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "angle_of_internal_friction": [
+      {
+        "low": 34,
+        "unit": "degrees",
+        "kind": "specified",
+        "scope": "Minimum for KYTC reinforced fill material (805.12 E), compacted to 95 percent of AASHTO T 99 Method C or D at optimum moisture. A requirement, not a typical value.",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.12 Reinforced Fill Material, item E",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "granular-fill",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "drainage-aggregate",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

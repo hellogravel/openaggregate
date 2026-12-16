@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "467-stone",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "crushed-stone",
+  "title": "Size No. 467 coarse aggregate",
+  "summary": "A coarse stone graded from large pieces down through small ones, with almost no fines. The number joins sizes 4, 6 and 7: its band spans their range. Sold as washed or clean stone; each state prints its own band.",
+  "names": {
+    "consumer": [
+      {
+        "name": "#467 stone",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "no. 467 stone",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-size-467",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Size No. 467",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "Sizes of Coarse Aggregates table, row 467 (p. 805-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-size-467",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "Sizes of Coarse Aggregates table, row 467 (p. 805-16)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 35,
+          "max": 70
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "4-stone",
+      "relation": "finer-than"
+    },
+    {
+      "id": "5-stone",
+      "relation": "coarser-than"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}
