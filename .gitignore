@@ -7,3 +7,5 @@ site/dist/
 site/.astro/
 site/public/downloads/
 .hallmark/
+site/public/api/
+.wrangler/

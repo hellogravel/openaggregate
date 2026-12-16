@@ -4,30 +4,58 @@
   "description": "Generators for neutral, true-scale SVG diagrams of stone, sand and gravel. Part of OpenAggregate.",
   "license": "MIT",
   "type": "module",
-  "main": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "files": [
-    "src",
-    "!src/**/*.test.ts"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
+  "sideEffects": false,
+  "keywords": [
+    "svg",
+    "diagram",
+    "gravel",
+    "aggregate",
+    "gradation",
+    "french drain",
+    "driveway",
+    "openaggregate"
+  ],
+  "homepage": "https://openaggregate.org/connect/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellogravel/openaggregate.git",
+    "directory": "packages/diagrams"
+  },
+  "bugs": "https://github.com/hellogravel/openaggregate/issues",
   "scripts": {
     "build:gallery": "tsx scripts/build-gallery.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "tsup src/index.ts --format esm --dts --clean --target es2022 --out-dir dist",
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "svgo": "^3.3.2",
+    "tsup": "^8.5.1",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
-    "vitest": "^2.1.8"
+    "vitest": "^2.1.8",
+    "@types/node": "^26.6.12"
   },
   "engines": {
     "node": ">=20"
   },
-  "dependencies": {
-    "@types/node": "^26.6.12"
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

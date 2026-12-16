@@ -1,0 +1,8 @@
+# Cloudflare static asset headers. The API and downloads are open data: any site may read them.
+/api/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
+
+/downloads/*
+  Access-Control-Allow-Origin: *
