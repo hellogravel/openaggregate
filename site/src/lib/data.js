@@ -71,10 +71,10 @@ export const bandKey = (g) => g.sieves.map((r) => `${r.sieve}:${r.min ?? 0}-${r.
  * @param {(s: any) => boolean} [keep] which spec entries to include
  */
 export function bandGroups(m, pref = [], keep = () => true) {
-  const graded = (m.names.spec || []).map((s) => specEntry(m, s.key)).filter((s) => s.gradation && s.gradation.basis === 'acceptance' && keep(s));
+  const graded = (m.names.spec || []).map((s) => specEntry(m, s.key)).filter((s) => s.gradation && keep(s));
   const groups = new Map();
   for (const s of graded) {
-    const k = bandKey(s.gradation);
+    const k = `${s.gradation.basis} ${bandKey(s.gradation)}`; // a design range never shares a column with acceptance limits
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(s);
   }
