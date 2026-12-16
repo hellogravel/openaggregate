@@ -285,6 +285,48 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         }
+      },
+      {
+        "key": "us-dc-size-7",
+        "jurisdiction": "US-DC",
+        "agency": "District of Columbia Department of Transportation",
+        "designation": "Size No. 7",
+        "spec_section": "Section 714 Bridge Deck Concrete Overlays",
+        "match": "designated",
+        "citation": {
+          "source": "src-ddot-std-specs-2013",
+          "locator": "Section 714 Bridge Deck Concrete Overlays, latex modified overlay coarse aggregate (PDF p. 606)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "DDOT names AASHTO M 43 size numbers; the book prints no size table for them. No band is recorded here, because this site does not copy the AASHTO table."
+      },
+      {
+        "key": "us-nv-size-7",
+        "jurisdiction": "US-NV",
+        "agency": "Nevada Department of Transportation",
+        "designation": "Size No. 7",
+        "spec_section": "Subsection 706.03.01 Coarse Aggregate (printed p. 532",
+        "match": "designated",
+        "citation": {
+          "source": "src-ndot-nv-std-specs-2014",
+          "locator": "Subsection 706.03.01 Coarse Aggregate (printed p. 532, PDF p. 538), row 7",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-tx-size-grade-6-7",
+        "jurisdiction": "US-TX",
+        "agency": "Texas Department of Transportation",
+        "designation": "Grade 6 (7)",
+        "match": "designated",
+        "citation": {
+          "source": "src-txdot-item-421-2024",
+          "locator": "Item 421, Section 2.6.1, Table 4 Coarse Aggregate Gradation Chart (PDF p. 3), row Grade 6 (7)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
       }
     ]
   },
@@ -982,6 +1024,83 @@
         }
       ],
       "note": "Table title cites AASHTO M 43; WVDOH prints the table. No. 200 limits for concrete in 703.4 text."
+    },
+    {
+      "spec": "us-nv-size-7",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ndot-nv-std-specs-2014",
+        "locator": "Subsection 706.03.01 Coarse Aggregate (printed p. 532, PDF p. 538), row 7",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-4",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 40,
+          "max": 70
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 15
+        },
+        {
+          "sieve": "no-8",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-tx-size-grade-6-7",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-txdot-item-421-2024",
+        "locator": "Item 421, Section 2.6.1, Table 4 Coarse Aggregate Gradation Chart (PDF p. 3), row Grade 6 (7)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-4",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 40,
+          "max": 70
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 15
+        },
+        {
+          "sieve": "no-8",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "TxDOT numbers its own grades; the table prints the matching size number in parentheses (Grade 4 = 57, Grade 5 = 67, Grade 6 = 7)."
     }
   ],
   "related": [
@@ -1002,6 +1121,10 @@
     {
       "date": "2026-12-16",
       "change": "Added size bands and spec names read in more state DOT spec books (cited per band)."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added size bands and names from the Arkansas, Nevada and Texas spec books, and District of Columbia by-reference names (cited per band)."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import SizePickers from '../../components/SizePickers.astro';
+import { band, sieveLabel, sieveUnion, specEntry } from '../../lib/data.js';
+import { placeName } from '../../lib/states.js';
+import { sizeMaterials, sizeLabel, sizeGroups, commonBand, diffSieves, statesWithoutSize, sizeSystems, stateSlug, SYSTEM_LABEL, statesNotRead } from '../../lib/size-states.js';
+
+export function getStaticPaths() {
+  return sizeMaterials.map((m) => ({ params: { n: sizeLabel(m) }, props: { m } }));
+}
+const { m } = Astro.props as { m: any };
+const n = sizeLabel(m);
+const ref = commonBand(m);
+// The band most states print goes first as band A; the rest keep their order (most states first).
+const raw = sizeGroups(m).map((g) => ({ specs: g, g: g[0].gradation, diff: diffSieves(g[0].gradation, ref) }));
+const groups = [...raw.filter((x) => ref && x.diff.size === 0), ...raw.filter((x) => !(ref && x.diff.size === 0))].map((x, i) => ({ ...x, id: String.fromCharCode(65 + i) }));
+const refGroup = ref ? groups[0] : undefined;
+const sieves = sieveUnion(groups.map((x) => x.g));
+const cell = (g, id) => g?.sieves.find((x) => x.sieve === id);
+const banded = new Set(groups.flatMap((x) => x.specs.map((s) => s.jurisdiction)));
+const noBand = (m.names.spec || [])
+  .map((s) => specEntry(m, s.key))
+  .filter((s) => s.jurisdiction.startsWith('US-') && !banded.has(s.jurisdiction));
+const noBandStates = [...new Map(noBand.map((s) => [s.jurisdiction, s])).values()].sort((a, b) => a.place.localeCompare(b.place));
+const without = statesWithoutSize(m);
+const own = sizeSystems;
+const notRead = statesNotRead();
+
+// Footnotes: one per table (row part of the locator dropped).
+const tableOf = (c) => ({ ...c, locator: c.locator.replace(/,? row [^,]+$/, '') });
+const all = [...groups.flatMap((x) => x.specs), ...noBandStates];
+const citations = [...new Map(all.map((s) => tableOf(s.citation)).map((c) => [`${c.source}|${c.locator}`, c])).values()];
+const noteFor = (c) => { const t = tableOf(c); return citations.findIndex((x) => x.source === t.source && x.locator === t.locator) + 1; };
+const stateCount = banded.size;
+const plain = (s) => new RegExp(`^(Size |Aggregate )?No\\.? ?${n}$|^${n}$`).test(s.designation);
+
+// Range chart: one bar per band per sieve, the band most states print drawn first and darkest.
+const W = 64, H = 220, PADL = 40, PADT = 12, PADB = 34;
+const chartW = PADL + sieves.length * W + 8;
+const y = (v) => PADT + (H - PADT - PADB) * (1 - v / 100);
+const barW = Math.max(3, Math.min(10, Math.floor((W - 16) / Math.max(1, groups.length))));
+const xOf = (si, gi) => PADL + si * W + 8 + gi * barW;
+---
+<Base title={`#${n} stone by state: how each state's band differs`} description={`Every state's printed band for #${n} stone side by side, with the numbers that differ from the band most states print marked. Every number sourced.`} section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], [`#${n} by state`]]}>
+  <section class="section">
+    <h1>#{n} stone, state by state</h1>
+    <p class="lede">{stateCount === 0 ? `No state band for #${n} has been read yet.` : groups.length === 1 ? `${stateCount === 1 ? 'One state prints' : `All ${stateCount} states on file print`} the same numbers for #${n}.` : `${stateCount} states print a band for #${n}, in ${groups.length} different versions.`} {refGroup && groups.length > 1 && `Band A is the one most states print; a marked number in another band is where it differs from A.`}</p>
+    <SizePickers size={n} />
+  </section>
+  {groups.length > 0 && (
+    <section class="section" style="padding-top: 0">
+      <h2>Every printed band</h2>
+      <div class="table-box">
+        <table class="t">
+          <caption>Percent passing by weight. Each row is one set of numbers and every state that prints it. A marked cell differs from band A (hover or focus it to see A's number). "·" means the band does not list that sieve.</caption>
+          <thead>
+            <tr><th scope="col">Band</th><th scope="col">Printed by</th>{sieves.map((s) => <th scope="col" class="num">{sieveLabel(s)}</th>)}</tr>
+          </thead>
+          <tbody>
+            {groups.map((x) => (
+              <tr id={`band-${x.id}`}>
+                <th scope="row">{x.id}{x === refGroup && <div class="small muted">most states</div>}</th>
+                <td class="small">
+                  {x.specs.map((s, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>{s.place}</a>{!plain(s) && <span class="muted"> as {s.designation}</span>}<sup><a href={`#src-${noteFor(s.citation)}`}>{noteFor(s.citation)}</a></sup></>)}
+                </td>
+                {sieves.map((id) => {
+                  const v = band(cell(x.g, id));
+                  if (!x.diff.has(id) || x === refGroup || !ref) return <td class="num">{v || <span class="muted">·</span>}</td>;
+                  return <td class="num"><mark class="diff" tabindex="0" title={`Band A: ${band(cell(ref, id)) || 'not listed'}`}>{v || '·'}</mark></td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {groups.length > 1 && (
+        <figure class="pic range-chart" style="margin-top: 20px">
+          <svg viewBox={`0 0 ${chartW} ${H}`} width="100%" role="img" aria-labelledby={`rc-t rc-d`} style={`max-width: ${chartW * 1.4}px; display: block`}>
+            <title id="rc-t">{`#${n} bands by sieve, one bar per band`}</title>
+            <desc id="rc-d">{`Each bar spans the lowest to highest percent passing a band allows on that sieve. Band A, the one most states print, is the dark bar; bands B onward follow left to right.`}</desc>
+            {[0, 25, 50, 75, 100].map((v) => <g><line x1={PADL - 4} x2={chartW - 4} y1={y(v)} y2={y(v)} stroke="#dce2df" /><text x={PADL - 8} y={y(v) + 4} text-anchor="end" font-size="11" fill="#4a5a58">{v}</text></g>)}
+            {sieves.map((id, si) => (
+              <g>
+                {groups.map((x, gi) => {
+                  const r = cell(x.g, id);
+                  if (!r) return null;
+                  const lo = r.min ?? 0, hi = r.max ?? 100;
+                  return <rect x={xOf(si, gi)} y={y(hi)} width={barW - 1} height={Math.max(2, y(lo) - y(hi))} fill={x === refGroup ? '#1e2a2e' : '#1f9a8a'}><title>{`Band ${x.id}, ${sieveLabel(id)}: ${band(r)}`}</title></rect>;
+                })}
+                <text x={PADL + si * W + W / 2} y={H - 12} text-anchor="middle" font-size="11" fill="#1e2a2e">{sieveLabel(id)}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>Percent passing (0 to 100) on each sieve. Bars left to right are bands {groups.map((x) => x.id).join(', ')}; the dark bar is band A. No bar means the band does not list that sieve.</figcaption>
+        </figure>
+      )}
+    </section>
+  )}
+  <section class="section" style="padding-top: 0">
+    <h2>States without a #{n} band</h2>
+    <ul class="plain-list">
+      {noBandStates.length > 0 && <li>Name #{n} without printing a band of their own: {noBandStates.map((s, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>{s.place}</a><sup><a href={`#src-${noteFor(s.citation)}`}>{noteFor(s.citation)}</a></sup></>)}.</li>}
+      {without.length > 0 && <li>Print size bands, but not for #{n}: {without.map((c, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(c)}/`}>{placeName(c)}</a></>)}.</li>}
+      {Object.keys(SYSTEM_LABEL).map((k) => {
+        const list = own.filter((s) => s.system === k);
+        return list.length > 0 && <li>{SYSTEM_LABEL[k]}: {list.map((s, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>{placeName(s.jurisdiction)}</a></>)}.</li>;
+      })}
+      {notRead.length > 0 && <li>Not read yet: {notRead.map(placeName).join(', ')}.</li>}
+    </ul>
+    <p class="small muted">Same numbers do not make two states' #{n} the same product: each state adds its own quality rules. The <a href={`/materials/${m.id}/`}>#{n} page</a> has every name and the quality notes; the <a href="/sizes/">size chart</a> has every size.</p>
+  </section>
+  {citations.length > 0 && <Sources items={citations} />}
+</Base>

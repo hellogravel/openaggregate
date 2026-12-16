@@ -20,6 +20,7 @@ export function GET() {
     '## Reference',
     line('Materials', '/materials/', 'every aggregate type, what it is, size band by state and its names'),
     line('Size chart', '/sizes/', 'crushed stone sizes #1 to #10 with percent passing by sieve'),
+    line('Sizes by state', '/sizes/57/', 'one size number across every state, differences from the most printed band marked; /sizes/state/<xx>/ lists one state'),
     line('Names by state', '/names/', 'what each state calls road base and other aggregates, with spec section'),
     line('Standards', '/standards/', 'every state DOT spec book plus federal and international standards, free or paid'),
     line('Standards crosswalk', '/standards/crosswalk/', 'what each system calls the same material'),

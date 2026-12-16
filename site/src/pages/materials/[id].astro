@@ -7,6 +7,7 @@ import { nameSlugForSpec } from '../../data/name-pages.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
 import { STATES } from '../../lib/states.js';
+import { sizeMaterials, sizeLabel } from '../../lib/size-states.js';
 
 export function getStaticPaths() {
   return materials.map((m) => ({ params: { id: m.id }, props: { m } }));
@@ -86,6 +87,7 @@ const jsonld = {
 };
 const heading = isBase ? `${Name} (${m.title.toLowerCase()})` : Name;
 const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLowerCase() ? 'what it is' : m.title.toLowerCase()}${graded.length ? ', sizes and specs' : ''}`;
+const sizeSlug = sizeMaterials.some((x) => x.id === m.id) ? sizeLabel(m) : null;
 ---
 <Base title={title} description={m.summary} section="materials" jsonld={jsonld} crumbs={[['Home', '/'], ['Materials', '/materials/'], [Name]]}>
   <section class="section">
@@ -129,6 +131,7 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
           {example.filter((s) => groupOf(s).length > 1).map((s) => <li>Same numbers as {s.place}'s {s.designation}: {groupOf(s).slice(1).map((x) => `${x.place} (${x.designation})`).join(', ')}.</li>)}
         </ul>
       )}
+      {sizeSlug && <p class="small"><a href={`/sizes/${sizeSlug}/`}>Compare #{sizeSlug} state by state</a>, with the numbers that differ from the most printed band marked.</p>}
       {!isMetric(example[0].gradation) && <p class="small"><a href={`/sizes/compare/?m=${m.id}&b=${example[0].key}`}>See {name} at true size</a> next to a quarter, a golf ball or a brick.</p>}
     </section>
   )}

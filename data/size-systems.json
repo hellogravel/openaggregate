@@ -1,0 +1,206 @@
+{
+  "$schema": "../schema/size-systems.schema.json",
+  "note": "States whose spec book has no size-number band on the size records. Each entry says how that state grades coarse stone instead, with the page it was read from.",
+  "states": [
+    {
+      "jurisdiction": "US-CA",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-caltrans-std-specs-2025",
+        "locator": "Section 90-1.02C(4) aggregate gradings",
+        "checked": "2026-12-16"
+      },
+      "note": "No numbered size table and no AASHTO M 43 reference found in the 2025 book (1,414 pages searched); Caltrans grades by sieve range (e.g. 1-1/2 x 3/4 inch)."
+    },
+    {
+      "jurisdiction": "US-IA",
+      "system": "own-numbering",
+      "citation": {
+        "source": "src-iowadot-gs-appendix",
+        "locator": "Table 4109.02-1 Aggregate Gradation Table",
+        "checked": "2026-12-16"
+      },
+      "note": "Iowa DOT numbers its own gradations (Grad. No. 1-38). Its Section column lists 4115 (57, 2-8) beside Gradation No. 3 and 4115 (67, 2-8) beside No. 5."
+    },
+    {
+      "jurisdiction": "US-ID",
+      "system": "own-numbering",
+      "citation": {
+        "source": "src-itd-std-specs-2023",
+        "locator": "Sec. 703.02, Table 703.02-7 Coarse Aggregate Size No. and Gradation (printed p. 627, PDF p. 663)",
+        "checked": "2026-12-16"
+      },
+      "note": "ITD numbers its own sizes 1, 2a, 2b, 3, 4, 5; they are not AASHTO numbers and are not mapped."
+    },
+    {
+      "jurisdiction": "US-IL",
+      "system": "own-numbering",
+      "citation": {
+        "source": "src-idot-std-specs-2022",
+        "locator": "Article 1004.01, Coarse Aggregate Gradations table (printed p. 764, PDF p. 781)",
+        "checked": "2026-12-16"
+      },
+      "note": "IDOT numbers its own coarse gradations CA 1 to CA 20."
+    },
+    {
+      "jurisdiction": "US-IN",
+      "system": "own-numbering",
+      "citation": {
+        "source": "src-indot-std-specs-2026-div900",
+        "locator": "904.03(e) Sizes of Coarse Aggregates table (PDF p. 43)",
+        "checked": "2026-12-16"
+      },
+      "note": "INDOT prints its own sizes 2, 5, 8, 9, 11, 12, 43, 53, 73, 91; same numbers as AASHTO in places but different bands, so not mapped. 904.03 says where an AASHTO coarse aggregate is specified as an option, gradation follows AASHTO M 43 (PDF p. 45)."
+    },
+    {
+      "jurisdiction": "US-KS",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-kdot-std-specs-2015-1102",
+        "locator": "Subsection 1102.2c, Table 1102-4 Allowable Grading for Coarse Aggregates (PDF p. 5)",
+        "checked": "2026-12-16"
+      },
+      "note": "KDOT grades coarse aggregate as SCA-1, SCA-2, SCA-4 (percent retained), not by size number."
+    },
+    {
+      "jurisdiction": "US-MA",
+      "system": "adopts-without-naming",
+      "citation": {
+        "source": "src-massdot-std-specs-2026-div3",
+        "locator": "Sec. M4.01.2, Table M4.01.2-1 Types of Aggregate (PDF p. 61)",
+        "checked": "2026-12-16"
+      },
+      "note": "Normal-weight coarse aggregate for concrete follows AASHTO M 43 and M 80; no size table printed. Crushed stone in M2.01.0 is sold by inch size (own gradings), not by AASHTO number."
+    },
+    {
+      "jurisdiction": "US-ME",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-mainedot-std-specs-2026",
+        "locator": "Sec. 703.02, Table 2 coarse aggregate gradings (printed p. 7-12, PDF p. 831)",
+        "checked": "2026-12-16"
+      },
+      "note": "MaineDOT uses its own grading names (S, A, AA, SP-1-7, SP-1-78, SP-2-8, SP-2-89); no AASHTO size table or M 43 reference found."
+    },
+    {
+      "jurisdiction": "US-MI",
+      "system": "own-numbering",
+      "citation": {
+        "source": "src-mdot-mi-std-specs-2020",
+        "locator": "Sec. 902, Table 902-1 grading of coarse aggregates (PDF pp. 819-821)",
+        "checked": "2026-12-16"
+      },
+      "note": "MDOT uses its own aggregate classes (4AA, 6AA, 6AAA, 17A, 26A and others); no AASHTO size numbers or M 43 reference found."
+    },
+    {
+      "jurisdiction": "US-MO",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-modot-std-specs-2025",
+        "locator": "Sec. 1005.2 Coarse Aggregate, Gradations A to E (printed pp. 540-542, PDF pp. 541-543)",
+        "checked": "2026-12-16"
+      },
+      "note": "MoDOT grades concrete coarse aggregate as Gradation A to E; no AASHTO size numbers or M 43 reference found."
+    },
+    {
+      "jurisdiction": "US-ND",
+      "system": "own-numbering",
+      "citation": {
+        "source": "src-nddot-std-specs-2026",
+        "locator": "Sec. 802, Table 802-03 Concrete Aggregate Gradations (PDF p. 422)",
+        "checked": "2026-12-16"
+      },
+      "note": "NDDOT prints its own coarse Size 3 and Size 5 (not AASHTO 3 or 5; e.g. its Size 3 tops out at 1 1/2 in) and aggregate classes in Section 816; no M 43 reference found."
+    },
+    {
+      "jurisdiction": "US-NE",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-ndot-ne-std-specs-2017-1033",
+        "locator": "Sec. 1033, Tables 1033.02A-1033.03D aggregate classes (PDF pp. 3-5)",
+        "checked": "2026-12-16"
+      },
+      "note": "NDOT grades concrete aggregate by its own classes (e.g. 47B); no AASHTO size numbers or M 43 reference in Section 1033."
+    },
+    {
+      "jurisdiction": "US-NM",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-nmdot-std-specs-2019",
+        "locator": "Table 509.2.3.2.1:1 Coarse Aggregate Gradation Requirements (printed p. 321, PDF p. 329)",
+        "checked": "2026-12-16"
+      },
+      "note": "NMDOT labels coarse gradings by nominal size (1.5 in, 1.0 in, 3/4 in, 1/2 in), not by size number."
+    },
+    {
+      "jurisdiction": "US-NY",
+      "system": "own-numbering",
+      "citation": {
+        "source": "src-nysdot-std-specs-usc",
+        "locator": "Sec. 703-02 Coarse Aggregates, NYSDOT size designations table",
+        "checked": "2026-12-16"
+      },
+      "note": "NYSDOT prints its own nominal Size Designations for crushed stone, not AASHTO numbers. The 2026 PDF moved; the site link was not reachable for a re-read on 2026-12-16."
+    },
+    {
+      "jurisdiction": "US-RI",
+      "system": "adopts-without-naming",
+      "citation": {
+        "source": "src-ridot-blue-book-2026-08",
+        "locator": "Subsection M01.05.1 General Requirements (PDF p. 773)",
+        "checked": "2026-12-16"
+      },
+      "note": "Coarse aggregate for asphalt and concrete must comply with AASHTO M 43 and M 80 unless amended; no size table printed and no size numbers named here."
+    },
+    {
+      "jurisdiction": "US-SD",
+      "system": "own-numbering",
+      "citation": {
+        "source": "src-sddot-std-specs-2025",
+        "locator": "Section 820 Coarse Aggregate for Use in Portland Cement Concrete (PDF p. 517)",
+        "checked": "2026-12-16"
+      },
+      "note": "SDDOT sizes #1, #3, #15, #20 are its own numbers, not the common size numbers."
+    },
+    {
+      "jurisdiction": "US-UT",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-udot-std-specs-2026",
+        "locator": "Section 03055, Table 5 Coarse Aggregate Gradations (03055 p. 9 of 17, PDF p. 889)",
+        "checked": "2026-12-16"
+      },
+      "note": "UDOT labels coarse gradings by size range (2 to No. 4, 1 1/2 to No. 4, 1 to No. 4, 3/4 to No. 4), not by size number."
+    },
+    {
+      "jurisdiction": "US-VT",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-vtrans-std-specs-2024",
+        "locator": "Subsection 704.02, Tables 704.02B and following (PDF p. 1162)",
+        "checked": "2026-12-16"
+      },
+      "note": "VTrans grades concrete coarse aggregate by inch size (3/8 inch, etc.), not by size number."
+    },
+    {
+      "jurisdiction": "US-WI",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-wisdot-std-specs-2025-501",
+        "locator": "Subsection 501.2.7.4, Size Requirements and table 501-4 (PDF pp. 6-7)",
+        "checked": "2026-12-16"
+      },
+      "note": "WisDOT sets blended aggregate gradation limits, not size numbers."
+    },
+    {
+      "jurisdiction": "US-WY",
+      "system": "own-gradings",
+      "citation": {
+        "source": "src-wydot-std-specs-2021",
+        "locator": "Subsection 803.2.2, Tables 803.2.2-2 and 803.2.2-3 (PDF p. 667)",
+        "checked": "2026-12-16"
+      },
+      "note": "WYDOT grades concrete coarse aggregate by use (structural concrete, pavement), not by size number."
+    }
+  ]
+}

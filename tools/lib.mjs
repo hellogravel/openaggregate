@@ -45,6 +45,7 @@ export function loadSchemas(root = ROOT) {
     crosswalk: ajv.compile(readJson(join(root, 'schema/crosswalk.schema.json'))),
     terms: ajv.compile(readJson(join(root, 'schema/terms.schema.json'))),
     soilTexture: ajv.compile(readJson(join(root, 'schema/soil-texture.schema.json'))),
+    sizeSystems: ajv.compile(readJson(join(root, 'schema/size-systems.schema.json'))),
   };
 }
 
@@ -55,11 +56,12 @@ export function loadData(root = ROOT, materialsDir = join(root, 'data/materials'
   const crosswalk = readJson(join(root, 'data/crosswalk.json'));
   const terms = readJson(join(root, 'data/terms.json'));
   const soilTexture = readJson(join(root, 'data/soil-texture.json'));
+  const sizeSystems = readJson(join(root, 'data/size-systems.json'));
   const materials = readdirSync(materialsDir)
     .filter((f) => f.endsWith('.json'))
     .sort()
     .map((f) => ({ file: join(materialsDir, f), record: readJson(join(materialsDir, f)) }));
-  return { sources, sieves, standards, crosswalk, terms, soilTexture, materials };
+  return { sources, sieves, standards, crosswalk, terms, soilTexture, sizeSystems, materials };
 }
 
 // Rule: no source, no number. Every JSON number must sit inside an object that
@@ -99,7 +101,7 @@ const fmtAjv = (errs) => (errs || []).map((e) => `${e.instancePath || '(root)'} 
 
 export function validateAll({ root = ROOT, materialsDir, today = new Date().toISOString().slice(0, 10) } = {}) {
   const schemas = loadSchemas(root);
-  const { sources, sieves, standards, crosswalk, terms, soilTexture, materials } = loadData(root, materialsDir);
+  const { sources, sieves, standards, crosswalk, terms, soilTexture, sizeSystems, materials } = loadData(root, materialsDir);
   const errors = [];
   const warnings = [];
   const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -132,6 +134,17 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
     if (!standardIds.has(r.standard)) err('data/crosswalk.json', `rows[${i}]: unknown standard ${r.standard}`);
   });
   for (const p of findUnsourcedNumbers(crosswalk)) err('data/crosswalk.json', `number at ${p}: the crosswalk holds no numbers`);
+
+  // States that grade coarse stone without size numbers: every entry cites the page it was read from.
+  const ssw = 'data/size-systems.json';
+  if (!schemas.sizeSystems(sizeSystems)) fmtAjv(schemas.sizeSystems.errors).forEach((m) => err(ssw, m));
+  const seenStates = new Set();
+  for (const s of sizeSystems.states || []) {
+    if (seenStates.has(s.jurisdiction)) err(ssw, `${s.jurisdiction}: listed twice`);
+    seenStates.add(s.jurisdiction);
+    if (!sourceIds.has(s.citation.source)) err(ssw, `${s.jurisdiction}: unknown source ${s.citation.source}`);
+    if (s.citation.checked > today) err(ssw, `${s.jurisdiction}: checked date ${s.citation.checked} is in the future`);
+  }
 
   // Sieve openings follow the same rule as records: no source, no number.
   for (const p of findUnsourcedNumbers(sieves)) err('data/sieves.json', `unsourced number at ${p} (no source, no number)`);

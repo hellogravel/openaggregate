@@ -1,0 +1,41 @@
+---
+// Two pickers for the size pages: one state's sizes, or one size across states.
+// Plain links work without script; the selects jump straight to the page.
+import { stateCodes, stateSlug, sizeMaterials, sizeLabel } from '../lib/size-states.js';
+import { placeName } from '../lib/states.js';
+const { state = '', size = '' } = Astro.props as { state?: string; size?: string };
+---
+<div class="filters size-pickers">
+  <form class="jump" data-jump>
+  <label>See one state's sizes
+    <select>
+      <option value="" selected={!state}>Choose a state</option>
+      {stateCodes.map((c) => <option value={`/sizes/state/${stateSlug(c)}/`} selected={c === state}>{placeName(c)}</option>)}
+    </select>
+  </label>
+  <button class="btn ghost" type="submit">Show</button>
+  </form>
+  <form class="jump" data-jump>
+  <label>Compare one size across states
+    <select>
+      <option value="" selected={!size}>Choose a size</option>
+      {sizeMaterials.map((m) => <option value={`/sizes/${sizeLabel(m)}/`} selected={sizeLabel(m) === size}>#{sizeLabel(m)}</option>)}
+    </select>
+  </label>
+  <button class="btn ghost" type="submit">Compare</button>
+  </form>
+</div>
+<style>.size-pickers .jump { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }</style>
+<noscript>
+  <p class="small">States: {stateCodes.map((c, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(c)}/`}>{placeName(c)}</a></>)}.</p>
+  <p class="small">Sizes: {sizeMaterials.map((m, i) => <>{i > 0 && ', '}<a href={`/sizes/${sizeLabel(m)}/`}>#{sizeLabel(m)}</a></>)}.</p>
+</noscript>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-jump]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const to = form.querySelector('select')?.value;
+      if (to) location.href = to;
+    });
+  });
+</script>
