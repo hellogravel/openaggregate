@@ -1,10 +1,10 @@
 ---
-description: Proposed: the credit line is "OpenAggregate (openaggregate.org)"; Hello Gravel is named as publisher in metadata.
+description: The credit line is "OpenAggregate (openaggregate.org)"; Hello Gravel is named as publisher in metadata.
 ---
 
 # 0007: The credit line names the project
 
-- Status: Proposed
+- Status: Accepted (maintainer, 2026-12-16)
 - Date: 2026-12-16
 - Amends: [0001](0001-licenses.md) (credit wording only)
 

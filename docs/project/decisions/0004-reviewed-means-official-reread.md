@@ -1,12 +1,12 @@
 ---
-description: Proposed: a record is reviewed once every value is re-read in the official agency document. Replaces 0003.
+description: A record is reviewed once every value is re-read in the official agency document. Replaces 0003.
 ---
 
 # 0004: Reviewed means every value re-read in the official document
 
-- Status: Proposed
+- Status: Accepted (maintainer, 2026-12-16)
 - Date: 2026-12-16
-- Replaces: [0003](0003-records-start-as-draft.md) once accepted
+- Replaces: [0003](0003-records-start-as-draft.md)
 
 ## What we decided
 
@@ -23,4 +23,4 @@ Decision 0003 asked for a second person. In practice the error that matters is r
 
 ## What changes
 
-`schema/material.schema.json` gains the `review` field and a new `status` description. `tools/lib.mjs` refuses `reviewed` without a `review` entry or with any citation not read from the official document (trade-name evidence and related-standard pointers excepted). Tests in `test/rules.test.mjs`. The review checklist and contributor guide follow once this is accepted.
+`schema/material.schema.json` gains the `review` field and a new `status` description. `tools/lib.mjs` refuses `reviewed` without a `review` entry or with any citation not read from the official document (trade-name evidence and related-standard pointers excepted). Tests in `test/rules.test.mjs`. The review checklist, contributor guide and pull request template say the same.

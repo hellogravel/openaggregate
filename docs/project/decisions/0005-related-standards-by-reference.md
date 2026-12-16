@@ -1,10 +1,10 @@
 ---
-description: Proposed: cite ASTM and AASHTO by reference only, where the agency document states the link. Amends 0002.
+description: Cite ASTM and AASHTO by reference only, where the agency document states the link. Amends 0002.
 ---
 
 # 0005: Cite ASTM and AASHTO by reference only
 
-- Status: Proposed
+- Status: Accepted (maintainer, 2026-12-16)
 - Date: 2026-12-16
 - Amends: [0002](0002-public-agency-sources-only.md)
 

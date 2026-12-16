@@ -9,7 +9,7 @@ description: Why code is MIT and data, art, print files and docs are CC BY 4.0.
 
 ## What we decided
 
-Code (`schema/`, `tools/`, `packages/`, `site/` code) is under the MIT License. Data, artwork, print files and docs are under Creative Commons Attribution 4.0 International. The credit line "OpenAggregate by Hello Gravel (openaggregate.org)" is embedded in every exported file. (Decision [0007](0007-credit-line-names-the-project.md) proposes changing the wording to "OpenAggregate (openaggregate.org)".)
+Code (`schema/`, `tools/`, `packages/`, `site/` code) is under the MIT License. Data, artwork, print files and docs are under Creative Commons Attribution 4.0 International. The credit line "OpenAggregate by Hello Gravel (openaggregate.org)" is embedded in every exported file. (Decision [0007](0007-credit-line-names-the-project.md) changed the wording to "OpenAggregate (openaggregate.org)".)
 
 ## Why
 

@@ -4,7 +4,7 @@ description: Working draft of the OpenAggregate Reference Specification. Not rel
 
 # OpenAggregate Reference Specification
 
-**Version 0.3, working draft, 2026-12-16.** Public working draft for comment. Not released. **Not citable:** do not cite this draft or the crosswalk data in any bid, report or agency document until version 1.0 and a pinned dataset release exist. New York and New Mexico rows are unverified, and most other state rows have not yet been re-read in the official documents.
+**Version 0.3, working draft, 2026-12-16.** Public working draft. Not released. **Not citable:** do not cite this draft or the crosswalk data in any bid, report or agency document until version 1.0 and a pinned dataset release exist. New York and New Mexico rows are unverified, and most other state rows have not yet been re-read in the official documents.
 
 **Changes from 0.2:** the foreword now says states use similar-function bases with different gradings and requirements, not "the same" base; publishing data, pictures and printable objects is stated as an aim, not a fact; the `match` labels are replaced with labels that record only how each agency designates a material (6.3), with a rule that no label implies equivalence, substitution or compliance; the crosswalk wide CSV is regenerated from the source rows and marked non-authoritative. Repository status statements were updated after PRs #1 to #3 merged, and Annex A now separates field presence from the proposed `match` values. ASTM and AASHTO may now be cited by reference as related standards, never as the source of a number (P2, 11.2). Citation rules now require a reviewed value in a fixed release (12.4, 19); bid wording no longer speaks of "equivalents"; related-standard examples are limited to links the agency document states; the credit line is now "OpenAggregate (openaggregate.org)", with Hello Gravel named as publisher in metadata (decision 0007).
 
@@ -50,7 +50,7 @@ Annex F (informative): Known data gaps at this draft
 
 ## Foreword
 
-OpenAggregate aims to be the open reference for stone, sand and gravel: what each material is, what it is called in each place, and how it gets used. It is planned to be published as data, as pictures and as printable objects. As of 2026-12-16 (commit d583110), the public repository on `main` holds the record schema, validator and exporter; one material record, `dense-graded-base`, with 64 state spec rows, all at status `draft`; a 50-file diagram gallery in English and Spanish; and contributor and governance docs. That content is publicly visible but not released: there are no tags, releases or DOIs, the website is not merged, and this specification is a working draft. Nothing here is yet a pinned dataset or citable. The pull request that adds this draft also adds the official re-reads, the revised match labels, the `related_standards` and `review` fields and decision notes 0004 to 0006; until it merges and those decisions are accepted, they are proposals. Hello Gravel maintains and publishes it. The credit line is **OpenAggregate (openaggregate.org)** (decided 2026-12-16, decision 0007).
+OpenAggregate aims to be the open reference for stone, sand and gravel: what each material is, what it is called in each place, and how it gets used. It is planned to be published as data, as pictures and as printable objects. As of 2026-12-16, the public repository on `main` holds the record schema, validator and exporter; one material record, `dense-graded-base`, with 65 state spec rows, all at status `draft`; a 50-file diagram gallery in English and Spanish; contributor and governance docs; this working draft; and the website at openaggregate.org. That content is public but not released: there are no tags, releases or DOIs. Nothing here is yet a pinned dataset or citable. Decisions 0004 to 0007 (review rule, related standards, match labels, credit line) were accepted by the maintainer on 2026-12-16. Hello Gravel maintains and publishes it. The credit line is **OpenAggregate (openaggregate.org)** (decision 0007).
 
 Nearly every state specifies a dense-graded aggregate base for a similar function, but under its own name, with its own grading, quality limits and acceptance rules. The public specifications that define each name are scattered across fifty specification books, and products with similar names or roles are not necessarily interchangeable. This specification sets out how OpenAggregate records those names and their gradations so that anyone can check every number against the public document it came from, reuse it with credit, and cite a fixed version of it.
 
@@ -406,7 +406,7 @@ Whether this wording works for a procurement office, and whether CC BY's attribu
 
 ## Annex A (normative): Conformance checklist and enforcement status
 
-Status key: **Enforced** (validator or schema rejects a violation), **Tested** (a test covers it), **Documented** (written rule, checked by review), **On main** (in the repository but not enforced beyond the schema), **Proposed** (new in this draft, not yet implemented), **In this PR** (implemented in the pull request that adds this draft; not on `main` until it merges). Where a rule has two parts, such as a field and its allowed values, each part has its own row.
+Status key: **Enforced** (validator or schema rejects a violation), **Tested** (a test covers it), **Documented** (written rule, checked by review), **On main** (in the repository but not enforced beyond the schema), **Proposed** (new in this draft, not yet implemented). Where a rule has two parts, such as a field and its allowed values, each part has its own row.
 
 | Req | Rule | Status |
 | --- | --- | --- |
@@ -417,8 +417,8 @@ Status key: **Enforced** (validator or schema rejects a violation), **Tested** (
 | 6.2 | No ASTM/AASHTO in title, consumer or trade names | Enforced, tested |
 | 6.3 | Spec names cited | Enforced, tested |
 | 6.3 | `match` field present on every spec name | Enforced (schema requires it, on `main`) |
-| 6.3 | `match` values `exact`, `close`, `partial` | Enforced on `main`; removed in this PR |
-| 6.3 | `match` values `designated-base`, `designated-other-layer`, `restricted-use`, `partial-overlap` | In this PR: schema enum, tested; record relabelled (decision 0006) |
+| 6.3 | `match` values `exact`, `close`, `partial` | Removed (decision 0006) |
+| 6.3 | `match` values `designated-base`, `designated-other-layer`, `restricted-use`, `partial-overlap` | On main: schema enum, tested; record relabelled (decision 0006) |
 | 6.3 | No-equivalence statement shown with cross-jurisdiction names | Proposed |
 | 6.3 | `role` field and its values | Enforced as optional (schema enum on `main`, merged #1); not required |
 | 6.4 | Trade names need evidence | Enforced (schema) |
@@ -427,17 +427,17 @@ Status key: **Enforced** (validator or schema rejects a violation), **Tested** (
 | 7.6 | `derivation` field and its values | Enforced as optional (schema enum on `main`, merged #1); requiring it for converted bands is Proposed |
 | 7.8 | Sieve openings sourced before use | Documented; data pending |
 | 9.1 | Property quantities cited, low not above high | Enforced, tested |
-| 11.2 | ASTM/AASHTO cited by reference in `related_standards` | In this PR: schema field, validator checks the `stated_by` source and spec key, tested; four VDOT-stated links in `dense-graded-base` (decision 0005) |
+| 11.2 | ASTM/AASHTO cited by reference in `related_standards` | On main: schema field, validator checks the `stated_by` source and spec key, tested; four VDOT-stated links in `dense-graded-base` (decision 0005) |
 | 11.3 | ASTM/AASHTO refused as sources of values | Enforced on `main` (the validator refuses them in `data/sources.json`); keep for values, add the reference-only path |
 | 11.5 | Citation complete; checked date not in future | Enforced, tested |
 | 11.5 | `read_from` field and its values | Enforced as optional (schema enum on `main`, merged #1) |
-| 12.2 | `review` block | In this PR: schema field; validator checks its sources and date |
-| 12.2 | `reviewed` only after every value re-read in the official document | In this PR: decision 0004 (proposed) replaces 0003 |
-| 11.5 | No `reviewed` status with non-official reads | In this PR: validator refuses `reviewed` without a `review` entry or with any non-official read, tested |
+| 12.2 | `review` block | On main: schema field; validator checks its sources and date |
+| 12.2 | `reviewed` only after every value re-read in the official document | On main: decision 0004 replaces 0003 |
+| 11.5 | No `reviewed` status with non-official reads | On main: validator refuses `reviewed` without a `review` entry or with any non-official read, tested |
 | 13.1 | Notice verbatim on every record | Enforced, tested |
 | 13.1 | Notice in every export | JSON yes; CSV carries attribution but not the notice (proposed fix) |
 | 14.2 | Texture-to-band test | Tested (on `main`, merged #2; CI job "diagrams") |
-| 14.4 | Credit in SVG metadata | On main (all 50 gallery SVGs carry the credit line; CI checks SVGs match the generator; new wording in this PR); no validator rule |
+| 14.4 | Credit in SVG metadata | On main (all 50 gallery SVGs carry the credit line; CI checks SVGs match the generator; new wording since decision 0007); no validator rule |
 | 15.1 | Release version in JSON bundle | Proposed |
 | 16.3 | Tagged releases with DOI | Adopted; not yet implemented |
 | 17 | Conformance claim names class and version | Proposed |
@@ -569,7 +569,7 @@ Statements in this draft about law are pointers for counsel, not legal conclusio
 
 From the maintainer's crosswalk notes, updated 2026-12-16 after the official re-reads.
 
-1. **Re-read in the official PDF, 2026-12-16, and matching:** Virginia 21A and 21B (VDOT 2020, Table II-9, PDF p. 183; 2022 Supplement does not change Sec. 208), Delaware GABC Type B (DelDOT 2026, Table 1004.2-1, PDF p. 645), California Class 2 AB 1-1/2 in (Caltrans 2025, 26-1.02B, PDF p. 418) and Minnesota Class 5 and 6 (MnDOT 2025, Table 3138.2-3, PDF p. 862; values unchanged from 2020). California's 3/4 in Class 2 grading was added from the same table. Special provisions were not checked. The pull request that adds this draft brings these updates into `data/materials/dense-graded-base.json` (new locators, MnDOT 2025 edition, the California 3/4 in row and the new `match` labels). The record stays `draft` because the other rows have not been re-read.
+1. **Re-read in the official PDF, 2026-12-16, and matching:** Virginia 21A and 21B (VDOT 2020, Table II-9, PDF p. 183; 2022 Supplement does not change Sec. 208), Delaware GABC Type B (DelDOT 2026, Table 1004.2-1, PDF p. 645), California Class 2 AB 1-1/2 in (Caltrans 2025, 26-1.02B, PDF p. 418) and Minnesota Class 5 and 6 (MnDOT 2025, Table 3138.2-3, PDF p. 862; values unchanged from 2020). California's 3/4 in Class 2 grading was added from the same table. Special provisions were not checked. These updates are in `data/materials/dense-graded-base.json` (new locators, MnDOT 2025 edition, the California 3/4 in row and the new `match` labels). The record stays `draft` because the other rows have not been re-read.
 2. **Still to re-read in the official document:** New York Subbase Type 2 (NYSDOT moved its specification site and the old Volume 4 links now return web pages) and New Mexico Type I (official NMDOT copy not found; the Aug 2022 Section 303 special provision not checked).
 3. Older books still in force, possibly changed by special provisions: AR 2014, MS 2017, HI 2005, NV 2014, KS 2015, NE 2017, MI 2020, OK 2019, WY 2021.
 4. Coarse sizes 7, 9, 24 and 89 not yet found in a DOT table.

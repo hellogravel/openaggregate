@@ -22,7 +22,7 @@
 - [ ] Values are copied exactly as the source states them, with the source's scope.
 - [ ] No prices, supplier names, product links or customer details.
 - [ ] I added a `changelog` line to each record I changed.
-- [ ] Records stay `draft` unless someone other than their author has checked every value.
+- [ ] Records stay `draft` unless every value has been re-read in the official document and logged in `review` (decision 0004).
 
 ## For pictures and print objects
 

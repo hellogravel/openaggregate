@@ -1,10 +1,10 @@
 ---
-description: Proposed: match labels record only how the agency designates a material, never equivalence or compliance.
+description: Match labels record only how the agency designates a material, never equivalence or compliance.
 ---
 
 # 0006: Match labels record designation, not equivalence
 
-- Status: Proposed
+- Status: Accepted (maintainer, 2026-12-16)
 - Date: 2026-12-16
 
 ## What we decided
