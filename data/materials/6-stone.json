@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "6-stone",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "crushed-stone",
+  "title": "Size No. 6 coarse aggregate",
+  "summary": "A mid-size single-size crushed stone or gravel with almost no fines. Sold as washed or clean stone; each state prints its own band.",
+  "names": {
+    "consumer": [
+      {
+        "name": "#6 stone",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "no. 6 stone",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-fl-size-6",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Size No. 6",
+        "spec_section": "Section 901 Coarse Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-std-specs-fy2026-27",
+          "locator": "Table 901-1 Standard Sizes of Coarse Aggregate, row 6 (PDF pp. 1003-1004)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-fl-size-6",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-std-specs-fy2026-27",
+        "locator": "Table 901-1 Standard Sizes of Coarse Aggregate, row 6 (PDF pp. 1003-1004)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 20,
+          "max": 55
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 0,
+          "max": 15
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "57-stone",
+      "relation": "finer-than"
+    },
+    {
+      "id": "67-stone",
+      "relation": "coarser-than"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

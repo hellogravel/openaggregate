@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { material, specEntry, band, CREDIT } from '../lib/data.js';
+import { material, materials, specEntry, band, CREDIT } from '../lib/data.js';
 import { nameSlugForSpec } from '../data/name-pages.js';
 
 const dgb = material('dense-graded-base');
@@ -46,7 +46,7 @@ const jsonld = {
 
   <section class="section">
     <div class="cards">
-      <a class="card" href="/materials/"><h2>Materials</h2><span>Size bands, names and sources for each stone, sand and base, starting with road base.</span></a>
+      <a class="card" href="/materials/"><h2>Materials</h2><span>{materials.length} stones, sands, bases and more, from #57 stone to riprap. Size bands, names and sources for each.</span></a>
       <a class="card" href="/names/"><h2>Names</h2><span>Road base is 21A in Virginia, CA 6 in Illinois and Class 5 in Minnesota. See what it is called where you are.</span></a>
       <a class="card" href="/diagrams/"><h2>Diagrams</h2><span>Cross sections of driveways, French drains, patios and walls. Free to download in English and Spanish.</span></a>
       <a class="card" href="/standards/"><h2>Standards</h2><span>Every state spec book, plus federal and international standards. Free ones linked, paid ones marked.</span></a>

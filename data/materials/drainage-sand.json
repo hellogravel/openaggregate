@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "drainage-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sand",
+  "title": "Drainage sand",
+  "summary": "Clean natural sand with few fines, used where water must drain: around underdrains, in drainage blankets and as backfill.",
+  "names": {
+    "consumer": [
+      {
+        "name": "drainage sand",
+        "lang": "en",
+        "primary": true
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-drainage-sand",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Natural Sand for Underdrains, Embankment Drainage Blanket, Drainage and Backfill",
+        "spec_section": "Section 804 Fine Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "804.09, gradation table (p. 804-5)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Natural sand with a sand equivalent of 70 or more."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-drainage-sand",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "804.09, gradation table (p. 804-5)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-8",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "no-100",
+          "min": 0,
+          "max": 8
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "drainage-aggregate",
+      "relation": "used-with"
+    },
+    {
+      "id": "pipe-bedding-sand",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

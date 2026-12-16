@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "crushed-gravel",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "gravel",
+  "title": "Crushed gravel",
+  "summary": "Natural gravel run through a crusher so most pieces have at least one broken face. Locks together better than round gravel.",
+  "names": {
+    "consumer": [
+      {
+        "name": "crushed gravel",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "crushed river gravel",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-va-crushed-gravel",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Crushed gravel",
+        "spec_section": "Section 203 Coarse Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 203.02(b) (Section 203 starts printed p. 146)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "At least 80 percent by weight with at least one face fractured by crushing (VTM-15). For crusher run, 90 percent of the material retained on No. 10 (205.02(b))."
+      },
+      {
+        "key": "us-ky-crushed-gravel",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Crushed or uncrushed gravel",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.01 General (p. 805-1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "805.03.04: KYTC treats crushed or uncrushed gravel of any size as erodible or unstable."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "pea-gravel",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "river-rock",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

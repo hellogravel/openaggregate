@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "mortar-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sand",
+  "title": "Mortar sand",
+  "summary": "Fine, even sand for masonry mortar. Finer and softer to the touch than concrete sand. Often sold as mason sand.",
+  "names": {
+    "consumer": [
+      {
+        "name": "mason sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "mortar sand",
+        "lang": "en"
+      },
+      {
+        "name": "masonry sand",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-mortar-sand",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Mortar Sand",
+        "spec_section": "Section 804 Fine Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "804.05 Mortar Sand, gradation table (p. 804-4)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Natural, crushed or conglomerate sand meeting 804.03 except uncompacted voids and gradation."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-mortar-sand",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "804.05 Mortar Sand, gradation table (p. 804-4)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "no-8",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-50",
+          "min": 10,
+          "max": 40
+        },
+        {
+          "sieve": "no-100",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "concrete-sand",
+      "relation": "finer-than"
+    },
+    {
+      "id": "play-sand",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

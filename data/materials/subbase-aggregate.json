@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "subbase-aggregate",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Aggregate subbase",
+  "summary": "Granular material placed under the base course. It spreads load and keeps the base off the soil. Usually coarser and allows more fines than base.",
+  "names": {
+    "consumer": [
+      {
+        "name": "subbase",
+        "lang": "en",
+        "primary": true
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-hi-subbase-top",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Aggregate for Subbase, placed in top 6 inches",
+        "spec_section": "703.17 Aggregate for Subbase",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.17-1 Subbase Grading Requirements (p. 703-13)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Gravel, stone, basalt or coral; sand equivalent 25 minimum."
+      },
+      {
+        "key": "us-hi-subbase-below",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Aggregate for Subbase, placed below top 6 inches",
+        "spec_section": "703.17 Aggregate for Subbase",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.17-1 Subbase Grading Requirements (p. 703-13)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-hi-subbase-top",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.17-1, top 6 inches column (p. 703-13)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 60
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-subbase-below",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.17-1, below top 6 inches column (p. 703-13)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-6",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 60
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "dense-graded-base",
+      "relation": "used-with"
+    },
+    {
+      "id": "select-fill",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

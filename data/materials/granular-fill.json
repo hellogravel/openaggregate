@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "granular-fill",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "fill",
+  "title": "Granular embankment material",
+  "summary": "Coarse granular material, from shot rock to gravel, used to build up embankments where soil fill would be too weak or wet.",
+  "names": {
+    "consumer": [
+      {
+        "name": "granular fill",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "shot rock fill",
+        "lang": "en"
+      },
+      {
+        "name": "rock fill",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-granular-embankment",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Granular Embankment",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.10",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Up to 12 inch maximum size, shale 5 percent maximum: approved shot limestone or sandstone, or crushed stone, gravel or sand with minus No. 200 not over 10 percent."
+      },
+      {
+        "key": "us-hi-granular-embankment",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Granular Material for Embankment",
+        "spec_section": "703.24 Granular Material for Embankment",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.24-1 (p. 703-17)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Gravel, stone, lava rock, coral or cinders; pit run material is acceptable."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-hi-granular-embankment",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.24-1 (p. 703-17)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-6",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 75
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 15
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "bank-run-gravel",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "structure-backfill",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

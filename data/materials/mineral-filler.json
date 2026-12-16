@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "mineral-filler",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "other",
+  "title": "Mineral filler",
+  "summary": "Very fine mineral powder, such as limestone dust, added to asphalt mixes to fill voids.",
+  "names": {
+    "consumer": [
+      {
+        "name": "mineral filler",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "rock dust",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-mineral-filler",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Mineral Filler",
+        "spec_section": "Section 804 Fine Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "804.01.05 and 804.04.02 Mineral Filler (pp. 804-1, 804-2)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Limestone dust, cement, coal ash or other inert mineral matter."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-mineral-filler",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "804.04.02 Mineral Filler (p. 804-2)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "no-16",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-200",
+          "min": 30
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "stone-screenings",
+      "relation": "finer-than"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

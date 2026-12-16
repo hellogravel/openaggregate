@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "89-stone",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "crushed-stone",
+  "title": "Size No. 89 coarse aggregate",
+  "summary": "A very small stone that spans sizes 8 and 9. No public agency table read so far prints a standard No. 89 band, so this record has names only. Sold as washed or clean stone; each state prints its own band.",
+  "names": {
+    "consumer": [
+      {
+        "name": "#89 stone",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "no. 89 stone",
+        "lang": "en"
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "8-stone",
+      "relation": "finer-than"
+    },
+    {
+      "id": "9-stone",
+      "relation": "coarser-than"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

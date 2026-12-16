@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "56-stone",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "crushed-stone",
+  "title": "Size No. 56 coarse aggregate",
+  "summary": "A mid-to-coarse stone that spans sizes 5 and 6, with almost no fines. Sold as washed or clean stone; each state prints its own band.",
+  "names": {
+    "consumer": [
+      {
+        "name": "#56 stone",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "no. 56 stone",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-va-size-56",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Size No. 56",
+        "spec_section": "Section 203 Coarse Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates, row 56 (Section 203 starts printed p. 146)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-sc-size-56",
+        "jurisdiction": "US-SC",
+        "agency": "South Carolina Department of Transportation",
+        "designation": "Aggregate No. 56",
+        "spec_section": "Appendix A-2",
+        "match": "designated",
+        "citation": {
+          "source": "src-scdot-std-specs-2025",
+          "locator": "Appendix A-2 Gradation of Coarse Aggregates, row 56 (PDF p. 881)",
+          "checked": "2026-12-04",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-va-size-56",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates, row 56 (Section 203 starts printed p. 146)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 40,
+          "max": 85
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 10,
+          "max": 40
+        },
+        {
+          "sieve": "in-3-8",
+          "max": 15
+        },
+        {
+          "sieve": "no-4",
+          "max": 5
+        }
+      ],
+      "note": "Table II-3 prints 'Min. 100' and 'Max.' entries; they are recorded as a one-sided minimum or maximum."
+    },
+    {
+      "spec": "us-sc-size-56",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-scdot-std-specs-2025",
+        "locator": "Appendix A-2 Gradation of Coarse Aggregates, row 56 (PDF p. 881)",
+        "checked": "2026-12-04",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 40,
+          "max": 85
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 10,
+          "max": 40
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 0,
+          "max": 15
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "5-stone",
+      "relation": "finer-than"
+    },
+    {
+      "id": "57-stone",
+      "relation": "coarser-than"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

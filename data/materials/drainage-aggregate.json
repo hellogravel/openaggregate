@@ -1,0 +1,246 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "drainage-aggregate",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "drainage",
+  "title": "Drainage aggregate",
+  "summary": "Clean stone with few fines, placed around drains, behind walls and under slabs so water can move through it.",
+  "names": {
+    "consumer": [
+      {
+        "name": "drain rock",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "drainage stone",
+        "lang": "en"
+      },
+      {
+        "name": "drainage gravel",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-free-draining",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Free Draining Bedding and Backfill",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.07, gradation table",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Crushed stone or gravel; shale up to 5 percent if shale, friable particles and minus No. 200 together do not exceed 5 percent."
+      },
+      {
+        "key": "us-ky-underdrain",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Coarse Aggregates for Underdrains",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.08, gradation table",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Crushed or uncrushed aggregate, including pea gravel."
+      },
+      {
+        "key": "us-ky-drainage-blanket",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Coarse Aggregate for Rock Drainage Blanket",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.09, gradation table",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Minus No. 200 not over 5 percent."
+      },
+      {
+        "key": "us-va-porous-backfill",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Porous backfill",
+        "spec_section": "Section 204 Stone for Masonry, Riprap, Porous Backfill, and Gabions",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 204.02(c) (Section 204 starts printed p. 148)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Aggregate size No. 78 or No. 8, minimum Grade B."
+      },
+      {
+        "key": "us-hi-filter-material",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Filter Material",
+        "spec_section": "703.18 Filter Material",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.18-2 Filter Material Grading Requirements (p. 703-14)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Hard, tough, durable lava rock."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-ky-free-draining",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "805.07, gradation table",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "spec": "us-ky-underdrain",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "805.08, gradation table",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 30
+        },
+        {
+          "sieve": "no-100",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-ky-drainage-blanket",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "805.09, gradation table",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-4",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-filter-material",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.18-2 (p. 703-14)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 50,
+          "max": 90
+        },
+        {
+          "sieve": "no-4",
+          "min": 15,
+          "max": 50
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "57-stone",
+      "relation": "used-with"
+    },
+    {
+      "id": "78-stone",
+      "relation": "used-with"
+    },
+    {
+      "id": "8-stone",
+      "relation": "used-with"
+    },
+    {
+      "id": "drainage-sand",
+      "relation": "used-with"
+    },
+    {
+      "id": "pea-gravel",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

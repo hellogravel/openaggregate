@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "crusher-run",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Crusher run aggregate",
+  "summary": "Crushed stone that keeps every size the crushers produce, from the largest pieces down to dust. Virginia uses it for pipe bedding and backfill, maintaining traffic and private entrances. Often sold as road base.",
+  "names": {
+    "consumer": [
+      {
+        "name": "crusher run",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "crush and run",
+        "lang": "en"
+      },
+      {
+        "name": "crusher run gravel",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-va-crusher-run-25",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Crusher Run Aggregate, Size No. 25",
+        "spec_section": "Section 205 Crusher Run Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 205.03(a) grading table (Section 205 starts printed p. 149)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Band not recorded yet: the grading table did not read cleanly. LL not over 25, PI not over 3 (205.03(b))."
+      },
+      {
+        "key": "us-va-crusher-run-26",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Crusher Run Aggregate, Size No. 26",
+        "spec_section": "Section 205 Crusher Run Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 205.03(a) grading table (Section 205 starts printed p. 149)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Band not recorded yet: the grading table did not read cleanly."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "dense-graded-base",
+      "relation": "often-confused-with",
+      "note": "In many markets \"crusher run\" is the yard name for the state base. Virginia specifies them separately."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

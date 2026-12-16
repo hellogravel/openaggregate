@@ -50,6 +50,10 @@
         "soil",
         "mulch",
         "geosynthetic",
+        "drainage",
+        "fill",
+        "landscape",
+        "manufactured",
         "other"
       ]
     },
@@ -325,8 +329,10 @@
           "type": "string"
         },
         "match": {
-          "description": "How the agency designates this material, as the cited specification states it. designated-base: designated for an aggregate base course. designated-other-layer: designated for subbase, or base and subbase in one table, and included because it fills a similar layer. restricted-use: the specification limits it, e.g. bars it from structural layers. partial-overlap: no single designation fits; overlaps the concept in some uses only. No value means products are equivalent, interchangeable or substitutable, or that any product complies with any specification. The governing specification controls.",
+          "description": "How the agency designates this material, as the cited specification states it. designated: the specification names a product for the record's concept (for example a size number or a named sand). designated-modified: the agency's own variant of a standard size or product, with a band that differs (for example Kentucky No. 9-M). designated-base: designated for an aggregate base course. designated-other-layer: designated for subbase, or base and subbase in one table, and included because it fills a similar layer. restricted-use: the specification limits it, e.g. bars it from structural layers or from some uses. partial-overlap: no single designation fits; overlaps the concept in some uses only. No value means products are equivalent, interchangeable or substitutable, or that any product complies with any specification. The governing specification controls.",
           "enum": [
+            "designated",
+            "designated-modified",
             "designated-base",
             "designated-other-layer",
             "restricted-use",

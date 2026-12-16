@@ -46,6 +46,7 @@ export const allSpecs = () => materials.flatMap((m) => (m.names.spec || []).map(
 /** Percent passing as text: "100", "94–100". */
 export function band(row) {
   if (!row) return '';
+  if (row.min === 100 && row.max === undefined) return '100';
   if (row.min === undefined) return `≤ ${row.max}`;
   if (row.max === undefined) return `≥ ${row.min}`;
   return row.min === row.max ? `${row.min}` : `${row.min}–${row.max}`;
@@ -77,6 +78,34 @@ export const ROLE = {
   'base-or-subbase': 'one grading table used for base or subbase',
   'non-structural': 'a grading barred from structural layers',
 };
+export const MATCH = {
+  designated: 'the spec names this product',
+  'designated-modified': "the agency's own variant; its band differs",
+  'designated-base': 'designated for a base course',
+  'designated-other-layer': 'designated for another layer',
+  'restricted-use': 'allowed only in some uses',
+  'partial-overlap': 'overlaps in some uses only',
+};
+
+/** Category order and labels for the materials index. */
+export const CATEGORIES = [
+  ['crushed-stone', 'Crushed stone sizes', 'Clean stone sold by size number. Each size is a band of percent passing on each sieve.'],
+  ['base', 'Base and surfacing', 'Graded stone with fines that packs tight under and on top of driveways, roads and slabs.'],
+  ['sand', 'Sand', 'Fine aggregate for concrete, mortar, bedding, drainage and fill.'],
+  ['gravel', 'Gravel', 'Natural gravel, crushed or rounded.'],
+  ['drainage', 'Drainage stone', 'Clean stone placed so water can move through it.'],
+  ['fill', 'Fill and backfill', 'Granular material to build up grade and backfill structures and trenches.'],
+  ['riprap', 'Riprap and erosion stone', 'Large stone for slopes, channels and gabions.'],
+  ['recycled', 'Recycled aggregate', 'Crushed concrete, asphalt and glass, where the governing spec allows them.'],
+  ['manufactured', 'Manufactured aggregate', 'Slag and kiln-expanded lightweight aggregate.'],
+  ['landscape', 'Landscape stone', 'Decorative stone sold mostly by appearance. Few public specs exist, so most of these have names and descriptions only.'],
+  ['other', 'Other', 'Fillers and other materials.'],
+];
+
+/** Sort key for size records like 57-stone: follows the standard size order. */
+export const SIZE_ORDER = ['1', '2', '3', '357', '4', '467', '5', '56', '57', '6', '67', '68', '7', '78', '8', '89', '9'];
+export const sizeNumber = (m) => (m.category === 'crushed-stone' && /^\d+-stone$/.test(m.id) ? m.id.split('-')[0] : null);
+
 export const BASIS = {
   'design-range': 'design range (the job-mix formula must fall inside it)',
   acceptance: 'acceptance limits (a delivered sample must meet them)',
