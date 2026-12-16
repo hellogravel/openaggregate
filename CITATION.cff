@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use OpenAggregate, please cite it as below. Credit line: OpenAggregate by Hello Gravel (openaggregate.org)."
+title: "OpenAggregate: the open reference for stone, sand and gravel"
+type: dataset
+authors:
+  - name: "Hello Gravel"
+  - name: "OpenAggregate contributors"
+url: "https://openaggregate.org"
+repository-code: "https://github.com/hellogravel/openaggregate"
+license: CC-BY-4.0
+keywords:
+  - aggregate
+  - crushed stone
+  - gravel
+  - sand
+  - gradation
+  - road base
+  - state DOT specifications

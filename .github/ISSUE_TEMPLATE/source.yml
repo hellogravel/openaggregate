@@ -1,0 +1,35 @@
+name: Suggest a source
+description: Point us to a public spec or document we have not used.
+title: "Source: "
+labels: ["data"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Link to the document
+      description: The agency's own page or PDF where possible.
+    validations:
+      required: true
+  - type: input
+    id: publisher
+    attributes:
+      label: Who publishes it, and which edition?
+      placeholder: Ohio DOT, Construction and Material Specifications, 2023
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it support?
+      description: Which materials, names or values, with section or table numbers if you have them.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Check
+      options:
+        - label: It is free to open without an account.
+          required: true
+        - label: It is not an ASTM or AASHTO publication.
+          required: true

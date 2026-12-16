@@ -1,0 +1,23 @@
+name: Propose a print object
+description: A printable gauge, sieve, jig or model.
+title: "Print: "
+labels: ["print"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do, and who uses it?
+    validations:
+      required: true
+  - type: textarea
+    id: sizes
+    attributes:
+      label: What sets its dimensions?
+      description: The material records or public sources its sizes come from.
+    validations:
+      required: true
+  - type: textarea
+    id: accuracy
+    attributes:
+      label: How accurate must it be?
+      description: For anything that measures, the smallest opening or depth and the tolerance that matters.
