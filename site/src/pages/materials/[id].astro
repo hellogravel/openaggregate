@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GradationTable from '../../components/GradationTable.astro';
 import Sources from '../../components/Sources.astro';
-import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source } from '../../lib/data.js';
+import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source, PROPERTY, propertyLabel, unitText, valueText, KIND } from '../../lib/data.js';
 import { nameSlugForSpec } from '../../data/name-pages.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
@@ -36,8 +36,10 @@ const related = (m.related || []).map((r) => ({ ...r, m: material(r.id) })).filt
 const RELATION = { 'finer-than': 'Finer than', 'coarser-than': 'Coarser than', 'often-confused-with': 'Often confused with', 'used-with': 'Used with', 'substitute-in-some-uses': 'Sometimes used instead of' };
 
 // Numbered sources: the example bands, then properties.
-const sources = [...example.map((s) => s.gradation.citation), ...props.map((q) => q.citation)];
-const note = (c) => sources.indexOf(c) + 1;
+const allCites = [...example.map((s) => s.gradation.citation), ...props.map((q) => q.citation)];
+const ck = (c) => `${c.source}|${c.locator}`;
+const sources = allCites.filter((c, i) => allCites.findIndex((x) => ck(x) === ck(c)) === i);
+const note = (c) => sources.findIndex((x) => ck(x) === ck(c)) + 1;
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -148,15 +150,17 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
 
   {props.length > 0 && (
     <section class="section" style="padding-top: 0">
-      <h2>Numbers from the specs</h2>
+      <h2 id="numbers">Weight and other numbers</h2>
+      <p>Published by public agencies for estimating, paying or accepting this material. Each keeps the conditions its source attaches; a supplier's scale ticket and your project's spec govern. Definitions: <a href="/data/terms/">weight, volume and compaction terms</a>.</p>
       <div class="table-box">
         <table class="t">
-          <thead><tr><th scope="col">Property</th><th scope="col" class="num">Value</th><th scope="col">Conditions</th></tr></thead>
+          <thead><tr><th scope="col">Property</th><th scope="col" class="num">Value</th><th scope="col">Type</th><th scope="col">Conditions</th></tr></thead>
           <tbody>
             {props.map((q) => (
               <tr>
-                <td>{q.key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())}</td>
-                <td class="num">{q.low !== undefined && q.high !== undefined && q.low !== q.high ? `${q.low} to ${q.high}` : q.low !== undefined ? `${q.kind === 'specified' && q.high === undefined ? 'at least ' : ''}${q.low}` : `at most ${q.high}`} {q.unit}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
+                <td>{PROPERTY[q.key] ? <a href={`/data/terms/#${PROPERTY[q.key][1]}`}>{propertyLabel(q.key)}</a> : propertyLabel(q.key)}</td>
+                <td class="num">{valueText(q)} {unitText(q.unit)}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
+                <td class="small">{KIND[q.kind || 'measured']}</td>
                 <td class="small">{q.scope}</td>
               </tr>
             ))}

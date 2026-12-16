@@ -380,3 +380,118 @@ export const TRUCK_ACCESS_SPECS: TruckAccessPolicySpecs = {
   driverFinalCall: true,
   separateTruckPerMaterial: true,
 };
+
+// ---------------------------------------------------------------------------------------------
+// Cross-sections drawn from one public guide each (packages/diagrams/src/diagrams/guide-sections.ts).
+// Each block names the guide, the place in it, and the date it was read. gallery/SOURCES.md
+// repeats this with links. Where guides disagree, the picture follows the one it names.
+
+/**
+ * New Hampshire Department of Environmental Services, Soak Up the Rain NH, "Dry Well" guide
+ * (read 2026-12-16): washed stone 1/2 to 1 1/2 in; "typically three feet deep", typical well
+ * 3 ft x 3 ft x 3 ft; line the sides with non-woven fabric and fold a flap over the stone;
+ * buried wells get six inches of planting soil; soil must infiltrate at least 1/2 in per hour.
+ * https://www.soaknh.des.nh.gov/sites/g/files/ehbemt741/files/documents/dry-well.pdf
+ */
+export const DRY_WELL_SPECS = {
+  stoneMinIn: 0.5,
+  stoneMaxIn: 1.5,
+  typicalDepthFt: 3,
+  typicalSideFt: 3,
+  soilCoverIn: 6,
+  openTopStoneBelowSurfaceIn: 3,
+  minInfiltrationInPerHr: 0.5,
+} as const;
+
+/**
+ * Iowa Administrative Code 567—69.9(455B), subrules 69.9(1), 69.9(3) and 69.9(4) (effective
+ * 3/18/09; read 2026-12-16): trench bottom 24 to 36 in wide; no deeper than 36 in, 18 to 24 in
+ * recommended; at least 6 in of soil over the laterals; at least 6 in of washed gravel below the
+ * pipe and enough to cover it; gravel passes a 2 1/2 in screen and is retained on a 3/4 in
+ * screen; pipe at least 4 in inside; a barrier separates gravel from backfill; at least 36 in
+ * from trench bottom to groundwater, rock or another confining layer.
+ * https://www.legis.iowa.gov/docs/iac/rule/567.69.9.pdf
+ */
+export const SEPTIC_TRENCH_SPECS = {
+  trenchWidthMinIn: 24,
+  trenchWidthMaxIn: 36,
+  trenchDepthMaxIn: 36,
+  trenchDepthRecommendedMinIn: 18,
+  trenchDepthRecommendedMaxIn: 24,
+  soilCoverMinIn: 6,
+  gravelUnderPipeMinIn: 6,
+  gravelMinIn: 0.75,
+  gravelMaxIn: 2.5,
+  pipeMinIn: 4,
+  separationMinIn: 36,
+} as const;
+
+/**
+ * Stark County Engineer (Ohio), Driveway / Culvert / Ditch Enclosure Permit, Standard
+ * Specifications item 5 and the Driveway Culvert Bedding Detail, revised January 8, 2026
+ * (read 2026-12-16): pipe at least 12 in across and 30 ft long; at least 6 in of bedding and at
+ * least 12 in of cover, both of #57 crushed limestone or #304 limestone. Concrete or metal pipe
+ * may have 6 in of cover when the engineer allows it.
+ * https://www.rpc.starkcountyohio.gov/Engineer/Resources/Fees%20and%20Forms/SCE_Drive-Culvert-Ditch%20Enclosure%20Permit.pdf
+ */
+export const DRIVEWAY_CULVERT_SPECS = {
+  pipeMinDiameterIn: 12,
+  pipeMinLengthFt: 30,
+  beddingMinIn: 6,
+  coverMinIn: 12,
+  coverMinRigidPipeIn: 6,
+} as const;
+
+/**
+ * Ohio EPA, Rainwater and Land Development, Chapter 5.2 Construction Entrance Stabilization,
+ * practice specification (May 2025; read 2026-12-16): ODOT No. 2 stone (1.5 to 2.5 in);
+ * geotextile over the entire subgrade; at least 70 ft long (30 ft on an individual residence
+ * lot under 1 acre); at least 12 ft wide; stone at least 6 in thick, 10 in recommended for
+ * heavy use.
+ * https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/storm/technical_assistance/5.2_Constrution_Entr__Stab.pdf
+ */
+export const CONSTRUCTION_ENTRANCE_SPECS = {
+  stoneMinIn: 1.5,
+  stoneMaxIn: 2.5,
+  thicknessMinIn: 6,
+  thicknessHeavyUseIn: 10,
+  lengthMinFt: 70,
+  lengthMinHomeLotFt: 30,
+  widthMinFt: 12,
+} as const;
+
+/**
+ * Penn State Extension, "Heavy Use Area Pads for Cattle" (article ART-6282; read 2026-12-16):
+ * non-woven geotextile; 6 to 8 in of coarse crushed stone (8 in where equipment drives); at
+ * least 2 in of fine crushed stone on top, crowned; pad 12 ft past the feeder.
+ * https://extension.psu.edu/heavy-use-area-pads-for-cattle
+ * University of Kentucky Cooperative Extension AEN-79, "Using Geotextiles for Feeding and
+ * Traffic Surfaces" (1997), Figure 1: 4 to 6 in of No. 4 crushed limestone under 2 to 3 in of
+ * fine cover. Named in the caption as a second reading.
+ */
+export const LIVESTOCK_PAD_SPECS = {
+  coarseMinIn: 6,
+  coarseMaxIn: 8,
+  fineMinIn: 2,
+  padPastFeederFt: 12,
+  kyCoarseMinIn: 4,
+  kyCoarseMaxIn: 6,
+  kyFineMinIn: 2,
+  kyFineMaxIn: 3,
+} as const;
+
+/**
+ * Vermont Agency of Transportation, Vermont Better Roads Manual (2024), ditch sections and
+ * Figure 13 (read 2026-12-16): vegetation under 5% ditch slope; stone at 8% and steeper; 12 in
+ * minus stone (longest dimension 1 to 12 in, at least 50% by volume 4 in or more in its
+ * smallest dimension); at least 2 ft from the stone in the ditch bottom to the road shoulder.
+ * https://vtrans.vermont.gov/sites/aot/files/Better%20Roads%20Manual%20Final%202024.pdf
+ */
+export const STONE_LINED_DITCH_SPECS = {
+  grassBelowSlopePct: 5,
+  stoneAtSlopePct: 8,
+  stoneMaxIn: 12,
+  stoneMinIn: 1,
+  halfAtLeastIn: 4,
+  depthBelowShoulderMinFt: 2,
+} as const;

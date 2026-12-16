@@ -48,7 +48,9 @@ const jsonld = pics.map((p) => ({
   {d.layers && (
     <section class="section" style="padding-top: 0">
       <h2>Layers</h2>
-      <p>Depths are left blank until each one is read from a public agency guide.</p>
+      {indexable
+        ? <p>Each depth comes from the guide named beside it. Other states, counties and road owners publish other numbers, and theirs prevail.</p>
+        : <p>Depths are left blank until each one is read from a public agency guide.</p>}
       <div class="table-box">
         <table class="t">
           <thead><tr><th scope="col">Layer</th><th scope="col">Material</th><th scope="col">Depth</th><th scope="col">Source</th></tr></thead>

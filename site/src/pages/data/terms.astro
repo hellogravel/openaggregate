@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { terms, TERM_GROUPS, term as termById, material, primaryName, unitText, valueText, KIND, CONDITION, CREDIT, LICENSE_URL } from '../../lib/data.js';
+
+// One footnote per table or section: drop the row part of each locator.
+const tableOf = (c) => ({ ...c, locator: c.locator.replace(/,? rows? .*?(?= \(read in|$)/, '') });
+const citations = [];
+const keyOf = (c) => `${c.source}|${tableOf(c).locator}`;
+for (const t of terms) for (const q of t.values || []) if (!citations.some((x) => keyOf(x) === keyOf(q.citation))) citations.push(tableOf(q.citation));
+const note = (c) => citations.findIndex((x) => keyOf(x) === keyOf(c)) + 1;
+
+const groups = TERM_GROUPS.map(([key, label]) => ({ key, label, items: terms.filter((t) => t.group === key) })).filter((g) => g.items.length);
+const NOTICE = 'Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'Weight, volume and compaction terms for aggregate',
+  url: new URL('/data/terms/', Astro.site).href,
+  license: LICENSE_URL,
+  creditText: CREDIT,
+  hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.definition, url: new URL(`/data/terms/#${t.id}`, Astro.site).href })),
+};
+---
+<Base title="Aggregate weight, swell, shrink and compaction terms with sourced numbers" description="Tons per cubic yard, loose versus compacted, swell and shrink, percent compaction, lift thickness and angle of repose for stone, sand and gravel. Every number cites a public agency source." section="data" jsonld={jsonld} crumbs={[['Home', '/'], ['Data', '/data/'], ['Terms']]}>
+  <section class="section">
+    <h1>Weight, volume and compaction terms</h1>
+    <p class="lede">What each word means when stone, sand and gravel are weighed, hauled and compacted, and the numbers public agencies publish for it.</p>
+    <p>A yard of stone has no single weight: it depends on the stone, its grading, its water, and whether it is loose in a truck or rolled in place. So every number below keeps the conditions its source attaches. Estimating values are for planning; the scale ticket and the job's spec govern. The weight table on the <a href="/data/#weight">data page</a> puts the densities side by side.</p>
+    <nav aria-label="On this page" class="small">
+      <ul>
+        {groups.map((g) => <li><a href={`#${g.key}`}>{g.label}</a>: {g.items.map((t, i) => <>{i > 0 && ', '}<a href={`#${t.id}`}>{t.term.toLowerCase()}</a></>)}</li>)}
+      </ul>
+    </nav>
+  </section>
+  {groups.map((g) => (
+    <section class="section" style="padding-top: 0" id={g.key}>
+      <h2>{g.label}</h2>
+      {g.items.map((t) => (
+        <div id={t.id} class="term">
+          <h3>{t.term}</h3>
+          {t.also_called && <p class="small muted">Also called: {t.also_called.join(', ')}.</p>}
+          <p>{t.definition}</p>
+          {(t.values || []).length > 0 && (
+            <div class="table-box">
+              <table class="t">
+                <thead><tr><th scope="col">What</th>{t.id === 'unit-weight' && <th scope="col">Condition</th>}<th scope="col" class="num">Value</th><th scope="col">Type</th><th scope="col">Conditions the source attaches</th></tr></thead>
+                <tbody>
+                  {t.values.map((q) => (
+                    <tr>
+                      <td>{unitText(q.label)}{(q.materials || []).length > 0 && <div class="small">{q.materials.map((id, i) => <>{i > 0 && ', '}<a href={`/materials/${id}/`}>{primaryName(material(id))}</a></>)}</div>}</td>
+                      {t.id === 'unit-weight' && <td class="small">{CONDITION[q.condition]}</td>}
+                      <td class="num">{valueText(q)} {unitText(q.unit)}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
+                      <td class="small">{KIND[q.kind]}</td>
+                      <td class="small">{q.scope}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {t.see_also && <p class="small">See also: {t.see_also.map((id, i) => <>{i > 0 && ', '}<a href={`#${id}`}>{termById(id)?.term.toLowerCase()}</a></>)}.</p>}
+        </div>
+      ))}
+    </section>
+  ))}
+  <section class="section" style="padding-top: 0">
+    <p class="small muted">Every value: <a href="/downloads/terms.csv">terms.csv</a>, or <code>terms</code> in <a href="/downloads/openaggregate.json">openaggregate.json</a>. "Derived by us" means OpenAggregate computed it from the cited numbers; the conditions column says how. Test methods are named by designation only and not reproduced.</p>
+  </section>
+  <Sources items={citations} />
+  <section class="section" style="padding-top: 0"><p class="notice">{NOTICE}</p></section>
+</Base>

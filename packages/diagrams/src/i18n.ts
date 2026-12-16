@@ -5,6 +5,7 @@
  */
 
 import type { Locale } from './locale';
+import { GUIDE_SECTION_LABELS, type GuideSectionDictionary } from './i18n-guides';
 import type { CatalogScaleMaterialId } from './specs';
 
 export interface DrivewayCrossSectionLabels {
@@ -232,6 +233,7 @@ export interface DiagramLabelDictionary {
   readonly truckAccess: TruckAccessLabels;
   readonly volumeScale: VolumeScaleLabels;
   readonly primitives: PrimitiveCatalogLabels;
+  readonly guideSections: GuideSectionDictionary;
 }
 
 const EN_LABELS: DiagramLabelDictionary = {
@@ -515,6 +517,7 @@ const EN_LABELS: DiagramLabelDictionary = {
     truckWidthClearance: 'Clear gate & turn',
     houseGradeLine: 'Slope away',
   },
+  guideSections: GUIDE_SECTION_LABELS.en,
 };
 
 const ES_LABELS: DiagramLabelDictionary = {
@@ -798,6 +801,7 @@ const ES_LABELS: DiagramLabelDictionary = {
     truckWidthClearance: 'Portón y giro',
     houseGradeLine: 'Pendiente afuera',
   },
+  guideSections: GUIDE_SECTION_LABELS.es,
 };
 
 export const DIAGRAM_LABELS: Readonly<Record<Locale, DiagramLabelDictionary>> = {

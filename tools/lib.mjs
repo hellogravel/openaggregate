@@ -43,6 +43,7 @@ export function loadSchemas(root = ROOT) {
     sources: ajv.compile(readJson(join(root, 'schema/sources.schema.json'))),
     standards: ajv.compile(readJson(join(root, 'schema/standards.schema.json'))),
     crosswalk: ajv.compile(readJson(join(root, 'schema/crosswalk.schema.json'))),
+    terms: ajv.compile(readJson(join(root, 'schema/terms.schema.json'))),
   };
 }
 
@@ -51,11 +52,12 @@ export function loadData(root = ROOT, materialsDir = join(root, 'data/materials'
   const sieves = readJson(join(root, 'data/sieves.json'));
   const standards = readJson(join(root, 'data/standards.json'));
   const crosswalk = readJson(join(root, 'data/crosswalk.json'));
+  const terms = readJson(join(root, 'data/terms.json'));
   const materials = readdirSync(materialsDir)
     .filter((f) => f.endsWith('.json'))
     .sort()
     .map((f) => ({ file: join(materialsDir, f), record: readJson(join(materialsDir, f)) }));
-  return { sources, sieves, standards, crosswalk, materials };
+  return { sources, sieves, standards, crosswalk, terms, materials };
 }
 
 // Rule: no source, no number. Every JSON number must sit inside an object that
@@ -95,7 +97,7 @@ const fmtAjv = (errs) => (errs || []).map((e) => `${e.instancePath || '(root)'} 
 
 export function validateAll({ root = ROOT, materialsDir, today = new Date().toISOString().slice(0, 10) } = {}) {
   const schemas = loadSchemas(root);
-  const { sources, sieves, standards, crosswalk, materials } = loadData(root, materialsDir);
+  const { sources, sieves, standards, crosswalk, terms, materials } = loadData(root, materialsDir);
   const errors = [];
   const warnings = [];
   const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -220,10 +222,36 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
     }
 
     for (const r of record.related || []) if (!ids.has(r.id)) err(where, `related id ${r.id} does not exist`);
+    for (const [key, list] of Object.entries(record.properties || {})) {
+      list.forEach((q, i) => { if (q.kind === 'derived' && !/derived/i.test(q.scope)) warn(where, `properties.${key}[${i}]: a derived value should say how it was derived`); });
+    }
     if (record.status === 'deprecated' && !record.replaced_by) warn(where, 'deprecated without replaced_by');
     if (record.replaced_by && !ids.has(record.replaced_by)) err(where, `replaced_by ${record.replaced_by} does not exist`);
     if (!(record.names.spec || []).length) warn(where, 'no spec names yet');
   }
 
-  return { errors, warnings, count: materials.length };
+  // Terms: definitions plus cited numbers. Same rule: no source, no number.
+  const tw = 'data/terms.json';
+  if (!schemas.terms(terms)) fmtAjv(schemas.terms.errors).forEach((m) => err(tw, m));
+  const termIds = new Set();
+  for (const t of terms.terms || []) {
+    if (termIds.has(t.id)) err(tw, `duplicate term id ${t.id}`);
+    termIds.add(t.id);
+  }
+  for (const p of findUnsourcedNumbers(terms)) err(tw, `unsourced number at ${p} (no source, no number)`);
+  (terms.terms || []).forEach((t, ti) => {
+    for (const s of t.see_also || []) if (!termIds.has(s)) err(tw, `${t.id}: see_also ${s} is not a term id`);
+    (t.values || []).forEach((q, i) => {
+      const p = `${t.id}.values[${i}]`;
+      if (!sourceIds.has(q.citation.source)) err(tw, `${p}: unknown source ${q.citation.source}`);
+      if (q.citation.checked > today) err(tw, `${p}: checked date ${q.citation.checked} is in the future`);
+      if (q.low !== undefined && q.high !== undefined && q.low > q.high) err(tw, `${p}: low > high`);
+      if (q.kind === 'derived' && !/derived|ratio of|exact/i.test(q.scope)) err(tw, `${p}: a derived value must say how it was derived`);
+      // Links to material records are checked against the repository's records (tests swap in a fixture folder).
+      if (!materialsDir) for (const m of q.materials || []) if (!ids.has(m)) err(tw, `${p}: material ${m} does not exist`);
+      if (t.id === 'unit-weight' && !q.condition) err(tw, `${p}: a unit weight needs its condition`);
+    });
+  });
+
+  return { errors, warnings, count: materials.length, terms: termIds.size };
 }
