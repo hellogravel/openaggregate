@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { objects, PAPER_LABEL, LANG_LABEL } from '../../lib/objects.js';
+
+export function getStaticPaths() {
+  return objects.map((o) => ({ params: { id: o.id }, props: { o } }));
+}
+const { o } = Astro.props;
+---
+<Base title={`${o.name}: free printable PDF`} description={`${o.summary} Free PDF in Letter and A4, English and Spanish.`} crumbs={[['Home', '/'], ['Objects', '/objects/'], [o.name]]}>
+  <section class="section">
+    <h1>{o.name}</h1>
+    <p class="lede">{o.summary}</p>
+  </section>
+  <section class="section obj-grid" style="padding-top: 0">
+    <figure class="pic">
+      <img src={o.preview} alt={`${o.name}, page preview`} width={o.previewSize.w} height={o.previewSize.h} />
+      <figcaption>Preview of the English Letter page. CC BY 4.0, credit OpenAggregate (openaggregate.org).</figcaption>
+    </figure>
+    <div>
+      <h2>Download</h2>
+      <table class="t">
+        <thead><tr><th scope="col">Paper</th>{['en', 'es'].map((l) => <th scope="col" lang={l}>{LANG_LABEL[l]}</th>)}</tr></thead>
+        <tbody>
+          {['letter', 'a4'].map((p) => (
+            <tr>
+              <th scope="row">{PAPER_LABEL[p]}</th>
+              {['en', 'es'].map((l) => {
+                const d = o.downloads.find((x) => x.lang === l && x.paper === p);
+                return <td><a href={d.href} download>PDF</a></td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>How to use it</h2>
+      <ol>{o.use.map((s) => <li>{s}</li>)}</ol>
+      <h2>Accuracy</h2>
+      <p>{o.limits}</p>
+      <p class="small muted">Printers can scale a page by a few percent, and "Fit to page" shrinks it more. Each page carries an 80 mm bar and a 3 in bar: measure them before you use a size.</p>
+    </div>
+  </section>
+  {o.cites.length > 0 && <Sources items={o.cites} />}
+</Base>
+<style>
+  .obj-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .obj-grid h2 { font-size: 18px; margin: 0 0 8px; }
+  .obj-grid h2:not(:first-child) { margin-top: 24px; }
+  @media (max-width: 800px) { .obj-grid { grid-template-columns: 1fr; } }
+</style>
