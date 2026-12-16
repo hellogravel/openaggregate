@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Sources from '../components/Sources.astro';
+import PrintLinks from '../components/PrintLinks.astro';
 import SizePickers from '../components/SizePickers.astro';
 import { picture } from '../lib/gallery.js';
 import { materials, specEntry, sieveLabel, sieveUnion, band, bandGroups, placesOf, SIZE_ORDER, sizeNumber } from '../lib/data.js';
@@ -31,7 +32,7 @@ const cell = (r, sieve) => r.s?.gradation.sieves.find((x) => x.sieve === sieve);
   <section class="section">
     <h1>Stone size chart</h1>
     <p class="lede">Clean crushed stone and gravel is sold by size number. A size is not one stone size: it is a band of how much passes each sieve. Bigger number, smaller stone; a joined number like 57 spans sizes 5 to 7.</p>
-    <p>To see a size at true size next to a quarter, a golf ball or a brick, use the <a href="/sizes/compare/">stone size check</a>.</p>
+    <p>To see a size at true size next to a quarter, a golf ball or a brick, use the <a href="/sizes/compare/">stone size check</a>. To check stone in hand, print the <a href="/objects/stone-sizing-card/">stone sizing card</a> or the <a href="/objects/stone-size-chart/">true-size stone size chart</a>.</p>
     <p>Each state DOT prints its own size table. {statesOnFile} states are on file so far. Each row shows the band that the most states print with the same numbers, with one source; pick a state to see the bands it prints, or pick a size to see every state's band side by side with the differences marked. The same size number does not mean the same band, or the same rules, in every state.</p>
     <SizePickers />
   </section>
@@ -65,5 +66,6 @@ const cell = (r, sieve) => r.s?.gradation.sieves.find((x) => x.sieve === sieve);
       </figure>
     </section>
   )}
+  <PrintLinks ids={['stone-sizing-card', 'stone-size-chart']} />
   <Sources items={citations} />
 </Base>

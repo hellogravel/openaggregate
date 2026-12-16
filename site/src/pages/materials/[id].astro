@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GradationTable from '../../components/GradationTable.astro';
 import Sources from '../../components/Sources.astro';
+import PrintLinks from '../../components/PrintLinks.astro';
 import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, bandGroups, placesOf, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source, PROPERTY, propertyLabel, unitText, valueText, KIND, isState, isMetric } from '../../lib/data.js';
 import { nameSlugForSpec } from '../../data/name-pages.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
@@ -88,6 +89,11 @@ const jsonld = {
 const heading = isBase ? `${Name} (${m.title.toLowerCase()})` : Name;
 const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLowerCase() ? 'what it is' : m.title.toLowerCase()}${graded.length ? ', sizes and specs' : ''}`;
 const sizeSlug = sizeMaterials.some((x) => x.id === m.id) ? sizeLabel(m) : null;
+// Printables that fit: the sizing card and chart for sold-by-size stone, the depth gauge for layers spread and compacted.
+const printIds = [
+  ...(m.category === 'crushed-stone' ? ['stone-sizing-card', 'stone-size-chart'] : []),
+  ...(['crushed-stone', 'base', 'sand', 'gravel', 'drainage', 'fill', 'recycled'].includes(m.category) ? ['depth-gauge'] : []),
+];
 ---
 <Base title={title} description={m.summary} section="materials" jsonld={jsonld} crumbs={[['Home', '/'], ['Materials', '/materials/'], [Name]]}>
   <section class="section">
@@ -268,6 +274,7 @@ const sizeSlug = sizeMaterials.some((x) => x.id === m.id) ? sizeLabel(m) : null;
     </section>
   )}
 
+  <PrintLinks ids={printIds} />
   {sources.length > 0 && <Sources items={sources} />}
   <section class="section" style="padding-top: 0"><p class="notice">{m.notice}</p></section>
   <script is:inline>

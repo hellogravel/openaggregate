@@ -5,6 +5,7 @@ import { material, materials, standards, allSpecs, specEntry, band, CREDIT } fro
 import { NAME_PAGES, nameSlugForSpec } from '../data/name-pages.js';
 import { placeName } from '../lib/states.js';
 import { picture } from '../lib/gallery.js';
+import { objects } from '../lib/objects.js';
 
 const ladder = picture('stone-size-ladder');
 const drive = picture('driveway-cross-section');
@@ -97,6 +98,22 @@ const jsonld = [{ '@context': 'https://schema.org', ...ORG }, {
     </div>
   </section>
 
+  <section class="section" id="printables">
+    <h2>Printables</h2>
+    <p class="muted">Free one-page PDFs to print at actual size, in Letter and A4, English and Spanish.</p>
+    <ul class="print-row">
+      {objects.map((o) => (
+        <li>
+          <a href={`/objects/${o.id}/`}>
+            <img src={o.preview} alt="" width={o.previewSize.w} height={o.previewSize.h} loading="lazy" />
+            <span>{o.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/objects/">All printables</a></p>
+  </section>
+
   <section class="section">
     <h2>Road base in three states</h2>
     <p class="muted">Each state writes its own name and grading for dense-graded base. These three are not interchangeable.</p>
@@ -136,3 +153,9 @@ const jsonld = [{ '@context': 'https://schema.org', ...ORG }, {
     </ul>
   </section>
 </Base>
+<style>
+  .print-row { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 24px; }
+  .print-row a { display: grid; gap: 8px; text-decoration: none; color: var(--oa-teal-text); font-weight: 500; }
+  .print-row a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .print-row img { width: 100%; height: auto; border: 1px solid var(--oa-line); background: var(--oa-paper); }
+</style>

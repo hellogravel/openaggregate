@@ -1,0 +1,26 @@
+---
+// Links to the printable paper tools that fit a page. Plain list, no cards.
+import { objects } from '../lib/objects.js';
+
+interface Props { ids: string[]; title?: string }
+const { ids, title = 'Printables' } = Astro.props;
+const list = ids.map((id) => objects.find((o) => o.id === id)).filter(Boolean);
+const pdf = (o, lang, paper) => o.downloads.find((d) => d.lang === lang && d.paper === paper)?.href;
+---
+{list.length > 0 && (
+  <section class="section print-links" style="padding-top: 0">
+    <h2>{title}</h2>
+    <ul>
+      {list.map((o) => (
+        <li>
+          <a href={`/objects/${o.id}/`}>{o.name}</a>: {o.summary}
+          <span class="small"> PDF: <a href={pdf(o, 'en', 'letter')} download>Letter</a>, <a href={pdf(o, 'en', 'a4')} download>A4</a>. <span lang="es">En español: <a href={pdf(o, 'es', 'letter')} download>Carta</a>, <a href={pdf(o, 'es', 'a4')} download>A4</a></span>.</span>
+        </li>
+      ))}
+    </ul>
+    <p class="small muted"><a href="/objects/">All printables</a></p>
+  </section>
+)}
+<style>
+  .print-links ul { padding-left: 20px; display: grid; gap: 8px; max-width: 820px; }
+</style>

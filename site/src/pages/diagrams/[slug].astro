@@ -4,6 +4,7 @@ import { DIAGRAMS, isIndexable } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
 import { CREDIT, LICENSE_URL } from '../../lib/data.js';
 import Picture from '../../components/Picture.astro';
+import PrintLinks from '../../components/PrintLinks.astro';
 
 export function getStaticPaths() {
   return DIAGRAMS.filter((d) => picture(d.pictures[0])).map((d) => ({ params: { slug: d.slug }, props: { d } }));
@@ -86,6 +87,8 @@ const jsonld = pics.map((p) => ({
       </div>
     </section>
   )}
+
+  {d.layers && <PrintLinks ids={['depth-gauge', 'slope-card']} />}
 
   <script is:inline>
     (() => {
