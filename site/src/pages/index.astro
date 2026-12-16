@@ -1,4 +1,5 @@
 ---
+import { ORG } from '../lib/site.js';
 import Base from '../layouts/Base.astro';
 import { material, materials, standards, allSpecs, specEntry, band, CREDIT } from '../lib/data.js';
 import { NAME_PAGES, nameSlugForSpec } from '../data/name-pages.js';
@@ -34,15 +35,16 @@ const trio = ['us-va-21a', 'us-il-ca-6', 'us-mn-class-5'].map((k) => {
 });
 const short = (d) => d.replace(/^Size No\. /, '').replace(/^Coarse aggregate gradation /, '').replace(/^Aggregate Base /, '');
 const states = new Set(dgb.names.spec.map((s) => s.jurisdiction)).size;
-const jsonld = {
+const jsonld = [{ '@context': 'https://schema.org', ...ORG }, {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': 'https://openaggregate.org/#website',
   name: 'OpenAggregate',
   url: 'https://openaggregate.org/',
   description: 'The open reference for stone, sand and gravel.',
-  publisher: { '@type': 'Organization', name: 'Hello Gravel' },
+  publisher: { '@id': ORG['@id'] },
   potentialAction: { '@type': 'SearchAction', target: 'https://openaggregate.org/search/?q={q}', 'query-input': 'required name=q' },
-};
+}];
 ---
 <Base title="OpenAggregate: the open reference for stone, sand and gravel" description="Sizes, names and specs for every state, with free diagrams and open data. Every number sourced." jsonld={jsonld}>
   <section class="hero">
