@@ -37,6 +37,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Linked to the new shell base record."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
