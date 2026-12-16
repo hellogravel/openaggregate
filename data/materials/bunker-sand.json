@@ -135,6 +135,7 @@
         }
       },
       {
+        "low": 8,
         "high": 10,
         "unit": "in",
         "kind": "rule-of-thumb",

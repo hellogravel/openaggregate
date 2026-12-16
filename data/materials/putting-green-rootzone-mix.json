@@ -34,7 +34,7 @@
         "high": 12,
         "unit": "in",
         "kind": "specified",
-        "scope": "Rootzone mix depth over the gravel layer (finished grade is 12 in above the gravel surface).",
+        "scope": "Rootzone mix depth. Finished grade is 12 in above the gravel layer, or 14 to 16 in above it when a 2 to 4 in intermediate layer sits between them.",
         "citation": {
           "source": "src-usga-putting-green-2018",
           "locator": "Step 4, second paragraph; Step 5, Organic Matter Selection",
