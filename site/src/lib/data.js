@@ -154,6 +154,8 @@ export const PROPERTY = {
   particle_thickness: ['Piece width and thickness'],
   sand_content: ['Sand'],
   clay_content: ['Clay'],
+  silt_content: ['Silt'],
+  max_rock_size: ['Largest rock'],
   silt_and_clay: ['Silt and clay'],
   silt_to_clay_ratio: ['Silt-to-clay ratio'],
   coefficient_of_uniformity: ['Coefficient of uniformity'],

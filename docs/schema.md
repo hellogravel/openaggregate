@@ -92,12 +92,12 @@ The validator checks sieve order, `min <= max`, and that a finer sieve does not 
 | `percent_passing` | Percent passing one sieve, when a source gives single rows rather than a band; the sieve is in `scope` | percent |
 | `loose_volume_percent_passing` | Percent passing by loose volume (mulch), not by weight | percent |
 | `particle_length`, `particle_thickness` | Size of strands or pieces | in |
-| `sand_content`, `clay_content`, `silt_and_clay`, `silt_to_clay_ratio` | Soil texture shares | percent, ratio |
+| `sand_content`, `silt_content`, `clay_content`, `silt_and_clay`, `silt_to_clay_ratio` | Soil texture shares | percent, ratio |
 | `coefficient_of_uniformity` | D60/D10 | ratio |
 | `total_porosity`, `air_filled_porosity`, `capillary_porosity` | Pore space of a rootzone mix | percent |
 | `saturated_hydraulic_conductivity`, `infiltration_rate` | How fast water moves through | in/h |
 | `organic_matter`, `organic_matter_by_volume`, `ph`, `carbon_to_nitrogen_ratio`, `soluble_salts`, `physical_contaminants`, `moisture_content` | Soil and compost quality | percent, pH, ratio, mmhos/cm |
-| `aggregate_content`, `max_particle_size` | Stone allowed in soil | percent, in |
+| `aggregate_content`, `max_particle_size`, `max_rock_size` | Stone allowed in soil | percent, in |
 | `surface_grade` | Slope of a finished surface for drainage | percent |
 | `replacement_interval` | How long a mulch lasts before more is needed | years |
 

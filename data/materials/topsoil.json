@@ -5,7 +5,7 @@
   "status": "draft",
   "category": "soil",
   "title": "Topsoil",
-  "summary": "The dark upper layer of soil, stripped and reused or sold screened for planting and lawns. Specs limit stones, trash and weeds rather than setting a texture.",
+  "summary": "The dark upper layer of soil, stripped and reused or sold screened for planting and lawns. Some specs only limit stones, trash and weeds; the federal lands spec also sets sand, silt, clay, organic matter and pH.",
   "names": {
     "consumer": [
       {
@@ -63,10 +63,70 @@
           "read_from": "official-document"
         },
         "note": "Native topsoil like Type B, from a source the contractor provides outside the right of way."
+      },
+      {
+        "key": "us-fhwa-provided-topsoil",
+        "jurisdiction": "US",
+        "agency": "Federal Highway Administration (Federal Lands Highway)",
+        "designation": "Provided topsoil",
+        "spec_section": "713.01(a) Topsoil",
+        "match": "designated",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a) Provided topsoil",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Fertile, friable, free-draining sandy loam. FP-24 is the federal lands highway spec book."
       }
     ]
   },
   "properties": {
+    "organic_matter": [
+      {
+        "low": 3.0,
+        "high": 10.0,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(1) Texture",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "ph": [
+      {
+        "low": 6.0,
+        "high": 8.0,
+        "unit": "pH",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(2) pH",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "silt_content": [
+      {
+        "low": 10,
+        "high": 60,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(1) Texture",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
     "aggregate_content": [
       {
         "high": 10,
@@ -95,7 +155,34 @@
         }
       }
     ],
+    "max_rock_size": [
+      {
+        "high": 1,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Provided topsoil must be free of rocks larger than this. FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a) Provided topsoil",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
     "sand_content": [
+      {
+        "low": 20,
+        "high": 70,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(1) Texture",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
       {
         "low": 60,
         "unit": "percent",
@@ -110,6 +197,19 @@
       }
     ],
     "clay_content": [
+      {
+        "low": 5,
+        "high": 30,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Provided topsoil, FHWA federal lands projects.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.01(a)(1) Texture",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
       {
         "low": 5,
         "high": 20,
