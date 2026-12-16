@@ -18,3 +18,4 @@ export * from './diagrams/retaining-wall';
 export * from './diagrams/truck-access';
 export * from './diagrams/volume-scale';
 export * from './registry';
+export * from './records';

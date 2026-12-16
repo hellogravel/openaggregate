@@ -66,6 +66,37 @@ export interface StoneGradationSpec {
   readonly sieveLimits: readonly SievePassingLimit[];
 }
 
+/** Color family a band texture is drawn in. Art direction only: it states nothing about size. */
+export type TextureTone =
+  | 'stone'
+  | 'pebble'
+  | 'sand'
+  | 'concrete'
+  | 'granite'
+  | 'dark'
+  | 'lava'
+  | 'white'
+  | 'shell'
+  | 'glass'
+  | 'slag';
+
+/**
+ * What the texture generator needs to draw a bed of stones from one percent-passing band.
+ * STONE_SPECS entries fit this shape; records.ts builds one from a material record's band.
+ */
+export interface BandTextureSpec {
+  readonly id: string;
+  readonly shape: StoneShape;
+  readonly maxPassIn: number;
+  readonly typicalMinIn: number;
+  readonly typicalMaxIn: number;
+  readonly hasFines: boolean;
+  readonly sieveLimits: readonly SievePassingLimit[];
+  readonly tone?: TextureTone;
+  /** Smallest stone drawn in a bed with fines, in inches. Defaults to 0.06. */
+  readonly finesFloorIn?: number;
+}
+
 export const STONE_SPECS: Readonly<Record<StoneGradationSpec['id'], StoneGradationSpec>> = {
   '4': {
     id: '4',

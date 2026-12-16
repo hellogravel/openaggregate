@@ -8,17 +8,26 @@
  * Output goes to <repo>/gallery/: files/*.svg, files/*.png, manifest.json and index.html.
  */
 
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import { optimize } from 'svgo';
 import {
   DIAGRAM_COLORS,
   DIAGRAM_FONTS,
+  DEFAULT_ART,
+  LIFE_SIZE_PX_PER_IN,
+  MATERIAL_ART,
   STATIC_DIAGRAM_IDS,
   getDiagramLabels,
+  illustrativeTexture,
+  pickBand,
+  recordDisplayName,
   renderBackyardShovel,
+  renderBandPatch,
+  renderPowderPatch,
+  textureFromBand,
   renderCarTire,
   renderCrownRunoffArrows,
   renderDimensionBracket,
@@ -33,7 +42,11 @@ import {
   renderUsQuarter,
   renderWorkBoots,
   resolveDiagram,
+  type MaterialRecord,
   type MaterialTextureId,
+  type PickedBand,
+  type RecordSieve,
+  type ScaleTier,
   type ResolvedDiagramFigure,
 } from '../src/index';
 import type { Locale } from '../src/locale';
@@ -305,6 +318,210 @@ function composeSwatch(s: SwatchDef, locale: Locale, fileId: string): Composed {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Pictures drawn from the material records (data/materials/*.json)
+
+export function loadRecords(): { records: MaterialRecord[]; sieves: Map<string, RecordSieve> } {
+  const dir = join(REPO, 'data/materials');
+  const records = readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as MaterialRecord);
+  const sieveFile = JSON.parse(readFileSync(join(REPO, 'data/sieves.json'), 'utf8')) as { sieves: RecordSieve[] };
+  return { records, sieves: new Map(sieveFile.sieves.map((s) => [s.id, s])) };
+}
+
+/** Records whose page already has a gallery texture drawn with a named borrowed band. */
+export const BORROWED_BAND_TEXTURE: Readonly<Record<string, string>> = {
+  'pea-gravel': 'texture-pea-gravel',
+  'river-rock': 'texture-river-rock',
+  'decomposed-granite': 'texture-decomposed-granite',
+  'recycled-concrete-aggregate': 'texture-crushed-concrete',
+};
+
+const SCALE_CUE: Readonly<Record<ScaleTier, { inches: number; label: string; coin: boolean; note: Record<Locale, string> }>> = {
+  272: {
+    inches: 0.25,
+    label: '1/4 in',
+    coin: false,
+    note: { en: 'Drawn at four times life size: the bar is 1/4 in.', es: 'Dibujado a cuatro veces el tamaño real: la barra mide 1/4 pulg.' },
+  },
+  68: {
+    inches: 1,
+    label: '1 in',
+    coin: true,
+    note: {
+      en: 'Shown at true scale beside a U.S. quarter (0.955 in) and a 1 in bar when printed at 68 px per inch.',
+      es: 'A escala real junto a una moneda de 25 centavos (0.955 pulg) y una barra de 1 pulg, impreso a 68 px por pulgada.',
+    },
+  },
+  34: {
+    inches: 2,
+    label: '2 in',
+    coin: true,
+    note: {
+      en: 'Drawn at half size: the bar is 2 in and the coin is a U.S. quarter (0.955 in).',
+      es: 'Dibujado a la mitad del tamaño real: la barra mide 2 pulg y la moneda es de 25 centavos (0.955 pulg).',
+    },
+  },
+  17: {
+    inches: 4,
+    label: '4 in',
+    coin: false,
+    note: { en: 'Drawn at one quarter of life size: the bar is 4 in.', es: 'Dibujado a un cuarto del tamaño real: la barra mide 4 pulg.' },
+  },
+};
+
+const RECORD_UI = {
+  en: {
+    band: (b: PickedBand) => `Band: ${b.spec.designation}, ${b.spec.agency}`,
+    source: (b: PickedBand) => `Source: ${b.spec.agency}, ${b.gradation.citation.locator}. Other agencies print other bands.`,
+    powder: 'Too fine to draw grain by grain, so it is shown as powder with no scale.',
+    illustrative: 'Illustrative texture. Not to scale.',
+    noSize: 'No size is stated: no public agency band has been read for this material yet.',
+    chartTitle: 'Stone size numbers at one scale',
+    chartCaption: 'Every patch is drawn at half size from one agency band; the bar on the first patch is 2 in. A bigger number means smaller stone.',
+    chartNoBand: 'No public band read yet',
+  },
+  es: {
+    band: (b: PickedBand) => `Banda: ${b.spec.designation}, ${b.spec.agency}`,
+    source: (b: PickedBand) => `Fuente: ${b.spec.agency}, ${b.gradation.citation.locator}. Otras agencias publican otras bandas.`,
+    powder: 'Demasiado fino para dibujar grano por grano; se muestra como polvo, sin escala.',
+    illustrative: 'Textura ilustrativa. Sin escala.',
+    noSize: 'No se indica tamaño: aún no se ha leído una banda pública de una agencia para este material.',
+    chartTitle: 'Números de tamaño de piedra a una misma escala',
+    chartCaption: 'Cada muestra está dibujada a la mitad del tamaño real con la banda de una agencia; la barra de la primera muestra mide 2 pulg. Un número mayor indica piedra más pequeña.',
+    chartNoBand: 'Aún sin banda pública leída',
+  },
+} as const;
+
+function seedOf(id: string): number {
+  let h = 7;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 100000;
+  return 1000 + h;
+}
+
+interface RecordPicture {
+  readonly composed: Composed;
+  readonly title: string;
+  readonly description: string;
+  readonly kind: 'band' | 'powder' | 'illustrative';
+}
+
+/** One material picture: a patch, the band it was drawn from (or a no-size label), and the credit. */
+export function composeRecordPicture(
+  record: MaterialRecord,
+  sieves: Map<string, RecordSieve>,
+  locale: Locale,
+  fileId: string,
+  opts: { specKey?: string; title?: string } = {},
+): RecordPicture | undefined {
+  const art = MATERIAL_ART[record.id] ?? DEFAULT_ART;
+  const ui = RECORD_UI[locale];
+  const title = opts.title ?? (locale === 'es' && art.es ? art.es : recordDisplayName(record));
+  const picked = pickBand(record, opts.specKey);
+  const tex = picked ? textureFromBand(record.id, picked.gradation, sieves, art) : undefined;
+  if (opts.specKey && !tex) return undefined;
+  const rect = { x: 0, y: 0, width: SW_W, height: SW_H };
+  const seed = seedOf(fileId.replace(/-(en|es)$/, ''));
+
+  let art2: string;
+  let note: string;
+  let caption: string;
+  let kind: RecordPicture['kind'];
+  if (picked && tex && !tex.powder) {
+    const cue = SCALE_CUE[tex.pxPerInch];
+    art2 = renderBandPatch(tex.spec, { idPrefix: `${fileId}-p`, rect, pxPerInch: tex.pxPerInch, seed })
+      + renderScaleBar({ x: 14, y: 14, pxPerInch: tex.pxPerInch, inches: cue.inches, label: cue.label, fontSize: 13, darkBacking: true })
+      + (cue.coin ? renderUsQuarter({ idPrefix: `${fileId}-q`, cx: SW_W - 56, cy: 58, pxPerInch: tex.pxPerInch, label: tex.pxPerInch === LIFE_SIZE_PX_PER_IN ? '0.955"' : undefined, fontSize: 13 }) : '');
+    note = ui.band(picked);
+    caption = `${cue.note[locale]} ${ui.source(picked)}`;
+    kind = 'band';
+  } else if (picked && tex) {
+    art2 = renderPowderPatch({ idPrefix: `${fileId}-p`, rect, pxPerInch: LIFE_SIZE_PX_PER_IN, seed }, art.tone);
+    note = ui.band(picked);
+    caption = `${ui.powder} ${ui.source(picked)}`;
+    kind = 'powder';
+  } else {
+    art2 = renderBandPatch(illustrativeTexture(record.id, art), { idPrefix: `${fileId}-p`, rect, pxPerInch: LIFE_SIZE_PX_PER_IN, seed });
+    note = ui.illustrative;
+    caption = ui.noSize;
+    kind = 'illustrative';
+  }
+
+  const width = SW_W + PAD * 2;
+  const head = header(title, width);
+  const noteLines = wrap(note, SW_W, 14);
+  const noteY = head.height + SW_H + 22;
+  const afterNote = noteY + (noteLines.length - 1) * 19;
+  const inner = [
+    head.svg,
+    place(`<svg viewBox="0 0 ${SW_W} ${SW_H}">${art2}</svg>`, PAD, head.height, SW_W, SW_H),
+    textBlock(noteLines, PAD, noteY, { size: 14, fill: DIAGRAM_COLORS.inkSoft, lead: 19 }),
+  ].join('');
+  const foot = footer(caption, locale, width, afterNote + 6);
+  const height = afterNote + 6 + foot.height;
+  return {
+    composed: { svg: frame(inner + foot.svg, width, height, `${title}. ${note}`, `${title}. ${caption}`, fileId), width, height },
+    title,
+    description: `${note}. ${caption}`,
+    kind,
+  };
+}
+
+const SIZE_CHART_ORDER = ['1', '2', '3', '357', '4', '467', '5', '56', '57', '6', '67', '68', '7', '78', '8', '89', '9'];
+const CHART_PX_PER_IN: ScaleTier = 34;
+
+/** Every standard size number side by side at one scale, each from one agency band. */
+export function composeSizeChart(records: readonly MaterialRecord[], sieves: Map<string, RecordSieve>, locale: Locale, fileId: string): { composed: Composed; title: string; description: string } {
+  const ui = RECORD_UI[locale];
+  const CW = 196;
+  const CH = 118;
+  const LABEL_H = 44;
+  const COLS = 4;
+  const width = PAD * 2 + COLS * CW + (COLS - 1) * GAP;
+  const head = header(ui.chartTitle, width);
+  const parts: string[] = [head.svg];
+  const agencies = new Map<string, string[]>();
+  SIZE_CHART_ORDER.forEach((n, i) => {
+    const record = records.find((r) => r.id === `${n}-stone`);
+    if (!record) throw new Error(`No record for size ${n}`);
+    const x = PAD + (i % COLS) * (CW + GAP);
+    const y = head.height + Math.floor(i / COLS) * (CH + LABEL_H + GAP);
+    const picked = pickBand(record);
+    const tex = picked ? textureFromBand(record.id, picked.gradation, sieves, MATERIAL_ART[record.id] ?? DEFAULT_ART) : undefined;
+    const rect = { x: 0, y: 0, width: CW, height: CH };
+    let patch: string;
+    let sub: string;
+    if (picked && tex) {
+      patch = renderBandPatch(tex.spec, { idPrefix: `${fileId}-${n}`, rect, pxPerInch: CHART_PX_PER_IN, seed: seedOf(`chart-${n}`) })
+        + (i === 0 ? renderScaleBar({ x: 8, y: 8, pxPerInch: CHART_PX_PER_IN, inches: 2, label: '2 in', fontSize: 12, darkBacking: true }) : '');
+      sub = `${picked.spec.designation}, ${picked.spec.jurisdiction.replace('US-', '')}`;
+      const key = `${picked.spec.agency}, ${picked.gradation.citation.locator.replace(/,? row [^ ,(]+/, '')}`;
+      agencies.set(key, [...(agencies.get(key) ?? []), `#${n}`]);
+    } else {
+      patch = `<rect width="${CW}" height="${CH}" fill="${DIAGRAM_COLORS.paper}" stroke="${DIAGRAM_COLORS.rule}"/>`;
+      sub = ui.chartNoBand;
+    }
+    parts.push(
+      place(`<svg viewBox="0 0 ${CW} ${CH}">${patch}</svg>`, x, y, CW, CH),
+      textBlock([`#${n}`], x, y + CH + 20, { size: 15, weight: 700, family: DIAGRAM_FONTS.display }),
+      textBlock([sub], x, y + CH + 37, { size: 12, fill: DIAGRAM_COLORS.inkSoft }),
+    );
+  });
+  const rows = Math.ceil(SIZE_CHART_ORDER.length / COLS);
+  const bottom = head.height + rows * (CH + LABEL_H + GAP) - GAP;
+  const sources = [...agencies.entries()].map(([k, sizes]) => `${sizes.join(', ')}: ${k}`).join('. ');
+  const caption = `${ui.chartCaption} ${locale === 'en' ? 'Sources' : 'Fuentes'}: ${sources}.`;
+  const foot = footer(caption, locale, width, bottom + 8);
+  const height = bottom + 8 + foot.height;
+  return {
+    composed: { svg: frame(parts.join('') + foot.svg, width, height, ui.chartTitle, caption, fileId), width, height },
+    title: ui.chartTitle,
+    description: caption,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
 // Scale references and props sheets
 
 function composeScaleSheet(locale: Locale, fileId: string): Composed {
@@ -427,7 +644,7 @@ function rasterize(svg: string, width: number): Buffer {
 
 export interface ManifestItem {
   readonly id: string;
-  readonly group: 'diagram' | 'texture' | 'reference';
+  readonly group: 'diagram' | 'material' | 'name' | 'texture' | 'reference';
   readonly locale: Locale;
   readonly title: string;
   readonly description: string;
@@ -439,7 +656,7 @@ export interface ManifestItem {
   readonly height: number;
 }
 
-function main(): void {
+async function main(): Promise<void> {
   rmSync(FILES, { recursive: true, force: true });
   mkdirSync(FILES, { recursive: true });
   const manifest: ManifestItem[] = [];
@@ -466,6 +683,12 @@ function main(): void {
     console.log(`${base.padEnd(36)} svg ${(Buffer.byteLength(svg) / 1024).toFixed(1).padStart(6)} KB   png ${(png.length / 1024).toFixed(0).padStart(5)} KB`);
   };
 
+  // Name pages (/names/<slug>/) are listed by the site; each gets the band its first spec names.
+  const namePagesModule = (await import(pathToFileURL(join(REPO, 'site/src/data/name-pages.js')).href)) as {
+    NAME_PAGES: readonly { slug: string; name: string; specs: readonly string[] }[];
+  };
+  const namePages = namePagesModule.NAME_PAGES;
+
   for (const locale of LOCALES) {
     for (const id of STATIC_DIAGRAM_IDS) {
       const fileId = `oa-${id}-${locale}`;
@@ -476,6 +699,21 @@ function main(): void {
     for (const s of SWATCHES) {
       const id = `texture-${s.id}`;
       emit(id, 'texture', locale, s.name[locale], s.note[locale], composeSwatch(s, locale, `oa-${id}-${locale}`));
+    }
+    const { records, sieves } = loadRecords();
+    const chart = composeSizeChart(records, sieves, locale, `oa-size-chart-${locale}`);
+    emit('size-chart', 'diagram', locale, chart.title, chart.description, chart.composed);
+    for (const record of records) {
+      if (!pickBand(record) && BORROWED_BAND_TEXTURE[record.id]) continue;
+      const id = `material-${record.id}`;
+      const pic = composeRecordPicture(record, sieves, locale, `oa-${id}-${locale}`);
+      if (pic) emit(id, 'material', locale, pic.title, pic.description, pic.composed);
+    }
+    const base = records.find((r) => r.id === 'dense-graded-base');
+    for (const page of namePages) {
+      const id = `name-${page.slug}`;
+      const pic = base && composeRecordPicture(base, sieves, locale, `oa-${id}-${locale}`, { specKey: page.specs[0], title: page.name });
+      if (pic) emit(id, 'name', locale, pic.title, pic.description, pic.composed);
     }
     emit('scale-references', 'reference', locale, UI[locale].primitivesTitle, '', composeScaleSheet(locale, `oa-scale-${locale}`));
     emit('trucks-and-props', 'reference', locale, UI[locale].propsTitle, '', composePropsSheet(locale, `oa-props-${locale}`));
@@ -489,6 +727,6 @@ function main(): void {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main();
+  await main();
 }
 

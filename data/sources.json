@@ -521,6 +521,17 @@
       "edition": "2021 Edition",
       "url": "https://www.dot.state.wy.us/files/live/sites/wydot/files/shared/Construction/2021%20Standard%20Specifications/Wyoming%202021%20Standard%20Specifications%20for%20Road%20and%20Bridge%20Construction.pdf",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-fhwa-fp-14",
+      "title": "Standard Specifications for Construction of Roads and Bridges on Federal Highway Projects, FP-14",
+      "publisher": "Federal Highway Administration, Federal Lands Highway",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "FP-14 (2014)",
+      "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/docs/federal-lands/specs/12851/fp14.pdf",
+      "accessed": "2026-12-16",
+      "note": "Prints each sieve in U.S. customary and metric units. Used for sieve opening sizes only."
     }
   ]
 }

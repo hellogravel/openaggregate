@@ -5,11 +5,14 @@ import Sources from '../../components/Sources.astro';
 import { material, allSpecs, specEntry, BASIS, ROLE, READ_FROM } from '../../lib/data.js';
 import { division } from '../../lib/states.js';
 import { NAME_PAGES, nameSlugForSpec } from '../../data/name-pages.js';
+import { picture } from '../../lib/gallery.js';
 
 export function getStaticPaths() {
   return NAME_PAGES.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
+const pic = picture(`name-${p.slug}`);
+const picEs = picture(`name-${p.slug}`, 'es');
 const all = allSpecs();
 const find = (k) => all.find((s) => s.key === k);
 const main = p.specs.map(find).filter(Boolean);
@@ -53,6 +56,12 @@ const jsonld = {
         </div>
       </div>
       <div class="side">
+        {pic && (
+          <figure class="pic" style="margin-bottom: 24px">
+            <img src={pic.svg} alt={`${pic.title}. ${pic.description}`} width={pic.width} height={pic.height} loading="eager" />
+            <figcaption>Download <a href={pic.svg} download>SVG</a>{pic.png && <> or <a href={pic.png} download>PNG</a></>}{picEs && <>. En español: <a href={picEs.svg} download lang="es">SVG</a></>}. CC BY 4.0.</figcaption>
+          </figure>
+        )}
         {main.map((s) => (
           <div class="panel" style="margin-bottom: 24px">
             <div class="k">Agency</div><div class="v">{s.agency}</div>
