@@ -1,6 +1,6 @@
 # gallery
 
-Download gallery: every diagram and material texture as SVG and PNG, in English and Spanish. Licensed CC BY 4.0 (see `LICENSE-DATA`). Credit: **OpenAggregate by Hello Gravel (openaggregate.org)**.
+Download gallery: every diagram and material texture as SVG and PNG, in English and Spanish. Licensed CC BY 4.0 (see `LICENSE-DATA`). Credit: **OpenAggregate (openaggregate.org)**.
 
 - `index.html`: the gallery page, with download buttons and a copy-paste credit line
 - `files/`: the pictures (`<id>.<locale>.svg`; PNGs are built by `npm run gallery` and in CI)

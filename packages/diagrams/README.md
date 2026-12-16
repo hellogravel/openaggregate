@@ -27,7 +27,7 @@ The accent is for annotations only (dimension brackets, arrows, scale bars). Tru
 npm run gallery            # from the repo root
 ```
 
-Writes every diagram and texture to `gallery/files/` as an optimized SVG and a 2x PNG, in English and Spanish, plus `manifest.json` and `index.html`. The credit line "OpenAggregate by Hello Gravel (openaggregate.org)" is drawn into each picture and written into its RDF metadata with the CC BY 4.0 license. PNGs are not committed; CI builds them and fails if the committed SVGs drift from the generator.
+Writes every diagram and texture to `gallery/files/` as an optimized SVG and a 2x PNG, in English and Spanish, plus `manifest.json` and `index.html`. The credit line "OpenAggregate (openaggregate.org)" is drawn into each picture and written into its RDF metadata with the CC BY 4.0 license. PNGs are not committed; CI builds them and fails if the committed SVGs drift from the generator.
 
 ## Sources and tests
 

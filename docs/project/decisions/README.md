@@ -16,3 +16,4 @@ To propose a decision, copy [`template.md`](template.md) to the next number, ope
 | [0004](0004-reviewed-means-official-reread.md) | Reviewed means every value re-read in the official document (replaces 0003) | Proposed |
 | [0005](0005-related-standards-by-reference.md) | Cite ASTM and AASHTO by reference only, where the agency document states the link | Proposed |
 | [0006](0006-match-labels-record-designation.md) | Match labels record designation, not equivalence | Proposed |
+| [0007](0007-credit-line-names-the-project.md) | Credit line names the project; Hello Gravel named as publisher in metadata | Proposed |

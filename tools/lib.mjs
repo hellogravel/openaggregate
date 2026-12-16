@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-export const CREDIT = 'OpenAggregate by Hello Gravel (openaggregate.org)';
+export const CREDIT = 'OpenAggregate (openaggregate.org)';
 export const DATA_LICENSE = 'CC-BY-4.0';
 export const ATTRIBUTION = `${CREDIT}. Data licensed ${DATA_LICENSE}: https://creativecommons.org/licenses/by/4.0/`;
 

@@ -6,7 +6,7 @@ description: Working draft of the OpenAggregate Reference Specification. Not rel
 
 **Version 0.3, working draft, 2026-12-16.** Public working draft for comment. Not released. **Not citable:** do not cite this draft or the crosswalk data in any bid, report or agency document until version 1.0 and a pinned dataset release exist. New York and New Mexico rows are unverified, and most other state rows have not yet been re-read in the official documents.
 
-**Changes from 0.2:** the foreword now says states use similar-function bases with different gradings and requirements, not "the same" base; publishing data, pictures and printable objects is stated as an aim, not a fact; the `match` labels are replaced with labels that record only how each agency designates a material (6.3), with a rule that no label implies equivalence, substitution or compliance; the crosswalk wide CSV is regenerated from the source rows and marked non-authoritative. Repository status statements were updated after PRs #1 to #3 merged, and Annex A now separates field presence from the proposed `match` values. ASTM and AASHTO may now be cited by reference as related standards, never as the source of a number (P2, 11.2). Citation rules now require a reviewed value in a fixed release (12.4, 19); bid wording no longer speaks of "equivalents"; related-standard examples are limited to links the agency document states; credit wording is a placeholder pending the maintainer's choice.
+**Changes from 0.2:** the foreword now says states use similar-function bases with different gradings and requirements, not "the same" base; publishing data, pictures and printable objects is stated as an aim, not a fact; the `match` labels are replaced with labels that record only how each agency designates a material (6.3), with a rule that no label implies equivalence, substitution or compliance; the crosswalk wide CSV is regenerated from the source rows and marked non-authoritative. Repository status statements were updated after PRs #1 to #3 merged, and Annex A now separates field presence from the proposed `match` values. ASTM and AASHTO may now be cited by reference as related standards, never as the source of a number (P2, 11.2). Citation rules now require a reviewed value in a fixed release (12.4, 19); bid wording no longer speaks of "equivalents"; related-standard examples are limited to links the agency document states; the credit line is now "OpenAggregate (openaggregate.org)", with Hello Gravel named as publisher in metadata (decision 0007).
 
 **Changes from 0.1:** renamed from "Standard" to "Reference Specification"; dated releases and pinned references adopted; review rule changed so a record is `reviewed` once every value has been re-read in the official document; Hello Gravel catalog names allowed as trade-name evidence; no consensus-body track for now. Virginia, Delaware, California and Minnesota bands re-read in the official PDFs. All decisions by the maintainer on 2026-12-16 (Annex E).
 
@@ -50,7 +50,7 @@ Annex F (informative): Known data gaps at this draft
 
 ## Foreword
 
-OpenAggregate aims to be the open reference for stone, sand and gravel: what each material is, what it is called in each place, and how it gets used. It is planned to be published as data, as pictures and as printable objects. As of 2026-12-16 (commit d583110), the public repository on `main` holds the record schema, validator and exporter; one material record, `dense-graded-base`, with 64 state spec rows, all at status `draft`; a 50-file diagram gallery in English and Spanish; and contributor and governance docs. That content is publicly visible but not released: there are no tags, releases or DOIs, the website is not merged, and this specification is a working draft. Nothing here is yet a pinned dataset or citable. The pull request that adds this draft also adds the official re-reads, the revised match labels, the `related_standards` and `review` fields and decision notes 0004 to 0006; until it merges and those decisions are accepted, they are proposals. Hello Gravel maintains it. The credit line is **OpenAggregate by Hello Gravel (openaggregate.org)**.
+OpenAggregate aims to be the open reference for stone, sand and gravel: what each material is, what it is called in each place, and how it gets used. It is planned to be published as data, as pictures and as printable objects. As of 2026-12-16 (commit d583110), the public repository on `main` holds the record schema, validator and exporter; one material record, `dense-graded-base`, with 64 state spec rows, all at status `draft`; a 50-file diagram gallery in English and Spanish; and contributor and governance docs. That content is publicly visible but not released: there are no tags, releases or DOIs, the website is not merged, and this specification is a working draft. Nothing here is yet a pinned dataset or citable. The pull request that adds this draft also adds the official re-reads, the revised match labels, the `related_standards` and `review` fields and decision notes 0004 to 0006; until it merges and those decisions are accepted, they are proposals. Hello Gravel maintains and publishes it. The credit line is **OpenAggregate (openaggregate.org)** (decided 2026-12-16, decision 0007).
 
 Nearly every state specifies a dense-graded aggregate base for a similar function, but under its own name, with its own grading, quality limits and acceptance rules. The public specifications that define each name are scattered across fifty specification books, and products with similar names or roles are not necessarily interchangeable. This specification sets out how OpenAggregate records those names and their gradations so that anyone can check every number against the public document it came from, reuse it with credit, and cite a fixed version of it.
 
@@ -357,7 +357,7 @@ Annex A lists each requirement with how it is enforced today.
 
 18.1 Data, artwork, print files and docs, including this specification: **CC BY 4.0** (N4). Code, schemas and tools: **MIT** (N5). Decision 0001 (on `main`) records why.
 
-18.2 **Credit line [pending, Q20].** Every reuse carries the credit line and, for data and art, the license: "[credit line], CC BY 4.0, https://creativecommons.org/licenses/by/4.0/". The current wording on `main` (CREDIT.md) is "OpenAggregate by Hello Gravel (openaggregate.org)". Whether to keep it or move to a neutral form is the maintainer's choice and is not decided in this draft.
+18.2 **Credit line [decided 2026-12-16, Q20].** Every reuse carries the credit line and, for data and art, the license: "OpenAggregate (openaggregate.org), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/". The credit line names the project only. Hello Gravel is named as maintainer and publisher in file metadata (JSON `publisher`, SVG `dc:publisher`, CITATION.cff, page structured data), not in the line people copy. This replaces the earlier wording "OpenAggregate by Hello Gravel (openaggregate.org)" (decision 0007).
 
 18.3 Under CC BY 4.0 a reuser must keep the creator credit, any copyright notice supplied, a notice that refers to the license and the disclaimer, a link to the material where reasonably practicable, and say if they modified it. They may do so in any reasonable manner for the medium [S3]. CC BY 4.0 also says the license grants no permission to imply endorsement [S3]. OpenAggregate asks for the credit line above as the reasonable manner, and for a release version when the use is formal (section 19).
 
@@ -369,15 +369,15 @@ Annex A lists each requirement with how it is enforced today.
 
 ## 19 How to cite OpenAggregate
 
-19.0 These forms apply only once a release exists, and only to values that are `reviewed` in it (12.4). `[credit line]` stands for the credit wording, which the maintainer has not yet chosen (Annex E, Q20). Release numbers and DOIs are placeholders.
+19.0 These forms apply only once a release exists, and only to values that are `reviewed` in it (12.4). Release numbers and DOIs are placeholders.
 
 19.1 **General citation** (report, article, web page):
 
-> [credit line]. *OpenAggregate*, dataset release [YYYY.N]. openaggregate.org. DOI: [version DOI]. CC BY 4.0. Accessed [date].
+> OpenAggregate (openaggregate.org). *OpenAggregate*, dataset release [YYYY.N]. openaggregate.org. DOI: [version DOI]. CC BY 4.0. Accessed [date].
 
 19.2 **Citing one value** (a page, slide or answer). Cite the agency source first; OpenAggregate is where the value was found, not where it comes from:
 
-> Virginia Size No. 21A design range: VDOT Road and Bridge Specifications (2020), Sec. 208.03(a), Table II-9. Found via OpenAggregate `dense-graded-base#us-va-21a`, release [YYYY.N], status reviewed. [credit line], CC BY 4.0.
+> Virginia Size No. 21A design range: VDOT Road and Bridge Specifications (2020), Sec. 208.03(a), Table II-9. Found via OpenAggregate `dense-graded-base#us-va-21a`, release [YYYY.N], status reviewed. OpenAggregate (openaggregate.org), CC BY 4.0.
 
 19.3 **In a bid, proposal or agency document.** The citation MUST:
 
@@ -388,7 +388,7 @@ Annex A lists each requirement with how it is enforced today.
 
 Suggested wording:
 
-> The governing specification for this work is [Agency], [Specification], [Edition], Section [x]. It prevails over any reference material. For information only, this document also lists how other agencies designate materials used for a similar function, from OpenAggregate dataset release [YYYY.N] (openaggregate.org, DOI [version DOI]), reviewed records only, [credit line], CC BY 4.0. Those listings do not show that any material is equivalent to, may be substituted for, or complies with a material in the governing specification.
+> The governing specification for this work is [Agency], [Specification], [Edition], Section [x]. It prevails over any reference material. For information only, this document also lists how other agencies designate materials used for a similar function, from OpenAggregate dataset release [YYYY.N] (openaggregate.org, DOI [version DOI]), reviewed records only, OpenAggregate (openaggregate.org), CC BY 4.0. Those listings do not show that any material is equivalent to, may be substituted for, or complies with a material in the governing specification.
 
 Whether this wording works for a procurement office, and whether CC BY's attribution terms cause friction when a bid is copied into a contract, is open [Q7].
 
@@ -437,7 +437,7 @@ Status key: **Enforced** (validator or schema rejects a violation), **Tested** (
 | 13.1 | Notice verbatim on every record | Enforced, tested |
 | 13.1 | Notice in every export | JSON yes; CSV carries attribution but not the notice (proposed fix) |
 | 14.2 | Texture-to-band test | Tested (on `main`, merged #2; CI job "diagrams") |
-| 14.4 | Credit in SVG metadata | On main (all 50 gallery SVGs carry the credit line; checked 2026-12-16); no validator rule |
+| 14.4 | Credit in SVG metadata | On main (all 50 gallery SVGs carry the credit line; CI checks SVGs match the generator; new wording in this PR); no validator rule |
 | 15.1 | Release version in JSON bundle | Proposed |
 | 16.3 | Tagged releases with DOI | Adopted; not yet implemented |
 | 17 | Conformance claim names class and version | Proposed |
@@ -532,6 +532,7 @@ Statements in this draft about law are pointers for counsel, not legal conclusio
 | Q8 | Review levels | A record is `reviewed` once every value is re-read in the official document (12.2). No separate expert level required. |
 | Q9 | Catalog data | Hello Gravel catalog names may be used as trade-name evidence, cited through public pages. |
 | Q10 | Consensus path | Not now. |
+| Q20 | Credit line | "OpenAggregate (openaggregate.org)"; Hello Gravel named as maintainer and publisher in metadata only (decision 0007). |
 
 ### Still open for the maintainer
 
@@ -540,7 +541,7 @@ Statements in this draft about law are pointers for counsel, not legal conclusio
 | Q9a | "Use it all" for catalog data: does that include supplier names and prices? | Keep prices, availability and supplier names out of records, as the neutrality rule (P7) and GOVERNANCE.md say. Names and markets go in. |
 | Q15 | Web addresses for records and releases | `/materials/<id>/` per the site plan, plus `/releases/<YYYY.N>/`. Pending the IA approval. |
 | Q16 | Mulch and soil scope | Keep soil texture classes and geosynthetics; put mulch and topsoil in a sibling section later. |
-| Q20 | Credit line wording: keep "OpenAggregate by Hello Gravel (openaggregate.org)"; use "OpenAggregate (openaggregate.org)" with Hello Gravel named as maintainer in metadata; or "OpenAggregate contributors" | Maintainer's choice, pending. Section 19 uses a placeholder. |
+
 | Q19 | Decision 0003 (second-person review) conflicts with 12.2 | Add a superseding decision note when this lands in the repo. |
 
 ### Needs a legal read (before launch, per the brief)

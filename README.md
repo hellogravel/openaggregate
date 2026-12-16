@@ -5,7 +5,7 @@
 OpenAggregate says what each material is, what it is called in each place, and how it gets used. It is published three ways: as data, as pictures, and as printable objects. Every number links to a public source you can open and check.
 
 - Website: [openaggregate.org](https://openaggregate.org)
-- Credit line: **OpenAggregate by Hello Gravel (openaggregate.org)**. See [CREDIT.md](CREDIT.md).
+- Credit line: **OpenAggregate (openaggregate.org)**. See [CREDIT.md](CREDIT.md).
 - Maintainer: Hello Gravel. See [GOVERNANCE.md](GOVERNANCE.md) for who decides what.
 
 > **Illustrative, not engineering.** Records and diagrams explain materials; they do not replace a design. Where a state DOT or local agency publishes a specification, that published specification prevails.

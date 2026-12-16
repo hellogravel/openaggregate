@@ -30,4 +30,4 @@ npm run build     # static files in site/dist/
 
 ## Theme
 
-Neutral and unbranded: teal `#1F9A8A` (text teal `#17786B` for contrast), ink `#1E2A2E`, Space Grotesk headings, Inter body (self-hosted through Fontsource, no third-party font requests). Credit line in the footer: "OpenAggregate by Hello Gravel (openaggregate.org)".
+Neutral and unbranded: teal `#1F9A8A` (text teal `#17786B` for contrast), ink `#1E2A2E`, Space Grotesk headings, Inter body (self-hosted through Fontsource, no third-party font requests). Credit line in the footer: "OpenAggregate (openaggregate.org)".
