@@ -1,0 +1,33 @@
+name: Request a diagram
+description: Ask for a picture that explains a material, a build or a failure.
+title: "Diagram: "
+labels: ["diagram"]
+body:
+  - type: textarea
+    id: explain
+    attributes:
+      label: What should it explain, and to whom?
+      placeholder: Why driveway stone sinks into clay without fabric, for a homeowner choosing a base.
+    validations:
+      required: true
+  - type: textarea
+    id: parts
+    attributes:
+      label: What does it show?
+      description: Layers, parts, sizes, before and after.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources for its dimensions and rules
+      description: Public documents for each depth, size or rule. Say so if you do not have them.
+  - type: input
+    id: use
+    attributes:
+      label: Where will you use it?
+      description: Optional. Website, quote, sign, class, guidance document.
+  - type: markdown
+    attributes:
+      value: |
+        Diagrams explain. They do not design. Walls, culverts and other structures show a typical section and point to an engineer above a stated size.

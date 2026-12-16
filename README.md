@@ -2,13 +2,27 @@
 
 **The open reference for stone, sand and gravel.**
 
-OpenAggregate says what each material is, what it is called in each place, and how it gets used. It is published three ways: as data, as pictures, and as printable objects.
+OpenAggregate says what each material is, what it is called in each place, and how it gets used. It is published three ways: as data, as pictures, and as printable objects. Every number links to a public source you can open and check.
 
 - Website: [openaggregate.org](https://openaggregate.org)
 - Credit line: **OpenAggregate by Hello Gravel (openaggregate.org)**. See [CREDIT.md](CREDIT.md).
-- Maintainer: Hello Gravel. Hello Gravel appears in the credit line, on the About page and here. The default artwork is unbranded so any supplier can use it.
+- Maintainer: Hello Gravel. See [GOVERNANCE.md](GOVERNANCE.md) for who decides what.
 
 > **Illustrative, not engineering.** Records and diagrams explain materials; they do not replace a design. Where a state DOT or local agency publishes a specification, that published specification prevails.
+
+## Start here
+
+| I want to | Go to |
+| --- | --- |
+| Download the data or pictures | [Use the data](#use-the-data) and [`gallery/`](gallery/) |
+| Report a wrong number or a broken source link | [Report a data error](https://github.com/hellogravel/openaggregate/issues/new?template=data-error.yml) |
+| Tell you what a material is called in my state or market | [Add a name](https://github.com/hellogravel/openaggregate/issues/new?template=name.yml) |
+| Ask for a diagram or a printable object | [Request a diagram](https://github.com/hellogravel/openaggregate/issues/new?template=diagram.yml) or [propose a print object](https://github.com/hellogravel/openaggregate/issues/new?template=print-object.yml) |
+| Edit a record myself | [CONTRIBUTING.md](CONTRIBUTING.md), then [Add or change a record](docs/contributing/add-or-change-a-record.md) |
+| Check other people's data | [Review checklist](docs/contributing/review-checklist.md) |
+| Ask a question | [SUPPORT.md](SUPPORT.md) |
+
+You do not need to know Git to help. An issue form with a link to the source is a complete contribution, and a maintainer will turn it into a record.
 
 ## What is in this repository
 
@@ -21,7 +35,7 @@ OpenAggregate says what each material is, what it is called in each place, and h
 | `gallery/` | Built SVG and PNG downloads | CC BY 4.0 |
 | `print/` | Printable objects | CC BY 4.0 |
 | `site/` | The openaggregate.org website | MIT (code), CC BY 4.0 (content) |
-| `docs/` | How the data is modeled and how to contribute | CC BY 4.0 |
+| `docs/` | How the data is modeled, how to contribute, and how the project is run. Start at [docs/README.md](docs/README.md) | CC BY 4.0 |
 
 Code is under the [MIT License](LICENSE). Data, artwork, print files and docs are under [CC BY 4.0](LICENSE-DATA).
 
@@ -53,7 +67,7 @@ Exports in `dist/`:
 - `properties.csv`: one row per sourced property value
 - `sources.csv`: the source registry
 
-Every CSV row carries an `attribution` column with the credit line and license.
+Every CSV row carries an `attribution` column with the credit line and license. Each CI run on `main` also uploads the exports as a build artifact. To cite the dataset in a paper or report, use [CITATION.cff](CITATION.cff) (GitHub shows it as "Cite this repository").
 
 ## Record model in brief
 
@@ -64,8 +78,8 @@ One JSON file per material in `data/materials/<id>.json`. The `id` is stable and
 - **Shape and drainage** classes, each cited.
 - **Properties**: density, angle of repose, loose versus compacted depth and others, each a sourced value or range with its scope.
 
-Full field guide: [docs/schema.md](docs/schema.md). Contribution steps: [CONTRIBUTING.md](CONTRIBUTING.md).
+Full field guide: [docs/schema.md](docs/schema.md).
 
 ## Status
 
-Phase 1 pilot. Dense-graded base is mapped across all 50 states: 64 spec names and gradation bands, each cited to the state DOT specification. All records are `draft` until a second person checks every cited value against the official document.
+Phase 1 pilot. Dense-graded base is mapped across all 50 states: 64 spec names and gradation bands, each cited to the state DOT specification. All records are `draft` until a second person checks every cited value against the official document. What comes next is in the [roadmap](docs/project/roadmap.md).

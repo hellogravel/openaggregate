@@ -1,3 +1,7 @@
+---
+description: Field-by-field guide to an OpenAggregate material record and the rules the validator applies.
+---
+
 # Record schema guide (v0.1)
 
 The machine schema is `schema/material.schema.json` (JSON Schema 2020-12). `tools/validate.mjs` applies it plus project rules that a schema alone cannot express. This guide explains the choices.

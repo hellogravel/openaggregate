@@ -1,0 +1,47 @@
+name: Add a name
+description: Tell us what a material is called in your state or market.
+title: "Name: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The same material is sold under a different name in nearly every state. Tell us yours.
+  - type: input
+    id: name
+    attributes:
+      label: The name
+      placeholder: Item 304, crusher run, ABC
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is it used?
+      description: State, county or market.
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: What kind of name is it?
+      options:
+        - A spec name in a state DOT or agency specification
+        - A trade name that yards and suppliers use
+        - An everyday name homeowners use
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: material
+    attributes:
+      label: Which material is it?
+      description: An OpenAggregate record if you know it, or describe it.
+      placeholder: dense-graded-base
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: For a spec name, link the spec and give the section or table. For a trade name, link public pages from sellers that use it. One seller shows one seller's usage, so more is better.
+    validations:
+      required: true
