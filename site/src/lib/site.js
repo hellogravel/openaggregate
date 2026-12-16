@@ -2,10 +2,10 @@
 
 /**
  * Google Analytics 4 measurement ID (G-XXXXXXXXXX) for openaggregate.org, in the
- * Hello Gravel Google account. Empty means no analytics tag is rendered.
+ * Hello Gravel Google account (property "OpenAggregate"). Empty means no tag is rendered.
  * Configured with Google signals and ad personalisation off.
  */
-export const GA_ID = '';
+export const GA_ID = 'G-6CPC3SN5XG';
 
 /** The publisher, as schema.org Organization. Hello Gravel maintains the site. */
 export const ORG = {
