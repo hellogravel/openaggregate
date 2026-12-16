@@ -156,3 +156,6 @@ figure.pic figcaption { padding: 8px 12px; font-size: 14px; color: var(--oa-mute
 
 .related { columns: 2 280px; padding-left: 18px; }
 .related li { margin-bottom: 6px; break-inside: avoid; }
+
+/* A number that differs from the band most states print */
+mark.diff { background: #fbe6d6; color: var(--oa-warn); font-weight: 600; padding: 0 3px; border-radius: 3px; outline-offset: 2px; }

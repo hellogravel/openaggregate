@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Sources from '../../../components/Sources.astro';
+import SizePickers from '../../../components/SizePickers.astro';
+import { band, sieveLabel, sieveUnion } from '../../../lib/data.js';
+import { placeName } from '../../../lib/states.js';
+import { stateCodes, stateSlug, stateRows, sizeSystem, SYSTEM_LABEL } from '../../../lib/size-states.js';
+
+export function getStaticPaths() {
+  return stateCodes.map((code) => ({ params: { st: stateSlug(code) }, props: { code } }));
+}
+const { code } = Astro.props as { code: string };
+const name = placeName(code);
+const rows = stateRows(code);
+const system = sizeSystem(code);
+const banded = rows.filter((r) => r.own);
+const named = rows.filter((r) => !r.own);
+const sieves = sieveUnion(banded.flatMap((r) => [r.own, r.ref]));
+const cell = (g, id) => g?.sieves.find((x) => x.sieve === id);
+
+// One footnote per table or page: drop the row part of each locator.
+const tableOf = (c) => ({ ...c, locator: c.locator.replace(/,? row [^,]+$/, '') });
+const citations = [...new Map([...rows.map((r) => tableOf(r.s.citation)), ...(system ? [system.citation] : [])].map((c) => [`${c.source}|${c.locator}`, c])).values()];
+const noteFor = (c) => { const t = tableOf(c); return citations.findIndex((x) => x.source === t.source && x.locator === t.locator) + 1; };
+const same = banded.filter((r) => r.ref && r.diff.size === 0).length;
+const description = rows.length
+  ? `Crushed stone size numbers in ${name}'s DOT spec book, with each band's percent passing and where it differs from the band most states print. Every number sourced.`
+  : `How ${name}'s DOT spec book grades coarse stone, and whether it uses size numbers. Sourced to the page.`;
+---
+<Base title={`Stone sizes in ${name}: size numbers and bands`} description={description} section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], [name]]}>
+  <section class="section">
+    <h1>Stone sizes in {name}</h1>
+    <SizePickers state={code} />
+  </section>
+  <section class="section" style="padding-top: 0">
+    {banded.length > 0 && (
+      <>
+        <p>{name}'s spec book prints a band for {banded.length === 1 ? 'one size' : `${banded.length} sizes`}. {same === banded.length ? 'Every one has the same numbers as the band most states print.' : same > 0 ? `${same} of them have the same numbers as the band most states print; marked cells show where the rest differ.` : 'Marked cells show where each one differs from the band most states print.'}</p>
+        <div class="table-box">
+          <table class="t">
+            <caption>Percent passing by weight, read from {name}'s spec. A marked cell is a number that differs from the band most states print for that size (hover or focus it to see that number). "·" means the band does not list that sieve.</caption>
+            <thead>
+              <tr><th scope="col">Size</th><th scope="col">{name} calls it</th>{sieves.map((s) => <th scope="col" class="num">{sieveLabel(s)}</th>)}<th scope="col">Next to most states</th></tr>
+            </thead>
+            <tbody>
+              {banded.map((r) => (
+                <tr>
+                  <th scope="row"><a href={`/sizes/${r.n}/`}>#{r.n}</a></th>
+                  <td class="small">{r.s.designation}<sup><a href={`#src-${noteFor(r.s.citation)}`}>{noteFor(r.s.citation)}</a></sup>{r.s.match === 'designated-modified' && <span class="muted"> (modified)</span>}</td>
+                  {sieves.map((id) => {
+                    const own = band(cell(r.own, id));
+                    if (!r.diff.has(id)) return <td class="num">{own || <span class="muted">·</span>}</td>;
+                    const most = band(cell(r.ref, id)) || 'not listed';
+                    return <td class="num"><mark class="diff" tabindex="0" title={`Most states: ${most}`}>{own || '·'}</mark></td>;
+                  })}
+                  <td class="small">{!r.ref ? <span class="muted">No common band yet</span> : r.diff.size === 0 ? 'Same numbers' : <>Differs at {[...r.diff].map(sieveLabel).join(', ')}</>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+    {named.length > 0 && (
+      <>
+        <h2>Named without a band</h2>
+        <p>{name}'s spec names {named.length === 1 ? 'this size' : 'these sizes'} but prints no band of its own for {named.length === 1 ? 'it' : 'them'}.</p>
+        <ul class="plain-list">
+          {named.map((r) => <li><a href={`/sizes/${r.n}/`}>#{r.n}</a>: {r.s.designation}<sup><a href={`#src-${noteFor(r.s.citation)}`}>{noteFor(r.s.citation)}</a></sup>{r.s.gradation && <span class="muted"> (band printed in metric or as a design range; see the <a href={`/materials/${r.m.id}/#names`}>size page</a>)</span>}</li>)}
+        </ul>
+      </>
+    )}
+    {system && (
+      <>
+        <h2>{SYSTEM_LABEL[system.system]}</h2>
+        <p>{system.note}<sup><a href={`#src-${citations.findIndex((x) => x.source === system.citation.source && x.locator === system.citation.locator) + 1}`}>{citations.findIndex((x) => x.source === system.citation.source && x.locator === system.citation.locator) + 1}</a></sup></p>
+        <p class="small muted">OpenAggregate does not map a state's own gradings to size numbers: a grading that looks alike is still that state's own, with its own rules.</p>
+      </>
+    )}
+    {!rows.length && !system && (
+      <p>{name}'s size table has not been read yet. <a href="/contribute/">Send a page reference</a> if you know where it is printed.</p>
+    )}
+    <p class="small muted">The band most states print is the one on the <a href="/sizes/">size chart</a>. Same numbers do not make two states' sizes the same product: each state adds its own quality rules.</p>
+  </section>
+  {citations.length > 0 && <Sources items={citations} />}
+</Base>

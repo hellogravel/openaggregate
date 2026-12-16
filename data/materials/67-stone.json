@@ -399,6 +399,33 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         }
+      },
+      {
+        "key": "us-nv-size-67",
+        "jurisdiction": "US-NV",
+        "agency": "Nevada Department of Transportation",
+        "designation": "Size No. 67",
+        "spec_section": "Subsection 706.03.01 Coarse Aggregate (printed p. 532",
+        "match": "designated",
+        "citation": {
+          "source": "src-ndot-nv-std-specs-2014",
+          "locator": "Subsection 706.03.01 Coarse Aggregate (printed p. 532, PDF p. 538), row 67",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-tx-size-grade-5-67",
+        "jurisdiction": "US-TX",
+        "agency": "Texas Department of Transportation",
+        "designation": "Grade 5 (67)",
+        "match": "designated",
+        "citation": {
+          "source": "src-txdot-item-421-2024",
+          "locator": "Item 421, Section 2.6.1, Table 4 Coarse Aggregate Gradation Chart (PDF p. 3), row Grade 5 (67)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
       }
     ]
   },
@@ -1337,6 +1364,83 @@
         }
       ],
       "note": "Table title cites AASHTO M 43; WVDOH prints the table. No. 200 limits for concrete in 703.4 text."
+    },
+    {
+      "spec": "us-nv-size-67",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-ndot-nv-std-specs-2014",
+        "locator": "Subsection 706.03.01 Coarse Aggregate (printed p. 532, PDF p. 538), row 67",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 20,
+          "max": 55
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "no-8",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-tx-size-grade-5-67",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-txdot-item-421-2024",
+        "locator": "Item 421, Section 2.6.1, Table 4 Coarse Aggregate Gradation Chart (PDF p. 3), row Grade 5 (67)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 20,
+          "max": 55
+        },
+        {
+          "sieve": "no-4",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "no-8",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "TxDOT numbers its own grades; the table prints the matching size number in parentheses (Grade 4 = 57, Grade 5 = 67, Grade 6 = 7)."
     }
   ],
   "related": [
@@ -1357,6 +1461,10 @@
     {
       "date": "2026-12-16",
       "change": "Added size bands and spec names read in more state DOT spec books (cited per band)."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added size bands and names from the Arkansas, Nevada and Texas spec books, and District of Columbia by-reference names (cited per band)."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

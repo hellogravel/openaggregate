@@ -415,8 +415,8 @@
       "publisher": "Nevada Department of Transportation",
       "jurisdiction": "US-NV",
       "type": "state-dot-spec",
-      "edition": "2014 Edition (hosted by the Nevada State Library)",
-      "url": "https://epubs.nsla.nv.gov/statepubs/epubs/642529-2014.pdf",
+      "edition": "2014 Edition",
+      "url": "https://www.dot.nv.gov/home/showpublisheddocument/6916/636257041112930000",
       "accessed": "2026-12-04"
     },
     {
@@ -942,6 +942,46 @@
       "type": "state-dot-spec",
       "edition": "January 1, 2021",
       "url": "https://www.tn.gov/content/dam/tn/tdot/construction/2021-standard-specifications/January_1_2021_Standard_Specifications.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-txdot-item-421-2024",
+      "title": "Standard Specifications, Item 421 Hydraulic Cement Concrete (2024)",
+      "publisher": "Texas Department of Transportation",
+      "jurisdiction": "US-TX",
+      "type": "state-dot-spec",
+      "edition": "2024 Standard Specifications",
+      "url": "https://ftp.txdot.gov/pub/txdot-info/cmd/cserve/specs/2024/standard/s421.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-kdot-std-specs-2015-1102",
+      "title": "Standard Specifications for State Road and Bridge Construction, Section 1102",
+      "publisher": "Kansas Department of Transportation",
+      "jurisdiction": "US-KS",
+      "type": "state-dot-spec",
+      "edition": "2015 Edition, Section 1102 PDF",
+      "url": "https://www.ksdot.gov/home/showpublisheddocument/8274/638942374433770000",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-wisdot-std-specs-2025-501",
+      "title": "Standard Specifications, Section 501 Concrete",
+      "publisher": "Wisconsin Department of Transportation",
+      "jurisdiction": "US-WI",
+      "type": "state-dot-spec",
+      "edition": "2025 Standard Specifications",
+      "url": "https://wisconsindot.gov/rdwy/stndspec/ss-05-01.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-ddot-std-specs-2013",
+      "title": "Standard Specifications for Highways and Structures",
+      "publisher": "District of Columbia Department of Transportation",
+      "jurisdiction": "US-DC",
+      "type": "state-dot-spec",
+      "edition": "2013 Edition",
+      "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/DDOT_StandardSpecificationsHighwaysStructures_2013.pdf",
       "accessed": "2026-12-16"
     }
   ]
