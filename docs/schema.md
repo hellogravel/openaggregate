@@ -20,6 +20,8 @@ Every JSON number in a record must sit inside an object that has a `citation`, o
 
 `source` must exist in `data/sources.json`. `checked` is the date someone last read the value in the source, and cannot be in the future.
 
+Optional `read_from` says how the value was read: `official-document`, `older-edition` (official but superseded), `agency-web-page` (an agency page or wiki rather than the book), `unofficial-copy` (a mirror or third-party copy) or `search-excerpt` (only a search snippet). Anything other than `official-document` should be re-read in the official document before the record is marked `reviewed`.
+
 ## Identity
 
 - `id`: lowercase words joined by hyphens, for example `dense-graded-base` or `crushed-stone-no-57`. Stable forever. To retire a record, set `status: "deprecated"` and `replaced_by`.
@@ -38,6 +40,8 @@ A record is a material concept. States sell versions of it under their own names
 
 Spec names carry a `key` (for example `us-va-21a`) that gradation bands point at, and a `match`: `exact`, `close` (same family, gradation differs) or `partial`.
 
+`role` says what the spec uses the product for: `base` (the state's main dense-graded base), `base-alternate` (another base band in the same spec), `subbase-used-as-base` (the spec calls it subbase but it fills the base role), `base-or-subbase` (one table for both; the contract names the grading) or `non-structural` (the spec bars it from structural layers).
+
 Trade names carry a `route`:
 
 - `alias`: the same product in that market.
@@ -53,6 +57,7 @@ One band per spec name. Percent passing by mass, sieves listed coarsest first, u
 - Give `min` and `max`, or only one for a one-sided limit. Equal values record a single stated value.
 - `basis`: `design-range` (the band a job-mix formula must fall inside), `acceptance` (limits a delivered sample must meet) or `typical` (a reported example).
 - `system`: `US` now; `EN-12620` later for metric sizes.
+- `derivation`: `as-printed` (default), `from-percent-retained` (the spec prints percent retained; values are 100 minus retained) or `from-target-and-tolerance` (the spec prints a target plus or minus a tolerance; values are the resulting limits). Converted bands repeat the printed values in the spec name's `note`.
 
 The validator checks sieve order, `min <= max`, and that a finer sieve does not pass more than the coarser sieve above it.
 

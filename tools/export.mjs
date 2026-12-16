@@ -64,16 +64,16 @@ for (const r of records) {
   for (const n of r.names.spec || [])
     names.push({
       material_id: r.id, tier: 'spec', name: n.designation, lang: 'en', jurisdiction: n.jurisdiction, agency: n.agency,
-      spec_key: n.key, match: n.match, source_id: n.citation.source, source_url: srcUrl.get(n.citation.source), locator: n.citation.locator, checked: n.citation.checked,
+      spec_key: n.key, role: n.role, match: n.match, source_id: n.citation.source, source_url: srcUrl.get(n.citation.source), locator: n.citation.locator, checked: n.citation.checked, read_from: n.citation.read_from,
     });
   for (const n of r.names.trade || [])
     for (const ev of n.evidence)
       names.push({
         material_id: r.id, tier: 'trade', name: n.name, lang: 'en', jurisdiction: n.jurisdictions.join(' '), route: n.route,
-        source_id: ev.source, source_url: srcUrl.get(ev.source), locator: ev.locator, checked: ev.checked,
+        source_id: ev.source, source_url: srcUrl.get(ev.source), locator: ev.locator, checked: ev.checked, read_from: ev.read_from,
       });
 }
-writeCsv('names.csv', ['material_id', 'tier', 'name', 'lang', 'jurisdiction', 'agency', 'spec_key', 'match', 'route', 'source_id', 'source_url', 'locator', 'checked'], names);
+writeCsv('names.csv', ['material_id', 'tier', 'name', 'lang', 'jurisdiction', 'agency', 'spec_key', 'role', 'match', 'route', 'source_id', 'source_url', 'locator', 'checked', 'read_from'], names);
 
 const grad = [];
 for (const r of records)
@@ -81,12 +81,12 @@ for (const r of records)
     const spec = r.names.spec.find((s) => s.key === g.spec);
     for (const row of g.sieves)
       grad.push({
-        material_id: r.id, spec_key: g.spec, jurisdiction: spec.jurisdiction, designation: spec.designation, basis: g.basis, system: g.system,
+        material_id: r.id, spec_key: g.spec, jurisdiction: spec.jurisdiction, designation: spec.designation, basis: g.basis, system: g.system, derivation: g.derivation || 'as-printed',
         sieve: row.sieve, sieve_label: sieveLabel.get(row.sieve), min_pct_passing: row.min, max_pct_passing: row.max,
-        source_id: g.citation.source, source_url: srcUrl.get(g.citation.source), locator: g.citation.locator, checked: g.citation.checked,
+        source_id: g.citation.source, source_url: srcUrl.get(g.citation.source), locator: g.citation.locator, checked: g.citation.checked, read_from: g.citation.read_from,
       });
   }
-writeCsv('gradations.csv', ['material_id', 'spec_key', 'jurisdiction', 'designation', 'basis', 'system', 'sieve', 'sieve_label', 'min_pct_passing', 'max_pct_passing', 'source_id', 'source_url', 'locator', 'checked'], grad);
+writeCsv('gradations.csv', ['material_id', 'spec_key', 'jurisdiction', 'designation', 'basis', 'system', 'derivation', 'sieve', 'sieve_label', 'min_pct_passing', 'max_pct_passing', 'source_id', 'source_url', 'locator', 'checked', 'read_from'], grad);
 
 const props = [];
 for (const r of records)

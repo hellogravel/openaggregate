@@ -82,4 +82,4 @@ Full field guide: [docs/schema.md](docs/schema.md).
 
 ## Status
 
-Phase 0. The schema, validator, exporter and a first pilot row (Virginia Size No. 21A dense-graded base) are in place. All records are `draft` until a second person checks every cited value. What comes next is in the [roadmap](docs/project/roadmap.md).
+Phase 1 pilot. Dense-graded base is mapped across all 50 states: 64 spec names and gradation bands, each cited to the state DOT specification. All records are `draft` until a second person checks every cited value against the official document. What comes next is in the [roadmap](docs/project/roadmap.md).

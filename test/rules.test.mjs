@@ -105,3 +105,19 @@ test('a future checked date is rejected', () => {
   r.gradations[0].citation.checked = '2099-01-01';
   assert.ok(has(run(r), /in the future/));
 });
+
+test('derivation, role and read_from accept only known values', () => {
+  const ok = base();
+  ok.gradations[0].derivation = 'from-percent-retained';
+  ok.gradations[0].citation.read_from = 'search-excerpt';
+  ok.names.spec[0].role = 'subbase-used-as-base';
+  assert.deepEqual(run(ok).errors, []);
+  const bad = base();
+  bad.gradations[0].derivation = 'guessed';
+  bad.names.spec[0].role = 'driveway';
+  bad.gradations[0].citation.read_from = 'memory';
+  const res = run(bad);
+  assert.ok(has(res, /derivation/));
+  assert.ok(has(res, /role/));
+  assert.ok(has(res, /read_from/));
+});
