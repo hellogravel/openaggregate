@@ -22,3 +22,4 @@ To propose a decision, copy [`template.md`](template.md) to the next number, ope
 | [0010](0010-mulch-soil-and-sport-surfaces.md) | Mulch, soil and sport and play surfaces; governing-body guidance as a source for sport surfaces | Proposed |
 | [0011](0011-metric-bands-and-soil-texture.md) | Metric sieves and bands, never converted; related-layer records; USDA soil texture file | Proposed |
 | [0012](0012-states-without-size-numbers.md) | States that grade coarse stone without size numbers; comparing one size across states | Proposed |
+| [0013](0013-own-gradings-and-closest-size.md) | States' own gradings as printed, and the closest printed size number | Proposed |

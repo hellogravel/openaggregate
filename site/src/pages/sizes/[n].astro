@@ -5,7 +5,7 @@ import PrintLinks from '../../components/PrintLinks.astro';
 import SizePickers from '../../components/SizePickers.astro';
 import { band, sieveLabel, sieveUnion, specEntry } from '../../lib/data.js';
 import { placeName } from '../../lib/states.js';
-import { sizeMaterials, sizeLabel, sizeGroups, commonBand, diffSieves, statesWithoutSize, sizeSystems, stateSlug, SYSTEM_LABEL, statesNotRead } from '../../lib/size-states.js';
+import { sizeMaterials, sizeLabel, sizeGroups, commonBand, diffSieves, statesWithoutSize, sizeSystems, stateSlug, SYSTEM_LABEL, statesNotRead, ownGradingsClosestTo, gapText } from '../../lib/size-states.js';
 
 export function getStaticPaths() {
   return sizeMaterials.map((m) => ({ params: { n: sizeLabel(m) }, props: { m } }));
@@ -26,6 +26,7 @@ const noBand = (m.names.spec || [])
 const noBandStates = [...new Map(noBand.map((s) => [s.jurisdiction, s])).values()].sort((a, b) => a.place.localeCompare(b.place));
 const without = statesWithoutSize(m);
 const own = sizeSystems;
+const nearest = ownGradingsClosestTo(n);
 const notRead = statesNotRead();
 
 // Footnotes: one per table (row part of the locator dropped).
@@ -113,6 +114,27 @@ const xOf = (si, gi) => PADL + si * W + 8 + gi * barW;
       })}
       {notRead.length > 0 && <li>Not read yet: {notRead.map(placeName).join(', ')}.</li>}
     </ul>
+    {nearest.length > 0 && (
+      <>
+        <h2>Own gradings closest to #{n}</h2>
+        <p>Gradings that states name their own way, whose printed band sits closer to the #{n} band most states print than to any other size number. Closest on paper, not the same material.</p>
+        <div class="table-box">
+          <table class="t">
+            <thead><tr><th scope="col">State</th><th scope="col">Grading</th><th scope="col">How close</th></tr></thead>
+            <tbody>
+              {nearest.map((r) => (
+                <tr>
+                  <td><a href={`/sizes/state/${stateSlug(r.code)}/`}>{placeName(r.code)}</a></td>
+                  <td>{r.designation}</td>
+                  <td class="small muted">{gapText(r.closest)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Each state page shows the grading's full band and how the gap is worked out.</p>
+      </>
+    )}
     <p class="small muted">Same numbers do not make two states' #{n} the same product: each state adds its own quality rules. The <a href={`/materials/${m.id}/`}>#{n} page</a> has every name and the quality notes; the <a href="/sizes/">size chart</a> has every size.</p>
   </section>
   <PrintLinks ids={['stone-sizing-card', 'stone-size-chart']} />
