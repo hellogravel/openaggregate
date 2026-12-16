@@ -385,11 +385,11 @@
       "group": "diagram",
       "locale": "en",
       "title": "Stone size numbers at one scale",
-      "description": "Every patch is drawn at half size from one agency band; the bar on the first patch is 2 in. A bigger number means smaller stone. Sources: #1, #2, #3, #357, #4, #467, #5, #57, #67, #68, #78, #8: Kentucky Transportation Cabinet, Sizes of Coarse Aggregates table (p. 805-16). #56, #7, #9: Virginia Department of Transportation, Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates (Section 203 starts printed p. 146). #6: Florida Department of Transportation, Table 901-1 Standard Sizes of Coarse Aggregate (PDF pp. 1003-1004). #89: Georgia Department of Transportation, Table 800.1 Sizes of Coarse Aggregates (PDF p. 5).",
+      "description": "Every patch is drawn at half size from one agency band; the bar on the first patch is 2 in. A bigger number means smaller stone. Sources: #1, #2, #3, #357, #4, #467, #5, #57, #67, #68, #78, #8: Kentucky Transportation Cabinet, Sizes of Coarse Aggregates table (p. 805-16). #56, #7, #9: Virginia Department of Transportation, Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates (Section 203 starts printed p. 146). #6: Florida Department of Transportation, Table 901-1 Standard Sizes of Coarse Aggregate (PDF pp. 1003-1004). #89: Florida Department of Transportation, Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004).",
       "svg": "files/size-chart.en.svg",
       "png": "files/size-chart.en.png",
-      "svgBytes": 554836,
-      "pngBytes": 1628141,
+      "svgBytes": 557779,
+      "pngBytes": 1635976,
       "width": 880,
       "height": 1144
     },
@@ -418,6 +418,19 @@
       "pngBytes": 176396,
       "width": 408,
       "height": 528
+    },
+    {
+      "id": "material-24-stone",
+      "group": "material",
+      "locale": "en",
+      "title": "#24 stone",
+      "description": "Band: Size No. 24, Florida Department of Transportation. Drawn at half size: the bar is 2 in and the coin is a U.S. quarter (0.955 in). Source: Florida Department of Transportation, Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004), row 24. Other agencies print other bands.",
+      "svg": "files/material-24-stone.en.svg",
+      "png": "files/material-24-stone.en.png",
+      "svgBytes": 26656,
+      "pngBytes": 213326,
+      "width": 408,
+      "height": 565
     },
     {
       "id": "material-3-stone",
@@ -593,13 +606,13 @@
       "group": "material",
       "locale": "en",
       "title": "#89 stone",
-      "description": "Band: Size No. 89, Georgia Department of Transportation. Shown at true scale beside a U.S. quarter (0.955 in) and a 1 in bar when printed at 68 px per inch. Source: Georgia Department of Transportation, Table 800.1 Sizes of Coarse Aggregates, row 89 (PDF p. 5). Other agencies print other bands.",
+      "description": "Band: Size No. 89, Florida Department of Transportation. Shown at true scale beside a U.S. quarter (0.955 in) and a 1 in bar when printed at 68 px per inch. Source: Florida Department of Transportation, Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004), row 89. Other agencies print other bands.",
       "svg": "files/material-89-stone.en.svg",
       "png": "files/material-89-stone.en.png",
-      "svgBytes": 147346,
-      "pngBytes": 452487,
+      "svgBytes": 163866,
+      "pngBytes": 459087,
       "width": 408,
-      "height": 547
+      "height": 565
     },
     {
       "id": "material-9-stone",
@@ -947,7 +960,7 @@
       "description": "Band: Mineral Filler, Kentucky Transportation Cabinet. Too fine to draw grain by grain, so it is shown as powder with no scale. Source: Kentucky Transportation Cabinet, 804.04.02 Mineral Filler (p. 804-2). Other agencies print other bands.",
       "svg": "files/material-mineral-filler.en.svg",
       "png": "files/material-mineral-filler.en.png",
-      "svgBytes": 9469,
+      "svgBytes": 9471,
       "pngBytes": 88656,
       "width": 408,
       "height": 529
@@ -1802,11 +1815,11 @@
       "group": "diagram",
       "locale": "es",
       "title": "Números de tamaño de piedra a una misma escala",
-      "description": "Cada muestra está dibujada a la mitad del tamaño real con la banda de una agencia; la barra de la primera muestra mide 2 pulg. Un número mayor indica piedra más pequeña. Fuentes: #1, #2, #3, #357, #4, #467, #5, #57, #67, #68, #78, #8: Kentucky Transportation Cabinet, Sizes of Coarse Aggregates table (p. 805-16). #56, #7, #9: Virginia Department of Transportation, Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates (Section 203 starts printed p. 146). #6: Florida Department of Transportation, Table 901-1 Standard Sizes of Coarse Aggregate (PDF pp. 1003-1004). #89: Georgia Department of Transportation, Table 800.1 Sizes of Coarse Aggregates (PDF p. 5).",
+      "description": "Cada muestra está dibujada a la mitad del tamaño real con la banda de una agencia; la barra de la primera muestra mide 2 pulg. Un número mayor indica piedra más pequeña. Fuentes: #1, #2, #3, #357, #4, #467, #5, #57, #67, #68, #78, #8: Kentucky Transportation Cabinet, Sizes of Coarse Aggregates table (p. 805-16). #56, #7, #9: Virginia Department of Transportation, Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates (Section 203 starts printed p. 146). #6: Florida Department of Transportation, Table 901-1 Standard Sizes of Coarse Aggregate (PDF pp. 1003-1004). #89: Florida Department of Transportation, Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004).",
       "svg": "files/size-chart.es.svg",
       "png": "files/size-chart.es.png",
-      "svgBytes": 555034,
-      "pngBytes": 1639215,
+      "svgBytes": 557977,
+      "pngBytes": 1646322,
       "width": 880,
       "height": 1144
     },
@@ -1835,6 +1848,19 @@
       "pngBytes": 184977,
       "width": 408,
       "height": 547
+    },
+    {
+      "id": "material-24-stone",
+      "group": "material",
+      "locale": "es",
+      "title": "Piedra #24",
+      "description": "Banda: Size No. 24, Florida Department of Transportation. Dibujado a la mitad del tamaño real: la barra mide 2 pulg y la moneda es de 25 centavos (0.955 pulg). Fuente: Florida Department of Transportation, Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004), row 24. Otras agencias publican otras bandas.",
+      "svg": "files/material-24-stone.es.svg",
+      "png": "files/material-24-stone.es.png",
+      "svgBytes": 26742,
+      "pngBytes": 220584,
+      "width": 408,
+      "height": 565
     },
     {
       "id": "material-3-stone",
@@ -2010,13 +2036,13 @@
       "group": "material",
       "locale": "es",
       "title": "Piedra #89",
-      "description": "Banda: Size No. 89, Georgia Department of Transportation. A escala real junto a una moneda de 25 centavos (0.955 pulg) y una barra de 1 pulg, impreso a 68 px por pulgada. Fuente: Georgia Department of Transportation, Table 800.1 Sizes of Coarse Aggregates, row 89 (PDF p. 5). Otras agencias publican otras bandas.",
+      "description": "Banda: Size No. 89, Florida Department of Transportation. A escala real junto a una moneda de 25 centavos (0.955 pulg) y una barra de 1 pulg, impreso a 68 px por pulgada. Fuente: Florida Department of Transportation, Sec. 901, Table 901-1 Standard Sizes of Coarse Aggregate (printed pp. 995-996, PDF pp. 1003-1004), row 89. Otras agencias publican otras bandas.",
       "svg": "files/material-89-stone.es.svg",
       "png": "files/material-89-stone.es.png",
-      "svgBytes": 147560,
-      "pngBytes": 458245,
+      "svgBytes": 164080,
+      "pngBytes": 465362,
       "width": 408,
-      "height": 565
+      "height": 583
     },
     {
       "id": "material-9-stone",

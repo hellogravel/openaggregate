@@ -76,6 +76,7 @@ const size = (n: string): MaterialArt => ({ shape: 'angular-clean', tone: 'stone
 export const MATERIAL_ART: Readonly<Record<string, MaterialArt>> = {
   '1-stone': size('1'),
   '2-stone': size('2'),
+  '24-stone': size('24'),
   '3-stone': size('3'),
   '357-stone': size('357'),
   '4-stone': size('4'),
