@@ -269,7 +269,7 @@
           "checked": "2026-12-04",
           "read_from": "official-document"
         },
-        "note": "IDOT prints CA 6 as target plus or minus tolerance (1 in 95\u00b15; 1/2 in 75\u00b115; No. 4 43\u00b113; No. 16 25\u00b115; No. 200 8\u00b14). Min and max here are those printed limits. CA 10 is also allowed for granular subbase Type A."
+        "note": "IDOT prints CA 6 as target plus or minus tolerance (1 in 95±5; 1/2 in 75±15; No. 4 43±13; No. 16 25±15; No. 200 8±4). Min and max here are those printed limits. CA 10 is also allowed for granular subbase Type A."
       },
       {
         "key": "us-in-53",
@@ -412,7 +412,7 @@
           "checked": "2026-12-04",
           "read_from": "official-document"
         },
-        "note": "GAB tolerances: 1-1/2 in \u00b15; 3/4 in, 3/8 in, No. 4 \u00b18; No. 30 \u00b15; No. 200 \u00b13."
+        "note": "GAB tolerances: 1-1/2 in ±5; 3/4 in, 3/8 in, No. 4 ±8; No. 30 ±5; No. 200 ±3."
       },
       {
         "key": "us-md-cr-6",
@@ -631,7 +631,7 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         },
-        "note": "NDOT prints target plus or minus tolerance: 3/4 in 80\u00b115; 3/8 in 53\u00b117; No. 10 20\u00b110; No. 200 5\u00b15. Min and max here are those limits. The 1-1/2 in row is from the HG read of the full PDF."
+        "note": "NDOT prints target plus or minus tolerance: 3/4 in 80±15; 3/8 in 53±17; No. 10 20±10; No. 200 5±5. Min and max here are those limits. The 1-1/2 in row is from the HG read of the full PDF."
       },
       {
         "key": "us-nv-type-2-class-a",
@@ -741,7 +741,7 @@
           "checked": "2026-12-04",
           "read_from": "older-edition"
         },
-        "note": "Read from an older metric volume (50 mm, 6.3 mm, 425 \u00b5m, 75 \u00b5m). Section 733 sits in Volume 4, which was not opened for the 2026 edition. Type 2 must be crushed ledge rock or blast furnace slag. Recheck before publishing."
+        "note": "Read from an older metric volume (50 mm, 6.3 mm, 425 µm, 75 µm). Section 733 sits in Volume 4, which was not opened for the 2026 edition. Type 2 must be crushed ledge rock or blast furnace slag. Recheck before publishing."
       },
       {
         "key": "us-nc-abc",
@@ -933,7 +933,7 @@
           "checked": "2026-12-04",
           "read_from": "official-document"
         },
-        "note": "Tolerances: 1 in to 3/8 in \u00b19; No. 4 \u00b17; No. 16 \u00b15; No. 200 \u00b13. Class A needs CBR 70 and 50% two fractured faces."
+        "note": "Tolerances: 1 in to 3/8 in ±9; No. 4 ±7; No. 16 ±5; No. 200 ±3. Class A needs CBR 70 and 50% two fractured faces."
       },
       {
         "key": "us-vt-704-06a",
@@ -1047,7 +1047,126 @@
         "note": "Table covers both subbase and base with gradings J, GR, L, K and W. Which grading is used as crushed base is set in the contract; this record does not claim W is the default."
       }
     ],
-    "trade": []
+    "trade": [
+      {
+        "name": "quarry process",
+        "jurisdictions": [
+          "US-NJ"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-njdot-aggregates-glossary",
+            "locator": "DGABC entry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          },
+          {
+            "source": "src-franklin-nj-code-ch67",
+            "locator": "§ 67-13A to 67-13C",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "NJDOT says its Dense Graded Aggregate Base Course was formerly called Q.P. (\"Quarry Process\"). Yards still sell QP in 3/4 and 1 1/2 inch blends, and Franklin Township lists \"1 1/2 inch quarry process (blend)\" beside soil aggregate and dense graded aggregate. Ask for the sieve sheet before treating a QP as NJDOT DGA."
+      },
+      {
+        "name": "QP",
+        "jurisdictions": [
+          "US-NJ"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-njdot-aggregates-glossary",
+            "locator": "DGABC entry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Short for quarry process."
+      },
+      {
+        "name": "Item 4",
+        "jurisdictions": [
+          "US-NY"
+        ],
+        "route": "ambiguous",
+        "evidence": [
+          {
+            "source": "src-marbletown-ny-code-a206",
+            "locator": "§ A206-23H and § A206-41D(7)",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Common New York yard and town name. It is not a current NYSDOT designation (NYSDOT uses Subbase Course Types 1 to 4), and towns use it loosely: Marbletown writes \"gravel or Item #4\" and \"Item 4 or 400 fines\". Ask which band the seller means."
+      },
+      {
+        "name": "2A modified",
+        "jurisdictions": [
+          "US-PA"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-palmer-pa-code-ch160",
+            "locator": "§ 160-1D(1)(a) and § 160-6",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "A Pennsylvania supplier and municipal name; PennDOT Publication 408 defines No. 2A, not \"2A modified\". Palmer Township requires \"No. 2A Modified\" under sidewalks and driveway aprons. Its band can differ from PennDOT 2A; ask for the sieve sheet."
+      },
+      {
+        "name": "crushed miscellaneous base",
+        "jurisdictions": [
+          "US-CA"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-brea-std-plan-102",
+            "locator": "Sheet 1, Case 2 local streets backfill note",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Southern California name, often written CMB, for a crushed base that may include recycled concrete and asphalt. Brea lists it as an alternative to crushed aggregate base (CAB) for trench backfill. It is not a Caltrans designation."
+      },
+      {
+        "name": "CMB",
+        "jurisdictions": [
+          "US-CA"
+        ],
+        "route": "keep-distinct",
+        "evidence": [
+          {
+            "source": "src-brea-std-plan-102",
+            "locator": "Sheet 1, Case 2 local streets backfill note",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        ],
+        "note": "Short for crushed miscellaneous base."
+      },
+      {
+        "name": "flex base",
+        "jurisdictions": [
+          "US-TX"
+        ],
+        "route": "alias",
+        "evidence": [
+          {
+            "source": "src-txdot-flex-base-guide",
+            "locator": "Title and Material Type section",
+            "checked": "2026-12-16",
+            "read_from": "search-excerpt"
+          }
+        ],
+        "note": "Texas short name for Item 247 Flexible Base, used by TxDOT itself. The grade and type on the plans still decide the band."
+      }
+    ]
   },
   "gradations": [
     {
@@ -3870,6 +3989,10 @@
     {
       "date": "2026-12-16",
       "change": "Linked related records (crusher run, surfacing, subbase, permeable base, recycled concrete)."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added trade names with evidence: quarry process / QP (NJ), Item 4 (NY), 2A modified (PA), crushed miscellaneous base / CMB (CA), flex base (TX)."
     }
   ],
   "related_standards": [

@@ -51,6 +51,21 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         }
+      },
+      {
+        "key": "us-wa-permeable-ballast",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Permeable Ballast",
+        "spec_section": "9-03.9(2) Permeable Ballast",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.9(2) Permeable Ballast",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "75 percent minimum with one fractured face; sand equivalent and dust ratio limits do not apply."
       }
     ]
   },
@@ -130,6 +145,43 @@
           "max": 5
         }
       ]
+    },
+    {
+      "spec": "us-wa-permeable-ballast",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-03.9(2) Permeable Ballast",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2-1-2",
+          "min": 99,
+          "max": 100
+        },
+        {
+          "sieve": "in-2",
+          "min": 65,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 40,
+          "max": 80
+        },
+        {
+          "sieve": "no-4",
+          "max": 5
+        },
+        {
+          "sieve": "no-100",
+          "min": 0,
+          "max": 2
+        }
+      ]
     }
   ],
   "related": [
@@ -147,6 +199,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Bands read in the official agency documents cited."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added WSDOT Permeable Ballast with its grading."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

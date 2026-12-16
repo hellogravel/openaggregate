@@ -521,6 +521,97 @@
       "edition": "2021 Edition",
       "url": "https://www.dot.state.wy.us/files/live/sites/wydot/files/shared/Construction/2021%20Standard%20Specifications/Wyoming%202021%20Standard%20Specifications%20for%20Road%20and%20Bridge%20Construction.pdf",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-fdot-ss-911-2024",
+      "title": "Supplemental Specification 9110100, Base and Stabilized Base Materials (Section 911)",
+      "publisher": "Florida Department of Transportation",
+      "jurisdiction": "US-FL",
+      "type": "state-dot-spec",
+      "edition": "REV 8-26-24, FY 2025-26 specification package sent for FHWA review",
+      "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/specifications/by-year/fy-2025-26/review/fhwa/9110100fhwa.pdf?sfvrsn=95ba4300_1",
+      "accessed": "2026-12-16",
+      "note": "Review package with the clean revised Section 911 text. The Section 911 in the current FDOT specification workbook prevails."
+    },
+    {
+      "id": "src-gdot-su-800",
+      "title": "Supplemental Specification, Section 800 Coarse Aggregate",
+      "publisher": "Georgia Department of Transportation",
+      "jurisdiction": "US-GA",
+      "type": "state-dot-spec",
+      "edition": "Supplemental specification to the 2021 Standard Specifications (undated as posted)",
+      "url": "https://www.dot.ga.gov/PartnerSmart/Business/Source/special_provisions/supplementals/su800.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-njdot-aggregates-glossary",
+      "title": "Aggregates Glossary, Qualified Materials",
+      "publisher": "New Jersey Department of Transportation",
+      "jurisdiction": "US-NJ",
+      "type": "government",
+      "edition": "Web page, last updated 5 Feb 2020",
+      "url": "https://dot.nj.gov/transportation/eng/materials/glossary.shtm",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-franklin-nj-code-ch67",
+      "title": "Code of the Township of Franklin, Chapter 67: Driveways",
+      "publisher": "Township of Franklin, New Jersey",
+      "jurisdiction": "US-NJ",
+      "type": "government",
+      "edition": "eCode360 online code, as read 2026-12-16",
+      "url": "https://ecode360.com/10079088",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-palmer-pa-code-ch160",
+      "title": "Code of the Township of Palmer, Chapter 160: Street and Sidewalk Construction",
+      "publisher": "Township of Palmer, Pennsylvania",
+      "jurisdiction": "US-PA",
+      "type": "government",
+      "edition": "eCode360 online code, as read 2026-12-16",
+      "url": "https://ecode360.com/11573705",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-marbletown-ny-code-a206",
+      "title": "Code of the Town of Marbletown, Chapter A206: Road Specifications",
+      "publisher": "Town of Marbletown, New York",
+      "jurisdiction": "US-NY",
+      "type": "government",
+      "edition": "eCode360 online code, as read 2026-12-16",
+      "url": "https://ecode360.com/6184863",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-brea-std-plan-102",
+      "title": "Standard Plan 102-0, Trenching Details",
+      "publisher": "City of Brea, California",
+      "jurisdiction": "US-CA",
+      "type": "government",
+      "edition": "Approved 15 Oct 2013",
+      "url": "https://www.cityofbrea.gov/DocumentCenter/View/1110/102-0-Trenching-Details",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-denver-parks-321540",
+      "title": "Standard Specification Section 32 15 40, Crushed Stone Paving",
+      "publisher": "City and County of Denver, Parks and Recreation",
+      "jurisdiction": "US-CO",
+      "type": "government",
+      "edition": "January 2025 template",
+      "url": "https://www.denvergov.org/files/assets/public/v/1/parks-and-recreation/documents/planning/standard-specifications/321540_crushed_stone_paving.docx",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-txdot-flex-base-guide",
+      "title": "Flexible Base Selection and Information Guide (Flex Base Guidelines)",
+      "publisher": "Texas Department of Transportation",
+      "jurisdiction": "US-TX",
+      "type": "government",
+      "edition": "As posted on ftp.txdot.gov, undated",
+      "url": "https://ftp.txdot.gov/pub/txdot-info/cst/tips/flex-base-guidelines.pdf",
+      "accessed": "2026-12-16"
     }
   ]
 }

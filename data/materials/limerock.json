@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "limerock",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Limerock base material",
+  "summary": "Soft, partly consolidated limestone of marine origin, dug in Florida and used as a road base and stabilized base. Florida tests it by its Limerock Bearing Ratio (LBR) rather than by a full sieve band.",
+  "names": {
+    "consumer": [
+      {
+        "name": "limerock",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "lime rock",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-fl-limerock-base",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Limerock (base)",
+        "spec_section": "Section 911 Base and Stabilized Base Materials",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-ss-911-2024",
+          "locator": "911-2.2 Limerock Composition; Tables 911-1 to 911-4, Limerock rows (PDF pp. 4-6)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "LBR: lot average 100 minimum, individual results 90 minimum (Table 911-1). Liquid limit not over 35, non-plastic (Table 911-2). Carbonates 70 percent minimum (Table 911-3). Well graded down to dust of fracture; largest piece not over 6 inches (Table 911-4 notes)."
+      },
+      {
+        "key": "us-fl-limerock-stabilized",
+        "jurisdiction": "US-FL",
+        "agency": "Florida Department of Transportation",
+        "designation": "Limerock (stabilized base)",
+        "spec_section": "Section 911 Base and Stabilized Base Materials",
+        "match": "designated",
+        "citation": {
+          "source": "src-fdot-ss-911-2024",
+          "locator": "911-2.2 Limerock Composition; Tables 911-1 to 911-4, Limerock rows (PDF pp. 4-6)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "As limerock base, except plasticity index may be up to 10 (Table 911-2)."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-fl-limerock-base",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-ss-911-2024",
+        "locator": "911-2.2 Limerock Composition; Tables 911-1 to 911-4, Limerock rows (PDF pp. 4-6)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-1-2",
+          "min": 97
+        }
+      ],
+      "note": "Table 911-4 sets only this sieve; the rest of the band is \"well graded down to dust\"."
+    },
+    {
+      "spec": "us-fl-limerock-stabilized",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-fdot-ss-911-2024",
+        "locator": "911-2.2 Limerock Composition; Tables 911-1 to 911-4, Limerock rows (PDF pp. 4-6)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-1-2",
+          "min": 97
+        }
+      ],
+      "note": "Table 911-4 sets only this sieve."
+    }
+  ],
+  "related": [
+    {
+      "id": "shell-base",
+      "relation": "often-confused-with",
+      "note": "Both are Florida base materials in FDOT Section 911."
+    },
+    {
+      "id": "dense-graded-base",
+      "relation": "often-confused-with",
+      "note": "Florida also has a crushed Graded Aggregate Base (Section 204); limerock is a separate Section 911 material."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Values read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

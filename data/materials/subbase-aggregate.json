@@ -43,6 +43,36 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         }
+      },
+      {
+        "key": "us-wa-ballast",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Ballast",
+        "spec_section": "9-03.9(1) Ballast",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.9(1) Ballast, grading table (p. 9-17)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "A roadway layer under crushed surfacing, not railroad track ballast. Los Angeles wear 40 percent maximum, Degradation Factor 15 minimum, sand equivalent 35 minimum."
+      },
+      {
+        "key": "us-wa-gravel-base",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Gravel Base",
+        "spec_section": "9-03.10 Aggregate for Gravel Base",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-03.10 Aggregate for Gravel Base",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Naturally occurring or processed granular material; largest particle not over two thirds of the layer depth; sand equivalent 30 minimum."
       }
     ]
   },
@@ -102,6 +132,75 @@
           "max": 15
         }
       ]
+    },
+    {
+      "spec": "us-wa-ballast",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-03.9(1) Ballast, grading table (p. 9-17)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2-1-2",
+          "min": 99,
+          "max": 100
+        },
+        {
+          "sieve": "in-2",
+          "min": 65,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 50,
+          "max": 85
+        },
+        {
+          "sieve": "no-4",
+          "min": 26,
+          "max": 44
+        },
+        {
+          "sieve": "no-40",
+          "max": 16
+        },
+        {
+          "sieve": "no-200",
+          "max": 9
+        }
+      ]
+    },
+    {
+      "spec": "us-wa-gravel-base",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-03.10 Aggregate for Gravel Base",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 22,
+          "max": 100
+        },
+        {
+          "sieve": "no-200",
+          "min": 0,
+          "max": 10
+        }
+      ]
     }
   ],
   "related": [
@@ -118,6 +217,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Bands read in the official agency documents cited."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added WSDOT Ballast and Gravel Base with their gradings."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

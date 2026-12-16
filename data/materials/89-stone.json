@@ -5,7 +5,7 @@
   "status": "draft",
   "category": "crushed-stone",
   "title": "Size No. 89 coarse aggregate",
-  "summary": "A very small stone that spans sizes 8 and 9. No public agency table read so far prints a standard No. 89 band, so this record has names only. Sold as washed or clean stone; each state prints its own band.",
+  "summary": "A very small stone that spans sizes 8 and 9, from 3/8 inch down to about the No. 16 sieve. Georgia prints a No. 89 band; other states may print their own band or a modified 89. Sold as washed or clean stone.",
   "names": {
     "consumer": [
       {
@@ -16,6 +16,22 @@
       {
         "name": "no. 89 stone",
         "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ga-size-89",
+        "jurisdiction": "US-GA",
+        "agency": "Georgia Department of Transportation",
+        "designation": "Size No. 89",
+        "spec_section": "Section 800 Coarse Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-gdot-su-800",
+          "locator": "Table 800.1 Sizes of Coarse Aggregates, row 89 (PDF p. 5)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
       }
     ]
   },
@@ -33,7 +49,56 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added the Georgia Size No. 89 band from GDOT Section 800, Table 800.1."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "gradations": [
+    {
+      "spec": "us-ga-size-89",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-gdot-su-800",
+        "locator": "Table 800.1 Sizes of Coarse Aggregates, row 89 (PDF p. 5)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 20,
+          "max": 55
+        },
+        {
+          "sieve": "no-8",
+          "min": 0,
+          "max": 15
+        },
+        {
+          "sieve": "no-16",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "no-50",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    }
+  ]
 }
