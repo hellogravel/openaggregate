@@ -1,5 +1,5 @@
 ---
-// Numbered source list. Each item: { source, locator, checked, read_from }.
+// Numbered source list. Each item: { source, locator, checked, read_from, label? }; label (a place) leads the line.
 import { source as getSource, READ_FROM } from '../lib/data.js';
 const { items, title = 'Sources' } = Astro.props as { items: any[]; title?: string };
 ---
@@ -10,6 +10,7 @@ const { items, title = 'Sources' } = Astro.props as { items: any[]; title?: stri
       const s = getSource(c.source);
       return (
         <li id={`src-${i + 1}`}>
+          {c.label && <><span class="src-label">{c.label}</span>: </>}
           {s ? <a href={s.url}>{s.publisher}, {s.title}</a> : c.source}
           {c.locator && <>, {c.locator}</>}.
           {c.checked && <> Checked {c.checked}.</>}

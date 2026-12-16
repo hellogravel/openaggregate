@@ -30,8 +30,9 @@ const notRead = statesNotRead();
 // Footnotes: one per table (row part of the locator dropped).
 const tableOf = (c) => ({ ...c, locator: c.locator.replace(/,? row [^,]+$/, '') });
 const all = [...groups.flatMap((x) => x.specs), ...noBandStates];
-const citations = [...new Map(all.map((s) => tableOf(s.citation)).map((c) => [`${c.source}|${c.locator}`, c])).values()];
-const noteFor = (c) => { const t = tableOf(c); return citations.findIndex((x) => x.source === t.source && x.locator === t.locator) + 1; };
+const citations = [...new Map(all.map((s) => [`${s.source.id}|${tableOf(s.citation).locator}`, s])).values()]
+  .sort((a, b) => a.place.localeCompare(b.place))
+  .map((s) => ({ ...tableOf(s.citation), label: s.place }));
 const stateCount = banded.size;
 const plain = (s) => new RegExp(`^(Size |Aggregate )?No\\.? ?${n}$|^${n}$`).test(s.designation);
 
@@ -52,26 +53,29 @@ const xOf = (si, gi) => PADL + si * W + 8 + gi * barW;
     <section class="section" style="padding-top: 0">
       <h2>Every printed band</h2>
       <div class="table-box">
-        <table class="t">
-          <caption>Percent passing by weight. Each row is one set of numbers and every state that prints it. A marked cell differs from band A (hover or focus it to see A's number). "·" means the band does not list that sieve.</caption>
+        <table class="t bands">
+          <caption>Percent passing by weight, from each state's spec; sources at the foot of the page. A is the band most states print. A shaded number differs from A (hover or focus it to see A's number). "·" means the band does not list that sieve.</caption>
           <thead>
-            <tr><th scope="col">Band</th><th scope="col">Printed by</th>{sieves.map((s) => <th scope="col" class="num">{sieveLabel(s)}</th>)}</tr>
+            <tr><th scope="col">Band</th>{sieves.map((s) => <th scope="col" class="num">{sieveLabel(s)}</th>)}<th scope="col" class="num">States</th></tr>
           </thead>
-          <tbody>
-            {groups.map((x) => (
-              <tr id={`band-${x.id}`}>
-                <th scope="row">{x.id}{x === refGroup && <div class="small muted">most states</div>}</th>
-                <td class="small">
-                  {x.specs.map((s, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>{s.place}</a>{!plain(s) && <span class="muted"> as {s.designation}</span>}<sup><a href={`#src-${noteFor(s.citation)}`}>{noteFor(s.citation)}</a></sup></>)}
-                </td>
+          {groups.map((x) => (
+            <tbody id={`band-${x.id}`}>
+              <tr>
+                <th scope="row" rowspan="2" class="band-id">{x.id}</th>
                 {sieves.map((id) => {
                   const v = band(cell(x.g, id));
                   if (!x.diff.has(id) || x === refGroup || !ref) return <td class="num">{v || <span class="muted">·</span>}</td>;
                   return <td class="num"><mark class="diff" tabindex="0" title={`Band A: ${band(cell(ref, id)) || 'not listed'}`}>{v || '·'}</mark></td>;
                 })}
+                <td class="num">{new Set(x.specs.map((s) => s.jurisdiction)).size}</td>
               </tr>
-            ))}
-          </tbody>
+              <tr class="who">
+                <td colspan={sieves.length + 1}><div class="who-list">
+                  {x.specs.map((s, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>{s.place}</a>{!plain(s) && <span class="muted"> as {s.designation}</span>}</>)}
+                </div></td>
+              </tr>
+            </tbody>
+          ))}
         </table>
       </div>
       {groups.length > 1 && (
@@ -100,7 +104,7 @@ const xOf = (si, gi) => PADL + si * W + 8 + gi * barW;
   <section class="section" style="padding-top: 0">
     <h2>States without a #{n} band</h2>
     <ul class="plain-list">
-      {noBandStates.length > 0 && <li>Name #{n} without printing a band of their own: {noBandStates.map((s, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>{s.place}</a><sup><a href={`#src-${noteFor(s.citation)}`}>{noteFor(s.citation)}</a></sup></>)}.</li>}
+      {noBandStates.length > 0 && <li>Name #{n} without printing a band of their own: {noBandStates.map((s, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>{s.place}</a></>)}.</li>}
       {without.length > 0 && <li>Print size bands, but not for #{n}: {without.map((c, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(c)}/`}>{placeName(c)}</a></>)}.</li>}
       {Object.keys(SYSTEM_LABEL).map((k) => {
         const list = own.filter((s) => s.system === k);
