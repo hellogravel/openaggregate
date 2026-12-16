@@ -7,6 +7,9 @@ import {
   DIAGRAM_LABELS,
   DRIVEWAY_BUILD_SPECS,
   FRENCH_DRAIN_SPECS,
+  GUIDE_SECTION_IDS,
+  GUIDE_SECTION_MAX_CALLOUT_CHARS,
+  GUIDE_SECTION_SPECS,
   PAVER_BASE_SPECS,
   RETAINING_WALL_SPECS,
   SCALE_BAR_IN,
@@ -22,6 +25,7 @@ import {
   buildDrivewayCrossSectionDiagram,
   buildDrivewayStoneScaleDiagram,
   buildFrenchDrainDiagram,
+  buildGuideSectionDiagram,
   buildIsometricLayerStackSvg,
   buildMaterialScaleCard,
   buildPaverBaseDiagram,
@@ -248,7 +252,7 @@ describe('WCAG AA token compliance & label legibility across ALL sitewide diagra
     expect(meetsWcagAA(DIAGRAM_COLORS.signalGreen, DIAGRAM_COLORS.panel)).toBe(false);
   });
 
-  it('never renders clay text and keeps every readable SVG label >= 12px at 800px desktop and 375px mobile across all 8 diagrams', () => {
+  it('never renders clay text and keeps every readable SVG label >= 12px at 800px desktop and 375px mobile across all static diagrams', () => {
     const mobilePanelWidthPx = 303;
     const desktopWidthByCols: Record<1 | 2 | 3, number> = {
       1: 540,
@@ -321,7 +325,7 @@ describe('100% EN/ES label parity, voice discipline, and shared geometry', () =>
     }
   });
 
-  it('produces identical SVG geometry for EN and ES across all 8 static diagram generators', () => {
+  it('produces identical SVG geometry for EN and ES across all static diagram generators', () => {
     for (const id of STATIC_DIAGRAM_IDS) {
       const en = resolveDiagram(id, 'en')!;
       const es = resolveDiagram(id, 'es')!;
@@ -462,6 +466,94 @@ describe('Core kit-of-parts primitives, parametric registry, and photo overlay m
       expect(card.svg).toContain('preserveAspectRatio="xMidYMid slice"');
       expect(card.svg).toContain('data-scale-primitive="us-quarter"');
       expect(card.svg).toContain('data-scale-primitive="scale-bar"');
+    }
+  });
+});
+
+describe('Cross-sections drawn from one public guide each', () => {
+  // The words that must appear in each caption: the guide it follows.
+  const SOURCE_NAMES: Record<(typeof GUIDE_SECTION_IDS)[number], RegExp> = {
+    'dry-well': /New Hampshire DES/,
+    'septic-trench': /Iowa.*567—69\.9/,
+    'driveway-culvert': /Stark/,
+    'construction-entrance': /Ohio EPA.*5\.2/,
+    'livestock-pad': /Penn State Extension.*Kentucky AEN-79/,
+    'stone-lined-ditch': /Vermont Better Roads Manual \(2024\)/,
+  };
+
+  it('registers every guide section as a static diagram with one panel', () => {
+    for (const id of GUIDE_SECTION_IDS) {
+      expect(STATIC_DIAGRAM_IDS).toContain(id);
+      const fig = resolveDiagram(id, 'en')!;
+      expect(fig.columns).toBe(1);
+      expect(fig.panels).toHaveLength(1);
+      expect(fig.panels![0].svg).not.toMatch(/NaN|undefined|Infinity/);
+    }
+  });
+
+  it('names its guide in the caption and says the drawing is not to scale, in both languages', () => {
+    for (const id of GUIDE_SECTION_IDS) {
+      const en = buildGuideSectionDiagram(id, 'en');
+      const es = buildGuideSectionDiagram(id, 'es');
+      expect(en.caption.startsWith('Not to scale. From ')).toBe(true);
+      expect(es.caption.startsWith('Escala ilustrativa. Según ')).toBe(true);
+      expect(en.caption).toMatch(SOURCE_NAMES[id]);
+      expect(es.caption).toMatch(SOURCE_NAMES[id]);
+    }
+  });
+
+  it('draws the numbers recorded for its guide in specs.ts', () => {
+    const inch = (n: number): string => `${n}"`;
+    const drawn = (id: (typeof GUIDE_SECTION_IDS)[number], locale: 'en' | 'es'): string => {
+      const d = buildGuideSectionDiagram(id, locale);
+      return `${d.caption} ${d.panel.svg.replace(/&quot;/g, '"')}`;
+    };
+    const s = GUIDE_SECTION_SPECS;
+    const expected: Record<(typeof GUIDE_SECTION_IDS)[number], string[]> = {
+      'dry-well': [inch(s['dry-well'].soilCoverIn), '1/2"', '1 1/2"', `${s['dry-well'].typicalDepthFt} ft`],
+      'septic-trench': [
+        inch(s['septic-trench'].trenchWidthMinIn),
+        inch(s['septic-trench'].trenchWidthMaxIn),
+        `≥ ${inch(s['septic-trench'].gravelUnderPipeMinIn)}`,
+        `≥ ${inch(s['septic-trench'].separationMinIn)}`,
+        '3/4"',
+        '2 1/2"',
+      ],
+      'driveway-culvert': [
+        `≥ ${inch(s['driveway-culvert'].coverMinIn)}`,
+        `≥ ${inch(s['driveway-culvert'].beddingMinIn)}`,
+        `${s['driveway-culvert'].pipeMinLengthFt} ft`,
+      ],
+      'construction-entrance': [
+        `≥ ${inch(s['construction-entrance'].thicknessMinIn)}`,
+        inch(s['construction-entrance'].thicknessHeavyUseIn),
+        `≥ ${s['construction-entrance'].lengthMinFt} ft`,
+        `≥ ${s['construction-entrance'].widthMinFt} ft`,
+      ],
+      'livestock-pad': [
+        `${inch(s['livestock-pad'].coarseMinIn)}–${inch(s['livestock-pad'].coarseMaxIn)}`,
+        `≥ ${inch(s['livestock-pad'].fineMinIn)}`,
+        `${s['livestock-pad'].padPastFeederFt} ft`,
+      ],
+      'stone-lined-ditch': [
+        `≥ ${s['stone-lined-ditch'].depthBelowShoulderMinFt} ft`,
+        inch(s['stone-lined-ditch'].stoneMaxIn),
+        `${s['stone-lined-ditch'].stoneAtSlopePct}%`,
+      ],
+    };
+    for (const id of GUIDE_SECTION_IDS) {
+      const text = drawn(id, 'en');
+      for (const value of expected[id]) expect(text, `${id} should show ${value}`).toContain(value);
+    }
+  });
+
+  it('keeps every callout line short enough for the label rail in both languages', () => {
+    for (const locale of ['en', 'es'] as const) {
+      for (const id of GUIDE_SECTION_IDS) {
+        for (const [key, line] of Object.entries(DIAGRAM_LABELS[locale].guideSections[id].callouts)) {
+          expect(line.length, `${locale} ${id}.${key}: "${line}"`).toBeLessThanOrEqual(GUIDE_SECTION_MAX_CALLOUT_CHARS);
+        }
+      }
     }
   });
 });

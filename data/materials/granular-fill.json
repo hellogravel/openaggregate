@@ -158,8 +158,87 @@
     },
     {
       "date": "2026-12-16",
+      "change": "Added estimating density, bulk density compacted, loose to compacted ratio, expansion compacted to loose from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
       "change": "Added WSDOT Gravel Borrow with its grading."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "estimating_density": [
+      {
+        "low": 125,
+        "high": 125,
+        "unit": "lb/ft3",
+        "kind": "rule-of-thumb",
+        "scope": "Granular backfill (Iowa DOT). Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+        "citation": {
+          "source": "src-iowadot-design-manual-1b4",
+          "locator": "Table 2: Granular Material Densities, row Granular Backfill",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "bulk_density_compacted": [
+      {
+        "low": 1.5,
+        "high": 1.7,
+        "unit": "t/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Backfill granular (grade 1 or 2) (WisDOT guideline). WisDOT guideline factor for compacted material, reprinted in the report. Regional experience, not a test result.",
+        "citation": {
+          "source": "src-wisdot-whrp-g22-05",
+          "locator": "Table 1.2 Compacted aggregate conversion factors (WisDOT, 2022a), row Backfill Granular (Grade 1 or 2)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 1.62,
+        "high": 1.66,
+        "unit": "t/yd3",
+        "kind": "measured",
+        "scope": "Backfill granular (grade 1 or 2) (Wisconsin samples). Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+        "citation": {
+          "source": "src-wisdot-whrp-g22-05",
+          "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Granular (Grade 1 or 2)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "loose_to_compacted_ratio": [
+      {
+        "low": 1.38,
+        "high": 1.52,
+        "unit": "ratio",
+        "kind": "derived",
+        "scope": "Backfill granular (grade 1 or 2) (Wisconsin samples). One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+        "citation": {
+          "source": "src-wisdot-whrp-g22-05",
+          "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Granular (Grade 1 or 2)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "expansion_compacted_to_loose": [
+      {
+        "low": 38,
+        "high": 52,
+        "unit": "percent",
+        "kind": "measured",
+        "scope": "Backfill granular (grade 1 or 2) (Wisconsin samples). Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+        "citation": {
+          "source": "src-wisdot-whrp-g22-05",
+          "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Granular (Grade 1 or 2)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  }
 }

@@ -220,8 +220,42 @@
     },
     {
       "date": "2026-12-16",
+      "change": "Added estimating density from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
       "change": "Added WSDOT Ballast and Gravel Base with their gradings."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "estimating_density": [
+      {
+        "low": 135,
+        "high": 135,
+        "unit": "lb/ft3",
+        "kind": "rule-of-thumb",
+        "scope": "Granular subbase (Iowa DOT). Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+        "citation": {
+          "source": "src-iowadot-design-manual-1b4",
+          "locator": "Table 2: Granular Material Densities, row Granular Subbase",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 140,
+        "high": 140,
+        "unit": "lb/ft3",
+        "kind": "rule-of-thumb",
+        "scope": "Modified subbase (Iowa DOT). Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+        "citation": {
+          "source": "src-iowadot-design-manual-1b4",
+          "locator": "Table 2: Granular Material Densities, row Modified Subbase",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  }
 }

@@ -11,6 +11,8 @@
  * - `retaining-wall`
  * - `truck-access`
  * - `volume-scale`
+ * - `dry-well`, `septic-trench`, `driveway-culvert`, `construction-entrance`, `livestock-pad`,
+ *   `stone-lined-ditch` (one public guide each; see diagrams/guide-sections.ts)
  */
 
 import type { Locale } from './locale';
@@ -21,6 +23,7 @@ import {
   type StoneScaleCardResult,
 } from './diagrams/driveway-stone-scale';
 import { buildFrenchDrainDiagram } from './diagrams/french-drain';
+import { buildGuideSectionDiagram, isGuideSectionId } from './diagrams/guide-sections';
 import {
   buildMaterialScaleCard,
   buildStoneSizeLadderDiagram,
@@ -43,6 +46,12 @@ export const STATIC_DIAGRAM_IDS = [
   'retaining-wall',
   'truck-access',
   'volume-scale',
+  'dry-well',
+  'septic-trench',
+  'driveway-culvert',
+  'construction-entrance',
+  'livestock-pad',
+  'stone-lined-ditch',
 ] as const;
 
 export type StaticDiagramId = (typeof STATIC_DIAGRAM_IDS)[number];
@@ -237,6 +246,20 @@ export function resolveDiagram(
       columns: 2,
       variant: 'field-guide',
       panels: d.panels,
+    };
+  }
+
+  if (isGuideSectionId(cleanId)) {
+    const d = buildGuideSectionDiagram(cleanId, locale, prefix);
+    return {
+      id: cleanId,
+      locale,
+      title: d.title,
+      ariaLabel: d.ariaLabel,
+      caption: d.caption,
+      columns: 1,
+      variant: 'field-guide',
+      panels: [d.panel],
     };
   }
 
