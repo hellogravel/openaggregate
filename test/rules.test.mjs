@@ -121,3 +121,15 @@ test('derivation, role and read_from accept only known values', () => {
   assert.ok(has(res, /role/));
   assert.ok(has(res, /read_from/));
 });
+
+test('standards catalog and crosswalk load and cross-reference', async () => {
+  const { loadData } = await import('../tools/lib.mjs');
+  const { standards, crosswalk } = loadData();
+  const ids = new Set(standards.standards.map((s) => s.id));
+  assert.ok(standards.standards.length > 0);
+  for (const r of crosswalk.rows) assert.ok(ids.has(r.standard), r.standard);
+  // Paid documents are listed but never become sources.
+  const { sources } = loadData();
+  const srcIds = new Set(sources.sources.map((s) => s.id));
+  for (const s of standards.standards.filter((x) => x.access === 'paid')) assert.ok(!srcIds.has(s.id), s.id);
+});

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openaggregate.org/schema/crosswalk.schema.json",
+  "title": "OpenAggregate standards crosswalk",
+  "description": "What each system calls the same material or test. A shared job never means a shared grading.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rows"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "note": { "type": "string" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["concept", "system", "scope", "designation", "standard", "relationship"],
+        "properties": {
+          "concept": { "type": "string", "minLength": 1 },
+          "system": { "type": "string", "minLength": 1 },
+          "scope": { "enum": ["state", "provincial", "federal", "national", "international"] },
+          "designation": { "type": "string", "minLength": 1 },
+          "standard": { "type": "string", "description": "An id in data/standards.json." },
+          "locator": { "type": "string" },
+          "relationship": {
+            "enum": ["same job, own grading", "same job, own classes", "copies national sizes", "different naming system", "national model, paid", "origin of the numbers, paid", "test method, paid"]
+          },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

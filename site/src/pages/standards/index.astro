@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import { standards, CREDIT, LICENSE_URL } from '../../lib/data.js';
+import { placeName } from '../../lib/states.js';
+
+const SCOPES = ['state', 'provincial', 'federal', 'national', 'international'];
+const rows = [...standards].sort((a, b) => SCOPES.indexOf(a.scope) - SCOPES.indexOf(b.scope) || placeName(a.jurisdiction).localeCompare(placeName(b.jurisdiction)) || a.title.localeCompare(b.title));
+const count = (f) => standards.filter(f).length;
+const states = new Set(standards.filter((s) => s.scope === 'state' && s.jurisdiction.startsWith('US-') && s.access !== 'unknown').map((s) => s.jurisdiction)).size;
+const linkText = (s) => (s.access === 'paid' ? (s.link_checked ? 'Store page' : 'Publisher store') : s.url?.endsWith('.pdf') ? 'Open PDF' : 'Open');
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Aggregate standards and specifications',
+  description: 'Where to find every state, federal, national and international aggregate specification, and whether it is free.',
+  url: new URL('/standards/', Astro.site).href,
+  license: LICENSE_URL,
+  creditText: CREDIT,
+  isAccessibleForFree: true,
+  distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/downloads/standards.csv', Astro.site).href }],
+};
+---
+<Base title="Aggregate standards and specifications: every state, federal and international" description="Every state DOT spec book plus federal, national and international aggregate standards. Free ones linked, paid ones marked with a store link." section="standards" jsonld={jsonld} crumbs={[['Home', '/'], ['Standards']]}>
+  <section class="section">
+    <h1>Aggregate standards and specifications</h1>
+    <p class="lede">A spec book is where a state's transportation agency prints the sizes and gradings it buys. States copy some tables from national standards and write their own for base, so names and bands differ. Free documents are linked. Paid national and international standards are listed with a store link: we never quote them, and our numbers cite the free state books instead.</p>
+    <div class="facts" style="max-width: 760px">
+      <div class="fact"><div class="k">Documents listed</div><div class="v">{standards.length}</div></div>
+      <div class="fact"><div class="k">US states with a book</div><div class="v">{states}</div></div>
+      <div class="fact"><div class="k">Free</div><div class="v">{count((s) => s.access === 'free')}</div></div>
+      <div class="fact"><div class="k">Paid</div><div class="v">{count((s) => s.access === 'paid')}</div></div>
+    </div>
+    <p><a href="/standards/crosswalk/"><strong>How the systems line up: the crosswalk</strong></a></p>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="filters" role="group" aria-label="Filter the list">
+      <label>Scope
+        <select id="f-scope" aria-controls="std-table">
+          <option value="">All</option>
+          {SCOPES.map((s) => <option value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}
+        </select>
+      </label>
+      <label>Access
+        <select id="f-access" aria-controls="std-table">
+          <option value="">Free and paid</option>
+          <option value="free">Free</option>
+          <option value="paid">Paid</option>
+        </select>
+      </label>
+      <label>Search
+        <input id="f-q" type="search" placeholder="Virginia, riprap, sieve" aria-controls="std-table" />
+      </label>
+      <a class="btn ghost" href="/downloads/standards.csv">Download CSV</a>
+    </div>
+    <p class="small muted" id="f-count" aria-live="polite"></p>
+    <div class="table-box">
+      <table class="t" id="std-table">
+        <thead>
+          <tr><th scope="col">Where</th><th scope="col">Document</th><th scope="col">Edition</th><th scope="col">Covers</th><th scope="col">Access</th><th scope="col">Checked</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((s) => (
+            <tr id={s.id} data-scope={s.scope} data-access={s.access} data-text={`${placeName(s.jurisdiction)} ${s.publisher} ${s.designation ?? ''} ${s.title} ${s.covers ?? ''}`.toLowerCase()}>
+              <td>{placeName(s.jurisdiction)}<div class="small muted">{s.scope}</div></td>
+              <td>
+                <div>{s.designation && <strong>{s.designation}: </strong>}{s.title}</div>
+                <div class="small muted">{s.publisher}</div>
+                {s.note && <div class="small muted">{s.note}</div>}
+              </td>
+              <td class="small">{s.edition ?? ''}</td>
+              <td class="small">{s.covers ?? ''}</td>
+              <td>
+                <span class={`badge ${s.access}`}>{s.access === 'free' ? 'Free' : s.access === 'paid' ? 'Paid' : 'Not found yet'}</span>
+                {s.url && <div class="small"><a href={s.url} rel={s.access === 'paid' ? 'nofollow' : undefined}>{linkText(s)}</a></div>}
+                {s.access === 'paid' && <div class="small muted">Listed, not quoted</div>}
+              </td>
+              <td class="small num">{s.link_checked ?? 'not yet'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">"Checked" is the date we opened the link. A paid row without a date links the publisher's store home; the product page is still to confirm. Spot a newer edition? <a href="/contribute/">Tell us</a>.</p>
+  </section>
+  <script is:inline>
+    (() => {
+      const scope = document.getElementById('f-scope'), access = document.getElementById('f-access'), q = document.getElementById('f-q'), out = document.getElementById('f-count');
+      const rows = [...document.querySelectorAll('#std-table tbody tr')];
+      const run = () => {
+        const v = q.value.trim().toLowerCase();
+        let n = 0;
+        rows.forEach((tr) => {
+          const show = (!scope.value || tr.dataset.scope === scope.value) && (!access.value || tr.dataset.access === access.value) && (!v || tr.dataset.text.includes(v));
+          tr.hidden = !show; if (show) n++;
+        });
+        out.textContent = `Showing ${n} of ${rows.length} documents.`;
+      };
+      [scope, access].forEach((el) => el.addEventListener('change', run));
+      q.addEventListener('input', run);
+    })();
+  </script>
+</Base>

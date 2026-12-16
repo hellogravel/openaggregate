@@ -1,5 +1,33 @@
 # site
 
-The openaggregate.org website: a page per material, the download gallery, and About. Not built yet.
+The openaggregate.org website: a static [Astro](https://astro.build) site built from the repository's data. Code is MIT.
 
-The site reads from `dist/` (built by `npm run export`) so every page shows the same sourced numbers as the downloads. The About page names Hello Gravel as maintainer. The default theme stays neutral and unbranded.
+```sh
+npm ci            # at the repo root (the exporter needs ajv)
+cd site && npm ci
+npm run dev       # http://localhost:4321
+npm run build     # static files in site/dist/
+```
+
+`npm run build` first runs `tools/export.mjs` into `site/public/downloads/`, so the downloads on /data/ are the same files every page is built from. The exporter refuses to run on invalid data.
+
+## Where things come from
+
+| Page | Reads |
+| --- | --- |
+| /materials/, /materials/{id}/ | `data/materials/*.json`, `data/sources.json`, `data/sieves.json` |
+| /names/, /names/{slug}/ | spec names in the material records; which names get a page: `src/data/name-pages.js` |
+| /diagrams/, /diagrams/{slug}/ | pictures in `gallery/` (built by `packages/diagrams`); page list and layers: `src/data/diagrams.js` |
+| /standards/, /standards/crosswalk/ | `data/standards.json`, `data/crosswalk.json` |
+| /data/ | the export in `public/downloads/` |
+
+## Gates kept in code
+
+- A name page exists only for a designation that a material record cites to an agency spec.
+- A diagram page is built only when its picture exists in `gallery/`. Layer depths show only with a citation; until every layer has one, the page is `noindex` and stays out of the sitemap.
+- The standards catalog lists paid documents with a store link and no prices. It is never a source of numbers.
+- Every number on a page is read from a record that carries its citation; pages show the source beside it.
+
+## Theme
+
+Neutral and unbranded: teal `#1F9A8A` (text teal `#17786B` for contrast), ink `#1E2A2E`, Space Grotesk headings, Inter body (self-hosted through Fontsource, no third-party font requests). Credit line in the footer: "OpenAggregate by Hello Gravel (openaggregate.org)".

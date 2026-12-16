@@ -1,0 +1,22 @@
+---
+// Numbered source list. Each item: { source, locator, checked, read_from }.
+import { source as getSource, READ_FROM } from '../lib/data.js';
+const { items, title = 'Sources' } = Astro.props as { items: any[]; title?: string };
+---
+<section class="section sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">{title}</h2>
+  <ol>
+    {items.map((c, i) => {
+      const s = getSource(c.source);
+      return (
+        <li id={`src-${i + 1}`}>
+          {s ? <a href={s.url}>{s.publisher}, {s.title}</a> : c.source}
+          {c.locator && <>, {c.locator}</>}.
+          {c.checked && <> Checked {c.checked}.</>}
+          {c.read_from && c.read_from !== 'official-document' && <> <span class="badge warn">{READ_FROM[c.read_from]}</span></>}
+        </li>
+      );
+    })}
+  </ol>
+  <p class="small muted">The state's published spec prevails. Every number on this page comes from the source beside it.</p>
+</section>

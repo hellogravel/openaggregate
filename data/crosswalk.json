@@ -1,0 +1,724 @@
+{
+  "$schema": "../schema/crosswalk.schema.json",
+  "note": "What each system calls the same material or test. Same job does not mean same grading: compare bands on the material pages.",
+  "rows": [
+    {
+      "concept": "dense-graded base",
+      "system": "Alabama",
+      "scope": "state",
+      "designation": "Crushed Aggregate Base, Type B",
+      "standard": "src-aldot-std-specs-2026",
+      "locator": "Section 825 Crushed Aggregate Base Materials",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Alaska",
+      "scope": "state",
+      "designation": "Aggregate Base Course, Grading D-1",
+      "standard": "src-akdot-sshc-2020",
+      "locator": "Subsection 703-2.03 Aggregate for Base and Surface Course",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Arizona",
+      "scope": "state",
+      "designation": "Aggregate Base, Class 2",
+      "standard": "src-adot-std-specs-2021",
+      "locator": "Section 303 Aggregate Subbases and Aggregate Bases",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Arkansas",
+      "scope": "state",
+      "designation": "Aggregate Base Course, Class 7",
+      "standard": "src-ardot-std-specs-2014",
+      "locator": "Section 303 Aggregate Base Course",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "California",
+      "scope": "state",
+      "designation": "Class 2 aggregate base, 1-1/2 inch maximum",
+      "standard": "src-caltrans-std-specs-2025",
+      "locator": "Section 26 Aggregate Bases",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Colorado",
+      "scope": "state",
+      "designation": "Aggregate Base Course (Class 6)",
+      "standard": "src-cdot-std-specs-2025",
+      "locator": "Section 304 Aggregate Base Course; 703.03",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Connecticut",
+      "scope": "state",
+      "designation": "Processed Aggregate Base",
+      "standard": "src-ctdot-form-819-2024",
+      "locator": "Section 3.04 Processed Aggregate Base; M.05.01",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Delaware",
+      "scope": "state",
+      "designation": "Graded Aggregate Base Course (GABC), Type B",
+      "standard": "src-deldot-std-specs-2026",
+      "locator": "Section 301 GABC; Section 1004 Table 1004.2-1",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Florida",
+      "scope": "state",
+      "designation": "Graded Aggregate Base",
+      "standard": "src-fdot-std-specs-fy2026-27",
+      "locator": "Section 204 Graded Aggregate Base",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Georgia",
+      "scope": "state",
+      "designation": "Graded Aggregate, Group I",
+      "standard": "src-gdot-sp-815-2026",
+      "locator": "Section 815 Graded Aggregate",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Hawaii",
+      "scope": "state",
+      "designation": "Aggregate for Untreated Base, 1-1/2 inch maximum nominal size",
+      "standard": "src-hdot-std-specs-2005-703",
+      "locator": "Section 304 Aggregate Base Course; 703.06",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Idaho",
+      "scope": "state",
+      "designation": "Aggregate for Untreated Base, 3/4 inch Type B",
+      "standard": "src-itd-std-specs-2023",
+      "locator": "Section 303 Aggregate Base; 703.04",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Illinois",
+      "scope": "state",
+      "designation": "Coarse aggregate gradation CA 6",
+      "standard": "src-idot-std-specs-2022",
+      "locator": "Section 1004 Coarse Aggregates; Art. 1004.04 aggregate base course",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Indiana",
+      "scope": "state",
+      "designation": "Coarse Aggregate No. 53 (dense graded)",
+      "standard": "src-indot-std-specs-2026-div900",
+      "locator": "Section 301 Aggregate Base; 904.03",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Iowa",
+      "scope": "state",
+      "designation": "Gradation No. 14 (modified subbase)",
+      "standard": "src-iowadot-gs-appendix",
+      "locator": "Section 4123 Modified Subbase Material",
+      "relationship": "same job, own grading",
+      "note": "subbase used as base layer"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Kansas",
+      "scope": "state",
+      "designation": "Aggregate Base, Type AB-3",
+      "standard": "src-kdot-std-specs-2015-1104",
+      "locator": "Section 1104 Aggregates for Aggregate Base Construction",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Kentucky",
+      "scope": "state",
+      "designation": "Dense Graded Aggregate (DGA)",
+      "standard": "src-kytc-std-specs-2026-div800",
+      "locator": "Section 302 Aggregate Base Courses; Section 805",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Louisiana",
+      "scope": "state",
+      "designation": "Base Course Aggregates, Stone",
+      "standard": "src-ladotd-lssrb-2026",
+      "locator": "Section 301 Class I Base Course; 1003.3.010",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Maine",
+      "scope": "state",
+      "designation": "Aggregate for Base, Type A",
+      "standard": "src-mainedot-std-specs-2026",
+      "locator": "Section 703.06 Aggregate for Base and Subbase",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Maryland",
+      "scope": "state",
+      "designation": "Graded Aggregate Base (GAB)",
+      "standard": "src-mdotsha-std-specs-2026",
+      "locator": "Section 901 Aggregates",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Massachusetts",
+      "scope": "state",
+      "designation": "Dense Graded Crushed Stone for Sub-base",
+      "standard": "src-massdot-std-specs-2026-div3",
+      "locator": "M2.01.7; Section 402",
+      "relationship": "same job, own grading",
+      "note": "subbase used as base layer"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Michigan",
+      "scope": "state",
+      "designation": "Dense-Graded Aggregate 21AA",
+      "standard": "src-mdot-mi-std-specs-2020",
+      "locator": "Section 302 Aggregate Base Course; 902",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Minnesota",
+      "scope": "state",
+      "designation": "Aggregate Base Class 5",
+      "standard": "src-mndot-std-specs-2020",
+      "locator": "Section 3138 Aggregate for Surface and Base Courses",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Mississippi",
+      "scope": "state",
+      "designation": "Crushed Stone Aggregate, Size No. 610",
+      "standard": "src-mdot-ms-std-specs-2017",
+      "locator": "Section 304 Granular Courses; 703.04",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Missouri",
+      "scope": "state",
+      "designation": "Type 5 Aggregate for Base",
+      "standard": "src-modot-std-specs-2025",
+      "locator": "Section 304 Aggregate Base Course; 1007",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Montana",
+      "scope": "state",
+      "designation": "Crushed Base Course Type A, Grade 6A",
+      "standard": "src-mdt-std-specs-2025",
+      "locator": "Section 301; 701.02.4",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Nebraska",
+      "scope": "state",
+      "designation": "Crushed Rock for Base Course",
+      "standard": "src-ndot-ne-std-specs-2017-1033",
+      "locator": "Section 305 Crushed Rock Base Course; 1033.02 para 7",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Nevada",
+      "scope": "state",
+      "designation": "Type 2 Class A Aggregate Base",
+      "standard": "src-ndot-nv-std-specs-2014",
+      "locator": "Section 302; 704.03.04",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "New Hampshire",
+      "scope": "state",
+      "designation": "Crushed Gravel (Item 304.3)",
+      "standard": "src-nhdot-std-specs-2026",
+      "locator": "Section 304 Aggregate Base Course",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "New Jersey",
+      "scope": "state",
+      "designation": "Dense-Graded Aggregate (DGA)",
+      "standard": "src-njdot-std-specs-2019",
+      "locator": "Section 302 Base Courses; 901.10",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "New Mexico",
+      "scope": "state",
+      "designation": "Base Course, Type I",
+      "standard": "src-nmdot-std-specs-2019",
+      "locator": "Section 303 Base Course",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "New York",
+      "scope": "state",
+      "designation": "Subbase Course, Type 2",
+      "standard": "src-nysdot-std-specs-usc",
+      "locator": "Section 304 Subbase Course; 733-04",
+      "relationship": "same job, own grading",
+      "note": "subbase used as base layer"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "North Carolina",
+      "scope": "state",
+      "designation": "Aggregate Base Course (ABC)",
+      "standard": "src-ncdot-std-specs-2024",
+      "locator": "Section 520 Aggregate Base Course; 1005",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "North Dakota",
+      "scope": "state",
+      "designation": "Aggregate Base Course, Class 5",
+      "standard": "src-nddot-std-specs-2026",
+      "locator": "Section 302; 816.02",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Ohio",
+      "scope": "state",
+      "designation": "Aggregate Base (Item 304)",
+      "standard": "src-odot-oh-cms-2023",
+      "locator": "Item 304 Aggregate Base; 703.17",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Oklahoma",
+      "scope": "state",
+      "designation": "Aggregate Base, Type A",
+      "standard": "src-odot-ok-std-specs-2019",
+      "locator": "Section 303; 703.01",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Oregon",
+      "scope": "state",
+      "designation": "Dense-Graded Base Aggregate, 3/4\"-0",
+      "standard": "src-odot-or-std-specs-2024",
+      "locator": "Section 00641; 02630.10",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Pennsylvania",
+      "scope": "state",
+      "designation": "Coarse Aggregate No. 2A",
+      "standard": "src-penndot-pub408-2026",
+      "locator": "Section 350 Subbase; 703.2",
+      "relationship": "same job, own grading",
+      "note": "subbase used as base layer"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Rhode Island",
+      "scope": "state",
+      "designation": "Gravel Borrow (M01.09 Table I, Column Ia)",
+      "standard": "src-ridot-blue-book-2026-08",
+      "locator": "Section 301 Aggregate and Gravel Base Courses; M01.09",
+      "relationship": "same job, own grading",
+      "note": "gravel base/subbase"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "South Carolina",
+      "scope": "state",
+      "designation": "Graded Aggregate Base, Macadam Base Course",
+      "standard": "src-scdot-std-specs-2025",
+      "locator": "Section 305 Graded Aggregate Base",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "South Dakota",
+      "scope": "state",
+      "designation": "Base Course",
+      "standard": "src-sddot-std-specs-2025",
+      "locator": "Section 260 Granular Bases and Surfacing; 882",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Tennessee",
+      "scope": "state",
+      "designation": "Mineral Aggregate Base, Type A (Grading D)",
+      "standard": "src-tdot-std-specs-2026",
+      "locator": "Section 303 Mineral Aggregate Base; 903.05",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Texas",
+      "scope": "state",
+      "designation": "Flexible Base, Grade 1-2",
+      "standard": "src-txdot-item-247-2024",
+      "locator": "Item 247 Flexible Base",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Utah",
+      "scope": "state",
+      "designation": "Untreated Base Course (UTBC)",
+      "standard": "src-udot-std-specs-2026",
+      "locator": "Section 02721 Untreated Base Course",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Vermont",
+      "scope": "state",
+      "designation": "Dense Graded Crushed Stone for Subbase",
+      "standard": "src-vtrans-std-specs-2024",
+      "locator": "Section 301 Subbase; 704.06",
+      "relationship": "same job, own grading",
+      "note": "subbase used as base layer"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Virginia",
+      "scope": "state",
+      "designation": "Size No. 21A",
+      "standard": "src-vdot-road-bridge-2020",
+      "locator": "Section 208 Subbase and Aggregate Base Material",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Washington",
+      "scope": "state",
+      "designation": "Crushed Surfacing Base Course (CSBC)",
+      "standard": "src-wsdot-m41-10-2027-div9",
+      "locator": "Section 4-04 Ballast and Crushed Surfacing; 9-03.9(3)",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "West Virginia",
+      "scope": "state",
+      "designation": "Aggregate Base Course, Class 1",
+      "standard": "src-wvdoh-std-specs-2023",
+      "locator": "Section 307; 704.6",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Wisconsin",
+      "scope": "state",
+      "designation": "Base Aggregate Dense 1 1/4-Inch",
+      "standard": "src-wisdot-std-specs-2025-305",
+      "locator": "Section 305 Dense Graded Base",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Wyoming",
+      "scope": "state",
+      "designation": "Grading W",
+      "standard": "src-wydot-std-specs-2021",
+      "locator": "Section 301; 803.4.4",
+      "relationship": "same job, own grading",
+      "note": "base or subbase (contract names the grading)"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "FHWA Federal Lands",
+      "scope": "federal",
+      "designation": "Gradings A-H (Table 703-2)",
+      "standard": "fhwa-fp-24",
+      "locator": "Section 703",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "FAA airports",
+      "scope": "federal",
+      "designation": "P-209 Crushed Aggregate Base",
+      "standard": "faa-ac-150-5370-10h",
+      "locator": "Item P-209",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "US military",
+      "scope": "federal",
+      "designation": "Graded crushed aggregate base",
+      "standard": "ufgs-32-11-23",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "ASTM",
+      "scope": "national",
+      "designation": "D2940 base gradation",
+      "standard": "astm-d2940",
+      "relationship": "national model, paid"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "AASHTO",
+      "scope": "national",
+      "designation": "M 147 gradings A-F",
+      "standard": "aashto-m147",
+      "relationship": "national model, paid"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Ontario",
+      "scope": "provincial",
+      "designation": "Granular A",
+      "standard": "opss-1010",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "United Kingdom",
+      "scope": "national",
+      "designation": "Type 1 unbound mixture",
+      "standard": "uk-mchw-803",
+      "locator": "Clause 803",
+      "relationship": "same job, own grading",
+      "note": "Sub-base in UK usage."
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "New South Wales",
+      "scope": "state",
+      "designation": "DGB20",
+      "standard": "tfnsw-3051",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "Queensland",
+      "scope": "state",
+      "designation": "Unbound base (type per MRTS05)",
+      "standard": "tmr-mrts05",
+      "relationship": "same job, own grading",
+      "note": "Type names to read."
+    },
+    {
+      "concept": "dense-graded base",
+      "system": "New Zealand",
+      "scope": "national",
+      "designation": "M/4 basecourse (AP40/AP20)",
+      "standard": "nzta-m4",
+      "relationship": "same job, own grading"
+    },
+    {
+      "concept": "coarse size numbers",
+      "system": "ASTM / AASHTO",
+      "scope": "national",
+      "designation": "Size Nos. 1-8, 57, 67, 357, 467...",
+      "standard": "astm-d448",
+      "relationship": "origin of the numbers, paid",
+      "note": "AASHTO M 43 is the twin."
+    },
+    {
+      "concept": "coarse size numbers",
+      "system": "most US states",
+      "scope": "state",
+      "designation": "Copied size tables (e.g. KYTC Sec 805, CTDOT M.01.02)",
+      "standard": "src-kytc-std-specs-2026-div800",
+      "relationship": "copies national sizes",
+      "note": "Free citation path we use."
+    },
+    {
+      "concept": "coarse size numbers",
+      "system": "Europe",
+      "scope": "international",
+      "designation": "d/D sizes (e.g. 4/20, 10/20)",
+      "standard": "bs-en-12620",
+      "relationship": "different naming system",
+      "note": "No one-to-one match: compare on the gradation chart."
+    },
+    {
+      "concept": "concrete sand",
+      "system": "ASTM",
+      "scope": "national",
+      "designation": "C33 fine aggregate",
+      "standard": "astm-c33",
+      "relationship": "national model, paid"
+    },
+    {
+      "concept": "concrete sand",
+      "system": "AASHTO",
+      "scope": "national",
+      "designation": "M 6",
+      "standard": "aashto-m6",
+      "relationship": "national model, paid"
+    },
+    {
+      "concept": "concrete sand",
+      "system": "Europe",
+      "scope": "international",
+      "designation": "0/4 concrete sand",
+      "standard": "bs-en-12620",
+      "relationship": "different naming system"
+    },
+    {
+      "concept": "concrete sand",
+      "system": "Canada",
+      "scope": "national",
+      "designation": "FA1",
+      "standard": "csa-a23-1",
+      "relationship": "national model, paid",
+      "note": "Designation to confirm."
+    },
+    {
+      "concept": "concrete sand",
+      "system": "Australia",
+      "scope": "national",
+      "designation": "Fine aggregate (AS 2758.1)",
+      "standard": "as-2758-1",
+      "relationship": "national model, paid"
+    },
+    {
+      "concept": "masonry sand",
+      "system": "ASTM",
+      "scope": "national",
+      "designation": "C144",
+      "standard": "astm-c144",
+      "relationship": "national model, paid"
+    },
+    {
+      "concept": "masonry sand",
+      "system": "AASHTO",
+      "scope": "national",
+      "designation": "M 45",
+      "standard": "aashto-m45",
+      "relationship": "national model, paid"
+    },
+    {
+      "concept": "masonry sand",
+      "system": "Europe",
+      "scope": "international",
+      "designation": "Aggregates for mortar",
+      "standard": "bs-en-13139",
+      "relationship": "different naming system"
+    },
+    {
+      "concept": "riprap",
+      "system": "ASTM",
+      "scope": "national",
+      "designation": "D6092 standard stone sizes",
+      "standard": "astm-d6092",
+      "relationship": "national model, paid"
+    },
+    {
+      "concept": "riprap",
+      "system": "FHWA Federal Lands",
+      "scope": "federal",
+      "designation": "Riprap classes (Section 705)",
+      "standard": "fhwa-fp-24",
+      "locator": "Section 705",
+      "relationship": "same job, own classes"
+    },
+    {
+      "concept": "riprap",
+      "system": "Europe",
+      "scope": "international",
+      "designation": "Armourstone classes (e.g. LMB, HMB)",
+      "standard": "bs-en-13383-1",
+      "relationship": "different naming system",
+      "note": "Class names to confirm."
+    },
+    {
+      "concept": "sieve sizes",
+      "system": "ASTM",
+      "scope": "national",
+      "designation": "E11 test sieves",
+      "standard": "astm-e11",
+      "relationship": "national model, paid",
+      "note": "Our sieve ids follow the printed state tables."
+    },
+    {
+      "concept": "sieve sizes",
+      "system": "ISO",
+      "scope": "international",
+      "designation": "ISO 3310-1 (mm)",
+      "standard": "iso-3310-1",
+      "relationship": "different naming system",
+      "note": "Metric opening sizes."
+    },
+    {
+      "concept": "sieve analysis",
+      "system": "ASTM",
+      "scope": "national",
+      "designation": "C136",
+      "standard": "astm-c136",
+      "relationship": "test method, paid"
+    },
+    {
+      "concept": "sieve analysis",
+      "system": "AASHTO",
+      "scope": "national",
+      "designation": "T 27",
+      "standard": "aashto-t27",
+      "relationship": "test method, paid"
+    },
+    {
+      "concept": "sieve analysis",
+      "system": "Europe",
+      "scope": "international",
+      "designation": "EN 933-1",
+      "standard": "bs-en-933-1",
+      "relationship": "test method, paid"
+    },
+    {
+      "concept": "bulk density",
+      "system": "ASTM",
+      "scope": "national",
+      "designation": "C29",
+      "standard": "astm-c29",
+      "relationship": "test method, paid"
+    },
+    {
+      "concept": "bulk density",
+      "system": "AASHTO",
+      "scope": "national",
+      "designation": "T 19",
+      "standard": "aashto-t19",
+      "relationship": "test method, paid"
+    }
+  ]
+}

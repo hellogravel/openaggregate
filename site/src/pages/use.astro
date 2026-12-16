@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { CREDIT } from '../lib/data.js';
+const html = `<a href="https://openaggregate.org">OpenAggregate</a> by Hello Gravel (openaggregate.org), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>`;
+---
+<Base title="Use OpenAggregate on your site" description="How to reuse OpenAggregate data and pictures: the credit line, the license, and what not to imply." crumbs={[['Home', '/'], ['Use']]}>
+  <section class="section">
+    <h1>Use it on your site</h1>
+    <p class="lede">Copy the pictures and data into your own pages, bids, handouts and apps. Keep the credit line.</p>
+    <h2>Credit line</h2>
+    <p class="panel" style="font-weight: 600">{CREDIT}</p>
+    <p>With a license link, ready to paste:</p>
+    <pre class="table-box" style="padding: 12px; margin: 0; white-space: pre-wrap"><code>{html}</code></pre>
+    <h2 id="license">License</h2>
+    <p>Data, pictures and print files: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. Code: MIT. If you change a picture or dataset, say so, for example "adapted from {CREDIT}".</p>
+    <h2>What not to imply</h2>
+    <p>Credit is not endorsement. Do not suggest that Hello Gravel, OpenAggregate, a state DOT or a standards body approves your use. Pictures are illustrative, not engineering: where a state agency publishes a spec, the published spec prevails.</p>
+  </section>
+</Base>

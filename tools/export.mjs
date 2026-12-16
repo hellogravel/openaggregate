@@ -10,7 +10,7 @@ if (errors.length) {
   console.error(`Refusing to export: ${errors.length} validation error(s). Run npm run validate.`);
   process.exit(1);
 }
-const { sources, sieves, materials } = loadData();
+const { sources, sieves, standards, crosswalk, materials } = loadData();
 const records = materials.map((m) => m.record);
 const sieveLabel = new Map(sieves.sieves.map((s) => [s.id, s.label]));
 const NOTICE = records[0]?.notice ?? '';
@@ -40,6 +40,8 @@ writeFileSync(
       materials: records,
       sources: sources.sources,
       sieves: sieves.sieves,
+      standards: standards.standards,
+      crosswalk: crosswalk.rows,
     },
     null,
     2,
@@ -96,5 +98,8 @@ for (const r of records)
 writeCsv('properties.csv', ['material_id', 'property', 'low', 'high', 'unit', 'kind', 'scope', 'source_id', 'source_url', 'locator', 'checked'], props);
 
 writeCsv('sources.csv', ['id', 'title', 'publisher', 'jurisdiction', 'type', 'edition', 'url', 'accessed'], sources.sources);
+
+writeCsv('standards.csv', ['id', 'scope', 'jurisdiction', 'publisher', 'designation', 'title', 'edition', 'covers', 'access', 'url', 'link_checked', 'note'], standards.standards);
+writeCsv('crosswalk.csv', ['concept', 'system', 'scope', 'designation', 'standard', 'locator', 'relationship', 'note'], crosswalk.rows);
 
 console.log(`Exported ${records.length} material(s), ${names.length} name row(s), ${grad.length} gradation row(s), ${props.length} property row(s) to ${outDir}`);
