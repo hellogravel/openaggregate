@@ -32,13 +32,13 @@ const Cap = (s) => s.replace(/^./, (c) => c.toUpperCase());
           <a class="card" href={`/materials/${m.id}/`}>
             <h3>{Cap(primaryName(m))}</h3>
             <span>{m.summary}</span>
-            <span class="small muted">{(m.names.spec || []).length ? `${m.names.spec.length} spec ${m.names.spec.length === 1 ? 'name' : 'names'} in ${states(m)} ${states(m) === 1 ? 'state' : 'states'} · ${bands(m)} ${bands(m) === 1 ? 'band' : 'bands'}` : 'Description only, no sourced numbers yet'} · {m.status === 'draft' ? 'Draft' : 'Reviewed'}</span>
+            <span class="small muted">{(m.names.spec || []).length ? `${m.names.spec.length} spec ${m.names.spec.length === 1 ? 'name' : 'names'} in ${states(m)} ${states(m) === 1 ? 'state' : 'states'}, ${bands(m)} ${bands(m) === 1 ? 'band' : 'bands'}.` : 'Description only, no sourced numbers yet.'} {m.status === 'draft' ? 'Draft' : 'Reviewed'}.</span>
           </a>
         ))}
       </div>
     </section>
   ))}
   <section class="section" style="padding-top: 0">
-    <p class="small muted">Missing a material, or know a public spec for one of these? <a href="/contribute/">Help add it</a>.</p>
+    <p class="small muted">To add a material or a public spec for one of these, see <a href="/contribute/">Contribute</a>.</p>
   </section>
 </Base>

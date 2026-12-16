@@ -8,7 +8,7 @@ const panes = [['en', p.en, 'Download'], ['es', p.es, 'Descargar']].filter(([, x
     <img src={x.svg} alt={x.title + (x.description ? `. ${x.description}` : '')} width={x.width} height={x.height} loading={small ? 'lazy' : 'eager'} />
     <figcaption>
       {!small && <strong>{x.title}. </strong>}{small && <>{x.title}. </>}
-      {dl}: <a href={x.svg} download>SVG</a>{x.png && <> · <a href={x.png} download>PNG</a></>} · CC BY 4.0
+      {dl}: <a href={x.svg} download>SVG</a>{x.png && <>, <a href={x.png} download>PNG</a></>}. CC BY 4.0.
     </figcaption>
   </figure>
 ))}

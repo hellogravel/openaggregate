@@ -6,3 +6,4 @@ gallery/files/*.png
 site/dist/
 site/.astro/
 site/public/downloads/
+.hallmark/

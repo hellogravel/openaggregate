@@ -76,7 +76,7 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
         {texture ? (
           <figure class="pic">
             <img src={texture.svg} alt={texture.title} width={texture.width} height={texture.height} loading="eager" />
-            <figcaption>{texture.title}. <a href={texture.svg} download>SVG</a>{texture.png && <> · <a href={texture.png} download>PNG</a></>} · CC BY 4.0</figcaption>
+            <figcaption>{texture.title}. Download <a href={texture.svg} download>SVG</a>{texture.png && <> or <a href={texture.png} download>PNG</a></>}. CC BY 4.0.</figcaption>
           </figure>
         ) : (
           <div class="pic-placeholder">True-scale texture picture coming with the diagram gallery.</div>
@@ -87,9 +87,9 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
 
   {example.length > 0 && (
     <section class="section" style="padding-top: 0">
-      <h2>{isBase ? 'Gradation: one example' : 'Gradation'}</h2>
+      <h2>{isBase ? 'Example gradation' : 'Gradation'}</h2>
       {isBase ? (
-        <p>{example[0].place}'s {example[0].designation}: the {BASIS[example[0].gradation.basis]}, from {example[0].agency}, {example[0].citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band; pick a state in the table below or <a href="/standards/crosswalk/#dense-graded-base">compare them in the crosswalk</a>.</p>
+        <p>{example[0].place}'s {example[0].designation}: the {BASIS[example[0].gradation.basis]}, from {example[0].agency}, {example[0].citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band. The table below lists every state, and the <a href="/standards/crosswalk/#dense-graded-base">crosswalk</a> lists them side by side.</p>
       ) : (
         <p>Percent passing each sieve, as each agency prints it. {graded.length > 1 ? 'The bands differ from place to place; use the one your spec or supplier names.' : 'One agency band is on file so far.'}{graded.length > example.length && ` ${graded.length - example.length} more ${graded.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}</p>
       )}
@@ -99,8 +99,8 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
 
   {specs.length > 0 ? (
     <section class="section" id="names">
-      <h2>What it is called, by state</h2>
-      <p>Each row is the agency's own name, read from its spec book. {isBase ? 'The same job does not mean the same grading.' : 'A shared name does not mean the same grading or the same rules.'} Open a band to see percent passing on each sieve.</p>
+      <h2>Spec names by state</h2>
+      <p>Each row is the agency's own name, read from its spec book. {isBase ? 'Gradings differ between states.' : 'A shared name does not mean the same grading or the same rules.'} Open a band to see percent passing on each sieve.</p>
       {states > 1 && (
         <div class="filters">
           <label>State
@@ -141,7 +141,7 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
   ) : (
     <section class="section" id="names">
       <h2>Specs and numbers</h2>
-      <p>No public agency specification for this material has been read yet, so this page gives no numbers. No source, no number. Sizes and names vary by supplier; check the supplier's product sheet or the spec your project names. <a href="/contribute/">Know a public spec for it? Tell us.</a></p>
+      <p>No public agency specification for this material has been read yet, so this page gives no numbers. Sizes and names vary by supplier; check the supplier's product sheet or the spec your project names. <a href="/contribute/">Report a public spec for it</a>.</p>
     </section>
   )}
 
@@ -169,7 +169,7 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
     <section class="section" style="padding-top: 0">
       <h2>Related materials</h2>
       <ul class="related">
-        {related.map((r) => <li>{RELATION[r.relation]} <a href={`/materials/${r.m.id}/`}>{primaryName(r.m)}</a>{r.note && <span class="small muted"> · {r.note}</span>}</li>)}
+        {related.map((r) => <li>{RELATION[r.relation]} <a href={`/materials/${r.m.id}/`}>{primaryName(r.m)}</a>{r.note && <span class="small muted">: {r.note}</span>}</li>)}
       </ul>
     </section>
   )}
@@ -186,9 +186,9 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
 
   {usedIn.length > 0 && (
     <section class="section tint">
-      <h2>Used in</h2>
+      <h2>Diagrams that use this material</h2>
       <div class="cards">
-        {usedIn.map((d) => <a class="card white" href={`/diagrams/${d.slug}/`}><h3>{d.short} diagram</h3><span class="small">{d.answer}</span></a>)}
+        {usedIn.map((d) => <a class="card" href={`/diagrams/${d.slug}/`}><h3>{d.short} diagram</h3><span class="small">{d.answer}</span></a>)}
       </div>
     </section>
   )}

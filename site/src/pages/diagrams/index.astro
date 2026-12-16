@@ -9,7 +9,7 @@ const groups = [...new Set(built.map((d) => d.group))];
 <Base title="Aggregate diagrams: cross sections, trucks and textures" description="Free diagrams of French drains, gravel driveways, paver bases and retaining walls, plus trucks and true-scale stone textures. SVG and PNG, English and Spanish, CC BY 4.0." section="diagrams" crumbs={[['Home', '/'], ['Diagrams']]}>
   <section class="section">
     <h1>Diagrams</h1>
-    <p class="lede">The picture is the answer. Each page shows the layers and materials, links each material, and lets you download the picture as SVG or PNG in English or Spanish. Free to use with credit.</p>
+    <p class="lede">Each page shows the layers and materials, links to each material, and offers the picture as SVG or PNG in English and Spanish. Free to use with credit.</p>
   </section>
   {!hasGallery && (
     <section class="section" style="padding-top: 0"><p class="notice">The pictures are built from the diagram package and land with the gallery. Pages appear here as each picture is ready.</p></section>
@@ -21,8 +21,8 @@ const groups = [...new Set(built.map((d) => d.group))];
         {built.filter((d) => d.group === g).map((d) => {
           const pic = picture(d.pictures[0]);
           return (
-            <a class="card white" href={`/diagrams/${d.slug}/`} style="padding: 12px">
-              <img src={pic.svg} alt="" width={pic.width} height={pic.height} loading="lazy" style="width: 100%; height: auto; border-radius: 8px; background: #fff" />
+            <a class="card" href={`/diagrams/${d.slug}/`}>
+              <img src={pic.svg} alt="" width={pic.width} height={pic.height} loading="lazy" />
               <h3>{d.short}</h3>
               <span class="small">{d.answer}</span>
             </a>

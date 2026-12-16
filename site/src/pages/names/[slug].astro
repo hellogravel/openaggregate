@@ -46,7 +46,7 @@ const jsonld = {
       <div class="main">
         <h1>What is {p.name} gravel?</h1>
         <p class="lede">{lead}</p>
-        {main.length > 1 && <p><strong>Same name, different gradings.</strong> Check which state's spec your job calls for.</p>}
+        {main.length > 1 && <p>The states that use this name grade it differently. Use the spec named in the contract.</p>}
         <div class="btn-row">
           <a class="btn" href={`/materials/${m.id}/`}>See {m.names.consumer[0].name}</a>
           <a class="btn ghost" href={`/standards/#${main[0].citation.source}`}>{main.length > 1 ? 'Spec books' : `${main[0].agency.replace('Department of Transportation', 'DOT')} spec book`}</a>
@@ -54,7 +54,7 @@ const jsonld = {
       </div>
       <div class="side">
         {main.map((s) => (
-          <div class="panel" style="margin-bottom: 12px">
+          <div class="panel" style="margin-bottom: 24px">
             <div class="k">Agency</div><div class="v">{s.agency}</div>
             <div class="k">Where</div><div class="v">{s.spec_section}; {s.citation.locator}</div>
             {s.source && <><div class="k">Edition</div><div class="v">{s.source.edition}</div></>}
@@ -69,8 +69,8 @@ const jsonld = {
 
   {cols.length > 0 && (
     <section class="section" style="padding-top: 0">
-      <h2>{p.name} {related.length ? 'next to its neighbours' : 'band'}</h2>
-      <p>Same job, own grading. Percent passing by weight, as each table prints it.</p>
+      <h2>{p.name} gradation{related.length ? ' and related sizes' : ''}</h2>
+      <p>Percent passing by weight, as printed in each table.</p>
       <GradationTable cols={colDefs} />
       {main.map((s) => s.note && <p class="small muted">{s.place}: {s.note}</p>)}
     </section>
@@ -78,14 +78,14 @@ const jsonld = {
 
   {nearby.length > 0 && (
     <section class="section tint">
-      <h2>Called something else nearby</h2>
-      <ul style="margin: 0; padding-left: 20px">
+      <h2>Base course names in nearby states</h2>
+      <ul class="plain-list">
         {nearby.map((s) => {
           const slug = nameSlugForSpec(s.key);
           return <li>{s.place}: {slug ? <a href={`/names/${slug}/`}>{s.designation}</a> : s.designation} <span class="small muted">({s.citation.locator})</span></li>;
         })}
       </ul>
-      <p><a href="/standards/crosswalk/#dense-graded-base"><strong>Open the crosswalk</strong></a></p>
+      <p><a href="/standards/crosswalk/#dense-graded-base">Crosswalk for all states</a></p>
     </section>
   )}
 

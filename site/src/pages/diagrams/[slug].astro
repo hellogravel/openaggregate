@@ -48,7 +48,7 @@ const jsonld = pics.map((p) => ({
   {d.layers && (
     <section class="section" style="padding-top: 0">
       <h2>Layers</h2>
-      <p>Depths stay blank on this page until each one is read from a public agency guide. No source, no number.</p>
+      <p>Depths are left blank until each one is read from a public agency guide.</p>
       <div class="table-box">
         <table class="t">
           <thead><tr><th scope="col">Layer</th><th scope="col">Material</th><th scope="col">Depth</th><th scope="col">Source</th></tr></thead>
@@ -69,9 +69,9 @@ const jsonld = pics.map((p) => ({
 
   {d.failures && (
     <section class="section tint">
-      <h2>Why they fail</h2>
+      <h2>Common failures</h2>
       <div class="cards">
-        {d.failures.map(([h, t]) => <div class="card white"><h3>{h}</h3><span>{t}</span></div>)}
+        {d.failures.map(([h, t]) => <div class="card"><h3 style="color: inherit">{h}</h3><span>{t}</span></div>)}
       </div>
     </section>
   )}
