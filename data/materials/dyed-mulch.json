@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "dyed-mulch",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "mulch",
+  "title": "Dyed mulch",
+  "summary": "Wood or bark mulch colored red, black or brown. Some is made by grinding lumber or pallets and dyed to hide where it came from; ask the seller what wood it is made from.",
+  "names": {
+    "consumer": [
+      {
+        "name": "dyed mulch",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "colored mulch",
+        "lang": "en"
+      },
+      {
+        "name": "red mulch",
+        "lang": "en"
+      },
+      {
+        "name": "black mulch",
+        "lang": "en"
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "shredded-wood-mulch",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "wood-chips",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Description only; source: Iowa State University Extension, Using Mulch in the Garden (Bark; Wood Chips)."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

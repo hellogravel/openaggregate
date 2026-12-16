@@ -12,7 +12,8 @@ No source, no number. A source must be a document that someone else can open, fo
 2. **A state DOT supplemental specification, special provision or materials manual** that changes the book.
 3. **Other public agency documents**: county or city road standards, USDA NRCS practice standards, state extension and LTAP publications, US Army Corps of Engineers and FHWA manuals.
 4. **Peer-reviewed or university research** that is free to read.
-5. **Seller product sheets**, for trade names only. They show that seller's usage, not the market's.
+5. **Free guidance from a sport's national governing body or professional association**, only for sport and play surfaces where no public agency publishes a spec: for example the USGA's putting green recommendations or USA Volleyball's court guide. Use `type: other` and mark guidelines `kind: rule-of-thumb`. See [decision 0010](../project/decisions/0010-mulch-soil-and-sport-surfaces.md).
+6. **Seller product sheets**, for trade names only. They show that seller's usage, not the market's.
 
 ## Refused
 

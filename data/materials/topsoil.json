@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "topsoil",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "soil",
+  "title": "Topsoil",
+  "summary": "The dark upper layer of soil, stripped and reused or sold screened for planting and lawns. Specs limit stones, trash and weeds rather than setting a texture.",
+  "names": {
+    "consumer": [
+      {
+        "name": "topsoil",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "screened topsoil",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-wa-topsoil-type-a",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Topsoil Type A",
+        "spec_section": "9-14.2(1) Topsoil Type A",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2(1) Topsoil Type A",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "As specified in the contract Special Provisions."
+      },
+      {
+        "key": "us-wa-topsoil-type-b",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Topsoil Type B",
+        "spec_section": "9-14.2(2) Topsoil Type B",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2(2) Topsoil Type B",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Native topsoil from within the project limits."
+      },
+      {
+        "key": "us-wa-topsoil-type-c",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Topsoil Type C",
+        "spec_section": "9-14.2(3) Topsoil Type C",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2(3) Topsoil Type C",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Native topsoil like Type B, from a source the contractor provides outside the right of way."
+      }
+    ]
+  },
+  "properties": {
+    "aggregate_content": [
+      {
+        "high": 10,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Aggregate in topsoil, by volume, with no piece over 2 in. WSDOT roadside topsoil, all types.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2 Topsoil",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "max_particle_size": [
+      {
+        "high": 2,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Largest aggregate allowed in topsoil, WSDOT roadside topsoil, all types.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-14.2 Topsoil",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "sand_content": [
+      {
+        "low": 60,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Soil used in a putting green rootzone mix: preferably a screened 0.5 in sandy loam with at least this much sand.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Soil Selection",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "clay_content": [
+      {
+        "low": 5,
+        "high": 20,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Soil used in a putting green rootzone mix (sandy loam).",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Soil Selection",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "compost",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

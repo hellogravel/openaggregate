@@ -59,31 +59,6 @@
       }
     ]
   },
-  "related": [
-    {
-      "id": "granular-fill",
-      "relation": "often-confused-with"
-    },
-    {
-      "id": "crushed-gravel",
-      "relation": "often-confused-with"
-    }
-  ],
-  "changelog": [
-    {
-      "date": "2026-12-16",
-      "change": "Record created. Names and description only: no public source read yet for its numbers."
-    },
-    {
-      "date": "2026-12-16",
-      "change": "Added bulk density bank, bulk density loose, bulk density compacted, swell bank to loose, shrink bank to compacted, loose to compacted ratio from public agency sources; definitions on /data/terms/."
-    },
-    {
-      "date": "2026-12-16",
-      "change": "Added the WSDOT Bank Run Gravel for Trench Backfill designation."
-    }
-  ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
   "properties": {
     "bulk_density_bank": [
       {
@@ -330,6 +305,130 @@
           "read_from": "agency-web-page"
         }
       }
+    ],
+    "percent_passing": [
+      {
+        "low": 100,
+        "high": 100,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the 3 1/2 in (87 mm) sieve, pit-run sand and gravel base under the rootzone sand of a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Material selection, Table 1. Particle-size specifications for base material",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 80,
+        "high": 100,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the 1 1/2 in (40 mm) sieve, pit-run sand and gravel base under the rootzone sand of a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Material selection, Table 1. Particle-size specifications for base material",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 0,
+        "high": 30,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 60 (0.25 mm) sieve, pit-run sand and gravel base under the rootzone sand of a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Material selection, Table 1. Particle-size specifications for base material",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 0,
+        "high": 15,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 100 (0.15 mm) sieve, pit-run sand and gravel base under the rootzone sand of a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Material selection, Table 1. Particle-size specifications for base material",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 0,
+        "high": 10,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 140 (0.10 mm) sieve, pit-run sand and gravel base under the rootzone sand of a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Material selection, Table 1. Particle-size specifications for base material",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 0,
+        "high": 5,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 200 (0.07 mm) sieve, pit-run sand and gravel base under the rootzone sand of a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Material selection, Table 1. Particle-size specifications for base material",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "layer_depth": [
+      {
+        "low": 4,
+        "high": 12,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Pit-run base material over drain lines under a sand-based athletic field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Material selection",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
     ]
-  }
+  },
+  "related": [
+    {
+      "id": "granular-fill",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "crushed-gravel",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added bulk density bank, bulk density loose, bulk density compacted, swell bank to loose, shrink bank to compacted, loose to compacted ratio from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added the WSDOT Bank Run Gravel for Trench Backfill designation."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added pit-run base gradation and depth for sand-based athletic fields (OSU Extension PNW 675)."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
 }

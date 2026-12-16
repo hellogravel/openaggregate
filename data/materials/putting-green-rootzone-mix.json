@@ -1,0 +1,280 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "putting-green-rootzone-mix",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Putting green rootzone mix",
+  "summary": "Sand, usually blended with peat or another amendment, placed 12 in deep over a gravel layer to grow a golf putting green. The sand is chosen by particle size and tested by an accredited lab.",
+  "names": {
+    "consumer": [
+      {
+        "name": "rootzone mix",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "greens mix",
+        "lang": "en"
+      },
+      {
+        "name": "putting green sand",
+        "lang": "en"
+      },
+      {
+        "name": "USGA rootzone mix",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "layer_depth": [
+      {
+        "low": 12,
+        "high": 12,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Rootzone mix depth over the gravel layer (finished grade is 12 in above the gravel surface).",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, second paragraph; Step 5, Organic Matter Selection",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "particle_size_fraction": [
+      {
+        "low": 0,
+        "high": 0,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Coarse gravel, over 4 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 3,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Fine gravel, 2.0 to 3.4 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 10,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Fine gravel and very coarse sand combined, 1 to 3.4 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "low": 60,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Coarse and medium sand combined, 0.25 to 1.0 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 20,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Fine sand, 0.15 to 0.25 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 5,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Very fine sand, 0.05 to 0.15 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 5,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Silt, 0.002 to 0.05 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 3,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Clay, under 0.002 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "high": 10,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Total fines: very fine sand, silt and clay combined.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "coefficient_of_uniformity": [
+      {
+        "low": 1.8,
+        "high": 3.5,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "D60/D10 of rootzone mixes with peat.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "low": 2.0,
+        "high": 3.5,
+        "unit": "ratio",
+        "kind": "specified",
+        "scope": "D60/D10 of rootzone mixes with inorganic amendments, and of pure sand rootzones.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 3. Recommended Particle Size Distribution for a Putting Green Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "total_porosity": [
+      {
+        "low": 35,
+        "high": 55,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Rootzone mix as tested in the lab.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 4. Physical Properties of a Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "air_filled_porosity": [
+      {
+        "low": 15,
+        "high": 30,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Rootzone mix as tested in the lab.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 4. Physical Properties of a Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "capillary_porosity": [
+      {
+        "low": 15,
+        "high": 25,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Rootzone mix as tested in the lab.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 4. Physical Properties of a Rootzone Mixture",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "saturated_hydraulic_conductivity": [
+      {
+        "low": 6,
+        "unit": "in/h",
+        "kind": "specified",
+        "scope": "Rootzone mix as tested in the lab; below this the green has a high risk of drainage problems.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 5, Table 4, and Physical Properties text",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "putting-green-gravel",
+      "relation": "used-with"
+    },
+    {
+      "id": "intermediate-layer-sand",
+      "relation": "used-with"
+    },
+    {
+      "id": "athletic-field-rootzone-sand",
+      "relation": "often-confused-with"
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM F1815",
+      "title": "Standard Test Methods for Saturated Hydraulic Conductivity, Water Retention, Porosity, and Bulk Density of Athletic Field Rootzones",
+      "relationship": "The USGA recommendations say rootzone physical properties are tested per this method.",
+      "stated_by": {
+        "source": "src-usga-putting-green-2018",
+        "locator": "Step 5, Physical Properties of a Rootzone Mixture",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers from the USGA recommendations (2018 revision), a free publication of golf's US governing body."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

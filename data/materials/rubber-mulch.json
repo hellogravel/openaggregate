@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "rubber-mulch",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "mulch",
+  "title": "Rubber mulch",
+  "summary": "Shredded or nugget rubber, usually from scrap tires. Used as playground loose fill and as a landscape mulch that does not decompose.",
+  "names": {
+    "consumer": [
+      {
+        "name": "rubber mulch",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "shredded rubber",
+        "lang": "en"
+      },
+      {
+        "name": "recycled rubber mulch",
+        "lang": "en"
+      },
+      {
+        "name": "rubber nuggets",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "playground_min_depth": [
+      {
+        "low": 6,
+        "high": 6,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Compressed depth of shredded or recycled rubber under public playground equipment, kept at this level by maintenance. CPSC Table 2 pairs it with the fall height in the next row. The one loose fill the handbook allows below 9 in (tip 7); it does not compress like other loose fill, but it can be displaced.",
+        "citation": {
+          "source": "src-cpsc-325-2015",
+          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_fall_height": [
+      {
+        "high": 10,
+        "unit": "ft",
+        "kind": "specified",
+        "scope": "Highest fall height that 6 in of compressed shredded or recycled rubber protects to (CPSC Table 2). Fall height is measured from the highest designated play surface; see the handbook.",
+        "citation": {
+          "source": "src-cpsc-325-2015",
+          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "engineered-wood-fiber",
+      "relation": "substitute-in-some-uses"
+    },
+    {
+      "id": "crumb-rubber-infill",
+      "relation": "often-confused-with"
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM F1292",
+      "title": "Standard Specification for Impact Attenuation of Surfacing Materials Within the Use Zone of Playground Equipment",
+      "relationship": "CPSC lists rubber mulch as appropriate surfacing because it can meet this test at the Table 2 depth; products designed for playgrounds should be tested to it.",
+      "stated_by": {
+        "source": "src-cpsc-325-2015",
+        "locator": "Cover letter; Section 2.4.2.2, second paragraph",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers. CPSC's listing covers impact attenuation only, not chemical exposure or ingestion."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

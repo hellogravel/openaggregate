@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "intermediate-layer-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Intermediate layer (choker) sand",
+  "summary": "Very coarse sand or fine gravel placed between a gravel drainage layer and a rootzone mix when the gravel is too coarse for the rootzone sand to bridge on it.",
+  "names": {
+    "consumer": [
+      {
+        "name": "intermediate layer",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "choker layer",
+        "lang": "en"
+      },
+      {
+        "name": "choker sand",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "particle_size_fraction": [
+      {
+        "low": 90,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Between 1 mm and 4 mm.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Table 2. Particle Size Recommendations When the Intermediate Layer is Used",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      }
+    ],
+    "layer_depth": [
+      {
+        "low": 2,
+        "high": 4,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Uniform layer over the gravel, at one chosen depth across the whole green.",
+        "citation": {
+          "source": "src-usga-putting-green-2018",
+          "locator": "Step 4, Selecting and Placing Materials When the Intermediate Layer Is Required",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        }
+      },
+      {
+        "low": 1.5,
+        "high": 2,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Optional layer of uniform very coarse sand, about 1 mm, over pea gravel in a sports field built to the USGA method, as this extension guide describes it.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Alternative construction, USGA Green Section Recommendations",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "putting-green-gravel",
+      "relation": "used-with"
+    },
+    {
+      "id": "putting-green-rootzone-mix",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

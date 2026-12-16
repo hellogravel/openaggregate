@@ -51,67 +51,6 @@
       }
     ]
   },
-  "related": [
-    {
-      "id": "8-stone",
-      "relation": "often-confused-with"
-    },
-    {
-      "id": "river-rock",
-      "relation": "finer-than"
-    },
-    {
-      "id": "drainage-aggregate",
-      "relation": "used-with"
-    }
-  ],
-  "changelog": [
-    {
-      "date": "2026-12-16",
-      "change": "Record created. Names and description only: no public source read yet for its numbers."
-    },
-    {
-      "date": "2026-12-16",
-      "change": "Added estimating density, angle of repose from public agency sources; definitions on /data/terms/."
-    },
-    {
-      "date": "2026-12-16",
-      "change": "Added the WSDOT Pea Gravel designation and its grading (9-03.5)."
-    }
-  ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
-  "properties": {
-    "estimating_density": [
-      {
-        "low": 3300,
-        "high": 3300,
-        "unit": "lb/yd3",
-        "kind": "rule-of-thumb",
-        "scope": "Pea stone for driveways (MassDOT). MassDOT estimating weight for large quantities of pea stone for driveways.",
-        "citation": {
-          "source": "src-massdot-pddg-ch18",
-          "locator": "18.7 Estimates, Table 18-3 Weights and Measurements for Estimating Purposes, row Pea Stone, For driveways",
-          "checked": "2026-12-16",
-          "read_from": "agency-web-page"
-        }
-      }
-    ],
-    "angle_of_repose": [
-      {
-        "low": 25,
-        "high": 25,
-        "unit": "degrees",
-        "kind": "measured",
-        "scope": "Rounded gravel, 4.7 to 9.5 mm, stacked dry in air. Laboratory test on a screened sample, about the size of pea gravel.",
-        "citation": {
-          "source": "src-usbr-hyd-299",
-          "locator": "Table 15 (data from Hanson), row 4.7 - 9.5 mm rounded",
-          "checked": "2026-12-16",
-          "read_from": "official-document"
-        }
-      }
-    ]
-  },
   "gradations": [
     {
       "spec": "us-wa-pea-gravel",
@@ -151,5 +90,99 @@
         }
       ]
     }
-  ]
+  ],
+  "properties": {
+    "estimating_density": [
+      {
+        "low": 3300,
+        "high": 3300,
+        "unit": "lb/yd3",
+        "kind": "rule-of-thumb",
+        "scope": "Pea stone for driveways (MassDOT). MassDOT estimating weight for large quantities of pea stone for driveways.",
+        "citation": {
+          "source": "src-massdot-pddg-ch18",
+          "locator": "18.7 Estimates, Table 18-3 Weights and Measurements for Estimating Purposes, row Pea Stone, For driveways",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "angle_of_repose": [
+      {
+        "low": 25,
+        "high": 25,
+        "unit": "degrees",
+        "kind": "measured",
+        "scope": "Rounded gravel, 4.7 to 9.5 mm, stacked dry in air. Laboratory test on a screened sample, about the size of pea gravel.",
+        "citation": {
+          "source": "src-usbr-hyd-299",
+          "locator": "Table 15 (data from Hanson), row 4.7 - 9.5 mm rounded",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_min_depth": [
+      {
+        "low": 9,
+        "high": 9,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Compressed depth of pea gravel under public playground equipment, kept at this level by maintenance. CPSC Table 2 pairs it with the fall height in the next row.",
+        "citation": {
+          "source": "src-cpsc-325-2015",
+          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_fall_height": [
+      {
+        "high": 5,
+        "unit": "ft",
+        "kind": "specified",
+        "scope": "Highest fall height that 9 in of compressed pea gravel protects to (CPSC Table 2). Fall height is measured from the highest designated play surface; see the handbook.",
+        "citation": {
+          "source": "src-cpsc-325-2015",
+          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "8-stone",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "river-rock",
+      "relation": "finer-than"
+    },
+    {
+      "id": "drainage-aggregate",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added estimating density, angle of repose from public agency sources; definitions on /data/terms/."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added the WSDOT Pea Gravel designation and its grading (9-03.5)."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added CPSC playground loose-fill depth and fall height."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
 }

@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "athletic-field-rootzone-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sport-surface",
+  "title": "Athletic field rootzone sand",
+  "summary": "Sand placed about 12 in deep over drain lines to grow turf on a football or soccer field that drains and resists compaction. Specified by sieve size.",
+  "names": {
+    "consumer": [
+      {
+        "name": "athletic field sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "sports field rootzone sand",
+        "lang": "en"
+      },
+      {
+        "name": "sand-based field mix",
+        "lang": "en"
+      }
+    ]
+  },
+  "properties": {
+    "percent_passing": [
+      {
+        "low": 100,
+        "high": 100,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 4 (4.5 mm Tyler) sieve, sand rooting medium for a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Sand selection, Table 2. Particle-size specifications for sand rooting medium",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 95,
+        "high": 100,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 10 (2.0 mm) sieve, sand rooting medium for a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Sand selection, Table 2. Particle-size specifications for sand rooting medium",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 85,
+        "high": 100,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 16 (1.0 mm) sieve, sand rooting medium for a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Sand selection, Table 2. Particle-size specifications for sand rooting medium",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 50,
+        "high": 70,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 30 (0.5 mm) sieve, sand rooting medium for a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Sand selection, Table 2. Particle-size specifications for sand rooting medium",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 0,
+        "high": 30,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 60 (0.25 mm) sieve, sand rooting medium for a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Sand selection, Table 2. Particle-size specifications for sand rooting medium",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 0,
+        "high": 10,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Percent passing the No. 140 (0.10 mm) sieve, sand rooting medium for a sand-based football or soccer field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Sand selection, Table 2. Particle-size specifications for sand rooting medium",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "layer_depth": [
+      {
+        "low": 12,
+        "high": 12,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Sand over 4 in of base material: the optimum 16 in profile for a high-quality field.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Construction methods, grading depth; Figure 1",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      },
+      {
+        "low": 4,
+        "high": 12,
+        "unit": "in",
+        "kind": "rule-of-thumb",
+        "scope": "Surface sand depth, depending on the quality of the base material below.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Sand selection",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ],
+    "organic_matter_by_volume": [
+      {
+        "high": 20,
+        "unit": "percent",
+        "kind": "rule-of-thumb",
+        "scope": "Organic material mixed off-site into the surface sand, by loose volume.",
+        "citation": {
+          "source": "src-osu-pnw675",
+          "locator": "Sand selection",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "putting-green-rootzone-mix",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "bank-run-gravel",
+      "relation": "used-with",
+      "note": "Pit-run sand and gravel is the base layer under the rootzone sand in this guide."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created with cited numbers. Two finer rows of the guide's table (200 and 270 mesh) print unclearly and are left out."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}
