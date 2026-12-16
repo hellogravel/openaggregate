@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/hellogravel/openaggregate/discussions/categories/q-a
+    about: Questions about a material, a name or how to use the data.
+  - name: Share an idea
+    url: https://github.com/hellogravel/openaggregate/discussions/categories/ideas
+    about: Ideas that are not a single change yet.
+  - name: Report a security problem
+    url: https://github.com/hellogravel/openaggregate/security/advisories/new
+    about: Report it privately, not as a public issue.

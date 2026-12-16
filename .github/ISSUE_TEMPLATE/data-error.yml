@@ -1,0 +1,34 @@
+name: Report a data error
+description: A wrong number, a wrong name, a dead source link or a confusing label.
+title: "Data error: "
+labels: ["data", "data error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A link to the source that shows the right value is the most useful thing you can give us.
+  - type: input
+    id: where
+    attributes:
+      label: Where is the error?
+      description: The page URL, record id, or file and line.
+      placeholder: https://openaggregate.org/materials/dense-graded-base/ or data/materials/dense-graded-base.json
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does it say now, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source for the right value
+      description: Link to a public document, and the section, table or page. Leave blank if you do not have one.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This error could lead someone to build something unsafe.

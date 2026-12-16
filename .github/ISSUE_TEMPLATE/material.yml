@@ -1,0 +1,28 @@
+name: Request a material
+description: Ask for a material, size or related product we do not cover yet.
+title: "Material: "
+labels: ["data"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: What is it called?
+      placeholder: No. 57 stone, washed concrete sand, non-woven geotextile
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is it and what is it used for?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources
+      description: Specs or documents that define it. Leave blank if you do not know any.
+  - type: textarea
+    id: names
+    attributes:
+      label: Other names you know for it
+      description: With where each is used.

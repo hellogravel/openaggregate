@@ -1,0 +1,25 @@
+# Source of truth for repository labels. See docs/project/labels.md.
+# Apply with: node tools/sync-labels.mjs (needs the gh CLI, signed in with write access).
+- { name: data, color: "1f9a8a", description: "A material record, spec name, trade name, property or source" }
+- { name: diagram, color: "5319e7", description: "A generated picture or the diagram package" }
+- { name: print, color: "c5def5", description: "A printable object" }
+- { name: site, color: "0e8a16", description: "The openaggregate.org website" }
+- { name: docs, color: "0075ca", description: "Docs and the README" }
+- { name: tooling, color: "bfdadc", description: "Validator, exporter, CI and other code" }
+- { name: governance, color: "000000", description: "Rules, schema, licenses and how decisions are made" }
+- { name: needs source, color: "fbca04", description: "Waiting for a public document that supports it" }
+- { name: needs review, color: "d4c5f9", description: "Ready for someone other than the author to check against its sources" }
+- { name: needs decision, color: "e99695", description: "A maintainer has to decide" }
+- { name: blocked, color: "b60205", description: "Waiting on something outside the project" }
+- { name: data error, color: "d93f0b", description: "A value, name or link that is wrong now" }
+- { name: spec update, color: "f9d0c4", description: "A new edition or supplement changes a cited spec" }
+- { name: safety, color: "b60205", description: "A wrong value that could lead to an unsafe build; handled first" }
+- { name: phase 1, color: "ededed", description: "Roadmap phase 1: pilot" }
+- { name: phase 2, color: "ededed", description: "Roadmap phase 2: widen" }
+- { name: phase 3, color: "ededed", description: "Roadmap phase 3: reach" }
+- { name: es, color: "c2e0c6", description: "Spanish translation" }
+- { name: good first issue, color: "7057ff", description: "Small, well described, no deep knowledge needed" }
+- { name: help wanted, color: "008672", description: "Maintainers would welcome someone taking it" }
+- { name: bug, color: "d73a4a", description: "Something on the site, in a download or in the code is broken" }
+- { name: duplicate, color: "cfd3d7", description: "Already reported" }
+- { name: wontfix, color: "ffffff", description: "Out of scope; the issue says why" }

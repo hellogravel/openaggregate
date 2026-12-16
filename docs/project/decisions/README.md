@@ -1,0 +1,15 @@
+---
+description: Numbered notes recording changes to OpenAggregate's schema, rules and licenses.
+---
+
+# Decisions
+
+Each note here records one decision about the schema, the project rules, the licenses or governance: what was decided, why, and what else was considered. They are numbered in order and never renumbered. A later note can replace an earlier one; the earlier one then says so at the top.
+
+To propose a decision, copy [`template.md`](template.md) to the next number, open a pull request with the `governance` label, and leave it open at least seven days for comment. See [Governance](../../../GOVERNANCE.md).
+
+| No. | Decision | Status |
+| --- | --- | --- |
+| [0001](0001-licenses.md) | MIT for code, CC BY 4.0 for data, art, print files and docs | Accepted |
+| [0002](0002-public-agency-sources-only.md) | Cite public agency documents; refuse ASTM and AASHTO publications as sources | Accepted |
+| [0003](0003-records-start-as-draft.md) | Records stay draft until a second person checks every value | Accepted |
