@@ -5,6 +5,7 @@ import sievesFile from '../../../data/sieves.json';
 import standardsFile from '../../../data/standards.json';
 import crosswalkFile from '../../../data/crosswalk.json';
 import termsFile from '../../../data/terms.json';
+import soilTextureFile from '../../../data/soil-texture.json';
 import { placeName } from './states.js';
 
 const materialFiles = import.meta.glob('../../../data/materials/*.json', { eager: true, import: 'default' });
@@ -19,6 +20,12 @@ export const sieves = sievesFile.sieves;
 export const standards = standardsFile.standards;
 export const crosswalk = crosswalkFile.rows;
 export const terms = termsFile.terms;
+export const soilTexture = soilTextureFile;
+
+/** A US state code (US-VA). Federal US specs and other countries are not states. */
+export const isState = (code) => /^US-/.test(code || '');
+/** True when a gradation is printed on metric sieves. */
+export const isMetric = (g) => g?.system === 'metric';
 
 const sourceById = new Map(sources.map((s) => [s.id, s]));
 const sieveById = new Map(sieves.map((s, i) => [s.id, { ...s, order: i }]));
@@ -100,6 +107,7 @@ export const CATEGORIES = [
   ['riprap', 'Riprap and erosion stone', 'Large stone for slopes, channels and gabions.'],
   ['recycled', 'Recycled aggregate', 'Crushed concrete, asphalt and glass, where the governing spec allows them.'],
   ['manufactured', 'Manufactured aggregate', 'Slag and kiln-expanded lightweight aggregate.'],
+  ['geosynthetic', 'Fabric, grid and cells', 'Geotextile fabric, geogrid and geocell placed with stone to separate, filter, stabilize or confine it. Agencies specify them by strength and opening size.'],
   ['landscape', 'Landscape stone', 'Decorative stone sold mostly by appearance. Few public specs exist, so most of these have names and descriptions only.'],
   ['other', 'Other', 'Fillers and other materials.'],
 ];
@@ -138,10 +146,11 @@ export const PROPERTY = {
   angle_of_repose: ['Angle of repose', 'angle-of-repose'],
   void_ratio: ['Voids', 'void-ratio'],
 };
-export const propertyLabel = (key) => PROPERTY[key]?.[0] ?? key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const LABEL = { ph: 'pH', uv_strength_retained: 'UV strength retained', apparent_opening_size: 'Apparent opening size (AOS)', max_particle_size: 'Largest particle' };
+export const propertyLabel = (key) => PROPERTY[key]?.[0] ?? LABEL[key] ?? key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
 /** Units as printed, with superscripts: lb/yd3 -> lb/yd³. */
-export const unitText = (u) => u.replace(/(ft|yd|m)3\b/g, '$1³').replace(/(ft|yd|m)2\b/g, '$1²');
+export const unitText = (u) => u.replace(/(ft|yd|m)3\b/g, '$1³').replace(/(ft|yd|in|m)2\b/g, '$1²');
 
 const num = (x) => (Math.abs(x) >= 1000 ? x.toLocaleString('en-US') : String(x));
 /** A cited value as text: "3,700", "1.75 to 2.1", "at least 95", "at most 6". */

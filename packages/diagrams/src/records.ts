@@ -117,6 +117,8 @@ export const MATERIAL_ART: Readonly<Record<string, MaterialArt>> = {
   'natural-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena natural', grain: 'sand' },
   'open-graded-permeable-base': { shape: 'angular-clean', tone: 'stone', es: 'Base permeable', grain: 'gravel' },
   'paver-bedding-sand': { shape: 'angular-clean', tone: 'sand', es: 'Arena de asiento para adoquines', grain: 'sand' },
+  'paver-joint-sand': { shape: 'angular-clean', tone: 'sand', es: 'Arena para juntas de adoquines', grain: 'sand' },
+  'polymeric-sand': { shape: 'angular-clean', tone: 'sand', es: 'Arena polimérica', grain: 'sand' },
   'pea-gravel': { shape: 'rounded-smooth', tone: 'pebble', es: 'Gravilla redonda', grain: 'chip' },
   'pipe-bedding-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena de asiento para tubería', grain: 'sand' },
   'play-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena para juegos', grain: 'sand' },
@@ -133,6 +135,9 @@ export const MATERIAL_ART: Readonly<Record<string, MaterialArt>> = {
   'subbase-aggregate': { shape: 'angular-with-fines', tone: 'stone', es: 'Subbase granular', grain: 'graded' },
   'surface-aggregate': { shape: 'angular-with-fines', tone: 'stone', es: 'Grava para caminos', grain: 'graded' },
 };
+
+/** Categories that are not loose particles (fabric, grid, cells): no stone-bed picture is drawn. */
+export const NO_PARTICLE_PICTURE: ReadonlySet<string> = new Set(['geosynthetic']);
 
 export const DEFAULT_ART: MaterialArt = { shape: 'angular-clean', tone: 'stone', es: '', grain: 'gravel' };
 

@@ -73,6 +73,36 @@
           "read_from": "official-document"
         },
         "note": "Naturally occurring or processed granular material; largest particle not over two thirds of the layer depth; sand equivalent 30 minimum."
+      },
+      {
+        "key": "gb-shw-type-2",
+        "jurisdiction": "GB",
+        "agency": "National Highways (Specification for Highway Works)",
+        "designation": "Type 2 unbound mixture",
+        "spec_section": "Clause 804 Type 2 Unbound Mixtures",
+        "match": "designated",
+        "citation": {
+          "source": "src-uk-mchw-vol1-series-800-2021",
+          "locator": "Clause 804 Type 2 Unbound Mixtures; Table 8/1",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        },
+        "note": "Designation 0/31,5 under BS EN 13285 (Table 8/1). May use natural sands and gravels as well as crushed rock, slag, concrete, recycled or manufactured aggregate. Fraction passing 0.425 mm plasticity index under 6."
+      },
+      {
+        "key": "ca-on-toronto-granular-b-i",
+        "jurisdiction": "CA-ON",
+        "agency": "City of Toronto (TS 1010, amending OPSS.MUNI 1010)",
+        "designation": "Granular B Type I",
+        "spec_section": "OPSS 1010.05 / TS 1010 Table 2",
+        "match": "designated",
+        "citation": {
+          "source": "src-toronto-ts-1010-2024",
+          "locator": "Table 2 Gradation requirements, percent passing",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Note a: when used as backfill for pipe subdrains, 100% passes 37.5 mm. Note b: any RAP in it passes 75 mm. Quarry or slag sources may have 0-10.0 passing 75 µm."
       }
     ]
   },
@@ -201,6 +231,98 @@
           "max": 10
         }
       ]
+    },
+    {
+      "spec": "gb-shw-type-2",
+      "basis": "acceptance",
+      "system": "metric",
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Clause 804.2, Table 8/7 (11/21), overall grading range column",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      },
+      "sieves": [
+        {
+          "sieve": "mm-63",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "mm-31-5",
+          "min": 75,
+          "max": 99
+        },
+        {
+          "sieve": "mm-16",
+          "min": 50,
+          "max": 90
+        },
+        {
+          "sieve": "mm-8",
+          "min": 30,
+          "max": 75
+        },
+        {
+          "sieve": "mm-4",
+          "min": 15,
+          "max": 60
+        },
+        {
+          "sieve": "mm-1",
+          "min": 0,
+          "max": 35
+        },
+        {
+          "sieve": "mm-0-063",
+          "min": 0,
+          "max": 9
+        }
+      ],
+      "note": "Overall grading range; Type 2 has no supplier declared value requirement."
+    },
+    {
+      "spec": "ca-on-toronto-granular-b-i",
+      "basis": "acceptance",
+      "system": "metric",
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Granular B Type I column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "mm-150",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "mm-26-5",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "sieve": "mm-4-75",
+          "min": 20,
+          "max": 100
+        },
+        {
+          "sieve": "mm-1-18",
+          "min": 10,
+          "max": 100
+        },
+        {
+          "sieve": "mm-0-3",
+          "min": 2,
+          "max": 65
+        },
+        {
+          "sieve": "mm-0-075",
+          "min": 0,
+          "max": 8
+        }
+      ]
     }
   ],
   "related": [
@@ -225,6 +347,10 @@
     {
       "date": "2026-12-16",
       "change": "Added WSDOT Ballast and Gravel Base with their gradings."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added metric spec names and bands: UK Specification for Highway Works Type 2, and City of Toronto Granular B Type I. Metric sieves, not converted."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",

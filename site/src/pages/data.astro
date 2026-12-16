@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Sources from '../components/Sources.astro';
-import { materials, standards, crosswalk, sources, terms, term, material, primaryName, source, CONDITION, unitText, lbPerCubicYard, sqFtPerTon, CREDIT, REPO } from '../lib/data.js';
+import { materials, standards, crosswalk, sources, terms, soilTexture, term, material, primaryName, source, CONDITION, unitText, lbPerCubicYard, sqFtPerTon, CREDIT, REPO } from '../lib/data.js';
 
 // Weight table: every published unit weight that converts to a volume (not per-area values).
 const ORDER = ['loose', 'compacted', 'estimating', 'bank'];
@@ -46,7 +46,9 @@ const files = [
   ['standards.csv', 'The standards catalog: where to get each document, free or paid.'],
   ['crosswalk.csv', 'What each system calls the same material or test.'],
   ['terms.csv', 'Weight, swell, shrink and compaction values, one row per published number, with its conditions and source.'],
-  ['properties.csv', 'Per-material numbers (unit weights, ratios, angles), one row per value.'],
+  ['properties.csv', 'Per-material numbers (unit weights, ratios, angles, geotextile strengths), one row per value.'],
+  ['soil-texture-classes.csv', 'The twelve USDA soil texture classes, with their definitions and source.'],
+  ['soil-texture-separates.csv', 'USDA particle-size names (sand, silt, clay, gravel and larger) with their size limits in mm.'],
 ];
 ---
 <Base title="Open data: JSON and CSV downloads" description="Download OpenAggregate data as JSON or CSV. Every number carries its source. CC BY 4.0." section="data" crumbs={[['Home', '/'], ['Data']]}>
@@ -59,6 +61,7 @@ const files = [
       <div class="fact"><div class="k">Standards listed</div><div class="v">{standards.length}</div></div>
       <div class="fact"><div class="k">Crosswalk rows</div><div class="v">{crosswalk.length}</div></div>
       <div class="fact"><div class="k">Defined terms</div><div class="v"><a href="/data/terms/">{terms.length}</a></div></div>
+      <div class="fact"><div class="k">Soil texture classes</div><div class="v"><a href="/data/soil-texture/">{soilTexture.classes.length}</a></div></div>
     </div>
   </section>
   <section class="section" style="padding-top: 0">

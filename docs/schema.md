@@ -56,7 +56,7 @@ One band per spec name. Percent passing by mass, sieves listed coarsest first, u
 
 - Give `min` and `max`, or only one for a one-sided limit. Equal values record a single stated value.
 - `basis`: `design-range` (the band a job-mix formula must fall inside), `acceptance` (limits a delivered sample must meet) or `typical` (a reported example).
-- `system`: `US` now; `EN-12620` later for metric sizes.
+- `system`: `US` (US Standard sieves) or `metric` (metric test sieves in mm or µm, as the agency prints them; see decision 0011). A band uses one system only and is never converted. `EN-12620` is kept for compatibility.
 - `derivation`: `as-printed` (default), `from-percent-retained` (the spec prints percent retained; values are 100 minus retained) or `from-target-and-tolerance` (the spec prints a target plus or minus a tolerance; values are the resulting limits). Converted bands repeat the printed values in the spec name's `note`.
 
 The validator checks sieve order, `min <= max`, and that a finer sieve does not pass more than the coarser sieve above it.

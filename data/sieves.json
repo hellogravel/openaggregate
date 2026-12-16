@@ -1,5 +1,5 @@
 {
-  "note": "US Standard sieve designations, coarsest first. opening_in (and opening_mm for numbered sieves) is the square opening, cited to FHWA NHI-06-088 Table 2-3. Inch sieves are named by their opening. No. 80 is not in that table, so it has no opening yet.",
+  "note": "US Standard sieve designations, coarsest first, then metric test sieves (system metric), coarsest first. opening_in (and opening_mm for numbered sieves) is the square opening, cited to FHWA NHI-06-088 Table 2-3. Inch sieves are named by their opening. No. 80 is not in that table, so it has no opening yet. Metric sieves carry opening_mm only, cited to an agency table that prints them; a metric band is never converted to US sieves here.",
   "sieves": [
     {
       "id": "in-6",
@@ -300,6 +300,390 @@
         "source": "src-fhwa-nhi-06-088",
         "locator": "Table 2-3, p. 2-10, row No. 200",
         "checked": "2026-12-16"
+      }
+    },
+    {
+      "id": "mm-150",
+      "label": "150 mm",
+      "system": "metric",
+      "opening_mm": 150,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-106",
+      "label": "106 mm",
+      "system": "metric",
+      "opening_mm": 106,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-80",
+      "label": "80 mm",
+      "system": "metric",
+      "opening_mm": 80,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/8: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-63",
+      "label": "63 mm",
+      "system": "metric",
+      "opening_mm": 63,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/6a: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-40",
+      "label": "40 mm",
+      "system": "metric",
+      "opening_mm": 40,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/8: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-37-5",
+      "label": "37.5 mm",
+      "system": "metric",
+      "opening_mm": 37.5,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-31-5",
+      "label": "31.5 mm",
+      "system": "metric",
+      "opening_mm": 31.5,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/6a: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-26-5",
+      "label": "26.5 mm",
+      "system": "metric",
+      "opening_mm": 26.5,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-20",
+      "label": "20 mm",
+      "system": "metric",
+      "opening_mm": 20,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/8: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-19",
+      "label": "19 mm",
+      "system": "metric",
+      "opening_mm": 19,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-16",
+      "label": "16 mm",
+      "system": "metric",
+      "opening_mm": 16,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/6a: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-13-2",
+      "label": "13.2 mm",
+      "system": "metric",
+      "opening_mm": 13.2,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-10",
+      "label": "10 mm",
+      "system": "metric",
+      "opening_mm": 10,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/8: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-9-5",
+      "label": "9.5 mm",
+      "system": "metric",
+      "opening_mm": 9.5,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-8",
+      "label": "8 mm",
+      "system": "metric",
+      "opening_mm": 8,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/6a: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-5",
+      "label": "5 mm",
+      "system": "metric",
+      "opening_mm": 5,
+      "citation": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "Tables 1 and 2, Sieve number column: metric sieves are named by their aperture",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-4-75",
+      "label": "4.75 mm",
+      "system": "metric",
+      "opening_mm": 4.75,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-4",
+      "label": "4 mm",
+      "system": "metric",
+      "opening_mm": 4,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/6a: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-2-5",
+      "label": "2.5 mm",
+      "system": "metric",
+      "opening_mm": 2.5,
+      "citation": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "Tables 1 and 2, Sieve number column: metric sieves are named by their aperture",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-2",
+      "label": "2 mm",
+      "system": "metric",
+      "opening_mm": 2,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/6a: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-1-25",
+      "label": "1.25 mm",
+      "system": "metric",
+      "opening_mm": 1.25,
+      "citation": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "Tables 1 and 2, Sieve number column: metric sieves are named by their aperture",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-1-18",
+      "label": "1.18 mm",
+      "system": "metric",
+      "opening_mm": 1.18,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-1",
+      "label": "1 mm",
+      "system": "metric",
+      "opening_mm": 1,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/6a: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-0-63",
+      "label": "630 µm",
+      "system": "metric",
+      "opening_mm": 0.63,
+      "citation": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "Tables 1 and 2, Sieve number column: metric sieves are named by their aperture",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-0-5",
+      "label": "0.5 mm",
+      "system": "metric",
+      "opening_mm": 0.5,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/8: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      }
+    },
+    {
+      "id": "mm-0-315",
+      "label": "315 µm",
+      "system": "metric",
+      "opening_mm": 0.315,
+      "citation": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "Tables 1 and 2, Sieve number column: metric sieves are named by their aperture",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-0-3",
+      "label": "300 µm",
+      "system": "metric",
+      "opening_mm": 0.3,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-0-16",
+      "label": "160 µm",
+      "system": "metric",
+      "opening_mm": 0.16,
+      "citation": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "Tables 1 and 2, Sieve number column: metric sieves are named by their aperture",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-0-15",
+      "label": "150 µm",
+      "system": "metric",
+      "opening_mm": 0.15,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-0-08",
+      "label": "80 µm",
+      "system": "metric",
+      "opening_mm": 0.08,
+      "citation": {
+        "source": "src-toronto-ts-3-80-2025",
+        "locator": "Tables 1 and 2, Sieve number column: metric sieves are named by their aperture",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-0-075",
+      "label": "75 µm",
+      "system": "metric",
+      "opening_mm": 0.075,
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Sieve column: metric sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "mm-0-063",
+      "label": "0.063 mm",
+      "system": "metric",
+      "opening_mm": 0.063,
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Table 8/6a: metric test sieves are named by their aperture in mm",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
       }
     }
   ]

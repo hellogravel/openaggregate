@@ -1,0 +1,356 @@
+{
+  "$schema": "../schema/soil-texture.schema.json",
+  "note": "USDA soil particle-size separates and the twelve texture classes, quoted from the USDA Soil Survey Manual (2017), Chapter 3. Texture is the weight proportion of sand, silt and clay in the fine earth (particles under 2 mm) after organic matter and cementing agents are removed. Sandy loam subclasses are left out here; see the source. Other systems (Unified, AASHTO, International) draw the sand, silt and clay limits at different sizes, so a soil named one way in one system is not the same class in another.",
+  "separates": [
+    {
+      "id": "boulders",
+      "name": "Boulders",
+      "fraction": "rock-fragment",
+      "min_mm": 600,
+      "range_as_printed": "600 mm and larger",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Figure 3-6, USDA row: rock fragment size classes",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "stones",
+      "name": "Stones",
+      "fraction": "rock-fragment",
+      "min_mm": 250,
+      "max_mm": 600,
+      "range_as_printed": "250 to 600 mm (10 to 25 in)",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Figure 3-6, USDA row: rock fragment size classes",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "cobbles",
+      "name": "Cobbles",
+      "fraction": "rock-fragment",
+      "min_mm": 76,
+      "max_mm": 250,
+      "range_as_printed": "76 to 250 mm (3 to 10 in)",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Figure 3-6, USDA row: rock fragment size classes",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "gravel",
+      "name": "Gravel",
+      "fraction": "rock-fragment",
+      "min_mm": 2,
+      "max_mm": 76,
+      "range_as_printed": "2 to 76 mm (No. 10 sieve to 3 in)",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Figure 3-6, USDA row: rock fragment size classes",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "very-coarse-sand",
+      "name": "Very coarse sand",
+      "fraction": "sand",
+      "min_mm": 1.0,
+      "max_mm": 2.0,
+      "range_as_printed": "<2.0 to >1.0 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "coarse-sand",
+      "name": "Coarse sand",
+      "fraction": "sand",
+      "min_mm": 0.5,
+      "max_mm": 1.0,
+      "range_as_printed": "1.0 to >0.5 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "medium-sand",
+      "name": "Medium sand",
+      "fraction": "sand",
+      "min_mm": 0.25,
+      "max_mm": 0.5,
+      "range_as_printed": "0.5 to >0.25 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "fine-sand",
+      "name": "Fine sand",
+      "fraction": "sand",
+      "min_mm": 0.1,
+      "max_mm": 0.25,
+      "range_as_printed": "0.25 to ≥0.10 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "very-fine-sand",
+      "name": "Very fine sand",
+      "fraction": "sand",
+      "min_mm": 0.05,
+      "max_mm": 0.1,
+      "range_as_printed": "0.10 to >0.05 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "coarse-silt",
+      "name": "Coarse silt",
+      "fraction": "silt",
+      "min_mm": 0.02,
+      "max_mm": 0.05,
+      "range_as_printed": "0.05 to >0.02 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "fine-silt",
+      "name": "Fine silt",
+      "fraction": "silt",
+      "min_mm": 0.002,
+      "max_mm": 0.02,
+      "range_as_printed": "0.02 to >0.002 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "coarse-clay",
+      "name": "Coarse clay",
+      "fraction": "clay",
+      "min_mm": 0.0002,
+      "max_mm": 0.002,
+      "range_as_printed": "0.002 to >0.0002 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "fine-clay",
+      "name": "Fine clay",
+      "fraction": "clay",
+      "max_mm": 0.0002,
+      "range_as_printed": "less than or equal to 0.0002 mm",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Particle-Size Distribution, Soil Separates",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ],
+  "classes": [
+    {
+      "id": "sand",
+      "name": "Sand",
+      "definition": "Material has more than 85 percent sand, and the percentage of silt plus 1.5 times the percentage of clay is less than 15.",
+      "subclasses": [
+        {
+          "name": "Coarse sand",
+          "definition": "Material has a total of 25 percent or more very coarse and coarse sand and less than 50 percent any other single grade of sand."
+        },
+        {
+          "name": "Sand",
+          "definition": "Material has a total of 25 percent or more very coarse, coarse, and medium sand, a total of less than 25 percent very coarse and coarse sand, and less than 50 percent fine sand and less than 50 percent very fine sand; OR material has 25 percent or more very coarse and coarse sand and 50 percent or more medium sand."
+        },
+        {
+          "name": "Fine sand",
+          "definition": "Material has 50 percent or more fine sand, and fine sand exceeds very fine sand; OR material has a total of less than 25 percent very coarse, coarse, and medium sand and less than 50 percent very fine sand."
+        },
+        {
+          "name": "Very fine sand",
+          "definition": "Material has 50 percent or more very fine sand."
+        }
+      ],
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "loamy-sand",
+      "name": "Loamy sand",
+      "definition": "Material has between 70 and 90 percent sand, the percentage of silt plus 1.5 times the percentage of clay is 15 or more, and the percentage of silt plus twice the percentage of clay is less than 30.",
+      "subclasses": [
+        {
+          "name": "Loamy coarse sand",
+          "definition": "Material has a total of 25 percent or more very coarse and coarse sand and less than 50 percent any other single grade of sand."
+        },
+        {
+          "name": "Loamy sand",
+          "definition": "Material has a total of 25 percent or more very coarse, coarse, and medium sand, a total of less than 25 percent very coarse and coarse sand, and less than 50 percent fine sand and less than 50 percent very fine sand; OR material has a total of 25 percent or more very coarse and coarse sand and 50 percent or more medium sand."
+        },
+        {
+          "name": "Loamy fine sand",
+          "definition": "Material has 50 percent or more fine sand or less than 50 percent very fine sand and a total of less than 25 percent very coarse, coarse, and medium sand."
+        },
+        {
+          "name": "Loamy very fine sand",
+          "definition": "Material has 50 percent or more very fine sand."
+        }
+      ],
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "sandy-loam",
+      "name": "Sandy loam",
+      "definition": "Material has 7 to less than 20 percent clay and more than 52 percent sand, and the percentage of silt plus twice the percentage of clay is 30 or more; OR material has less than 7 percent clay and less than 50 percent silt, and the percentage of silt plus twice the percentage of clay is 30 or more.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "loam",
+      "name": "Loam",
+      "definition": "Material has 7 to less than 27 percent clay, 28 to less than 50 percent silt, and 52 percent or less sand.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "silt-loam",
+      "name": "Silt loam",
+      "definition": "Material has 50 percent or more silt and 12 to less than 27 percent clay; OR material has 50 to less than 80 percent silt and less than 12 percent clay.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "silt",
+      "name": "Silt",
+      "definition": "Material has 80 percent or more silt and less than 12 percent clay.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "sandy-clay-loam",
+      "name": "Sandy clay loam",
+      "definition": "Material has 20 to less than 35 percent clay, less than 28 percent silt, and more than 45 percent sand.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "clay-loam",
+      "name": "Clay loam",
+      "definition": "Material has 27 to less than 40 percent clay and more than 20 to 45 percent sand.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "silty-clay-loam",
+      "name": "Silty clay loam",
+      "definition": "Material has 27 to less than 40 percent clay and 20 percent or less sand.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "sandy-clay",
+      "name": "Sandy clay",
+      "definition": "Material has 35 percent or more clay and more than 45 percent sand.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "silty-clay",
+      "name": "Silty clay",
+      "definition": "Material has 40 percent or more clay and 40 percent or more silt.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "definition": "Material has 40 percent or more clay, 45 percent or less sand, and less than 40 percent silt.",
+      "citation": {
+        "source": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+        "locator": "Soil Texture, Definitions of Soil Texture Classes and Subclasses",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ]
+}

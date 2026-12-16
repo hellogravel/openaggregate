@@ -1,0 +1,38 @@
+---
+// Every band on file that an agency prints on metric sieves, outside the US.
+import Base from '../../layouts/Base.astro';
+import GradationTable from '../../components/GradationTable.astro';
+import Sources from '../../components/Sources.astro';
+import { allSpecs, primaryName, isMetric, BASIS } from '../../lib/data.js';
+
+const specs = allSpecs().filter((s) => isMetric(s.gradation));
+const groups = [...new Set(specs.map((s) => s.material.id))].map((id) => {
+  const rows = specs.filter((s) => s.material.id === id);
+  return { m: rows[0].material, rows };
+});
+const cites = specs.map((s) => s.gradation.citation);
+const key = (c) => `${c.source}|${c.locator}`;
+const items = cites.filter((c, i) => cites.findIndex((x) => key(x) === key(c)) === i);
+const note = (c) => items.findIndex((x) => key(x) === key(c)) + 1;
+const Cap = (s) => s.replace(/^./, (c) => c.toUpperCase());
+const places = [...new Set(specs.map((s) => s.place))];
+const NOTICE = 'Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.';
+---
+<Base title="Metric aggregate gradings: UK Type 1, Ontario Granular A and more" description="Metric aggregate bands as UK and Canadian agencies print them, on metric sieves, with the clause and table each comes from. Not converted to US sieves." section="standards" crumbs={[['Home', '/'], ['Standards', '/standards/'], ['Metric bands']]}>
+  <section class="section">
+    <h1>Metric gradings outside the US</h1>
+    <p class="lede">Agencies outside the US print their gradings on metric sieves, named by the opening in millimetres. This page lists every metric band on file, from {places.join(' and ')}, as each agency prints it.</p>
+    <p>Metric sieves are not the US sieves, and the bands are not converted. A band here is grouped with the US material that fills a similar layer only so you can find it. It is not the same product, and no US band is its equal. In the UK, mixtures are named by their size range, lower and upper sieve in mm, such as 0/31,5 for Type 1 subbase. Those designations come from the European standards for aggregates and unbound mixtures, which are sold, not free; they are listed on the <a href="/standards/">standards page</a> and never quoted here.</p>
+  </section>
+  {groups.map(({ m, rows }) => (
+    <section class="section" style="padding-top: 0" id={m.id}>
+      <h2><a href={`/materials/${m.id}/`}>{Cap(primaryName(m))}</a>: metric bands</h2>
+      <ul class="small">
+        {rows.map((s) => <li><strong>{s.designation}</strong> ({s.place}, {s.agency}): {BASIS[s.gradation.basis]}. {s.note}</li>)}
+      </ul>
+      <GradationTable cols={rows.map((s) => ({ label: `${s.designation} (${s.place})`, gradation: s.gradation, note: note(s.gradation.citation) }))} caption="Percent passing by weight, metric sieves." />
+    </section>
+  ))}
+  <Sources items={items} />
+  <section class="section" style="padding-top: 0"><p class="notice">{NOTICE}</p></section>
+</Base>

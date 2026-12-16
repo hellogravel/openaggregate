@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GradationTable from '../../components/GradationTable.astro';
 import Sources from '../../components/Sources.astro';
-import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source, PROPERTY, propertyLabel, unitText, valueText, KIND } from '../../lib/data.js';
+import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source, PROPERTY, propertyLabel, unitText, valueText, KIND, isState, isMetric } from '../../lib/data.js';
 import { nameSlugForSpec } from '../../data/name-pages.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
@@ -16,8 +16,18 @@ const name = primaryName(m);
 const Name = name.replace(/^./, (c) => c.toUpperCase());
 const isBase = m.id === 'dense-graded-base';
 const specs = (m.names.spec || []).map((s) => specEntry(m, s.key)).sort((a, b) => a.place.localeCompare(b.place) || a.designation.localeCompare(b.designation));
-const states = new Set(specs.map((s) => s.jurisdiction)).size;
+const places = new Set(specs.map((s) => s.jurisdiction)).size;
+const states = new Set(specs.map((s) => s.jurisdiction).filter(isState)).size;
+const federal = specs.some((s) => s.jurisdiction === 'US') ? 1 : 0;
+const otherPlaces = places - states - federal;
+const placeText = [states && `${states} ${states === 1 ? 'state' : 'states'}`, federal && 'federal', otherPlaces && `${otherPlaces} other ${otherPlaces === 1 ? 'country or province' : 'countries or provinces'}`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1');
 const graded = specs.filter((s) => s.gradation);
+const noBands = graded.length === 0 && ['soil', 'geosynthetic'].includes(m.category);
+// US and metric bands are shown apart: they use different sieves and are never converted.
+const usGraded = graded.filter((s) => !isMetric(s.gradation));
+const metricGraded = graded.filter((s) => isMetric(s.gradation));
+const mainGraded = usGraded.length ? usGraded : metricGraded;
+const extraMetric = usGraded.length ? metricGraded : [];
 const hasRole = specs.some((s) => s.role);
 const category = CATEGORIES.find(([k]) => k === m.category);
 const ROUTE = { alias: 'Same product in this market', 'keep-distinct': 'Related, but ask for the sieve sheet', ambiguous: 'Means different things from different sellers' };
@@ -26,10 +36,10 @@ const trade = m.names.trade || [];
 const otherNames = m.names.consumer.filter((n) => n.name !== name).map((n) => n.name);
 
 // Example bands: Virginia 21A for road base (the pilot record); otherwise up to four bands side by side.
-const example = isBase ? [graded.find((s) => s.key === 'us-va-21a') ?? graded[0]].filter(Boolean) : graded.slice(0, 4);
+const example = isBase ? [graded.find((s) => s.key === 'us-va-21a') ?? mainGraded[0]].filter(Boolean) : mainGraded.slice(0, 4);
 
 // Top sizes across all bands, coarsest first: as printed in each state's table.
-const tops = [...new Set(graded.map((s) => topSieve(s.gradation)))].sort((a, b) => sieveOrder(b) - sieveOrder(a));
+const tops = [...new Set(mainGraded.map((s) => topSieve(s.gradation)))].sort((a, b) => sieveOrder(b) - sieveOrder(a));
 const topLabels = tops.map(sieveLabel); // finest first
 
 const usedIn = DIAGRAMS.filter((d) => d.layers?.some((l) => l.href === `/materials/${m.id}/`) && picture(d.pictures[0]));
@@ -45,7 +55,7 @@ const related = (m.related || []).map((r) => ({ ...r, m: material(r.id) })).filt
 const RELATION = { 'finer-than': 'Finer than', 'coarser-than': 'Coarser than', 'often-confused-with': 'Often confused with', 'used-with': 'Used with', 'substitute-in-some-uses': 'Sometimes used instead of' };
 
 // Numbered sources: the example bands, then properties.
-const allCites = [...example.map((s) => s.gradation.citation), ...props.map((q) => q.citation)];
+const allCites = [...example.map((s) => s.gradation.citation), ...extraMetric.slice(0, 4).map((s) => s.gradation.citation), ...props.map((q) => q.citation)];
 const ck = (c) => `${c.source}|${c.locator}`;
 const sources = allCites.filter((c, i) => allCites.findIndex((x) => ck(x) === ck(c)) === i);
 const note = (c) => sources.findIndex((x) => ck(x) === ck(c)) + 1;
@@ -76,9 +86,9 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
         <p class="lede">{m.summary}</p>
         {otherNames.length > 0 && <p class="small">Also called: {otherNames.join(', ')}.</p>}
         <div class="facts">
-          {graded.length > 0 && <div class="fact"><div class="k">Top size, as printed</div><div class="v">{topLabels.length > 1 ? `${topLabels[0]} to ${topLabels[topLabels.length - 1]}, by spec` : topLabels[0]}<sup><a href="#names">*</a></sup></div></div>}
-          <div class="fact"><div class="k">Spec names on file</div><div class="v">{specs.length ? `${specs.length} in ${states} ${states === 1 ? 'state' : 'states'}` : 'None yet'}</div></div>
-          <div class="fact"><div class="k">Bands on file</div><div class="v">{graded.length}</div></div>
+          {mainGraded.length > 0 && <div class="fact"><div class="k">Top size, as printed</div><div class="v">{topLabels.length > 1 ? `${topLabels[0]} to ${topLabels[topLabels.length - 1]}, by spec` : topLabels[0]}<sup><a href="#names">*</a></sup></div></div>}
+          <div class="fact"><div class="k">Spec names on file</div><div class="v">{specs.length ? `${specs.length} in ${placeText}` : 'None yet'}</div></div>
+          {!noBands && <div class="fact"><div class="k">Bands on file</div><div class="v">{graded.length}</div></div>}
           <div class="fact"><div class="k">Status</div><div class="v">{m.status === 'draft' ? 'Draft: not yet reviewed' : 'Reviewed'}</div></div>
         </div>
         {category && <p class="small muted">Group: <a href={`/materials/#${category[0]}`}>{category[1]}</a></p>}
@@ -102,22 +112,30 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
       {isBase ? (
         <p>{example[0].place}'s {example[0].designation}: the {BASIS[example[0].gradation.basis]}, from {example[0].agency}, {example[0].citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band. The table below lists every state, and the <a href="/standards/crosswalk/#dense-graded-base">crosswalk</a> lists them side by side.</p>
       ) : (
-        <p>Percent passing each sieve, as each agency prints it. {graded.length > 1 ? 'The bands differ from place to place; use the one your spec or supplier names.' : 'One agency band is on file so far.'}{graded.length > example.length && ` ${graded.length - example.length} more ${graded.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}</p>
+        <p>Percent passing each sieve, as each agency prints it. {mainGraded.length > 1 ? 'The bands differ from place to place; use the one your spec or supplier names.' : 'One agency band is on file so far.'}{mainGraded.length > example.length && ` ${mainGraded.length - example.length} more ${mainGraded.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}{isMetric(example[0].gradation) && ' These bands use metric sieves, as the agency prints them.'}</p>
       )}
       <GradationTable cols={example.map((s) => ({ label: `${s.designation} (${s.place})`, gradation: s.gradation, note: note(s.gradation.citation) }))} caption="Percent passing by weight." />
-      <p class="small"><a href={`/sizes/compare/?m=${m.id}&b=${example[0].key}`}>See {name} at true size</a> next to a quarter, a golf ball or a brick.</p>
+      {!isMetric(example[0].gradation) && <p class="small"><a href={`/sizes/compare/?m=${m.id}&b=${example[0].key}`}>See {name} at true size</a> next to a quarter, a golf ball or a brick.</p>}
+    </section>
+  )}
+
+  {extraMetric.length > 0 && (
+    <section class="section" style="padding-top: 0" id="metric">
+      <h2>Metric bands outside the US</h2>
+      <p>These agencies print their bands on metric sieves, which are not the US sieves above. They are shown as printed and not converted. A band in this table is not the same product as a US band, even where the layer is similar. <a href="/standards/metric/">All metric bands</a></p>
+      <GradationTable cols={extraMetric.slice(0, 4).map((s) => ({ label: `${s.designation} (${s.place})`, gradation: s.gradation, note: note(s.gradation.citation) }))} caption="Percent passing by weight, metric sieves." />
     </section>
   )}
 
   {specs.length > 0 ? (
     <section class="section" id="names">
-      <h2>Spec names by state</h2>
-      <p>Each row is the agency's own name, read from its spec book. {isBase ? 'Gradings differ between states.' : 'A shared name does not mean the same grading or the same rules.'} Open a band to see percent passing on each sieve.</p>
-      {states > 1 && (
+      <h2>{otherPlaces || federal ? 'Spec names by place' : 'Spec names by state'}</h2>
+      <p>Each row is the agency's own name, read from its spec book. {isBase ? 'Gradings differ between states.' : 'A shared name does not mean the same grading or the same rules.'}{!noBands && ' Open a band to see percent passing on each sieve.'}</p>
+      {places > 1 && (
         <div class="filters">
-          <label>State
+          <label>{otherPlaces || federal ? 'Place' : 'State'}
             <select id="state-filter" aria-controls="names-table">
-              <option value="">All states</option>
+              <option value="">{otherPlaces || federal ? 'All places' : 'All states'}</option>
               {[...new Set(specs.map((s) => s.place))].map((p) => <option value={p}>{p}</option>)}
             </select>
           </label>
@@ -125,7 +143,7 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
       )}
       <div class="table-box">
         <table class="t" id="names-table">
-          <thead><tr><th scope="col">State</th><th scope="col">Spec name</th><th scope="col">{hasRole ? 'Role' : 'How the spec uses it'}</th><th scope="col">Top size</th><th scope="col">Band</th><th scope="col">Where in the book</th></tr></thead>
+          <thead><tr><th scope="col">{otherPlaces || federal ? 'Place' : 'State'}</th><th scope="col">Spec name</th><th scope="col">{hasRole ? 'Role' : 'How the spec uses it'}</th>{!noBands && <><th scope="col">Top size</th><th scope="col">Band</th></>}<th scope="col">Where in the book</th></tr></thead>
           <tbody>
             {specs.map((s) => {
               const slug = nameSlugForSpec(s.key);
@@ -134,10 +152,10 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
                   <td>{s.place}</td>
                   <td>{slug ? <a href={`/names/${slug}/`}>{s.designation}</a> : s.designation}{s.note && <div class="small muted">{s.note}</div>}</td>
                   <td class="small">{s.role ? (ROLE[s.role] ?? s.role) : (MATCH[s.match] ?? s.match)}</td>
-                  <td class="num">{s.gradation ? sieveLabel(topSieve(s.gradation)) : '·'}</td>
-                  <td class="small">{s.gradation ? (
+                  {!noBands && <td class="num">{s.gradation ? sieveLabel(topSieve(s.gradation)) : '·'}</td>}
+                  {!noBands && <td class="small">{s.gradation ? (
                     <details><summary>Show</summary><ul style="margin: 6px 0 0; padding-left: 16px">{s.gradation.sieves.map((r) => <li>{sieveLabel(r.sieve)}: {band(r)}</li>)}</ul></details>
-                  ) : '·'}</td>
+                  ) : '·'}</td>}
                   <td class="small">
                     {s.source ? <a href={s.source.url}>{s.citation.locator}</a> : s.citation.locator}
                     {s.citation.read_from !== 'official-document' && <><br /><span class="badge warn">{READ_FROM[s.citation.read_from]}</span></>}
@@ -148,7 +166,7 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
           </tbody>
         </table>
       </div>
-      <p class="small muted">* Top size is the largest sieve the band passes 100 percent, as each table prints it. "·" means the spec names the material but no band is recorded. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>
+      {!noBands && <p class="small muted">* Top size is the largest sieve the band passes 100 percent, as each table prints it. "·" means the spec names the material but no band is recorded. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>}
     </section>
   ) : (
     <section class="section" id="names">
@@ -181,8 +199,8 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
 
   {props.length > 0 && (
     <section class="section" style="padding-top: 0">
-      <h2 id="numbers">Weight and other numbers</h2>
-      <p>Published by public agencies for estimating, paying or accepting this material. Each keeps the conditions its source attaches; a supplier's scale ticket and your project's spec govern. Definitions: <a href="/data/terms/">weight, volume and compaction terms</a>.</p>
+      <h2 id="numbers">{props.some((q) => PROPERTY[q.key]) ? 'Weight and other numbers' : 'Numbers from the specs'}</h2>
+      <p>Published by public agencies for estimating, paying or accepting this material. Each keeps the conditions its source attaches; {props.some((q) => PROPERTY[q.key]) ? "a supplier's scale ticket and your project's spec govern. Definitions: " : "your project's spec governs."}{props.some((q) => PROPERTY[q.key]) && <a href="/data/terms/">weight, volume and compaction terms</a>}{props.some((q) => PROPERTY[q.key]) && '.'}{m.category === 'soil' && <> Soil texture names: <a href="/data/soil-texture/">USDA soil texture classes</a>.</>}</p>
       <div class="table-box">
         <table class="t">
           <thead><tr><th scope="col">Property</th><th scope="col" class="num">Value</th><th scope="col">Type</th><th scope="col">Conditions</th></tr></thead>
@@ -190,7 +208,7 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
             {props.map((q) => (
               <tr>
                 <td>{PROPERTY[q.key] ? <a href={`/data/terms/#${PROPERTY[q.key][1]}`}>{propertyLabel(q.key)}</a> : propertyLabel(q.key)}</td>
-                <td class="num">{valueText(q)} {unitText(q.unit)}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
+                <td class="num">{q.unit === 'US sieve number' ? `No. ${q.low} sieve or finer` : `${valueText(q)} ${unitText(q.unit)}`}<sup><a href={`#src-${note(q.citation)}`}>{note(q.citation)}</a></sup></td>
                 <td class="small">{KIND[q.kind || 'measured']}</td>
                 <td class="small">{q.scope}</td>
               </tr>

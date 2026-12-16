@@ -66,6 +66,36 @@
           "read_from": "official-document"
         },
         "note": "75 percent minimum with one fractured face; sand equivalent and dust ratio limits do not apply."
+      },
+      {
+        "key": "gb-shw-type-3",
+        "jurisdiction": "GB",
+        "agency": "National Highways (Specification for Highway Works)",
+        "designation": "Type 3 (open graded) unbound mixture",
+        "spec_section": "Clause 805 Type 3 (open graded) Unbound Mixtures",
+        "match": "designated-other-layer",
+        "citation": {
+          "source": "src-uk-mchw-vol1-series-800-2021",
+          "locator": "Clause 805 Type 3 (open graded) Unbound Mixtures; Table 8/1",
+          "checked": "2026-12-16",
+          "read_from": "unofficial-copy"
+        },
+        "note": "Designation 0/40 under BS EN 13285, maximum fines category UF5 (Table 8/1). Crushed rock, crushed blast furnace slag, manufactured aggregate or recycled concrete aggregate. Fraction passing 0.425 mm non-plastic."
+      },
+      {
+        "key": "ca-on-toronto-granular-o",
+        "jurisdiction": "CA-ON",
+        "agency": "City of Toronto (TS 1010, amending OPSS.MUNI 1010)",
+        "designation": "Granular O",
+        "spec_section": "OPSS 1010.05 / TS 1010 Table 2",
+        "match": "designated-base",
+        "citation": {
+          "source": "src-toronto-ts-1010-2024",
+          "locator": "Table 2 Gradation requirements, percent passing",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Open-graded granular. 75 µm limit printed as 0-0.5."
       }
     ]
   },
@@ -182,6 +212,118 @@
           "max": 2
         }
       ]
+    },
+    {
+      "spec": "gb-shw-type-3",
+      "basis": "acceptance",
+      "system": "metric",
+      "citation": {
+        "source": "src-uk-mchw-vol1-series-800-2021",
+        "locator": "Clause 805.2, Table 8/8 (11/21), overall grading range column",
+        "checked": "2026-12-16",
+        "read_from": "unofficial-copy"
+      },
+      "sieves": [
+        {
+          "sieve": "mm-80",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "mm-40",
+          "min": 80,
+          "max": 99
+        },
+        {
+          "sieve": "mm-20",
+          "min": 50,
+          "max": 78
+        },
+        {
+          "sieve": "mm-10",
+          "min": 31,
+          "max": 60
+        },
+        {
+          "sieve": "mm-4",
+          "min": 18,
+          "max": 46
+        },
+        {
+          "sieve": "mm-2",
+          "min": 10,
+          "max": 35
+        },
+        {
+          "sieve": "mm-1",
+          "min": 6,
+          "max": 26
+        },
+        {
+          "sieve": "mm-0-5",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "sieve": "mm-0-063",
+          "min": 0,
+          "max": 5
+        }
+      ],
+      "note": "Overall grading range. The table also sets a supplier declared value range and tolerance, and limits on the difference between adjacent sieves in each batch."
+    },
+    {
+      "spec": "ca-on-toronto-granular-o",
+      "basis": "acceptance",
+      "system": "metric",
+      "citation": {
+        "source": "src-toronto-ts-1010-2024",
+        "locator": "Table 2, Granular O column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "mm-37-5",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "mm-26-5",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "mm-19",
+          "min": 80,
+          "max": 95
+        },
+        {
+          "sieve": "mm-13-2",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "sieve": "mm-9-5",
+          "min": 50,
+          "max": 70
+        },
+        {
+          "sieve": "mm-4-75",
+          "min": 20,
+          "max": 45
+        },
+        {
+          "sieve": "mm-1-18",
+          "min": 0,
+          "max": 15
+        },
+        {
+          "sieve": "mm-0-075",
+          "min": 0,
+          "max": 0.5
+        }
+      ]
     }
   ],
   "related": [
@@ -207,6 +349,10 @@
     {
       "date": "2026-12-16",
       "change": "Added WSDOT Permeable Ballast with its grading."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added metric spec names and bands: UK Specification for Highway Works Type 3 (open graded), and City of Toronto Granular O. Metric sieves, not converted."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",

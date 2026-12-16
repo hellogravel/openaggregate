@@ -1,0 +1,203 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "geogrid",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "geosynthetic",
+  "title": "Geogrid",
+  "summary": "An open plastic grid whose ribs interlock with the stone placed on it. Biaxial grids stabilize base over soft ground; stronger one-way grids reinforce walls and slopes.",
+  "names": {
+    "consumer": [
+      {
+        "name": "geogrid",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "biaxial geogrid",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-fhwa-stabilization-geogrid",
+        "jurisdiction": "US",
+        "agency": "Federal Highway Administration, Office of Federal Lands Highway",
+        "designation": "Stabilization Geogrid (biaxial)",
+        "spec_section": "714.03 Stabilization Geogrid",
+        "match": "designated",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.03",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-fhwa-reinforcement-geogrid",
+        "jurisdiction": "US",
+        "agency": "Federal Highway Administration, Office of Federal Lands Highway",
+        "designation": "Reinforcement Geotextile and Geogrid, Types 1 to 6",
+        "spec_section": "714.04 Reinforcement Geotextile and Geogrid",
+        "match": "designated",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.04, Table 714-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-wa-geogrid",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Geogrid",
+        "spec_section": "9-33.1 Geosynthetic Material Requirements",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "A regular network of integrally connected polymer tensile elements with apertures that let the backfill interlock with it."
+      }
+    ]
+  },
+  "properties": {
+    "allowable_long_term_strength": [
+      {
+        "low": 1000,
+        "unit": "lb/ft",
+        "kind": "specified",
+        "scope": "FHWA reinforcement geogrid or geotextile Type 1: minimum allowable long-term strength in the principal direction (minimum average roll value), ultimate strength divided by reduction factors for installation damage, creep and durability.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.04, Table 714-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 1500,
+        "unit": "lb/ft",
+        "kind": "specified",
+        "scope": "FHWA reinforcement geogrid or geotextile Type 2: minimum allowable long-term strength in the principal direction (minimum average roll value), ultimate strength divided by reduction factors for installation damage, creep and durability.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.04, Table 714-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 2000,
+        "unit": "lb/ft",
+        "kind": "specified",
+        "scope": "FHWA reinforcement geogrid or geotextile Type 3: minimum allowable long-term strength in the principal direction (minimum average roll value), ultimate strength divided by reduction factors for installation damage, creep and durability.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.04, Table 714-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 2500,
+        "unit": "lb/ft",
+        "kind": "specified",
+        "scope": "FHWA reinforcement geogrid or geotextile Type 4: minimum allowable long-term strength in the principal direction (minimum average roll value), ultimate strength divided by reduction factors for installation damage, creep and durability.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.04, Table 714-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 3000,
+        "unit": "lb/ft",
+        "kind": "specified",
+        "scope": "FHWA reinforcement geogrid or geotextile Type 5: minimum allowable long-term strength in the principal direction (minimum average roll value), ultimate strength divided by reduction factors for installation damage, creep and durability.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.04, Table 714-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 4000,
+        "unit": "lb/ft",
+        "kind": "specified",
+        "scope": "FHWA reinforcement geogrid or geotextile Type 6: minimum allowable long-term strength in the principal direction (minimum average roll value), ultimate strength divided by reduction factors for installation damage, creep and durability.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.04, Table 714-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "polymer_content": [
+      {
+        "low": 95,
+        "unit": "percent by mass",
+        "kind": "specified",
+        "scope": "WSDOT geogrid: long chain polymers in the tensile elements, not counting coatings, are at least 95 percent polyolefins or polyesters.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.1",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "geotextile-woven",
+      "relation": "substitute-in-some-uses",
+      "note": "Both are used to stabilize base over soft soil; they work differently."
+    },
+    {
+      "id": "dense-graded-base",
+      "relation": "used-with"
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "AASHTO",
+      "designation": "AASHTO M 288",
+      "title": "Geosynthetic Specification for Highway Applications",
+      "relationship": "FHWA federal lands specifies stabilization geogrid by its Table 12, Class 4C.",
+      "spec": "us-fhwa-stabilization-geogrid",
+      "stated_by": {
+        "source": "src-fhwa-fp-24",
+        "locator": "714.03",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM D6637",
+      "title": "Test Method for Determining Tensile Properties of Geogrids by the Single or Multi-Rib Tensile Method",
+      "relationship": "Tensile test for reinforcement geogrid.",
+      "spec": "us-fhwa-reinforcement-geogrid",
+      "stated_by": {
+        "source": "src-fhwa-fp-24",
+        "locator": "Table 714-2 note 3",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created: FHWA FP-24 stabilization and reinforcement geogrid, WSDOT geogrid definition."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

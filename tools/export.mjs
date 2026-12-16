@@ -10,7 +10,7 @@ if (errors.length) {
   console.error(`Refusing to export: ${errors.length} validation error(s). Run npm run validate.`);
   process.exit(1);
 }
-const { sources, sieves, standards, crosswalk, terms, materials } = loadData();
+const { sources, sieves, standards, crosswalk, terms, soilTexture, materials } = loadData();
 const records = materials.map((m) => m.record);
 const sieveLabel = new Map(sieves.sieves.map((s) => [s.id, s.label]));
 const NOTICE = records[0]?.notice ?? '';
@@ -44,6 +44,7 @@ writeFileSync(
       standards: standards.standards,
       crosswalk: crosswalk.rows,
       terms: terms.terms,
+      soil_texture: { separates: soilTexture.separates, classes: soilTexture.classes },
     },
     null,
     2,
@@ -112,5 +113,10 @@ for (const t of terms.terms)
       material_ids: (q.materials || []).join(' '), source_id: q.citation.source, source_url: srcUrl.get(q.citation.source), locator: q.citation.locator, checked: q.citation.checked, read_from: q.citation.read_from,
     });
 writeCsv('terms.csv', ['term_id', 'term', 'group', 'label', 'condition', 'low', 'high', 'unit', 'kind', 'scope', 'material_ids', 'source_id', 'source_url', 'locator', 'checked', 'read_from'], termRows);
+
+writeCsv('soil-texture-separates.csv', ['id', 'name', 'fraction', 'min_mm', 'max_mm', 'range_as_printed', 'source_id', 'source_url', 'locator', 'checked'],
+  soilTexture.separates.map((x) => ({ ...x, source_id: x.citation.source, source_url: srcUrl.get(x.citation.source), locator: x.citation.locator, checked: x.citation.checked })));
+writeCsv('soil-texture-classes.csv', ['id', 'name', 'definition', 'source_id', 'source_url', 'locator', 'checked'],
+  soilTexture.classes.map((x) => ({ ...x, source_id: x.citation.source, source_url: srcUrl.get(x.citation.source), locator: x.citation.locator, checked: x.citation.checked })));
 
 console.log(`Exported ${records.length} material(s), ${names.length} name row(s), ${grad.length} gradation row(s), ${props.length} property row(s), ${termRows.length} term value row(s) to ${outDir}`);
