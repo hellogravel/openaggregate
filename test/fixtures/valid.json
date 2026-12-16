@@ -13,7 +13,7 @@
         "jurisdiction": "US-VA",
         "agency": "Test agency",
         "designation": "Test size",
-        "match": "exact",
+        "match": "designated-base",
         "citation": { "source": "src-vdot-road-bridge-2020", "locator": "test", "checked": "2026-12-16" }
       }
     ]

@@ -122,6 +122,53 @@ test('derivation, role and read_from accept only known values', () => {
   assert.ok(has(res, /read_from/));
 });
 
+test('match accepts only the designation labels, never the old equivalence words', () => {
+  for (const m of ['designated-base', 'designated-other-layer', 'restricted-use', 'partial-overlap']) {
+    const r = base();
+    r.names.spec[0].match = m;
+    assert.deepEqual(run(r).errors, [], m);
+  }
+  for (const m of ['exact', 'close', 'partial', 'equivalent']) {
+    const r = base();
+    r.names.spec[0].match = m;
+    assert.ok(has(run(r), /match/), m);
+  }
+});
+
+test('related standards are cited by reference and need an agency statement', () => {
+  const r = base();
+  r.related_standards = [{
+    publisher: 'ASTM International', designation: 'ASTM D4791', title: 'Test method title',
+    relationship: 'test method named by the agency spec', spec: 'us-va-test',
+    stated_by: { source: 'src-vdot-road-bridge-2020', locator: 'test', checked: '2026-12-16' },
+  }];
+  assert.deepEqual(run(r).errors, []);
+  const noStatement = structuredClone(r);
+  delete noStatement.related_standards[0].stated_by;
+  assert.ok(has(run(noStatement), /stated_by/));
+  const badSource = structuredClone(r);
+  badSource.related_standards[0].stated_by.source = 'src-made-up';
+  assert.ok(has(run(badSource), /unknown source src-made-up/));
+  const badKey = structuredClone(r);
+  badKey.related_standards[0].spec = 'us-zz-nope';
+  assert.ok(has(run(badKey), /matches no names.spec key/));
+  const withNumber = structuredClone(r);
+  withNumber.related_standards[0].max = 10;
+  assert.ok(run(withNumber).errors.length > 0);
+});
+
+test('reviewed needs a review entry and every value read from the official document', () => {
+  const r = base();
+  r.status = 'reviewed';
+  assert.ok(has(run(r), /needs a review entry/));
+  assert.ok(has(run(r), /read_from official-document/));
+  for (const c of [r.names.spec[0].citation, r.gradations[0].citation, r.properties.angle_of_repose[0].citation]) c.read_from = 'official-document';
+  r.review = [{ date: '2026-12-16', method: 'official-document-reread', sources: ['src-vdot-road-bridge-2020'], by: 'test' }];
+  assert.deepEqual(run(r).errors, []);
+  r.gradations[0].citation.read_from = 'search-excerpt';
+  assert.ok(has(run(r), /gradations\[0\].*read_from official-document/));
+});
+
 test('standards catalog and crosswalk load and cross-reference', async () => {
   const { loadData } = await import('../tools/lib.mjs');
   const { standards, crosswalk } = loadData();

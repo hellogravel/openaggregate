@@ -4,7 +4,7 @@ description: Why every record stays draft until someone other than its author ch
 
 # 0003: Records stay draft until checked by a second person
 
-- Status: Accepted
+- Status: Replaced by [0004](0004-reviewed-means-official-reread.md)
 - Date: 2026-12-16
 
 ## What we decided

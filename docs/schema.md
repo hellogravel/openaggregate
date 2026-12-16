@@ -38,7 +38,7 @@ A record is a material concept. States sell versions of it under their own names
 | Spec | `names.spec[]` | Size No. 21A (US-VA, VDOT) | Yes |
 | Trade | `names.trade[]` | names yards use | Yes, as `evidence[]` |
 
-Spec names carry a `key` (for example `us-va-21a`) that gradation bands point at, and a `match`: `exact`, `close` (same family, gradation differs) or `partial`.
+Spec names carry a `key` (for example `us-va-21a`) that gradation bands point at, and a `match` that records only how the agency designates it: `designated-base`, `designated-other-layer` (subbase, or one base-and-subbase table), `restricted-use` (the spec limits it) or `partial-overlap`. No value means products are equivalent, interchangeable or compliant; the governing specification controls (decision [0006](project/decisions/0006-match-labels-record-designation.md)). A record may also list `related_standards` (ASTM, AASHTO and others, by reference only, each with a `stated_by` agency citation; decision [0005](project/decisions/0005-related-standards-by-reference.md)) and a `review` log (decision [0004](project/decisions/0004-reviewed-means-official-reread.md)). The full rules are in the draft [reference specification](reference-specification.md).
 
 `role` says what the spec uses the product for: `base` (the state's main dense-graded base), `base-alternate` (another base band in the same spec), `subbase-used-as-base` (the spec calls it subbase but it fills the base role), `base-or-subbase` (one table for both; the contract names the grading) or `non-structural` (the spec bars it from structural layers).
 

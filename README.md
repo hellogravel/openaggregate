@@ -5,7 +5,7 @@
 OpenAggregate says what each material is, what it is called in each place, and how it gets used. It is published three ways: as data, as pictures, and as printable objects. Every number links to a public source you can open and check.
 
 - Website: [openaggregate.org](https://openaggregate.org)
-- Credit line: **OpenAggregate by Hello Gravel (openaggregate.org)**. See [CREDIT.md](CREDIT.md).
+- Credit line: **OpenAggregate (openaggregate.org)**. See [CREDIT.md](CREDIT.md).
 - Maintainer: Hello Gravel. See [GOVERNANCE.md](GOVERNANCE.md) for who decides what.
 
 > **Illustrative, not engineering.** Records and diagrams explain materials; they do not replace a design. Where a state DOT or local agency publishes a specification, that published specification prevails.
@@ -82,4 +82,4 @@ Full field guide: [docs/schema.md](docs/schema.md).
 
 ## Status
 
-Phase 1 pilot. Dense-graded base is mapped across all 50 states: 64 spec names and gradation bands, each cited to the state DOT specification. All records are `draft` until a second person checks every cited value against the official document. What comes next is in the [roadmap](docs/project/roadmap.md).
+Phase 1 pilot. Dense-graded base is mapped across all 50 states: 65 spec names and gradation bands, each cited to the state DOT specification. All records are `draft` until every cited value has been checked against the official document. A working draft of the [reference specification](docs/reference-specification.md) is open for comment; it is not released and not citable. What comes next is in the [roadmap](docs/project/roadmap.md).
