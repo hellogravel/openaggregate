@@ -159,3 +159,12 @@ figure.pic figcaption { padding: 8px 12px; font-size: 14px; color: var(--oa-mute
 
 /* A number that differs from the band most states print */
 mark.diff { background: #fbe6d6; color: var(--oa-warn); font-weight: 600; padding: 0 3px; border-radius: 3px; outline-offset: 2px; }
+
+/* Band comparison: numbers on the first line, the states that print them on a quieter second line */
+table.t.bands th.num, table.t.bands td.num { text-align: right; padding-left: 12px; }
+table.t.bands tbody tr:first-child > td, table.t.bands tbody tr:first-child > th:not([rowspan]) { border-bottom: none; padding-bottom: 2px; }
+table.t.bands .band-id { font-weight: 600; width: 3em; }
+table.t.bands tr.who td { padding-top: 0; font-size: 14px; color: var(--oa-muted); line-height: 1.5; }
+/* On a narrow screen the table scrolls sideways; keep the state list in view and wrapping. */
+table.t.bands .who-list { position: sticky; left: 0; max-width: calc(100vw - 2 * var(--oa-pad) - 3.5em); }
+.sources .src-label { color: var(--oa-ink); font-weight: 600; }
