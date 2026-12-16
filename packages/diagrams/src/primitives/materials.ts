@@ -192,7 +192,7 @@ export interface GradationCurve {
   readonly cutoffIn: number;
   /** Percent passing (by mass) at the cutoff. */
   readonly pCutoff: number;
-  /** Mean sieve size of drawn particles, weighted the way they are sampled (by plan area). */
+  /** Root-mean-square sieve size of the drawn stones, by count: sets the packing grid so stones fill the patch. */
   readonly areaMeanIn: number;
 }
 
@@ -222,7 +222,8 @@ export function gradationCurve(specId: StoneGradationSpec['id'], pxPerInch: numb
   const cutoffIn = Math.max(pts[0].d, MIN_VISIBLE_PX / pxPerInch, spec.hasFines ? 0.06 : 0);
   const pCutoff = percentPassingAt(pts, cutoffIn);
 
-  // Plan-area weighting: a mass fraction dm of size d covers area proportional to dm / d.
+  // A plan view shows each size in proportion to its volume (a cut surface's area fraction
+  // equals the volume fraction), so stones are drawn with count proportional to dm / d^2.
   let num = 0;
   let den = 0;
   for (let i = 1; i < pts.length; i++) {
@@ -231,10 +232,10 @@ export function gradationCurve(specId: StoneGradationSpec['id'], pxPerInch: numb
     if (d1 <= d0) continue;
     const dm = percentPassingAt(pts, d1) - percentPassingAt(pts, d0);
     const dMid = Math.sqrt(d0 * d1);
-    num += dm; // sum of (dm / d) * d
-    den += dm / dMid;
+    num += dm; // sum of (dm / d^2) * d^2
+    den += dm / (dMid * dMid);
   }
-  return { points: pts, cutoffIn, pCutoff, areaMeanIn: den > 0 ? num / den : spec.typicalMaxIn };
+  return { points: pts, cutoffIn, pCutoff, areaMeanIn: den > 0 ? Math.sqrt(num / den) : spec.typicalMaxIn };
 }
 
 /** Percent passing at size d, interpolated linearly in log(size). */
@@ -265,14 +266,16 @@ function sizeAtPercent(points: readonly { d: number; p: number }[], p: number): 
 
 /**
  * Draws one sieve size above the visible cutoff. Sizes are drawn by mass from the curve, then
- * thinned in proportion to 1/d so the drawn stones cover plan area the way the mass is split.
- * Weighting each drawn stone by its size recovers the mass curve, which is what the tests check.
+ * thinned in proportion to 1/d^2, because each stone is drawn with plan area proportional to
+ * d^2. The drawn stones then cover the patch the way the mass is split, which the tests check
+ * by weighting each stone by its drawn area.
  */
 export function sampleSieveSizeIn(curve: GradationCurve, rng: () => number): number {
   for (let tries = 0; tries < 10000; tries++) {
     const p = curve.pCutoff + rng() * (100 - curve.pCutoff);
     const d = Math.max(curve.cutoffIn, sizeAtPercent(curve.points, p));
-    if (rng() <= curve.cutoffIn / d) return d;
+    const r = curve.cutoffIn / d;
+    if (rng() <= r * r) return d;
   }
   return curve.areaMeanIn;
 }
