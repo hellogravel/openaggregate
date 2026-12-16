@@ -2,10 +2,15 @@
 import Base from '../layouts/Base.astro';
 import { material, specEntry, band, CREDIT } from '../lib/data.js';
 import { nameSlugForSpec } from '../data/name-pages.js';
-import { DIAGRAMS } from '../data/diagrams.js';
 import { picture } from '../lib/gallery.js';
 
-const featured = DIAGRAMS.filter((d) => d.group === 'Cross sections').map((d) => ({ d, pic: picture(d.pictures[0]) })).filter((x) => x.pic);
+const sections = [
+  ['/materials/', 'Materials', 'Size bands, names and sources for each stone, sand and base.', 'stone-size-ladder'],
+  ['/names/', 'Names', 'The spec name each state uses for a material, with the section of its spec book.', 'texture-road-base'],
+  ['/diagrams/', 'Diagrams', 'Cross sections of driveways, French drains, patios and walls, in English and Spanish.', 'driveway-cross-section'],
+  ['/standards/', 'Standards', 'State spec books and federal, national and international standards. Free documents are linked; paid ones are marked.', 'texture-57'],
+].map(([href, title, text, pic]) => ({ href, title, text, pic: picture(pic) }));
+const uses = ['Quotes and bids', 'Customer handouts and order pages', 'Supplier and contractor websites', 'City, county and extension guides', 'Classes and crew training', 'Apps, spreadsheets and AI tools'];
 
 const dgb = material('dense-graded-base');
 const trio = ['us-va-21a', 'us-il-ca-6', 'us-mn-class-5'].map((k) => {
@@ -36,30 +41,16 @@ const jsonld = {
     </form>
   </section>
 
-  {featured.length > 0 && (
-    <section class="section">
-      <h2>Diagrams</h2>
-      <p class="muted">Free to download as SVG or PNG, in English and Spanish, under CC BY 4.0.</p>
-      <div class="diagram-grid">
-        {featured.map(({ d, pic }) => (
-          <a class="card" href={`/diagrams/${d.slug}/`}>
-            <img src={pic.svg} alt="" width={pic.width} height={pic.height} loading="lazy" />
-            <h3>{d.short}</h3>
-            <span class="small">{d.answer}</span>
-          </a>
-        ))}
-      </div>
-      <p><a href="/diagrams/">All diagrams, trucks and textures</a></p>
-    </section>
-  )}
-
   <section class="section">
     <h2 class="visually-hidden">Sections</h2>
-    <div class="cards">
-      <a class="card" href="/materials/"><h3>Materials</h3><span>Size bands, names and sources for each stone, sand and base.</span></a>
-      <a class="card" href="/names/"><h3>Names</h3><span>The spec name each state uses for a material, with the section of its spec book.</span></a>
-      <a class="card" href="/diagrams/"><h3>Diagrams</h3><span>Cross sections of driveways, French drains, patios and walls, in English and Spanish.</span></a>
-      <a class="card" href="/standards/"><h3>Standards</h3><span>State spec books and federal, national and international standards. Free documents are linked; paid ones are marked.</span></a>
+    <div class="section-grid">
+      {sections.map(({ href, title, text, pic }) => (
+        <a class="card" href={href}>
+          {pic && <img src={pic.svg} alt="" width={pic.width} height={pic.height} loading="eager" />}
+          <h3>{title}</h3>
+          <span>{text}</span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -87,6 +78,10 @@ const jsonld = {
   <section class="section" id="data">
     <h2>Downloads and license</h2>
     <p style="max-width: 720px">Pictures are available as SVG and PNG in English and Spanish. Data is available as JSON and CSV. Data and pictures are licensed CC BY 4.0 and code is MIT. Credit line: {CREDIT}.</p>
+    <p>People use the pictures and data in:</p>
+    <ul class="plain-list">
+      {uses.map((u) => <li>{u}</li>)}
+    </ul>
     <ul class="inline-links">
       <li><a href="/data/">Data and downloads</a></li>
       <li><a href="/diagrams/">All diagrams</a></li>
