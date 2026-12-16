@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "open-graded-permeable-base",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "base",
+  "title": "Open-graded permeable base",
+  "summary": "Clean crushed stone with the fines left out, used as a base layer that lets water drain out from under the pavement.",
+  "names": {
+    "consumer": [
+      {
+        "name": "permeable base",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "open-graded base",
+        "lang": "en"
+      },
+      {
+        "name": "drainage base",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-hi-permeable-coarse",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Untreated Permeable Base, Coarse Aggregate (Modified Size 4)",
+        "spec_section": "703.04 Aggregate for Untreated Permeable Base",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.04-2 Grading Requirements (p. 703-7)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Crushed and screened basalt."
+      },
+      {
+        "key": "us-hi-permeable-filler",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Untreated Permeable Base, Filler (Size 8)",
+        "spec_section": "703.04 Aggregate for Untreated Permeable Base",
+        "match": "designated",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "Table 703.04-2 Grading Requirements (p. 703-7)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-hi-permeable-coarse",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.04-2, Coarse Aggregate Modified Size 4 column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-1-2",
+          "min": 75,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 15,
+          "max": 55
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 0,
+          "max": 15
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "spec": "us-hi-permeable-filler",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-hdot-std-specs-2005-703",
+        "locator": "Table 703.04-2, Filler Size 8 column",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "no-4",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "sieve": "no-8",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "sieve": "no-16",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "dense-graded-base",
+      "relation": "often-confused-with",
+      "note": "Dense-graded base keeps its fines and packs tight; permeable base leaves them out so water drains."
+    },
+    {
+      "id": "57-stone",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

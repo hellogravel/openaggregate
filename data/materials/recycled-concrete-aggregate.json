@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "recycled-concrete-aggregate",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "recycled",
+  "title": "Recycled concrete aggregate",
+  "summary": "Old concrete crushed and screened into aggregate. Sold as crushed concrete in base and clean-stone gradings. Specs limit where it can go.",
+  "names": {
+    "consumer": [
+      {
+        "name": "crushed concrete",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "RCA",
+        "lang": "en"
+      },
+      {
+        "name": "recycled concrete",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-va-crushed-concrete",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Crushed hydraulic cement concrete",
+        "spec_section": "Section 203 Coarse Aggregate",
+        "match": "restricted-use",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 203.02(a) (Section 203 starts printed p. 146)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Allowed as coarse aggregate if it meets Section 203; not in reinforced concrete, not next to geotextile used for drainage, not as backfill or bedding for perforated pipe."
+      },
+      {
+        "key": "us-va-crushed-concrete-crusher-run",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Crushed hydraulic cement concrete (crusher run)",
+        "spec_section": "Section 205 Crusher Run Aggregate",
+        "match": "restricted-use",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 205.02(a) (Section 205 starts printed p. 149)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Allowed as crusher run aggregate; not with perforated pipe in subsurface drainage and not as base where geotextile fabric is used."
+      },
+      {
+        "key": "us-hi-reclaimed-concrete",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Reclaimed concrete pavement",
+        "spec_section": "703.06 Aggregate for Untreated Base",
+        "match": "restricted-use",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "703.06 (p. 703-8)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Not allowed for untreated base."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "reclaimed-asphalt-pavement",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "dense-graded-base",
+      "relation": "substitute-in-some-uses",
+      "note": "Only where the governing spec allows it."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

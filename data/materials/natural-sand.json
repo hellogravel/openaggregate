@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "natural-sand",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "sand",
+  "title": "Natural sand",
+  "summary": "Sand formed by the natural breakdown of rock and dug from pits, banks or rivers, then washed and screened. Grains are rounder than crushed sand.",
+  "names": {
+    "consumer": [
+      {
+        "name": "natural sand",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "pit sand",
+        "lang": "en"
+      },
+      {
+        "name": "river sand",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-natural-sand",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Natural Sand",
+        "spec_section": "Section 804 Fine Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "804.01.01 Natural Sand (p. 804-1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-va-natural-sand",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Natural sand",
+        "spec_section": "Section 202 Fine Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 202.02 Materials (Section 202 starts printed p. 144)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Grains of hard, sound material, predominantly quartz, from natural or loosely bound deposits."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "manufactured-sand",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "concrete-sand",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "pea-gravel",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "gravel",
+  "title": "Pea gravel",
+  "summary": "Small, rounded natural gravel, about pea size, washed and screened. Rolls underfoot, so it is used for paths, play areas and drainage rather than for base.",
+  "names": {
+    "consumer": [
+      {
+        "name": "pea gravel",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "pea stone",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-pea-gravel-underdrain",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Pea gravel (in coarse aggregates for underdrains)",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.08 and 805.09",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Kentucky allows pea gravel meeting Section 805 quality as underdrain and rock drainage blanket aggregate; the grading is the underdrain or blanket band."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "8-stone",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "river-rock",
+      "relation": "finer-than"
+    },
+    {
+      "id": "drainage-aggregate",
+      "relation": "used-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

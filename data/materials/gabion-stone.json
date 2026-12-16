@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "gabion-stone",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "riprap",
+  "title": "Gabion stone",
+  "summary": "Hand-size to fist-size durable stone that fills wire-mesh gabion baskets for walls and erosion control.",
+  "names": {
+    "consumer": [
+      {
+        "name": "gabion stone",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "gabion fill",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-ky-gabion",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Stone for Gabions",
+        "spec_section": "805.13 Slope Protection and Channel Lining",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.13.06",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "100 percent passes a 12 by 12 inch square opening and 100 percent is retained on the 4 inch sieve."
+      },
+      {
+        "key": "us-va-gabion",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Gabion stone",
+        "spec_section": "Section 204 Stone for Masonry, Riprap, Porous Backfill, and Gabions",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 204.02(d) (Section 204 starts printed p. 148)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Stones weigh 4 to 30 pounds, about 5 percent may fall outside that, and at least 50 percent weigh more than 10 pounds. No weathered stone."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "riprap",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

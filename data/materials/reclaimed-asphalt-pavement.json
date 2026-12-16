@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "reclaimed-asphalt-pavement",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "recycled",
+  "title": "Reclaimed asphalt pavement",
+  "summary": "Old asphalt pavement milled or crushed into aggregate coated with asphalt binder. Used in new asphalt and, where allowed, as a base or driveway surface.",
+  "names": {
+    "consumer": [
+      {
+        "name": "asphalt millings",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "RAP",
+        "lang": "en"
+      },
+      {
+        "name": "millings",
+        "lang": "en"
+      },
+      {
+        "name": "recycled asphalt",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-hi-rap",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Reclaimed asphalt pavement (RAP)",
+        "spec_section": "Section 703",
+        "match": "restricted-use",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "703.06, 703.20 and 703.21(A) (pp. 703-8, 703-15, 703-16)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Not allowed for untreated base, structure backfill material A or trench backfill material A."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "recycled-concrete-aggregate",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

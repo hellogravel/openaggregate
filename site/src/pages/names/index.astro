@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { allSpecs, ROLE } from '../../lib/data.js';
+import { allSpecs, ROLE, MATCH } from '../../lib/data.js';
 import { NAME_PAGES, nameSlugForSpec } from '../../data/name-pages.js';
 
 const specs = allSpecs().sort((a, b) => a.place.localeCompare(b.place) || a.designation.localeCompare(b.designation));
@@ -21,7 +21,7 @@ const specs = allSpecs().sort((a, b) => a.place.localeCompare(b.place) || a.desi
     </div>
     <div class="table-box">
       <table class="t" id="all-names">
-        <thead><tr><th scope="col">State</th><th scope="col">Name in the spec</th><th scope="col">Material</th><th scope="col">Role</th><th scope="col">Where</th></tr></thead>
+        <thead><tr><th scope="col">State</th><th scope="col">Name in the spec</th><th scope="col">Material</th><th scope="col">How the spec uses it</th><th scope="col">Where</th></tr></thead>
         <tbody>
           {specs.map((s) => {
             const slug = nameSlugForSpec(s.key);
@@ -30,7 +30,7 @@ const specs = allSpecs().sort((a, b) => a.place.localeCompare(b.place) || a.desi
                 <td>{s.place}</td>
                 <td>{slug ? <a href={`/names/${slug}/`}>{s.designation}</a> : s.designation}</td>
                 <td><a href={`/materials/${s.material.id}/`}>{s.material.names.consumer[0].name}</a></td>
-                <td class="small">{ROLE[s.role] ?? s.role}</td>
+                <td class="small">{s.role ? (ROLE[s.role] ?? s.role) : (MATCH[s.match] ?? s.match)}</td>
                 <td class="small">{s.source ? <a href={s.source.url}>{s.agency}</a> : s.agency}, {s.citation.locator}</td>
               </tr>
             );

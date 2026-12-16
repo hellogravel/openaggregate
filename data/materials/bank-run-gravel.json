@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "bank-run-gravel",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "gravel",
+  "title": "Bank run gravel",
+  "summary": "Sand, gravel and fines dug from a pit and sold unprocessed, without crushing, washing or screening. Its grading varies from pit to pit.",
+  "names": {
+    "consumer": [
+      {
+        "name": "bank run gravel",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "pit run",
+        "lang": "en"
+      },
+      {
+        "name": "pit run gravel",
+        "lang": "en"
+      },
+      {
+        "name": "bank gravel",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-hi-pit-run",
+        "jurisdiction": "US-HI",
+        "agency": "Hawaii Department of Transportation",
+        "designation": "Pit run material (granular material for embankment)",
+        "spec_section": "703.24 Granular Material for Embankment",
+        "match": "partial-overlap",
+        "citation": {
+          "source": "src-hdot-std-specs-2005-703",
+          "locator": "703.24 (p. 703-17)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Hawaii accepts pit run material as granular embankment material if it meets Table 703.24-1."
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "granular-fill",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "crushed-gravel",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

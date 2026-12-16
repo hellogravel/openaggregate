@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "river-rock",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "landscape",
+  "title": "River rock",
+  "summary": "Smooth, rounded natural stone, washed and sorted by size, used for landscape beds, dry creek beds and drainage swales. Sizes and names vary by supplier.",
+  "names": {
+    "consumer": [
+      {
+        "name": "river rock",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "river stone",
+        "lang": "en"
+      },
+      {
+        "name": "creek rock",
+        "lang": "en"
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "pea-gravel",
+      "relation": "coarser-than"
+    },
+    {
+      "id": "crushed-gravel",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

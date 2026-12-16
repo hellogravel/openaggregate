@@ -17,3 +17,4 @@ To propose a decision, copy [`template.md`](template.md) to the next number, ope
 | [0005](0005-related-standards-by-reference.md) | Cite ASTM and AASHTO by reference only, where the agency document states the link | Accepted |
 | [0006](0006-match-labels-record-designation.md) | Match labels record designation, not equivalence | Accepted |
 | [0007](0007-credit-line-names-the-project.md) | Credit line names the project; Hello Gravel named as publisher in metadata | Accepted |
+| [0008](0008-match-labels-and-categories-beyond-base.md) | Match labels and categories for materials beyond base | Accepted |

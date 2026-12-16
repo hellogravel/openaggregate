@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "7-stone",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "crushed-stone",
+  "title": "Size No. 7 coarse aggregate",
+  "summary": "A small single-size crushed stone or gravel with almost no fines. Sold as washed or clean stone; each state prints its own band.",
+  "names": {
+    "consumer": [
+      {
+        "name": "#7 stone",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "no. 7 stone",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-va-size-7",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Size No. 7",
+        "spec_section": "Section 203 Coarse Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates, row 7 (Section 203 starts printed p. 146)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-va-size-7",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 203.03(a), Table II-3 Sizes of Open-Graded Coarse Aggregates, row 7 (Section 203 starts printed p. 146)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3-4",
+          "min": 100
+        },
+        {
+          "sieve": "in-1-2",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-8",
+          "min": 40,
+          "max": 70
+        },
+        {
+          "sieve": "no-4",
+          "max": 15
+        },
+        {
+          "sieve": "no-8",
+          "max": 5
+        }
+      ],
+      "note": "Table II-3 prints 'Min. 100' and 'Max.' entries; they are recorded as a one-sided minimum or maximum."
+    }
+  ],
+  "related": [
+    {
+      "id": "68-stone",
+      "relation": "finer-than"
+    },
+    {
+      "id": "78-stone",
+      "relation": "coarser-than"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

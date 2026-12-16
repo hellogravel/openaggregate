@@ -134,3 +134,6 @@ figure.pic figcaption { padding: 10px 14px; font-size: 14px; color: var(--oa-mut
   .site-header .search-form { flex: 1 1 100%; }
   .hero { padding-top: 48px; }
 }
+
+.related { columns: 2 280px; padding-left: 18px; }
+.related li { margin-bottom: 6px; break-inside: avoid; }

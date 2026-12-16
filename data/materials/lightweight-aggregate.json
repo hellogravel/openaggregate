@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "lightweight-aggregate",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "manufactured",
+  "title": "Lightweight aggregate",
+  "summary": "Clay, shale or slate heated in a kiln until it expands, giving a hard, porous, light stone. Used in lightweight concrete, block and some fills.",
+  "names": {
+    "consumer": [
+      {
+        "name": "expanded shale",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "expanded clay",
+        "lang": "en"
+      },
+      {
+        "name": "lightweight aggregate",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-va-lightweight",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Lightweight aggregate",
+        "spec_section": "Section 206 Lightweight Aggregate",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 206.02 (Section 206 starts printed p. 150)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Clay, shale or slate expanded through a sintering or rotary kiln."
+      },
+      {
+        "key": "us-ky-lightweight",
+        "jurisdiction": "US-KY",
+        "agency": "Kentucky Transportation Cabinet",
+        "designation": "Lightweight Aggregate",
+        "spec_section": "Section 805 Coarse Aggregates",
+        "match": "designated",
+        "citation": {
+          "source": "src-kytc-std-specs-2026-div800",
+          "locator": "805.04.02 Lightweight Aggregate (p. 805-3)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "slag",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "lava-rock",
+      "relation": "often-confused-with"
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "AASHTO",
+      "designation": "AASHTO M 195",
+      "title": "Lightweight Aggregates for Structural Concrete",
+      "relationship": "VDOT requires lightweight aggregate for hydraulic cement concrete to conform to it.",
+      "stated_by": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 206.02(a) (Section 206 starts printed p. 150)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "publisher": "AASHTO",
+      "designation": "AASHTO M 195",
+      "title": "Lightweight Aggregates for Structural Concrete",
+      "relationship": "KYTC takes dry loose unit weight and gradation for lightweight aggregate from it.",
+      "stated_by": {
+        "source": "src-kytc-std-specs-2026-div800",
+        "locator": "805.04.02 Lightweight Aggregate, items 1 and 2 (p. 805-3)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Names and description only: no public source read yet for its numbers."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

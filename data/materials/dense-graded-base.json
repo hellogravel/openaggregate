@@ -3830,6 +3830,30 @@
       ]
     }
   ],
+  "related": [
+    {
+      "id": "crusher-run",
+      "relation": "often-confused-with",
+      "note": "In many markets \"crusher run\" is the yard name for the state base. Virginia specifies them separately."
+    },
+    {
+      "id": "surface-aggregate",
+      "relation": "used-with"
+    },
+    {
+      "id": "subbase-aggregate",
+      "relation": "used-with"
+    },
+    {
+      "id": "open-graded-permeable-base",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "recycled-concrete-aggregate",
+      "relation": "substitute-in-some-uses",
+      "note": "Only where the governing spec allows it."
+    }
+  ],
   "changelog": [
     {
       "date": "2026-12-16",
@@ -3842,6 +3866,10 @@
     {
       "date": "2026-12-16",
       "change": "Re-read VA 21A and 21B, DE GABC Type B, CA Class 2 AB 1-1/2 in and MN Class 5 and 6 in the official PDFs (all matched); moved MN to the 2025 edition; added the CA Class 2 AB 3/4 in grading. Replaced match labels with designation labels (decision 0006). Added four related standards that VDOT Sec. 208.03 names (decision 0005)."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Linked related records (crusher run, surfacing, subbase, permeable base, recycled concrete)."
     }
   ],
   "related_standards": [

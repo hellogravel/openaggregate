@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "select-fill",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "fill",
+  "title": "Select fill material",
+  "summary": "Nonplastic soil or aggregate from cuts, borrow pits or commercial sources, used as a foundation for subbase, for shoulders and as fill or backfill.",
+  "names": {
+    "consumer": [
+      {
+        "name": "select fill",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "select borrow",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-va-select-type-1",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Select Material, Type I",
+        "spec_section": "Section 207 Select Material",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 207.02(a)1, Table II-6 Design Range (Section 207 starts printed p. 151)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-va-select-type-2",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Select Material, Type II",
+        "spec_section": "Section 207 Select Material",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 207.02(a)2 grading table (Section 207 starts printed p. 151)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-va-select-type-3",
+        "jurisdiction": "US-VA",
+        "agency": "Virginia Department of Transportation",
+        "designation": "Select Material, Type III",
+        "spec_section": "Section 207 Select Material",
+        "match": "designated",
+        "citation": {
+          "source": "src-vdot-road-bridge-2020",
+          "locator": "Sec. 207.02(a)2 grading table (Section 207 starts printed p. 151)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Up to 25 percent passing the No. 200 sieve is allowed if LL is under 25 and PI under 6 (table footnote 1)."
+      }
+    ]
+  },
+  "gradations": [
+    {
+      "spec": "us-va-select-type-1",
+      "basis": "design-range",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 207.02(a)1, Table II-6",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-2",
+          "min": 95,
+          "max": 100
+        },
+        {
+          "sieve": "no-10",
+          "min": 25,
+          "max": 55
+        },
+        {
+          "sieve": "no-40",
+          "min": 16,
+          "max": 30
+        },
+        {
+          "sieve": "no-200",
+          "min": 4,
+          "max": 14
+        }
+      ]
+    },
+    {
+      "spec": "us-va-select-type-2",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 207.02(a)2 grading table",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-3",
+          "min": 100
+        },
+        {
+          "sieve": "in-2",
+          "min": 100
+        },
+        {
+          "sieve": "no-200",
+          "max": 25
+        }
+      ],
+      "note": "The table prints 'Min. 100' and 'Max. 25'."
+    },
+    {
+      "spec": "us-va-select-type-3",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-vdot-road-bridge-2020",
+        "locator": "Sec. 207.02(a)2 grading table",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "no-200",
+          "max": 20
+        }
+      ]
+    }
+  ],
+  "related": [
+    {
+      "id": "subbase-aggregate",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "fill-sand",
+      "relation": "often-confused-with"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created. Bands read in the official agency documents cited."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}
