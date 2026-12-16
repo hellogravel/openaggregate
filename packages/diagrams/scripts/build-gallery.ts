@@ -45,7 +45,7 @@ const OUT = join(REPO, 'gallery');
 const FILES = join(OUT, 'files');
 const LOCALES: readonly Locale[] = ['en', 'es'];
 
-export const CREDIT_LINE = 'OpenAggregate by Hello Gravel (openaggregate.org)';
+export const CREDIT_LINE = 'OpenAggregate (openaggregate.org)';
 export const LICENSE_NAME = 'CC BY 4.0';
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 const SITE_URL = 'https://openaggregate.org';
@@ -173,6 +173,7 @@ function frame(inner: string, width: number, height: number, title: string, desc
     `<cc:Work rdf:about="${SITE_URL}/gallery/#${esc(id)}">`,
     `<dc:title>${esc(title)}</dc:title>`,
     `<dc:creator>${esc(CREDIT_LINE)}</dc:creator>`,
+    '<dc:publisher>Hello Gravel (maintainer)</dc:publisher>',
     `<dc:rights>${esc(`${CREDIT_LINE}. Licensed ${LICENSE_NAME}: ${LICENSE_URL}`)}</dc:rights>`,
     `<dc:source>${SITE_URL}</dc:source>`,
     `<cc:license rdf:resource="${LICENSE_URL}"/>`,

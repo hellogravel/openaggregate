@@ -1,5 +1,5 @@
 {
-  "credit": "OpenAggregate by Hello Gravel (openaggregate.org)",
+  "credit": "OpenAggregate (openaggregate.org)",
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "items": [
@@ -11,8 +11,8 @@
       "description": "Not to scale vertically. New-build depths and crown borrowed from the Gravel Roads Maintenance and Design Manual (SD LTAP for FHWA): Table 6, 0 to 5 heavy trucks a day; crown at least 1/2\" per foot (about 4%). The manual is for low-volume roads.",
       "svg": "files/driveway-cross-section.en.svg",
       "png": "files/driveway-cross-section.en.png",
-      "svgBytes": 91897,
-      "pngBytes": 370732,
+      "svgBytes": 91871,
+      "pngBytes": 368657,
       "width": 824,
       "height": 598
     },
@@ -24,8 +24,8 @@
       "description": "True 1:1 scale beside a U.S. quarter (0.955\") and 1\" bar. #57 and road base ranges from Kentucky Transportation Cabinet specifications (2026), p. 805-16. Pea gravel has no state size; it is drawn with the No. 8 band.",
       "svg": "files/driveway-stone-scale.en.svg",
       "png": "files/driveway-stone-scale.en.png",
-      "svgBytes": 220549,
-      "pngBytes": 801753,
+      "svgBytes": 220523,
+      "pngBytes": 799695,
       "width": 920,
       "height": 514
     },
@@ -37,8 +37,8 @@
       "description": "True 1:1 scale against a U.S. quarter (0.955\") and 1\" bar. A bigger size number means smaller stone. Size ranges: No. 57 from KYTC (2026), p. 805-16; Nos. 4, 67 and 8 from CTDOT Form 819, Table M.01.02-2.",
       "svg": "files/stone-size-ladder.en.svg",
       "png": "files/stone-size-ladder.en.png",
-      "svgBytes": 222808,
-      "pngBytes": 882300,
+      "svgBytes": 222782,
+      "pngBytes": 880242,
       "width": 624,
       "height": 864
     },
@@ -50,8 +50,8 @@
       "description": "Not to scale. Washed stone about 1\" (such as #57), 4\" perforated pipe, geotextile fabric, 12\"–18\" trench, and ≥ 1% slope (1/8\" per ft). Sources: LSU AgCenter Pub. 3879; UGA Green Stormwater Infrastructure demo site.",
       "svg": "files/french-drain.en.svg",
       "png": "files/french-drain.en.png",
-      "svgBytes": 52530,
-      "pngBytes": 287214,
+      "svgBytes": 52504,
+      "pngBytes": 285137,
       "width": 824,
       "height": 598
     },
@@ -63,8 +63,8 @@
       "description": "Not to scale vertically. Minimum packed dense-graded road base on well-drained soil (thicker on wet or weak soil and cold climates), compacted in 4\"–6\" lifts, plus 1\" of concrete sand. Source: CMHA Tech Note PAV-TEC-002.",
       "svg": "files/paver-base.en.svg",
       "png": "files/paver-base.en.png",
-      "svgBytes": 47915,
-      "pngBytes": 312080,
+      "svgBytes": 47889,
+      "pngBytes": 309979,
       "width": 824,
       "height": 598
     },
@@ -76,10 +76,10 @@
       "description": "Not to scale. From NCMA Segmental Retaining Walls Best Practices Guide (TR308): leveling pad at least 6\" thick and 12\" wider than the block, bury at least 6\", at least 12\" of drainage stone behind the blocks, 4\" drain pipe. Check local permit and engineering rules.",
       "svg": "files/retaining-wall.en.svg",
       "png": "files/retaining-wall.en.png",
-      "svgBytes": 51176,
-      "pngBytes": 233472,
+      "svgBytes": 51124,
+      "pngBytes": 230732,
       "width": 468,
-      "height": 696
+      "height": 680
     },
     {
       "id": "truck-access",
@@ -89,8 +89,8 @@
       "description": "Illustrative only. Delivery terms vary by supplier, and the driver makes the final safety call on site.",
       "svg": "files/truck-access.en.svg",
       "png": "files/truck-access.en.png",
-      "svgBytes": 11765,
-      "pngBytes": 197780,
+      "svgBytes": 11739,
+      "pngBytes": 195739,
       "width": 824,
       "height": 580
     },
@@ -102,8 +102,8 @@
       "description": "Uses 2,500 lb per cubic yard, the Ohio DOT conversion weight for No. 57 gravel (ODOT C&MS 2023, Table 410.06-1). Crushed limestone of the same size is listed at 2,400 lb. Actual weight varies with rock type and moisture.",
       "svg": "files/volume-scale.en.svg",
       "png": "files/volume-scale.en.png",
-      "svgBytes": 27262,
-      "pngBytes": 233089,
+      "svgBytes": 27236,
+      "pngBytes": 231471,
       "width": 824,
       "height": 598
     },
@@ -115,10 +115,10 @@
       "description": "Clean, angular. 3/4\" to 1 1/2\" nominal",
       "svg": "files/texture-4.en.svg",
       "png": "files/texture-4.en.png",
-      "svgBytes": 16944,
-      "pngBytes": 150823,
+      "svgBytes": 16892,
+      "pngBytes": 148188,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-57",
@@ -128,10 +128,10 @@
       "description": "Clean, angular. No. 4 sieve to 1\" nominal",
       "svg": "files/texture-57.en.svg",
       "png": "files/texture-57.en.png",
-      "svgBytes": 55707,
-      "pngBytes": 252793,
+      "svgBytes": 55655,
+      "pngBytes": 250122,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-67",
@@ -141,10 +141,10 @@
       "description": "Clean, angular. No. 4 sieve to 3/4\" nominal",
       "svg": "files/texture-67.en.svg",
       "png": "files/texture-67.en.png",
-      "svgBytes": 62691,
-      "pngBytes": 276398,
+      "svgBytes": 62639,
+      "pngBytes": 273729,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-8",
@@ -154,10 +154,10 @@
       "description": "Clean, angular. No. 8 sieve to 3/8\" nominal",
       "svg": "files/texture-8.en.svg",
       "png": "files/texture-8.en.png",
-      "svgBytes": 120141,
-      "pngBytes": 398079,
+      "svgBytes": 120089,
+      "pngBytes": 395384,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-road-base",
@@ -167,10 +167,10 @@
       "description": "Angular, up to 3/4\" with fines",
       "svg": "files/texture-road-base.en.svg",
       "png": "files/texture-road-base.en.png",
-      "svgBytes": 70107,
-      "pngBytes": 306460,
+      "svgBytes": 70055,
+      "pngBytes": 303837,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-pea-gravel",
@@ -180,10 +180,10 @@
       "description": "Rounded. Drawn with the No. 8 band",
       "svg": "files/texture-pea-gravel.en.svg",
       "png": "files/texture-pea-gravel.en.png",
-      "svgBytes": 123344,
-      "pngBytes": 333771,
+      "svgBytes": 123292,
+      "pngBytes": 331081,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-river-rock",
@@ -193,10 +193,10 @@
       "description": "Rounded. Drawn with the No. 4 band",
       "svg": "files/texture-river-rock.en.svg",
       "png": "files/texture-river-rock.en.png",
-      "svgBytes": 16345,
-      "pngBytes": 151860,
+      "svgBytes": 16293,
+      "pngBytes": 149256,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-crushed-concrete",
@@ -206,10 +206,10 @@
       "description": "Recycled. Drawn with the dense-graded band",
       "svg": "files/texture-crushed-concrete.en.svg",
       "png": "files/texture-crushed-concrete.en.png",
-      "svgBytes": 67119,
-      "pngBytes": 315626,
+      "svgBytes": 67067,
+      "pngBytes": 312974,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-decomposed-granite",
@@ -219,10 +219,10 @@
       "description": "Fines. Drawn with the No. 10 band",
       "svg": "files/texture-decomposed-granite.en.svg",
       "png": "files/texture-decomposed-granite.en.png",
-      "svgBytes": 168408,
-      "pngBytes": 519040,
+      "svgBytes": 168356,
+      "pngBytes": 516368,
       "width": 408,
-      "height": 490
+      "height": 474
     },
     {
       "id": "texture-washed-sand",
@@ -232,10 +232,10 @@
       "description": "Bedding sand",
       "svg": "files/texture-washed-sand.en.svg",
       "png": "files/texture-washed-sand.en.png",
-      "svgBytes": 14819,
-      "pngBytes": 75478,
+      "svgBytes": 14767,
+      "pngBytes": 72803,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-topsoil",
@@ -245,10 +245,10 @@
       "description": "Dark organic loam",
       "svg": "files/texture-topsoil.en.svg",
       "png": "files/texture-topsoil.en.png",
-      "svgBytes": 31070,
-      "pngBytes": 72810,
+      "svgBytes": 31018,
+      "pngBytes": 70147,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-mulch",
@@ -258,10 +258,10 @@
       "description": "Bark fiber",
       "svg": "files/texture-mulch.en.svg",
       "png": "files/texture-mulch.en.png",
-      "svgBytes": 22697,
-      "pngBytes": 112026,
+      "svgBytes": 22645,
+      "pngBytes": 109546,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-subgrade-soil",
@@ -271,10 +271,10 @@
       "description": "Native soil in section",
       "svg": "files/texture-subgrade-soil.en.svg",
       "png": "files/texture-subgrade-soil.en.png",
-      "svgBytes": 5770,
-      "pngBytes": 60481,
+      "svgBytes": 5718,
+      "pngBytes": 57853,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-geotextile-fabric",
@@ -284,10 +284,10 @@
       "description": "Separation layer",
       "svg": "files/texture-geotextile-fabric.en.svg",
       "png": "files/texture-geotextile-fabric.en.png",
-      "svgBytes": 6452,
-      "pngBytes": 53433,
+      "svgBytes": 6400,
+      "pngBytes": 50778,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-poured-concrete",
@@ -297,10 +297,10 @@
       "description": "Slab or footing in section",
       "svg": "files/texture-poured-concrete.en.svg",
       "png": "files/texture-poured-concrete.en.png",
-      "svgBytes": 5523,
-      "pngBytes": 56971,
+      "svgBytes": 5471,
+      "pngBytes": 54358,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "scale-references",
@@ -310,8 +310,8 @@
       "description": "",
       "svg": "files/scale-references.en.svg",
       "png": "files/scale-references.en.png",
-      "svgBytes": 7863,
-      "pngBytes": 113186,
+      "svgBytes": 7837,
+      "pngBytes": 111094,
       "width": 768,
       "height": 388
     },
@@ -323,8 +323,8 @@
       "description": "",
       "svg": "files/trucks-and-props.en.svg",
       "png": "files/trucks-and-props.en.png",
-      "svgBytes": 18236,
-      "pngBytes": 151054,
+      "svgBytes": 18210,
+      "pngBytes": 148959,
       "width": 848,
       "height": 480
     },
@@ -336,8 +336,8 @@
       "description": "Escala vertical ilustrativa. Profundidades y bombeo tomados del Gravel Roads Maintenance and Design Manual (SD LTAP para FHWA): Tabla 6, 0 a 5 camiones pesados al día; bombeo mínimo 1/2\" por pie (aprox. 4%). El manual es para caminos rurales.",
       "svg": "files/driveway-cross-section.es.svg",
       "png": "files/driveway-cross-section.es.png",
-      "svgBytes": 91979,
-      "pngBytes": 379427,
+      "svgBytes": 91953,
+      "pngBytes": 377399,
       "width": 824,
       "height": 598
     },
@@ -349,8 +349,8 @@
       "description": "Escala real 1:1 junto a moneda de 25¢ (0.955\") y barra de 1\". Rangos de #57 y base según el Kentucky Transportation Cabinet (2026), p. 805-16. La gravilla no tiene tamaño estatal; se dibuja con la banda No. 8.",
       "svg": "files/driveway-stone-scale.es.svg",
       "png": "files/driveway-stone-scale.es.png",
-      "svgBytes": 220662,
-      "pngBytes": 810590,
+      "svgBytes": 220636,
+      "pngBytes": 808530,
       "width": 920,
       "height": 514
     },
@@ -362,8 +362,8 @@
       "description": "Escala real 1:1 junto a moneda de 25¢ (0.955\") y barra de 1\". Número más alto = piedra más pequeña. Rangos: No. 57 de KYTC (2026), p. 805-16; Nos. 4, 67 y 8 de CTDOT Form 819, Tabla M.01.02-2.",
       "svg": "files/stone-size-ladder.es.svg",
       "png": "files/stone-size-ladder.es.png",
-      "svgBytes": 223063,
-      "pngBytes": 890602,
+      "svgBytes": 223037,
+      "pngBytes": 888643,
       "width": 624,
       "height": 892
     },
@@ -375,8 +375,8 @@
       "description": "Escala ilustrativa. Piedra lavada de aprox. 1\" (como #57), tubo perforado de 4\", tela geotextil, zanja de 12\"–18\" y pendiente ≥ 1% (1/8\" por pie). Fuentes: LSU AgCenter Pub. 3879; sitio demostrativo de infraestructura verde de UGA.",
       "svg": "files/french-drain.es.svg",
       "png": "files/french-drain.es.png",
-      "svgBytes": 52775,
-      "pngBytes": 294889,
+      "svgBytes": 52749,
+      "pngBytes": 292820,
       "width": 824,
       "height": 616
     },
@@ -388,8 +388,8 @@
       "description": "Escala vertical ilustrativa. Profundidad mínima compactada en suelo con buen drenaje (más profunda en suelo húmedo o clima frío), compactada en capas de 4\"–6\", más 1\" de arena de concreto. Fuente: CMHA Tech Note PAV-TEC-002.",
       "svg": "files/paver-base.es.svg",
       "png": "files/paver-base.es.png",
-      "svgBytes": 47996,
-      "pngBytes": 321435,
+      "svgBytes": 47970,
+      "pngBytes": 319402,
       "width": 824,
       "height": 598
     },
@@ -401,10 +401,10 @@
       "description": "Escala ilustrativa. Según la guía NCMA Segmental Retaining Walls Best Practices (TR308): base niveladora de al menos 6\" y 12\" más ancha que el bloque, enterrar al menos 6\", al menos 12\" de grava de drenaje detrás de los bloques, tubo de 4\". Revise las reglas locales de permisos e ingeniería.",
       "svg": "files/retaining-wall.es.svg",
       "png": "files/retaining-wall.es.png",
-      "svgBytes": 51544,
-      "pngBytes": 239861,
+      "svgBytes": 51492,
+      "pngBytes": 237324,
       "width": 468,
-      "height": 732
+      "height": 716
     },
     {
       "id": "truck-access",
@@ -414,8 +414,8 @@
       "description": "Solo ilustrativo. Las condiciones de entrega varían según el proveedor y el conductor decide el punto seguro en sitio.",
       "svg": "files/truck-access.es.svg",
       "png": "files/truck-access.es.png",
-      "svgBytes": 11973,
-      "pngBytes": 207846,
+      "svgBytes": 11947,
+      "pngBytes": 205777,
       "width": 824,
       "height": 598
     },
@@ -427,8 +427,8 @@
       "description": "Usa 2,500 lb por yarda cúbica, el peso de conversión de Ohio DOT para grava No. 57 (ODOT C&MS 2023, Tabla 410.06-1). La caliza triturada del mismo tamaño figura con 2,400 lb. El peso real varía según la roca y la humedad.",
       "svg": "files/volume-scale.es.svg",
       "png": "files/volume-scale.es.png",
-      "svgBytes": 27571,
-      "pngBytes": 247768,
+      "svgBytes": 27545,
+      "pngBytes": 245645,
       "width": 824,
       "height": 616
     },
@@ -440,10 +440,10 @@
       "description": "Limpia, angular. 3/4\" a 1 1/2\" nominal",
       "svg": "files/texture-4.es.svg",
       "png": "files/texture-4.es.png",
-      "svgBytes": 17134,
-      "pngBytes": 156981,
+      "svgBytes": 17082,
+      "pngBytes": 154363,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-57",
@@ -453,10 +453,10 @@
       "description": "Limpia, angular. Tamiz No. 4 a 1\" nominal",
       "svg": "files/texture-57.es.svg",
       "png": "files/texture-57.es.png",
-      "svgBytes": 55897,
-      "pngBytes": 258651,
+      "svgBytes": 55845,
+      "pngBytes": 256040,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-67",
@@ -466,10 +466,10 @@
       "description": "Limpia, angular. Tamiz No. 4 a 3/4\" nominal",
       "svg": "files/texture-67.es.svg",
       "png": "files/texture-67.es.png",
-      "svgBytes": 62881,
-      "pngBytes": 282578,
+      "svgBytes": 62829,
+      "pngBytes": 279892,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-8",
@@ -479,10 +479,10 @@
       "description": "Limpia, angular. Tamiz No. 8 a 3/8\" nominal",
       "svg": "files/texture-8.es.svg",
       "png": "files/texture-8.es.png",
-      "svgBytes": 120331,
-      "pngBytes": 404245,
+      "svgBytes": 120279,
+      "pngBytes": 401610,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-road-base",
@@ -492,10 +492,10 @@
       "description": "Angular, hasta 3/4\" con finos",
       "svg": "files/texture-road-base.es.svg",
       "png": "files/texture-road-base.es.png",
-      "svgBytes": 70334,
-      "pngBytes": 314913,
+      "svgBytes": 70282,
+      "pngBytes": 312256,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-pea-gravel",
@@ -505,10 +505,10 @@
       "description": "Redonda. Dibujada con la banda No. 8",
       "svg": "files/texture-pea-gravel.es.svg",
       "png": "files/texture-pea-gravel.es.png",
-      "svgBytes": 123560,
-      "pngBytes": 340599,
+      "svgBytes": 123508,
+      "pngBytes": 337894,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-river-rock",
@@ -518,10 +518,10 @@
       "description": "Redonda. Dibujada con la banda No. 4",
       "svg": "files/texture-river-rock.es.svg",
       "png": "files/texture-river-rock.es.png",
-      "svgBytes": 16553,
-      "pngBytes": 158303,
+      "svgBytes": 16501,
+      "pngBytes": 155648,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-crushed-concrete",
@@ -531,10 +531,10 @@
       "description": "Reciclado. Dibujado con la banda de base densa",
       "svg": "files/texture-crushed-concrete.es.svg",
       "png": "files/texture-crushed-concrete.es.png",
-      "svgBytes": 67325,
-      "pngBytes": 321796,
+      "svgBytes": 67273,
+      "pngBytes": 319123,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-decomposed-granite",
@@ -544,10 +544,10 @@
       "description": "Con finos. Dibujado con la banda No. 10",
       "svg": "files/texture-decomposed-granite.es.svg",
       "png": "files/texture-decomposed-granite.es.png",
-      "svgBytes": 168620,
-      "pngBytes": 525753,
+      "svgBytes": 168568,
+      "pngBytes": 523062,
       "width": 408,
-      "height": 508
+      "height": 492
     },
     {
       "id": "texture-washed-sand",
@@ -557,10 +557,10 @@
       "description": "Arena de asiento",
       "svg": "files/texture-washed-sand.es.svg",
       "png": "files/texture-washed-sand.es.png",
-      "svgBytes": 14857,
-      "pngBytes": 77523,
+      "svgBytes": 14805,
+      "pngBytes": 74842,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-topsoil",
@@ -570,10 +570,10 @@
       "description": "Marga orgánica oscura",
       "svg": "files/texture-topsoil.es.svg",
       "png": "files/texture-topsoil.es.png",
-      "svgBytes": 31123,
-      "pngBytes": 76788,
+      "svgBytes": 31071,
+      "pngBytes": 74112,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-mulch",
@@ -583,10 +583,10 @@
       "description": "Fibra de corteza",
       "svg": "files/texture-mulch.es.svg",
       "png": "files/texture-mulch.es.png",
-      "svgBytes": 22753,
-      "pngBytes": 115338,
+      "svgBytes": 22701,
+      "pngBytes": 112667,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-subgrade-soil",
@@ -596,10 +596,10 @@
       "description": "Suelo natural en corte",
       "svg": "files/texture-subgrade-soil.es.svg",
       "png": "files/texture-subgrade-soil.es.png",
-      "svgBytes": 5816,
-      "pngBytes": 64378,
+      "svgBytes": 5764,
+      "pngBytes": 61719,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-geotextile-fabric",
@@ -609,10 +609,10 @@
       "description": "Capa de separación",
       "svg": "files/texture-geotextile-fabric.es.svg",
       "png": "files/texture-geotextile-fabric.es.png",
-      "svgBytes": 6471,
-      "pngBytes": 55446,
+      "svgBytes": 6419,
+      "pngBytes": 52813,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "texture-poured-concrete",
@@ -622,10 +622,10 @@
       "description": "Losa o zapata en corte",
       "svg": "files/texture-poured-concrete.es.svg",
       "png": "files/texture-poured-concrete.es.png",
-      "svgBytes": 5533,
-      "pngBytes": 58461,
+      "svgBytes": 5481,
+      "pngBytes": 55813,
       "width": 408,
-      "height": 472
+      "height": 456
     },
     {
       "id": "scale-references",
@@ -635,8 +635,8 @@
       "description": "",
       "svg": "files/scale-references.es.svg",
       "png": "files/scale-references.es.png",
-      "svgBytes": 7923,
-      "pngBytes": 123468,
+      "svgBytes": 7897,
+      "pngBytes": 121436,
       "width": 768,
       "height": 388
     },
@@ -648,8 +648,8 @@
       "description": "",
       "svg": "files/trucks-and-props.es.svg",
       "png": "files/trucks-and-props.es.png",
-      "svgBytes": 18272,
-      "pngBytes": 152861,
+      "svgBytes": 18246,
+      "pngBytes": 150787,
       "width": 848,
       "height": 480
     }

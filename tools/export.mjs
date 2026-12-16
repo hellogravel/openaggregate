@@ -33,6 +33,7 @@ writeFileSync(
   JSON.stringify(
     {
       credit: CREDIT,
+      publisher: 'Hello Gravel (maintainer)',
       license: DATA_LICENSE,
       license_url: 'https://creativecommons.org/licenses/by/4.0/',
       notice: NOTICE,

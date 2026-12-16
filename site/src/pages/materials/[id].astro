@@ -36,7 +36,7 @@ const jsonld = {
   url: new URL(`/materials/${m.id}/`, Astro.site).href,
   license: LICENSE_URL,
   creditText: CREDIT,
-  creator: { '@type': 'Organization', name: 'OpenAggregate by Hello Gravel', url: 'https://openaggregate.org/' },
+  creator: { '@type': 'Organization', name: 'OpenAggregate', url: 'https://openaggregate.org/' }, publisher: { '@type': 'Organization', name: 'Hello Gravel' },
   isAccessibleForFree: true,
   distribution: [
     { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/downloads/openaggregate.json', Astro.site).href },

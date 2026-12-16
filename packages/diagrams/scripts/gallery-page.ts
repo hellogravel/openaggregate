@@ -22,7 +22,7 @@ const GROUP_LABELS = {
 export function renderGalleryPage(items: readonly ManifestItem[], c: CreditInfo): string {
   const plain = c.credit;
   const withLicense = `${c.credit}, ${c.license}, ${c.licenseUrl}`;
-  const html = `<a href="https://openaggregate.org">OpenAggregate</a> by Hello Gravel (openaggregate.org), <a href="${c.licenseUrl}">${c.license}</a>`;
+  const html = `<a href="https://openaggregate.org">OpenAggregate</a> (openaggregate.org), <a href="${c.licenseUrl}">${c.license}</a>`;
 
   const sections = (['diagram', 'texture', 'reference'] as const).map((group) => {
     const cards = items

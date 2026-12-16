@@ -39,4 +39,4 @@ The reviewer checks each dimension against its source as in the [review checklis
 
 ## The credit line
 
-Every exported SVG carries "OpenAggregate by Hello Gravel (openaggregate.org)" and the CC BY 4.0 license in its metadata. Do not remove it from the generator.
+Every exported SVG carries "OpenAggregate (openaggregate.org)" and the CC BY 4.0 license in its metadata. Do not remove it from the generator.

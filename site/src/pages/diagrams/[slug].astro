@@ -22,7 +22,7 @@ const jsonld = pics.map((p) => ({
   acquireLicensePage: new URL('/use/', Astro.site).href,
   creditText: CREDIT,
   copyrightNotice: CREDIT,
-  creator: { '@type': 'Organization', name: 'OpenAggregate by Hello Gravel' },
+  creator: { '@type': 'Organization', name: 'OpenAggregate' }, publisher: { '@type': 'Organization', name: 'Hello Gravel' },
 }));
 ---
 <Base title={d.title} description={`${d.answer} Free diagram, SVG and PNG, English and Spanish.`} section="diagrams" noindex={!indexable} jsonld={jsonld} crumbs={[['Home', '/'], ['Diagrams', '/diagrams/'], [d.short]]}>

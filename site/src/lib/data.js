@@ -8,7 +8,7 @@ import { placeName } from './states.js';
 
 const materialFiles = import.meta.glob('../../../data/materials/*.json', { eager: true, import: 'default' });
 
-export const CREDIT = 'OpenAggregate by Hello Gravel (openaggregate.org)';
+export const CREDIT = 'OpenAggregate (openaggregate.org)';
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const REPO = 'https://github.com/hellogravel/openaggregate';
 
