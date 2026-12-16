@@ -100,6 +100,7 @@ const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLo
         <p>Percent passing each sieve, as each agency prints it. {graded.length > 1 ? 'The bands differ from place to place; use the one your spec or supplier names.' : 'One agency band is on file so far.'}{graded.length > example.length && ` ${graded.length - example.length} more ${graded.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}</p>
       )}
       <GradationTable cols={example.map((s) => ({ label: `${s.designation} (${s.place})`, gradation: s.gradation, note: note(s.gradation.citation) }))} caption="Percent passing by weight." />
+      <p class="small"><a href={`/sizes/compare/?m=${m.id}&b=${example[0].key}`}>See {name} at true size</a> next to a quarter, a golf ball or a brick.</p>
     </section>
   )}
 
