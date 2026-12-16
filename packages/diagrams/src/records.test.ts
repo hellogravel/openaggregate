@@ -51,7 +51,7 @@ describe('Pictures drawn from material records', () => {
 
   it('draws every record band inside its published limits (percent passing by drawn area)', () => {
     let checked = 0;
-    for (const r of records) {
+    for (const r of records.filter(isDrawn)) {
       const picked = pickBand(r);
       if (!picked) continue;
       const tex = textureFromBand(r.id, picked.gradation, sieves, MATERIAL_ART[r.id]);

@@ -880,6 +880,49 @@
       "edition": "Web page, last updated March 10, 2026",
       "url": "https://www.epa.gov/chemical-research/tire-crumb-questions-and-answers",
       "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-usda-nrcs-soil-survey-manual-2017-ch3",
+      "title": "Soil Survey Manual (USDA Handbook No. 18), Chapter 3: Examination and Description of Soil Profiles",
+      "publisher": "U.S. Department of Agriculture, Natural Resources Conservation Service, Soil Science Division Staff",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "2017 edition, chapter PDF",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-uk-mchw-vol1-series-800-2021",
+      "title": "Manual of Contract Documents for Highway Works, Volume 1: Specification for Highway Works, Series 800 Road Pavements: Unbound, Cement and Other Hydraulically Bound Mixtures",
+      "publisher": "National Highways, for the UK Overseeing Organisations (Standards for Highways)",
+      "jurisdiction": "GB",
+      "type": "government",
+      "edition": "Amendment November 2021 (published 30 Nov 2021)",
+      "url": "https://www.standardsforhighways.co.uk/",
+      "mirror_url": "https://www.ecoblend.co.uk/wp-content/uploads/2024/09/MCHW-Vol-1-Series-800-Road-Pavements.pdf",
+      "accessed": "2026-12-16",
+      "note": "Read from a supplier-hosted copy of the official PDF, stamped \"Downloaded from https://www.standardsforhighways.co.uk on 30-Jul-2024, Series 0800, published: 30-Nov-2021\". An older copy on the Standards for Highways site is marked SUPERSEDED."
+    },
+    {
+      "id": "src-toronto-ts-1010-2024",
+      "title": "TS 1010: Amendment to OPSS.MUNI 1010 (Nov 2013), Material Specification for Aggregates: Base, Subbase, Select Subgrade, and Backfill Material",
+      "publisher": "City of Toronto, Engineering and Construction Services",
+      "jurisdiction": "CA-ON",
+      "type": "government",
+      "edition": "September 2024",
+      "url": "https://www.toronto.ca/wp-content/uploads/2024/10/8e00-ecs-specs-roadspecs-TS-1010-Sep2024.pdf",
+      "accessed": "2026-12-16",
+      "note": "Toronto's amendment reprints Table 2 of OPSS.MUNI 1010 with its own added column. Ontario's provincial OPSS.PROV 1010 was not read."
+    },
+    {
+      "id": "src-toronto-ts-3-80-2025",
+      "title": "TS 3.80: Construction Specification for Concrete Unit Pavers",
+      "publisher": "City of Toronto, Engineering and Construction Services",
+      "jurisdiction": "CA-ON",
+      "type": "government",
+      "edition": "September 2025",
+      "url": "https://www.toronto.ca/wp-content/uploads/2025/09/98d5-ecs-specs-roadspecs-TS-3.80-Sep2025.pdf",
+      "accessed": "2026-12-16"
     }
   ]
 }

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openaggregate.org/schema/soil-texture.schema.json",
+  "title": "OpenAggregate soil texture reference: USDA particle-size separates and texture classes",
+  "description": "The USDA names for soil particle sizes and the twelve soil texture classes, as the USDA Soil Survey Manual defines them. Public-domain US government text, quoted with its locator. Every number carries a citation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["separates", "classes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "note": { "type": "string" },
+    "separates": {
+      "description": "Size ranges, coarsest first. Fine earth (texture) covers particles under 2 mm; rock fragments are 2 mm and larger.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "fraction", "citation"],
+        "anyOf": [{ "required": ["min_mm"] }, { "required": ["max_mm"] }],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "fraction": { "enum": ["rock-fragment", "sand", "silt", "clay"] },
+          "min_mm": { "type": "number", "description": "Lower size bound in mm (the source states whether it is inclusive)." },
+          "max_mm": { "type": "number", "description": "Upper size bound in mm." },
+          "range_as_printed": { "type": "string", "description": "The bounds exactly as the source prints them, e.g. '<2.0 to >1.0 mm'." },
+          "citation": { "$ref": "#/$defs/citation" }
+        }
+      }
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "definition", "citation"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "definition": { "type": "string", "minLength": 1, "description": "The source's definition, quoted. Percentages are by weight of the fine earth (under 2 mm)." },
+          "subclasses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "definition"],
+              "properties": { "name": { "type": "string", "minLength": 1 }, "definition": { "type": "string", "minLength": 1 } }
+            }
+          },
+          "citation": { "$ref": "#/$defs/citation" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "locator", "checked"],
+      "properties": {
+        "source": { "type": "string", "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$" },
+        "locator": { "type": "string", "minLength": 1 },
+        "checked": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "read_from": { "enum": ["official-document", "older-edition", "agency-web-page", "unofficial-copy", "search-excerpt"] }
+      }
+    }
+  }
+}

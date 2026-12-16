@@ -117,6 +117,8 @@ export const MATERIAL_ART: Readonly<Record<string, MaterialArt>> = {
   'natural-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena natural', grain: 'sand' },
   'open-graded-permeable-base': { shape: 'angular-clean', tone: 'stone', es: 'Base permeable', grain: 'gravel' },
   'paver-bedding-sand': { shape: 'angular-clean', tone: 'sand', es: 'Arena de asiento para adoquines', grain: 'sand' },
+  'paver-joint-sand': { shape: 'angular-clean', tone: 'sand', es: 'Arena para juntas de adoquines', grain: 'sand' },
+  'polymeric-sand': { shape: 'angular-clean', tone: 'sand', es: 'Arena polimérica', grain: 'sand' },
   'pea-gravel': { shape: 'rounded-smooth', tone: 'pebble', es: 'Gravilla redonda', grain: 'chip' },
   'pipe-bedding-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena de asiento para tubería', grain: 'sand' },
   'play-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena para juegos', grain: 'sand' },
@@ -142,11 +144,13 @@ export const MATERIAL_ART: Readonly<Record<string, MaterialArt>> = {
   'volleyball-sand': { shape: 'rounded-smooth', tone: 'sand', es: 'Arena para vóley playa', grain: 'sand' },
 };
 
-/** Records that are not mineral aggregate (mulch, soil, rubber, fired clay): no stone-bed picture is drawn. */
-export const NOT_DRAWN_CATEGORIES: ReadonlySet<string> = new Set(['mulch', 'soil']);
+/** Records that are not mineral aggregate (mulch, soil, rubber, geosynthetics): no stone-bed picture is drawn. */
+export const NOT_DRAWN_CATEGORIES: ReadonlySet<string> = new Set(['mulch', 'soil', 'geosynthetic']);
 export const NOT_DRAWN_IDS: ReadonlySet<string> = new Set(['crumb-rubber-infill', 'infield-conditioner']);
 export const isDrawn = (record: { readonly id: string; readonly category: string }): boolean =>
   !NOT_DRAWN_CATEGORIES.has(record.category) && !NOT_DRAWN_IDS.has(record.id);
+/** Categories that are not loose particles (fabric, grid, cells): no stone-bed picture is drawn. */
+export const NO_PARTICLE_PICTURE: ReadonlySet<string> = new Set(['geosynthetic']);
 
 export const DEFAULT_ART: MaterialArt = { shape: 'angular-clean', tone: 'stone', es: '', grain: 'gravel' };
 

@@ -4,6 +4,7 @@ import { materials, primaryName, CREDIT } from '../lib/data.js';
 import { NAME_PAGES } from '../data/name-pages.js';
 import { DIAGRAMS, isIndexable } from '../data/diagrams.js';
 import { picture } from '../lib/gallery.js';
+import { objects } from '../lib/objects.js';
 
 const SITE = 'https://openaggregate.org';
 
@@ -33,15 +34,26 @@ export function GET() {
     '## Diagrams',
     ...DIAGRAMS.filter((d) => picture(d.pictures[0]) && (!d.layers || isIndexable(d))).map((d) => line(d.title, `/diagrams/${d.slug}/`, d.answer)),
     '',
+    '## Objects to print',
+    ...objects.map((o) => line(o.name, `/objects/${o.id}/`, `${o.summary} One-page PDF, Letter and A4, English and Spanish.`)),
+    '',
     '## Data',
     line('Data downloads', '/data/', 'how the files are built, plus the weight per cubic yard and coverage tables'),
     line('Weight, volume and compaction terms', '/data/terms/', 'tons per cubic yard loose and compacted, swell, shrink, percent compaction, lift thickness, angle of repose, each number with its source'),
+    line('Soil texture classes', '/data/soil-texture/', 'the twelve USDA soil texture classes and the sand, silt, clay and gravel size limits, quoted with their source'),
+    line('Metric gradings', '/standards/metric/', 'UK Specification for Highway Works Type 1, 2 and 3 and Toronto Granular A, B and O bands on metric sieves, not converted'),
     line('terms.csv', '/downloads/terms.csv', 'every weight, swell, shrink and compaction value with its conditions and source'),
     line('openaggregate.json', '/downloads/openaggregate.json', 'everything in one JSON bundle'),
     line('gradations.csv', '/downloads/gradations.csv', 'every band, one row per sieve, with its source'),
     line('names.csv', '/downloads/names.csv', 'every spec and consumer name with agency, section and source'),
     line('sources.csv', '/downloads/sources.csv', 'the public documents the numbers cite'),
     line('standards.csv', '/downloads/standards.csv', 'the standards catalog'),
+    '',
+    '## For agents and code',
+    line('API, MCP server and packages', '/connect/', 'how to connect'),
+    line('JSON API index', '/api/v1/index.json', 'read-only static JSON: materials, names by state, bands, terms, sources, diagrams'),
+    line('OpenAPI description', '/api/v1/openapi.json'),
+    '- MCP server (Streamable HTTP): https://openaggregate.org/mcp',
     '',
     '## Optional',
     line('Reuse and credit', '/use/'),

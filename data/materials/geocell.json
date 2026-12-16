@@ -1,0 +1,262 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "geocell",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "geosynthetic",
+  "title": "Geocell (cellular confinement)",
+  "summary": "A flexible plastic honeycomb that is stretched open on the ground and filled with stone, sand or soil. The cell walls hold the fill in place on slopes, soft ground and gravel surfaces.",
+  "names": {
+    "consumer": [
+      {
+        "name": "geocell",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "cellular confinement",
+        "lang": "en"
+      },
+      {
+        "name": "gravel grid",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-fhwa-cellular-confinement",
+        "jurisdiction": "US",
+        "agency": "Federal Highway Administration, Office of Federal Lands Highway",
+        "designation": "Cellular Confinement Systems",
+        "spec_section": "713.07 Cellular Confinement Systems",
+        "match": "designated",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Flexible honeycomb three-dimensional structure of light stabilized polyethylene plastic."
+      }
+    ]
+  },
+  "properties": {
+    "cell_area": [
+      {
+        "low": 31.0,
+        "high": 46.5,
+        "unit": "in2",
+        "kind": "specified",
+        "scope": "Area of one cell, FHWA federal lands cellular confinement.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems(b)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "cell_depth": [
+      {
+        "low": 2,
+        "high": 2,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Nominal cell depth option; cell joint strength at least 110 lb for this depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 3,
+        "high": 3,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Nominal cell depth option; cell joint strength at least 160 lb for this depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 4,
+        "high": 4,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Nominal cell depth option; cell joint strength at least 225 lb for this depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 6,
+        "high": 6,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Nominal cell depth option; cell joint strength at least 315 lb for this depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 8,
+        "high": 8,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Nominal cell depth option; cell joint strength at least 450 lb for this depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "cell_joint_strength": [
+      {
+        "low": 110,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "For 2 inch nominal cell depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 160,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "For 3 inch nominal cell depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 225,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "For 4 inch nominal cell depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 315,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "For 6 inch nominal cell depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 450,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "For 8 inch nominal cell depth.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems, Table 713-2",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "sheet_thickness": [
+      {
+        "low": 48.8,
+        "high": 49.6,
+        "unit": "mil",
+        "kind": "specified",
+        "scope": "Polyethylene sheet thickness (ASTM D751).",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems(c)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "carbon_black_content": [
+      {
+        "low": 1.5,
+        "high": 2.5,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "For UV resistance (ASTM D1603).",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems(e)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "functional_longevity": [
+      {
+        "low": 120,
+        "unit": "months",
+        "kind": "specified",
+        "scope": "Minimum functional longevity.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "713.07 Cellular Confinement Systems(a)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "geogrid",
+      "relation": "often-confused-with",
+      "note": "A geogrid is a flat sheet; a geocell has deep cell walls."
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM D1693",
+      "title": "Test Method for Environmental Stress-Cracking of Ethylene Plastics",
+      "relationship": "Environmental stress-cracking resistance test (2000 hours minimum).",
+      "spec": "us-fhwa-cellular-confinement",
+      "stated_by": {
+        "source": "src-fhwa-fp-24",
+        "locator": "713.07 Cellular Confinement Systems(f)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created: FHWA FP-24 cellular confinement requirements."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

@@ -12,7 +12,8 @@ const drive = picture('driveway-cross-section');
 // Names preview: the first spec name of each name page, with its state.
 const specs = allSpecs();
 const nameRows = NAME_PAGES.slice(0, 5).map((p) => ({ p, s: specs.find((x) => x.key === p.specs[0]) })).filter((x) => x.s);
-const nameStates = new Set(specs.map((s) => s.jurisdiction)).size;
+const usNames = specs.filter((s) => s.jurisdiction.startsWith('US-')).length;
+const nameStates = new Set(specs.map((s) => s.jurisdiction).filter((j) => j.startsWith('US-'))).size;
 
 // Standards preview: counts by access.
 const count = (f) => standards.filter(f).length;
@@ -34,7 +35,7 @@ const trio = ['us-va-21a', 'us-il-ca-6', 'us-mn-class-5'].map((k) => {
   return { e, fines, slug: nameSlugForSpec(k) };
 });
 const short = (d) => d.replace(/^Size No\. /, '').replace(/^Coarse aggregate gradation /, '').replace(/^Aggregate Base /, '');
-const states = new Set(dgb.names.spec.map((s) => s.jurisdiction)).size;
+const states = new Set(dgb.names.spec.map((s) => s.jurisdiction).filter((j) => j.startsWith('US-'))).size;
 const jsonld = [{ '@context': 'https://schema.org', ...ORG }, {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -72,7 +73,7 @@ const jsonld = [{ '@context': 'https://schema.org', ...ORG }, {
           </table>
         </div>
         <h3>Names</h3>
-        <span>The spec name each state uses for a material, with the section of its spec book. {specs.length} names in {nameStates} states.</span>
+        <span>The spec name each state uses for a material, with the section of its spec book. {usNames} names in {nameStates} states, plus {specs.length - usNames} federal, Canadian and UK names.</span>
       </a>
       <a class="card" href="/diagrams/">
         {drive ? <img src={drive.svg} alt="" width={drive.width} height={drive.height} loading="eager" /> : <div class="preview" />}

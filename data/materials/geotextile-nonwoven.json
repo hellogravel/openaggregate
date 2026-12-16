@@ -1,0 +1,353 @@
+{
+  "$schema": "../../schema/material.schema.json",
+  "id": "geotextile-nonwoven",
+  "schema_version": "0.1",
+  "status": "draft",
+  "category": "geosynthetic",
+  "title": "Non-woven geotextile",
+  "summary": "A felt-like geotextile made of fibers bonded by needle-punching or heat. Water passes through it readily, so it is used as a filter around drains and to keep soil out of stone.",
+  "names": {
+    "consumer": [
+      {
+        "name": "non-woven geotextile",
+        "lang": "en",
+        "primary": true
+      },
+      {
+        "name": "filter fabric",
+        "lang": "en"
+      },
+      {
+        "name": "drainage fabric",
+        "lang": "en"
+      }
+    ],
+    "spec": [
+      {
+        "key": "us-fhwa-geotextile-nonwoven",
+        "jurisdiction": "US",
+        "agency": "Federal Highway Administration, Office of Federal Lands Highway",
+        "designation": "Geotextile, ≥ 50 percent elongation category (non-woven): separation or filter",
+        "spec_section": "714.01 Geotextile",
+        "match": "designated",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.01(a) and (c)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        },
+        "note": "Geotextile filter may be either elongation category."
+      },
+      {
+        "key": "us-wa-separation-non-woven",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Construction Geotextile for Separation (non-woven)",
+        "spec_section": "9-33.2(1) Table 3",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-wa-soil-stabilization-non-woven",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Construction Geotextile for Soil Stabilization (non-woven)",
+        "spec_section": "9-33.2(1) Table 3",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "key": "us-wa-underground-drainage-non-woven",
+        "jurisdiction": "US-WA",
+        "agency": "Washington State Department of Transportation",
+        "designation": "Construction Geotextile for Underground Drainage (non-woven)",
+        "spec_section": "9-33.2(1) Tables 1 and 2",
+        "match": "designated",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Tables 1 and 2; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "properties": {
+    "grab_tensile_strength": [
+      {
+        "low": 160,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT construction geotextile for separation, non-woven, machine and cross-machine direction (ASTM D4632).",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 200,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT construction geotextile for soil stabilization, non-woven.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 115,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT geotextile for underground drainage, low survivability, non-woven.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 1; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 160,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT geotextile for underground drainage, moderate survivability, non-woven.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 1; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "grab_failure_strain": [
+      {
+        "low": 50,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "Non-woven category: 50 percent or more elongation at failure in the grab test (WSDOT Tables 1 and 3).",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Tables 1 and 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 50,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "FHWA federal lands: the \"≥ 50 percent elongation\" category is the non-woven one.",
+        "citation": {
+          "source": "src-fhwa-fp-24",
+          "locator": "714.01(a)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "puncture_resistance": [
+      {
+        "low": 310,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT separation, non-woven (ASTM D6241).",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 430,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT soil stabilization, non-woven.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 220,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT underground drainage, low survivability, non-woven.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 1; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 310,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT underground drainage, moderate survivability, non-woven.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 1; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "tear_strength": [
+      {
+        "low": 50,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT separation, non-woven (ASTM D4533).",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 79,
+        "unit": "lb",
+        "kind": "specified",
+        "scope": "WSDOT soil stabilization, non-woven.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "water_permittivity": [
+      {
+        "low": 0.02,
+        "unit": "per second",
+        "kind": "specified",
+        "scope": "WSDOT separation, woven or non-woven (ASTM D4491).",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 0.1,
+        "unit": "per second",
+        "kind": "specified",
+        "scope": "WSDOT soil stabilization, woven or non-woven.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "apparent_opening_size": [
+      {
+        "low": 30,
+        "unit": "US sieve number",
+        "kind": "specified",
+        "scope": "WSDOT separation: AOS \"No. 30 max.\", so the apparent opening is no larger than a No. 30 sieve opening (ASTM D4751). Higher sieve numbers are finer.",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      },
+      {
+        "low": 40,
+        "unit": "US sieve number",
+        "kind": "specified",
+        "scope": "WSDOT soil stabilization: AOS \"No. 40 max.\".",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "uv_strength_retained": [
+      {
+        "low": 50,
+        "unit": "percent",
+        "kind": "specified",
+        "scope": "WSDOT separation, stabilization and drainage geotextile: strength retained after 500 hours in a xenon arc device (ASTM D4355).",
+        "citation": {
+          "source": "src-wsdot-m41-10-2027-div9",
+          "locator": "9-33.2(1) Tables 1 and 3; values are minimum average roll values (Table 8 note 1)",
+          "checked": "2026-12-16",
+          "read_from": "official-document"
+        }
+      }
+    ]
+  },
+  "related": [
+    {
+      "id": "geotextile-woven",
+      "relation": "often-confused-with"
+    },
+    {
+      "id": "dense-graded-base",
+      "relation": "used-with"
+    },
+    {
+      "id": "drainage-aggregate",
+      "relation": "used-with"
+    }
+  ],
+  "related_standards": [
+    {
+      "publisher": "AASHTO",
+      "designation": "AASHTO M 288",
+      "title": "Geosynthetic Specification for Highway Applications",
+      "relationship": "FHWA federal lands specifies separation, stabilization and filter geotextile by its strength class and application tables.",
+      "spec": "us-fhwa-geotextile-nonwoven",
+      "stated_by": {
+        "source": "src-fhwa-fp-24",
+        "locator": "714.01",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    },
+    {
+      "publisher": "ASTM International",
+      "designation": "ASTM D4751",
+      "title": "Test Methods for Determining Apparent Opening Size of a Geotextile",
+      "relationship": "WSDOT test method for AOS.",
+      "stated_by": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "9-33.2(1) Table 3; values are minimum average roll values (Table 8 note 1)",
+        "checked": "2026-12-16",
+        "read_from": "official-document"
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "change": "Record created: FHWA FP-24 elongation categories and WSDOT minimum average roll values for separation, stabilization and drainage."
+    }
+  ],
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+}

@@ -996,13 +996,26 @@
       "group": "material",
       "locale": "en",
       "title": "Paver sand",
-      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "description": "Band: Bedding Sand, City of Toronto. Drawn at four times life size: the bar is 1/4 in. Source: City of Toronto, TS 3.80.05.04, Table 1 Bedding sand gradation. Other agencies print other bands.",
       "svg": "files/material-paver-bedding-sand.en.svg",
       "png": "files/material-paver-bedding-sand.en.png",
-      "svgBytes": 185035,
-      "pngBytes": 548437,
+      "svgBytes": 140338,
+      "pngBytes": 444528,
       "width": 408,
-      "height": 474
+      "height": 510
+    },
+    {
+      "id": "material-paver-joint-sand",
+      "group": "material",
+      "locale": "en",
+      "title": "Joint sand",
+      "description": "Band: Joint Sand, City of Toronto. Drawn at four times life size: the bar is 1/4 in. Source: City of Toronto, TS 3.80.05.05, Table 2 Joint sand gradation. Other agencies print other bands.",
+      "svg": "files/material-paver-joint-sand.en.svg",
+      "png": "files/material-paver-joint-sand.en.png",
+      "svgBytes": 167524,
+      "pngBytes": 519546,
+      "width": 408,
+      "height": 492
     },
     {
       "id": "material-pea-gravel",
@@ -1040,6 +1053,19 @@
       "png": "files/material-play-sand.en.png",
       "svgBytes": 196508,
       "pngBytes": 481825,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-polymeric-sand",
+      "group": "material",
+      "locale": "en",
+      "title": "Polymeric sand",
+      "description": "Illustrative texture. Not to scale.. No size is stated: the record has no agency band that can be drawn yet.",
+      "svg": "files/material-polymeric-sand.en.svg",
+      "png": "files/material-polymeric-sand.en.png",
+      "svgBytes": 182258,
+      "pngBytes": 547713,
       "width": 408,
       "height": 474
     },
@@ -2387,13 +2413,26 @@
       "group": "material",
       "locale": "es",
       "title": "Arena de asiento para adoquines",
-      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "description": "Banda: Bedding Sand, City of Toronto. Dibujado a cuatro veces el tamaño real: la barra mide 1/4 pulg. Fuente: City of Toronto, TS 3.80.05.04, Table 1 Bedding sand gradation. Otras agencias publican otras bandas.",
       "svg": "files/material-paver-bedding-sand.es.svg",
       "png": "files/material-paver-bedding-sand.es.png",
-      "svgBytes": 185344,
-      "pngBytes": 560468,
+      "svgBytes": 140651,
+      "pngBytes": 456767,
       "width": 408,
-      "height": 502
+      "height": 538
+    },
+    {
+      "id": "material-paver-joint-sand",
+      "group": "material",
+      "locale": "es",
+      "title": "Arena para juntas de adoquines",
+      "description": "Banda: Joint Sand, City of Toronto. Dibujado a cuatro veces el tamaño real: la barra mide 1/4 pulg. Fuente: City of Toronto, TS 3.80.05.05, Table 2 Joint sand gradation. Otras agencias publican otras bandas.",
+      "svg": "files/material-paver-joint-sand.es.svg",
+      "png": "files/material-paver-joint-sand.es.png",
+      "svgBytes": 167983,
+      "pngBytes": 531525,
+      "width": 408,
+      "height": 538
     },
     {
       "id": "material-pea-gravel",
@@ -2431,6 +2470,19 @@
       "png": "files/material-play-sand.es.png",
       "svgBytes": 196598,
       "pngBytes": 489133,
+      "width": 408,
+      "height": 474
+    },
+    {
+      "id": "material-polymeric-sand",
+      "group": "material",
+      "locale": "es",
+      "title": "Arena polimérica",
+      "description": "Textura ilustrativa. Sin escala.. No se indica tamaño: el registro aún no tiene una banda de una agencia que se pueda dibujar.",
+      "svg": "files/material-polymeric-sand.es.svg",
+      "png": "files/material-polymeric-sand.es.png",
+      "svgBytes": 182328,
+      "pngBytes": 553453,
       "width": 408,
       "height": 474
     },

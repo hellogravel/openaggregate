@@ -44,6 +44,7 @@ export function loadSchemas(root = ROOT) {
     standards: ajv.compile(readJson(join(root, 'schema/standards.schema.json'))),
     crosswalk: ajv.compile(readJson(join(root, 'schema/crosswalk.schema.json'))),
     terms: ajv.compile(readJson(join(root, 'schema/terms.schema.json'))),
+    soilTexture: ajv.compile(readJson(join(root, 'schema/soil-texture.schema.json'))),
   };
 }
 
@@ -53,11 +54,12 @@ export function loadData(root = ROOT, materialsDir = join(root, 'data/materials'
   const standards = readJson(join(root, 'data/standards.json'));
   const crosswalk = readJson(join(root, 'data/crosswalk.json'));
   const terms = readJson(join(root, 'data/terms.json'));
+  const soilTexture = readJson(join(root, 'data/soil-texture.json'));
   const materials = readdirSync(materialsDir)
     .filter((f) => f.endsWith('.json'))
     .sort()
     .map((f) => ({ file: join(materialsDir, f), record: readJson(join(materialsDir, f)) }));
-  return { sources, sieves, standards, crosswalk, terms, materials };
+  return { sources, sieves, standards, crosswalk, terms, soilTexture, materials };
 }
 
 // Rule: no source, no number. Every JSON number must sit inside an object that
@@ -97,7 +99,7 @@ const fmtAjv = (errs) => (errs || []).map((e) => `${e.instancePath || '(root)'} 
 
 export function validateAll({ root = ROOT, materialsDir, today = new Date().toISOString().slice(0, 10) } = {}) {
   const schemas = loadSchemas(root);
-  const { sources, sieves, standards, crosswalk, terms, materials } = loadData(root, materialsDir);
+  const { sources, sieves, standards, crosswalk, terms, soilTexture, materials } = loadData(root, materialsDir);
   const errors = [];
   const warnings = [];
   const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -143,6 +145,20 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
     if (!(s.opening_in > 0) || s.opening_in >= prevOpening) err('data/sieves.json', `${s.id}: opening_in must be positive and smaller than the sieve above it`);
     prevOpening = s.opening_in;
   }
+  // Metric sieves follow the US list, coarsest first, and are never mixed into a US band.
+  let prevMm = Infinity;
+  let seenMetric = false;
+  for (const s of sieves.sieves || []) {
+    if (s.system !== 'metric') {
+      if (seenMetric) err('data/sieves.json', `${s.id}: US sieves must come before the metric sieves`);
+      continue;
+    }
+    seenMetric = true;
+    if (!/^mm-/.test(s.id)) err('data/sieves.json', `${s.id}: metric sieve ids start with mm-`);
+    if (!(s.opening_mm > 0) || s.opening_mm >= prevMm) err('data/sieves.json', `${s.id}: opening_mm must be positive and smaller than the metric sieve above it`);
+    prevMm = s.opening_mm;
+  }
+  const sieveSystem = new Map((sieves.sieves || []).map((s) => [s.id, s.system === 'metric' ? 'metric' : 'US']));
 
   const sieveOrder = new Map((sieves.sieves || []).map((s, i) => [s.id, i]));
   const ids = new Set(materials.map((m) => m.record.id));
@@ -186,6 +202,8 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
         if (seenSieves.has(row.sieve)) err(where, `${rp}: sieve ${row.sieve} listed twice`);
         seenSieves.add(row.sieve);
         if (row.min !== undefined && row.max !== undefined && row.min > row.max) err(where, `${rp}: min ${row.min} > max ${row.max}`);
+        const want = g.system === 'metric' ? 'metric' : 'US';
+        if (sieveSystem.get(row.sieve) !== want) err(where, `${rp}: sieve ${row.sieve} is not a ${want} sieve; a band uses one sieve system`);
         const idx = sieveOrder.get(row.sieve);
         if (idx < prevIdx) err(where, `${rp}: list sieves coarsest first`);
         // A finer sieve cannot pass more than a coarser one.
@@ -252,6 +270,27 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
       if (t.id === 'unit-weight' && !q.condition) err(tw, `${p}: a unit weight needs its condition`);
     });
   });
+
+  // Soil texture reference: USDA separates and classes. Same rule: no source, no number.
+  const sw = 'data/soil-texture.json';
+  if (!schemas.soilTexture(soilTexture)) fmtAjv(schemas.soilTexture.errors).forEach((m) => err(sw, m));
+  for (const p of findUnsourcedNumbers(soilTexture)) err(sw, `unsourced number at ${p} (no source, no number)`);
+  for (const [p, c] of citations(soilTexture)) {
+    if (!sourceIds.has(c.source)) err(sw, `${p}: unknown source ${c.source}`);
+    if (c.checked > today) err(sw, `${p}: checked date ${c.checked} is in the future`);
+  }
+  const textureIds = new Set();
+  for (const x of [...(soilTexture.separates || []), ...(soilTexture.classes || [])]) {
+    if (textureIds.has(x.id)) err(sw, `duplicate id ${x.id}`);
+    textureIds.add(x.id);
+  }
+  let prevSep = Infinity;
+  for (const x of soilTexture.separates || []) {
+    if (x.min_mm !== undefined && x.max_mm !== undefined && x.min_mm >= x.max_mm) err(sw, `${x.id}: min_mm must be below max_mm`);
+    const top = x.max_mm ?? Infinity;
+    if (top > prevSep) err(sw, `${x.id}: list separates coarsest first`);
+    prevSep = x.min_mm ?? 0;
+  }
 
   return { errors, warnings, count: materials.length, terms: termIds.size };
 }

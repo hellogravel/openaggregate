@@ -1,0 +1,38 @@
+{
+  "name": "@openaggregate/charts",
+  "version": "0.1.0",
+  "description": "Gradation curve charts (percent passing by sieve) as plain SVG strings, drawn from OpenAggregate records. No dependencies. Part of OpenAggregate.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.js"
+  ],
+  "sideEffects": false,
+  "keywords": ["gradation", "sieve analysis", "aggregate", "gravel", "svg", "chart", "openaggregate"],
+  "homepage": "https://openaggregate.org/connect/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellogravel/openaggregate.git",
+    "directory": "packages/charts"
+  },
+  "bugs": "https://github.com/hellogravel/openaggregate/issues",
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
