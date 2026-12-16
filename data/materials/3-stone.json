@@ -140,7 +140,27 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Bands read in the official agency documents cited."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Added void ratio from public agency sources; definitions on /data/terms/."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "properties": {
+    "void_ratio": [
+      {
+        "low": 0.4,
+        "unit": "ratio",
+        "kind": "rule-of-thumb",
+        "scope": "Recommended minimum for permeable pavement reservoir stone. Minnesota Stormwater Manual, reservoir layer of washed No. 57 (pervious concrete) or No. 2, 3 or 5 (porous asphalt) stone. Stated as \"void ratio\".",
+        "citation": {
+          "source": "src-mpca-stormwater-permeable-materials",
+          "locator": "Summary of specifications for materials under the pavement surface, Reservoir Layer row, Notes column",
+          "checked": "2026-12-16",
+          "read_from": "agency-web-page"
+        }
+      }
+    ]
+  }
 }

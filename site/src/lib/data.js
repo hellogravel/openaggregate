@@ -4,6 +4,7 @@ import sourcesFile from '../../../data/sources.json';
 import sievesFile from '../../../data/sieves.json';
 import standardsFile from '../../../data/standards.json';
 import crosswalkFile from '../../../data/crosswalk.json';
+import termsFile from '../../../data/terms.json';
 import { placeName } from './states.js';
 
 const materialFiles = import.meta.glob('../../../data/materials/*.json', { eager: true, import: 'default' });
@@ -17,6 +18,7 @@ export const sources = sourcesFile.sources;
 export const sieves = sievesFile.sieves;
 export const standards = standardsFile.standards;
 export const crosswalk = crosswalkFile.rows;
+export const terms = termsFile.terms;
 
 const sourceById = new Map(sources.map((s) => [s.id, s]));
 const sieveById = new Map(sieves.map((s, i) => [s.id, { ...s, order: i }]));
@@ -111,3 +113,63 @@ export const BASIS = {
   acceptance: 'acceptance limits (a delivered sample must meet them)',
   typical: 'a typical example, not a requirement',
 };
+
+/** Term groups on /data/terms/, in reading order. */
+export const TERM_GROUPS = [
+  ['units', 'Units'],
+  ['states', 'Bank, loose and compacted'],
+  ['weight', 'Weight'],
+  ['volume-change', 'Swell, shrink and compaction ratios'],
+  ['compaction', 'Compaction'],
+  ['particle', 'Piles and voids'],
+];
+export const term = (id) => terms.find((t) => t.id === id);
+
+/** Material property keys: label and the term that defines them. */
+export const PROPERTY = {
+  bulk_density_loose: ['Unit weight, loose', 'unit-weight'],
+  bulk_density_compacted: ['Unit weight, compacted', 'unit-weight'],
+  bulk_density_bank: ['Unit weight, in the bank', 'unit-weight'],
+  estimating_density: ['Unit weight for estimating', 'unit-weight'],
+  loose_to_compacted_ratio: ['Loose-to-compacted ratio', 'loose-to-compacted-ratio'],
+  expansion_compacted_to_loose: ['Expansion, compacted to loose', 'expansion-compacted-to-loose'],
+  swell_bank_to_loose: ['Swell, bank to loose', 'swell'],
+  shrink_bank_to_compacted: ['Shrink, bank to compacted', 'shrinkage'],
+  angle_of_repose: ['Angle of repose', 'angle-of-repose'],
+  void_ratio: ['Voids', 'void-ratio'],
+};
+export const propertyLabel = (key) => PROPERTY[key]?.[0] ?? key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+/** Units as printed, with superscripts: lb/yd3 -> lb/yd³. */
+export const unitText = (u) => u.replace(/(ft|yd|m)3\b/g, '$1³').replace(/(ft|yd|m)2\b/g, '$1²');
+
+const num = (x) => (Math.abs(x) >= 1000 ? x.toLocaleString('en-US') : String(x));
+/** A cited value as text: "3,700", "1.75 to 2.1", "at least 95", "at most 6". */
+export function valueText(q) {
+  if (q.low !== undefined && q.high !== undefined) return q.low === q.high ? num(q.low) : `${num(q.low)} to ${num(q.high)}`;
+  if (q.low !== undefined) return `at least ${num(q.low)}`;
+  return `at most ${num(q.high)}`;
+}
+export const KIND = {
+  measured: 'measured',
+  specified: 'specified',
+  'rule-of-thumb': 'estimating value',
+  derived: 'derived by us',
+};
+export const CONDITION = {
+  loose: 'Loose (truck or stockpile)',
+  compacted: 'Compacted in place',
+  bank: 'In the bank (in situ)',
+  estimating: 'For estimating (condition not stated)',
+};
+
+/** Pounds per cubic yard for a unit-weight value, or null when the unit is per area. */
+export function lbPerCubicYard(q) {
+  const mid = q.low !== undefined && q.high !== undefined ? (q.low + q.high) / 2 : q.low ?? q.high;
+  if (q.unit === 'lb/yd3') return mid;
+  if (q.unit === 't/yd3') return mid * 2000;
+  if (q.unit === 'lb/ft3') return mid * 27;
+  return null;
+}
+/** Square feet one short ton covers at a depth in inches, from lb/yd³. */
+export const sqFtPerTon = (lbYd3, inches) => (2000 / lbYd3) * 27 * (12 / inches);

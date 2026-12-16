@@ -92,6 +92,26 @@
       "accessed": "2026-12-04"
     },
     {
+      "id": "src-fhwa-flh-earthwork-design",
+      "title": "Earthwork Design (supplement to PDDM Section 9.5.1), Shrink and Swell Factors",
+      "publisher": "Federal Highway Administration, Office of Federal Lands Highway",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "Web page, last updated 2026-01-15",
+      "url": "https://highways.dot.gov/federal-lands/pddm/dpg/earthwork-design",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-fhwa-fp-24",
+      "title": "Standard Specifications for Construction of Roads and Bridges on Federal Highway Projects (FP-24)",
+      "publisher": "Federal Highway Administration, Office of Federal Lands Highway",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "FP-24 (U.S. Customary Units)",
+      "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/fp-24_0.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
       "id": "src-gdot-sp-815-2026",
       "title": "Special Provision Section 815, Graded Aggregate (rev. 07 Oct 2026)",
       "publisher": "Georgia Department of Transportation",
@@ -140,6 +160,16 @@
       "edition": "2026 Standard Specifications",
       "url": "https://www.in.gov/dot/div/contracts/standards/book/sep25/900-2026.pdf",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-iowadot-design-manual-1b4",
+      "title": "Design Manual 1B-4: Densities for Use in Estimating Quantities",
+      "publisher": "Iowa Department of Transportation",
+      "jurisdiction": "US-IA",
+      "type": "government",
+      "edition": "2026 update (5/21/2026)",
+      "url": "https://iowadot.gov/design-manual/chapter-1-general-information/1b-4-densities-use-estimating-quantities",
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-iowadot-gs-appendix",
@@ -200,6 +230,16 @@
       "edition": "March 2026",
       "url": "https://www.maine.gov/dot/sites/maine.gov.dot/files/inline-files/MaineDOT_Standard_Specifications_March_2026.pdf",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-massdot-pddg-ch18",
+      "title": "Project Development and Design Guide, Chapter 18: Plans, Specs and Estimates",
+      "publisher": "Massachusetts Department of Transportation",
+      "jurisdiction": "US-MA",
+      "type": "government",
+      "edition": "Current web edition (read 2026-12-16)",
+      "url": "https://www.mass.gov/info-details/pddg-chapter-18-plans-specs-and-estimates",
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-massdot-std-specs-2026-div3",
@@ -282,6 +322,16 @@
       "accessed": "2026-12-04"
     },
     {
+      "id": "src-mpca-stormwater-permeable-materials",
+      "title": "Minnesota Stormwater Manual: Specifications for materials under permeable pavement surface",
+      "publisher": "Minnesota Pollution Control Agency",
+      "jurisdiction": "US-MN",
+      "type": "government",
+      "edition": "Current web page (read 2026-12-16)",
+      "url": "https://stormwater.pca.state.mn.us/specifications_for_materials_under_permeable_pavement_surface",
+      "accessed": "2026-12-16"
+    },
+    {
       "id": "src-ncdot-std-specs-2024",
       "title": "Standard Specifications for Roads and Structures, 2024",
       "publisher": "North Carolina Department of Transportation",
@@ -329,6 +379,16 @@
       "type": "state-dot-spec",
       "edition": "2026 Edition (projects advertised after 1 July 2026)",
       "url": "https://www.dot.nh.gov/sites/g/files/ehbemt811/files/inline-documents/_2026-nhdot-specbook-working-final-v2-web.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-nist-sp811-b8",
+      "title": "NIST Guide to the SI (Special Publication 811), Appendix B.8: Factors for Units Listed Alphabetically",
+      "publisher": "National Institute of Standards and Technology",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "SP 811, 2008 edition, web appendix",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
       "accessed": "2026-12-16"
     },
     {
@@ -462,6 +522,16 @@
       "accessed": "2026-12-04"
     },
     {
+      "id": "src-usbr-hyd-299",
+      "title": "Angle of Repose of Noncohesive Material (Hydraulic Laboratory memorandum HYD-299)",
+      "publisher": "U.S. Bureau of Reclamation",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "HYD-299 (reports laboratory tests of 1949 and 1950)",
+      "url": "https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/HYD/HYD-299.pdf",
+      "accessed": "2026-12-16"
+    },
+    {
       "id": "src-vdot-road-bridge-2020",
       "title": "Road and Bridge Specifications, 2020 Edition",
       "publisher": "Virginia Department of Transportation",
@@ -491,6 +561,27 @@
       "edition": "2025 Standard Specifications",
       "url": "https://wisconsindot.gov/rdwy/stndspec/ss-03-05.pdf",
       "accessed": "2026-12-04"
+    },
+    {
+      "id": "src-wisdot-whrp-g22-05",
+      "title": "Weight-Volume Relationships and Conversion Factors for Soils and Aggregates of Wisconsin (WHRP G22-05)",
+      "publisher": "Wisconsin Department of Transportation (Wisconsin Highway Research Program); authors B. Cetin, M. Bulduk, W. J. Likos, T. B. Edil",
+      "jurisdiction": "US-WI",
+      "type": "government",
+      "edition": "Final report, December 2023",
+      "url": "https://wisconsindot.gov/documents2/research/0092-22-05-final-report.pdf",
+      "accessed": "2026-12-16",
+      "note": "A research report: it states the views of its authors, not official WisDOT policy. Table 1.2 reprints WisDOT's own guideline factors."
+    },
+    {
+      "id": "src-wsdot-design-manual-620",
+      "title": "Design Manual M 22-01, Chapter 620 Design of Pavement Structure",
+      "publisher": "Washington State Department of Transportation",
+      "jurisdiction": "US-WA",
+      "type": "government",
+      "edition": "Current web chapter (read 2026-12-16)",
+      "url": "https://wsdot.wa.gov/publications/manuals/fulltext/m22-01/620.pdf",
+      "accessed": "2026-12-16"
     },
     {
       "id": "src-wsdot-m41-10-2027-div9",

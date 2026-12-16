@@ -1,0 +1,2981 @@
+{
+  "$schema": "../schema/terms.schema.json",
+  "note": "Terms for weight, volume change and compaction, with the numbers public agencies publish for each. Definitions are OpenAggregate's own words. Every number carries its source and the conditions the source attaches. Estimating values are not scale weights or acceptance tests.",
+  "terms": [
+    {
+      "id": "cubic-yard",
+      "group": "units",
+      "term": "Cubic yard",
+      "also_called": [
+        "yard",
+        "cu yd",
+        "yd3"
+      ],
+      "definition": "The volume of a cube one yard (three feet) on each side. Bulk stone, sand and gravel are sold and paid by the cubic yard or by the ton; converting between the two needs a density for the material in a stated condition.",
+      "see_also": [
+        "short-ton",
+        "unit-weight"
+      ],
+      "values": [
+        {
+          "label": "Cubic feet in one cubic yard",
+          "low": 27,
+          "high": 27,
+          "unit": "ft3",
+          "kind": "derived",
+          "scope": "Exact: 3 ft × 3 ft × 3 ft. Also the ratio of the NIST factors for cubic yard and cubic foot to cubic meter.",
+          "citation": {
+            "source": "src-nist-sp811-b8",
+            "locator": "Appendix B.8, row \"cubic yard (yd3)\"",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Cubic meters in one cubic yard",
+          "low": 0.7645549,
+          "high": 0.7645549,
+          "unit": "m3",
+          "kind": "specified",
+          "scope": "NIST conversion factor, rounded by NIST to seven digits.",
+          "citation": {
+            "source": "src-nist-sp811-b8",
+            "locator": "Appendix B.8, row \"cubic yard (yd3)\"",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-ton",
+      "group": "units",
+      "term": "Short ton",
+      "also_called": [
+        "ton",
+        "net ton"
+      ],
+      "definition": "The ton used in United States aggregate sales and DOT pay items: 2,000 pounds. A metric tonne is 1,000 kilograms, about 10 percent heavier.",
+      "see_also": [
+        "cubic-yard"
+      ],
+      "values": [
+        {
+          "label": "Pounds in one short ton",
+          "low": 2000,
+          "high": 2000,
+          "unit": "lb",
+          "kind": "specified",
+          "scope": "Definition.",
+          "citation": {
+            "source": "src-nist-sp811-b8",
+            "locator": "Appendix B.8, row \"ton, short (2000 lb)\"",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Kilograms in one short ton",
+          "low": 907.1847,
+          "high": 907.1847,
+          "unit": "kg",
+          "kind": "specified",
+          "scope": "NIST conversion factor, rounded by NIST to seven digits.",
+          "citation": {
+            "source": "src-nist-sp811-b8",
+            "locator": "Appendix B.8, row \"ton, short (2000 lb)\"",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "density-units",
+      "group": "units",
+      "term": "Density units",
+      "also_called": [
+        "pcf",
+        "lb/cy",
+        "tons per yard"
+      ],
+      "definition": "Agencies print the same density several ways: pounds per cubic foot (pcf), pounds per cubic yard, or tons per cubic yard. One pound per cubic foot is 27 pounds per cubic yard, which is 0.0135 short tons per cubic yard.",
+      "see_also": [
+        "unit-weight"
+      ],
+      "values": [
+        {
+          "label": "kg/m3 in 1 lb/ft3",
+          "low": 16.01846,
+          "high": 16.01846,
+          "unit": "kg/m3",
+          "kind": "specified",
+          "scope": "NIST conversion factor.",
+          "citation": {
+            "source": "src-nist-sp811-b8",
+            "locator": "Appendix B.8, row \"pound per cubic foot (lb/ft3)\"",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "kg/m3 in 1 lb/yd3",
+          "low": 0.5932764,
+          "high": 0.5932764,
+          "unit": "kg/m3",
+          "kind": "specified",
+          "scope": "NIST conversion factor.",
+          "citation": {
+            "source": "src-nist-sp811-b8",
+            "locator": "Appendix B.8, row \"pound per cubic yard (lb/yd3)\"",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "kg/m3 in 1 short ton per cubic yard",
+          "low": 1186.553,
+          "high": 1186.553,
+          "unit": "kg/m3",
+          "kind": "specified",
+          "scope": "NIST conversion factor.",
+          "citation": {
+            "source": "src-nist-sp811-b8",
+            "locator": "Appendix B.8, row \"ton, short, per cubic yard\"",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Short tons per cubic yard in 1 lb/ft3",
+          "low": 0.0135,
+          "high": 0.0135,
+          "unit": "t/yd3",
+          "kind": "derived",
+          "scope": "Derived: 27 ft3 per yd3 divided by 2,000 lb per short ton.",
+          "citation": {
+            "source": "src-nist-sp811-b8",
+            "locator": "Appendix B.8, row \"cubic yard (yd3)\"",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bank-state",
+      "group": "states",
+      "term": "Bank (in-place) condition",
+      "also_called": [
+        "in situ",
+        "in place",
+        "bank cubic yard",
+        "BCY"
+      ],
+      "definition": "Material as it lies in the ground or quarry ledge before it is dug. Earthwork is often measured in this condition: bank cubic yards.",
+      "see_also": [
+        "swell",
+        "shrinkage",
+        "unit-weight"
+      ]
+    },
+    {
+      "id": "loose-state",
+      "group": "states",
+      "term": "Loose condition",
+      "also_called": [
+        "truck measure",
+        "stockpile",
+        "loose cubic yard",
+        "LCY"
+      ],
+      "definition": "Material after it is dug or produced and dumped: in a stockpile or a truck bed. It holds more air than the same material in the bank or after compaction, so a loose cubic yard weighs less. WSDOT calls this \"truck measure\".",
+      "see_also": [
+        "loose-to-compacted-ratio",
+        "unit-weight"
+      ]
+    },
+    {
+      "id": "compacted-state",
+      "group": "states",
+      "term": "Compacted condition",
+      "also_called": [
+        "compacted in place",
+        "embankment",
+        "compacted cubic yard",
+        "CCY"
+      ],
+      "definition": "Material after it is spread and rolled in place. DOT pay quantities for base are often \"compacted in place\" volumes, converted from delivered weight with a compacted density.",
+      "see_also": [
+        "percent-compaction",
+        "unit-weight"
+      ]
+    },
+    {
+      "id": "unit-weight",
+      "group": "weight",
+      "term": "Unit weight (bulk density)",
+      "also_called": [
+        "bulk density",
+        "density",
+        "weight per yard",
+        "tons per yard",
+        "conversion factor"
+      ],
+      "definition": "The weight of a volume of material including the air between the pieces: pounds per cubic foot, pounds per cubic yard or tons per cubic yard. The same stone has a different unit weight loose, in the bank and compacted, and wet stone weighs more than dry. A unit weight is only meaningful with its condition. Agencies publish these figures to estimate quantities; a supplier's scale ticket is the real weight.",
+      "see_also": [
+        "density-units",
+        "loose-state",
+        "compacted-state",
+        "bank-state",
+        "specific-gravity",
+        "moisture-correction"
+      ],
+      "values": [
+        {
+          "label": "Sand, dry: in situ",
+          "condition": "bank",
+          "low": 2880,
+          "high": 2880,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "natural-sand",
+            "fill-sand"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Dry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Sand, dry: loose",
+          "condition": "loose",
+          "low": 2590,
+          "high": 2590,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "natural-sand",
+            "fill-sand"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Dry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Sand, dry: in embankment",
+          "condition": "compacted",
+          "low": 3240,
+          "high": 3240,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "natural-sand",
+            "fill-sand"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Dry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Sand, wet: in situ",
+          "condition": "bank",
+          "low": 3090,
+          "high": 3090,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Wet",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Sand, wet: loose",
+          "condition": "loose",
+          "low": 3230,
+          "high": 3230,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Wet",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Sand, wet: in embankment",
+          "condition": "compacted",
+          "low": 3460,
+          "high": 3460,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Wet",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, uniformly graded: in situ",
+          "condition": "bank",
+          "low": 2980,
+          "high": 2980,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, uniformly graded: loose",
+          "condition": "loose",
+          "low": 2700,
+          "high": 2700,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, uniformly graded: in embankment",
+          "condition": "compacted",
+          "low": 3150,
+          "high": 3150,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, average gradation: in situ",
+          "condition": "bank",
+          "low": 3280,
+          "high": 3280,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, average gradation: loose",
+          "condition": "loose",
+          "low": 2730,
+          "high": 2730,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, average gradation: in embankment",
+          "condition": "compacted",
+          "low": 3570,
+          "high": 3570,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, well graded: in situ",
+          "condition": "bank",
+          "low": 3680,
+          "high": 3680,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, well graded: loose",
+          "condition": "loose",
+          "low": 2770,
+          "high": 2770,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, well graded: in embankment",
+          "condition": "compacted",
+          "low": 4130,
+          "high": 4130,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, uniformly graded: in situ",
+          "condition": "bank",
+          "low": 3310,
+          "high": 3310,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, uniformly graded: loose",
+          "condition": "loose",
+          "low": 3150,
+          "high": 3150,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, uniformly graded: in embankment",
+          "condition": "compacted",
+          "low": 3150,
+          "high": 3150,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, average gradation: in situ",
+          "condition": "bank",
+          "low": 3640,
+          "high": 3640,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, average gradation: loose",
+          "condition": "loose",
+          "low": 3290,
+          "high": 3290,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, average gradation: in embankment",
+          "condition": "compacted",
+          "low": 3570,
+          "high": 3570,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, well graded: in situ",
+          "condition": "bank",
+          "low": 4090,
+          "high": 4090,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, well graded: loose",
+          "condition": "loose",
+          "low": 3520,
+          "high": 3520,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, well graded: in embankment",
+          "condition": "compacted",
+          "low": 4130,
+          "high": 4130,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Limestone (rock excavation): in situ",
+          "condition": "bank",
+          "low": 4380,
+          "high": 4380,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Limestone",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Limestone (rock excavation): loose",
+          "condition": "loose",
+          "low": 2690,
+          "high": 2690,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Limestone",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Limestone (rock excavation): in embankment",
+          "condition": "compacted",
+          "low": 3220,
+          "high": 3220,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Limestone",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Riprap rock: in situ",
+          "condition": "bank",
+          "low": 4500,
+          "high": 4500,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "riprap"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Riprap rock: loose",
+          "condition": "loose",
+          "low": 2610,
+          "high": 2610,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "riprap"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Riprap rock: in embankment",
+          "condition": "compacted",
+          "low": 3150,
+          "high": 3150,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "FHWA estimating value for use before project-specific geotechnical data. Densities subject to about ±5% variation (table footnote 1).",
+          "materials": [
+            "riprap"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Ballast (WSDOT): truck measure",
+          "condition": "loose",
+          "low": 3100,
+          "high": 3100,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Ballast (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ballast (WSDOT): compacted on roadway",
+          "condition": "compacted",
+          "low": 3900,
+          "high": 3900,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Ballast (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed surfacing top course (WSDOT): truck measure",
+          "condition": "loose",
+          "low": 2850,
+          "high": 2850,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Crushed Surfacing Top Course (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed surfacing top course (WSDOT): compacted on roadway",
+          "condition": "compacted",
+          "low": 3700,
+          "high": 3700,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Crushed Surfacing Top Course (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed surfacing base course (WSDOT): truck measure",
+          "condition": "loose",
+          "low": 2950,
+          "high": 2950,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Crushed Surfacing Base Course (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed surfacing base course (WSDOT): compacted on roadway",
+          "condition": "compacted",
+          "low": 3700,
+          "high": 3700,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Crushed Surfacing Base Course (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Screened gravel surfacing (WSDOT): compacted on roadway",
+          "condition": "compacted",
+          "low": 3700,
+          "high": 3700,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+          "materials": [
+            "surface-aggregate"
+          ],
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Screened Gravel Surfacing (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Gravel base (WSDOT): compacted on roadway",
+          "condition": "compacted",
+          "low": 3400,
+          "high": 3800,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content. WSDOT recommends 3,700 lb/cy; nearer 3,800 for gradings as coarse as ballast and nearer 3,400 for material that is essentially all sand.",
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row *Gravel Base and its footnote (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Permeable ballast (WSDOT): compacted on roadway",
+          "condition": "compacted",
+          "low": 2800,
+          "high": 2800,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "Dry weight. WSDOT says to correct for specific gravity (tabulated values assume 2.65) and for water content.",
+          "materials": [
+            "open-graded-permeable-base"
+          ],
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Permeable Ballast (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed stone (Ohio Item 304)",
+          "condition": "compacted",
+          "low": 4000,
+          "high": 4000,
+          "unit": "lb/yd3",
+          "kind": "specified",
+          "scope": "Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed stone (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed gravel (Ohio Item 304)",
+          "condition": "compacted",
+          "low": 4000,
+          "high": 4000,
+          "unit": "lb/yd3",
+          "kind": "specified",
+          "scope": "Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+          "materials": [
+            "crushed-gravel"
+          ],
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed gravel (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed slag under 90 lb/ft3 (Ohio Item 304)",
+          "condition": "compacted",
+          "low": 3600,
+          "high": 3600,
+          "unit": "lb/yd3",
+          "kind": "specified",
+          "scope": "Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+          "materials": [
+            "slag"
+          ],
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed slag, less than 90 lb/ft3 (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed slag 90 to 100 lb/ft3 (Ohio Item 304)",
+          "condition": "compacted",
+          "low": 4000,
+          "high": 4000,
+          "unit": "lb/yd3",
+          "kind": "specified",
+          "scope": "Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+          "materials": [
+            "slag"
+          ],
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed slag, 90 to 100 lb/ft3 (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed slag over 100 lb/ft3 (Ohio Item 304)",
+          "condition": "compacted",
+          "low": 4500,
+          "high": 4500,
+          "unit": "lb/yd3",
+          "kind": "specified",
+          "scope": "Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+          "materials": [
+            "slag"
+          ],
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.07 Method of Measurement, Table 304.07-1, row Crushed slag, more than 100 lb/ft3 (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Granulated slag (Ohio Item 304)",
+          "condition": "compacted",
+          "low": 2800,
+          "high": 2800,
+          "unit": "lb/yd3",
+          "kind": "specified",
+          "scope": "Ohio DOT factor for converting delivered weight of aggregate base to compacted cubic yards where variable depth is specified. Slag classes are by dry rodded unit weight.",
+          "materials": [
+            "slag"
+          ],
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.07 Method of Measurement, Table 304.07-1, row Granulated slag (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Granular subbase (Iowa DOT)",
+          "condition": "estimating",
+          "low": 135,
+          "high": 135,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "subbase-aggregate"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Granular Subbase",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Modified subbase (Iowa DOT)",
+          "condition": "estimating",
+          "low": 140,
+          "high": 140,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "subbase-aggregate"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Modified Subbase",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Rolled stone base (Iowa DOT)",
+          "condition": "estimating",
+          "low": 140,
+          "high": 140,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Rolled Stone Base",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Class \"A\" crushed stone (Iowa DOT)",
+          "condition": "estimating",
+          "low": 140,
+          "high": 140,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "surface-aggregate"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Class ″A″ Crushed Stone",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Granular backfill (Iowa DOT)",
+          "condition": "estimating",
+          "low": 125,
+          "high": 125,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "granular-fill"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Granular Backfill",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Porous backfill (Iowa DOT)",
+          "condition": "estimating",
+          "low": 120,
+          "high": 120,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "drainage-aggregate"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Porous Backfill",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Erosion stone (Iowa DOT)",
+          "condition": "estimating",
+          "low": 120,
+          "high": 120,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "riprap"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Erosion Stone",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Class \"D\" and \"E\" revetment (Iowa DOT)",
+          "condition": "estimating",
+          "low": 110,
+          "high": 110,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "riprap"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Class ″D″ Revetment and Class ″E″ Revetment",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Macadam stone (Iowa DOT)",
+          "condition": "estimating",
+          "low": 130,
+          "high": 130,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Macadam Stone",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Crushed concrete for subbase (Iowa DOT)",
+          "condition": "estimating",
+          "low": 135,
+          "high": 135,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "recycled-concrete-aggregate"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Crushed Concrete for use as Subbase",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Recycled pavement (Iowa DOT)",
+          "condition": "estimating",
+          "low": 135,
+          "high": 135,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Recycled Pavement",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Trench foundation (Iowa DOT)",
+          "condition": "estimating",
+          "low": 127,
+          "high": 127,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Trench Foundation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Crushed brick (Iowa DOT)",
+          "condition": "estimating",
+          "low": 115,
+          "high": 115,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 2: Granular Material Densities, row Crushed Brick",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Crushed HMA for subbase (Iowa DOT)",
+          "condition": "estimating",
+          "low": 127,
+          "high": 127,
+          "unit": "lb/ft3",
+          "kind": "rule-of-thumb",
+          "scope": "Iowa DOT density for estimating quantities. The manual does not say whether it is loose or compacted.",
+          "materials": [
+            "reclaimed-asphalt-pavement"
+          ],
+          "citation": {
+            "source": "src-iowadot-design-manual-1b4",
+            "locator": "Table 1: HMA Densities, row Crushed HMA for use as Subbase",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Crushed stone, top or base course (MassDOT)",
+          "condition": "estimating",
+          "low": 0.05,
+          "high": 0.05,
+          "unit": "t/yd2 per inch",
+          "kind": "rule-of-thumb",
+          "scope": "MassDOT estimating weight per square yard per inch of depth.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Table 18-3 Weights and Measurements for Estimating Purposes, row Crushed Stone, For top course or base course",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Crushed stone, top or base course (MassDOT), per cubic yard",
+          "condition": "estimating",
+          "low": 1.8,
+          "high": 1.8,
+          "unit": "t/yd3",
+          "kind": "derived",
+          "scope": "0.05 t per square yard per inch × 36 inches per yard. Derived by OpenAggregate from the MassDOT value.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Table 18-3 Weights and Measurements for Estimating Purposes, row Crushed Stone, For top course or base course",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Crushed stone, dense packed mass (MassDOT)",
+          "condition": "estimating",
+          "low": 0.062,
+          "high": 0.062,
+          "unit": "t/yd2 per inch",
+          "kind": "rule-of-thumb",
+          "scope": "MassDOT estimating weight per square yard per inch of depth.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Table 18-3 Weights and Measurements for Estimating Purposes, row Crushed Stone, Dense packed mass",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Crushed stone, dense packed mass (MassDOT), per cubic yard",
+          "condition": "estimating",
+          "low": 2.232,
+          "high": 2.232,
+          "unit": "t/yd3",
+          "kind": "derived",
+          "scope": "0.062 t per square yard per inch × 36 inches per yard. Derived by OpenAggregate from the MassDOT value.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Table 18-3 Weights and Measurements for Estimating Purposes, row Crushed Stone, Dense packed mass",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Pea stone for driveways (MassDOT)",
+          "condition": "estimating",
+          "low": 3300,
+          "high": 3300,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "MassDOT estimating weight for large quantities of pea stone for driveways.",
+          "materials": [
+            "pea-gravel"
+          ],
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Table 18-3 Weights and Measurements for Estimating Purposes, row Pea Stone, For driveways",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Stone dust (MassDOT)",
+          "condition": "estimating",
+          "low": 2700,
+          "high": 2700,
+          "unit": "lb/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "MassDOT estimate for walks, drives and similar work.",
+          "materials": [
+            "stone-screenings"
+          ],
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Table 18-3 Weights and Measurements for Estimating Purposes, row Stone Dust",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Dense graded base 3/4-inch (WisDOT guideline)",
+          "condition": "compacted",
+          "low": 1.75,
+          "high": 2.1,
+          "unit": "t/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "WisDOT guideline factor for compacted material, reprinted in the report. Regional experience, not a test result.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 1.2 Compacted aggregate conversion factors (WisDOT, 2022a), row Dense Graded Base 3/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 1 1/4-inch (WisDOT guideline)",
+          "condition": "compacted",
+          "low": 1.75,
+          "high": 2.0,
+          "unit": "t/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "WisDOT guideline factor for compacted material, reprinted in the report. Regional experience, not a test result.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 1.2 Compacted aggregate conversion factors (WisDOT, 2022a), row Dense Graded Base 11/4-Inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 3-inch (WisDOT guideline)",
+          "condition": "compacted",
+          "low": 1.75,
+          "high": 2.2,
+          "unit": "t/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "WisDOT guideline factor for compacted material, reprinted in the report. Regional experience, not a test result.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 1.2 Compacted aggregate conversion factors (WisDOT, 2022a), row Dense Graded Base 3-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Breaker run (WisDOT guideline)",
+          "condition": "compacted",
+          "low": 1.6,
+          "high": 1.9,
+          "unit": "t/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "WisDOT guideline factor for compacted material, reprinted in the report. Regional experience, not a test result.",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 1.2 Compacted aggregate conversion factors (WisDOT, 2022a), row Breaker Run",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Select crushed material (WisDOT guideline)",
+          "condition": "compacted",
+          "low": 1.7,
+          "high": 1.9,
+          "unit": "t/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "WisDOT guideline factor for compacted material, reprinted in the report. Regional experience, not a test result.",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 1.2 Compacted aggregate conversion factors (WisDOT, 2022a), row Select Crushed Material",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Backfill structure (grade A or B) (WisDOT guideline)",
+          "condition": "compacted",
+          "low": 1.75,
+          "high": 2.0,
+          "unit": "t/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "WisDOT guideline factor for compacted material, reprinted in the report. Regional experience, not a test result.",
+          "materials": [
+            "structure-backfill"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 1.2 Compacted aggregate conversion factors (WisDOT, 2022a), row Backfill Structure (Grade A or B)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Backfill granular (grade 1 or 2) (WisDOT guideline)",
+          "condition": "compacted",
+          "low": 1.5,
+          "high": 1.7,
+          "unit": "t/yd3",
+          "kind": "rule-of-thumb",
+          "scope": "WisDOT guideline factor for compacted material, reprinted in the report. Regional experience, not a test result.",
+          "materials": [
+            "granular-fill"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 1.2 Compacted aggregate conversion factors (WisDOT, 2022a), row Backfill Granular (Grade 1 or 2)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 3/4-inch (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.8,
+          "high": 1.86,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 3/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 1 1/4-inch (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.79,
+          "high": 1.98,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 3-inch (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.78,
+          "high": 1.87,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 3-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Breaker run (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.82,
+          "high": 1.87,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Breaker Run",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Select crushed material (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.77,
+          "high": 1.81,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Select Crushed Material",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Backfill structure (grade A or B) (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.5,
+          "high": 1.72,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "materials": [
+            "structure-backfill"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Structure (Grade A or B)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Backfill granular (grade 1 or 2) (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.62,
+          "high": 1.66,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "materials": [
+            "granular-fill"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Granular (Grade 1 or 2)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "RAP base 1 1/4-inch (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.64,
+          "high": 1.71,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "materials": [
+            "reclaimed-asphalt-pavement"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RAP Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "RCA base 1 1/4-inch (Wisconsin samples)",
+          "condition": "compacted",
+          "low": 1.65,
+          "high": 1.75,
+          "unit": "t/yd3",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples: maximum dry unit weight from laboratory Proctor tests.",
+          "materials": [
+            "recycled-concrete-aggregate"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RCA Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "specific-gravity",
+      "group": "weight",
+      "term": "Specific gravity",
+      "definition": "How heavy the stone itself is compared with the same volume of water, with no air between pieces. Heavier rock (trap rock, slag) gives a heavier cubic yard at the same grading. WSDOT scales its tabulated weights by the ratio of the actual specific gravity to 2.65.",
+      "see_also": [
+        "unit-weight"
+      ],
+      "values": [
+        {
+          "label": "Specific gravity assumed in WSDOT tabulated weights",
+          "low": 2.65,
+          "high": 2.65,
+          "unit": "ratio",
+          "kind": "specified",
+          "scope": "WSDOT correction: weight = tabulated weight × (specific gravity on the surfacing report) / 2.65.",
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1, notes under the Unit Dry Weight table: specific gravity correction (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moisture-correction",
+      "group": "weight",
+      "term": "Moisture correction",
+      "also_called": [
+        "water content",
+        "free water"
+      ],
+      "definition": "Water in a stockpile adds weight without adding stone. Published unit weights are usually dry; to convert a wet delivered weight, agencies multiply the dry weight by one plus the free water content as a decimal (WSDOT), or compute from dry density and dry weight (Ohio, when moisture is more than 2 percent above saturated surface dry).",
+      "see_also": [
+        "unit-weight",
+        "optimum-moisture"
+      ],
+      "values": [
+        {
+          "label": "Moisture above saturated surface dry before Ohio converts on dry weight",
+          "low": 2,
+          "high": 2,
+          "unit": "percent",
+          "kind": "specified",
+          "scope": "Ohio Item 304: if delivered moisture is more than 2 percent above SSD, the Department converts using dry density and dry weight.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.07 Method of Measurement, paragraph after Table 304.07-1 (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "waste-allowance",
+      "group": "weight",
+      "term": "Waste allowance",
+      "definition": "Extra quantity ordered to cover loss in handling and stockpiling.",
+      "see_also": [
+        "shrinkage"
+      ],
+      "values": [
+        {
+          "label": "WSDOT allowance for stockpiled material",
+          "low": 10,
+          "high": 10,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Increase required quantities by 10 percent when material is to be stockpiled.",
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1, notes under the Unit Dry Weight table: stockpile waste (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "swell",
+      "group": "volume-change",
+      "term": "Swell",
+      "also_called": [
+        "bulking",
+        "expansion (bank to loose)"
+      ],
+      "definition": "The growth in volume when material is dug out of the bank and loosened. A bank cubic yard with 20 percent swell fills 1.2 cubic yards in a truck.",
+      "see_also": [
+        "bank-state",
+        "loose-state",
+        "shrinkage"
+      ],
+      "values": [
+        {
+          "label": "Sand, dry: in situ to loose",
+          "low": 11,
+          "high": 11,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "natural-sand",
+            "fill-sand"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Dry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Sand, wet: in situ to loose",
+          "low": 5,
+          "high": 5,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Wet",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, uniformly graded: in situ to loose",
+          "low": 10,
+          "high": 10,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, average gradation: in situ to loose",
+          "low": 20,
+          "high": 20,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, well graded: in situ to loose",
+          "low": 33,
+          "high": 33,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, uniformly graded: in situ to loose",
+          "low": 5,
+          "high": 5,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, average gradation: in situ to loose",
+          "low": 10,
+          "high": 10,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, well graded: in situ to loose",
+          "low": 16,
+          "high": 16,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Limestone (rock excavation): in situ to loose",
+          "low": 63,
+          "high": 63,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Limestone",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Riprap rock: in situ to loose",
+          "low": 72,
+          "high": 72,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "riprap"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Borrow (MassDOT)",
+          "low": 25,
+          "high": 25,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "MassDOT increases computed borrow volumes by this percentage when estimating; loose material placed as fill is compacted to 95 percent density.",
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Table 18-2 Shrinkage and Swell Criteria, row Borrow",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Clean sands, bank to loose (Wisconsin samples)",
+          "low": 4,
+          "high": 8,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin natural soils (USCS SP).",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table E1 Expansion Factors for Natural Soils, row Clean Sands",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Sands with gravel, bank to loose (Wisconsin samples)",
+          "low": 16,
+          "high": 23,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin natural soils (USCS SW-SM, SM).",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table E1 Expansion Factors for Natural Soils, row Sands with Gravel",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shrinkage",
+      "group": "volume-change",
+      "term": "Shrink (bank to compacted)",
+      "also_called": [
+        "shrink factor",
+        "shrink/swell"
+      ],
+      "definition": "The change in volume from the bank to the finished, compacted fill. Soil and sand usually shrink (a negative number); blasted rock usually swells, because the broken pieces never pack as tight as solid rock.",
+      "see_also": [
+        "bank-state",
+        "compacted-state",
+        "swell"
+      ],
+      "values": [
+        {
+          "label": "Sand, dry: in situ to embankment",
+          "low": -11,
+          "high": -11,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "natural-sand",
+            "fill-sand"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Dry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Sand, wet: in situ to embankment",
+          "low": -11,
+          "high": -11,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Wet",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, uniformly graded: in situ to embankment",
+          "low": -5,
+          "high": -5,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, average gradation: in situ to embankment",
+          "low": -8,
+          "high": -8,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, well graded: in situ to embankment",
+          "low": -11,
+          "high": -11,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, uniformly graded: in situ to embankment",
+          "low": -5,
+          "high": -5,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, average gradation: in situ to embankment",
+          "low": -2,
+          "high": -2,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, wet, well graded: in situ to embankment",
+          "low": -1,
+          "high": -1,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Wet), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Limestone (rock excavation): in situ to embankment",
+          "low": 36,
+          "high": 36,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Limestone",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Riprap rock: in situ to embankment",
+          "low": 43,
+          "high": 43,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Percent change from the in-situ (bank) volume; negative means shrinkage. Factors subject to ±33% variation (table footnote 3).",
+          "materials": [
+            "riprap"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Riprap rock",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Earth excavation (MassDOT)",
+          "low": -5,
+          "high": -5,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "MassDOT shrinkage factor for estimating earth excavation (rock and unsuitable material excluded). Accounts for loss in handling and stockpiling.",
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Table 18-2 Shrinkage and Swell Criteria, row Earth excavation (excluding rock and unsuitable materials)",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Clean sands, compacted to bank (Wisconsin samples)",
+          "low": 9,
+          "high": 10,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Expansion from compacted to bank volume, measured on Wisconsin natural soils (USCS SP).",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table E1 Expansion Factors for Natural Soils, row Clean Sands",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loose-to-compacted-ratio",
+      "group": "volume-change",
+      "term": "Loose-to-compacted ratio",
+      "also_called": [
+        "compaction factor",
+        "fluff factor"
+      ],
+      "definition": "How many loose cubic yards (truck or stockpile measure) it takes to make one compacted cubic yard in place. It equals the compacted unit weight divided by the loose unit weight. Published figures for crushed base run from about 1.25 to 1.6, so order by weight, or by a ratio measured on the stone you are buying.",
+      "see_also": [
+        "unit-weight",
+        "expansion-compacted-to-loose"
+      ],
+      "values": [
+        {
+          "label": "Ballast (WSDOT)",
+          "low": 1.26,
+          "high": 1.26,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "Compacted-on-roadway weight 3,900 lb/cy divided by truck-measure weight 3,100 lb/cy. Derived by OpenAggregate from WSDOT dry weights.",
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Ballast (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed surfacing top course (WSDOT)",
+          "low": 1.3,
+          "high": 1.3,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "Compacted-on-roadway weight 3,700 lb/cy divided by truck-measure weight 2,850 lb/cy. Derived by OpenAggregate from WSDOT dry weights.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Crushed Surfacing Top Course (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Crushed surfacing base course (WSDOT)",
+          "low": 1.25,
+          "high": 1.25,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "Compacted-on-roadway weight 3,700 lb/cy divided by truck-measure weight 2,950 lb/cy. Derived by OpenAggregate from WSDOT dry weights.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wsdot-design-manual-620",
+            "locator": "Exhibit 620-1 Estimating: Miscellaneous Tables, Unit Dry Weight table, row Crushed Surfacing Base Course (p. 620-1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Sand, dry (FHWA)",
+          "low": 1.25,
+          "high": 1.25,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "Embankment density 3,240 lb/yd3 divided by loose density 2,590 lb/yd3. Derived by OpenAggregate from FHWA estimating values.",
+          "materials": [
+            "natural-sand",
+            "fill-sand"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Dry",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Sand, wet (FHWA)",
+          "low": 1.07,
+          "high": 1.07,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "Embankment density 3,460 lb/yd3 divided by loose density 3,230 lb/yd3. Derived by OpenAggregate from FHWA estimating values.",
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Sand, Wet",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, uniformly graded (FHWA)",
+          "low": 1.17,
+          "high": 1.17,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "Embankment density 3,150 lb/yd3 divided by loose density 2,700 lb/yd3. Derived by OpenAggregate from FHWA estimating values.",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Uniformly Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, average gradation (FHWA)",
+          "low": 1.31,
+          "high": 1.31,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "Embankment density 3,570 lb/yd3 divided by loose density 2,730 lb/yd3. Derived by OpenAggregate from FHWA estimating values.",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Avg. Gradation",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Gravel, dry, well graded (FHWA)",
+          "low": 1.49,
+          "high": 1.49,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "Embankment density 4,130 lb/yd3 divided by loose density 2,770 lb/yd3. Derived by OpenAggregate from FHWA estimating values.",
+          "materials": [
+            "bank-run-gravel"
+          ],
+          "citation": {
+            "source": "src-fhwa-flh-earthwork-design",
+            "locator": "Shrink and Swell Factors table (supplement to PDDM 9.5.1), row Gravel (Dry), Well Graded",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        },
+        {
+          "label": "Dense graded base 3/4-inch (Wisconsin samples)",
+          "low": 1.36,
+          "high": 1.47,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 3/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 1 1/4-inch (Wisconsin samples)",
+          "low": 1.34,
+          "high": 1.52,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 3-inch (Wisconsin samples)",
+          "low": 1.34,
+          "high": 1.45,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 3-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Breaker run (Wisconsin samples)",
+          "low": 1.27,
+          "high": 1.3,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Breaker Run",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Select crushed material (Wisconsin samples)",
+          "low": 1.27,
+          "high": 1.29,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Select Crushed Material",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Backfill structure (grade A or B) (Wisconsin samples)",
+          "low": 1.35,
+          "high": 1.48,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "materials": [
+            "structure-backfill"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Structure (Grade A or B)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Backfill granular (grade 1 or 2) (Wisconsin samples)",
+          "low": 1.38,
+          "high": 1.52,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "materials": [
+            "granular-fill"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Granular (Grade 1 or 2)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "RAP base 1 1/4-inch (Wisconsin samples)",
+          "low": 1.35,
+          "high": 1.46,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "materials": [
+            "reclaimed-asphalt-pavement"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RAP Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "RCA base 1 1/4-inch (Wisconsin samples)",
+          "low": 1.37,
+          "high": 1.6,
+          "unit": "ratio",
+          "kind": "derived",
+          "scope": "One plus the measured expansion factor from compacted to loose. Derived by OpenAggregate from the report.",
+          "materials": [
+            "recycled-concrete-aggregate"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RCA Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expansion-compacted-to-loose",
+      "group": "volume-change",
+      "term": "Expansion, compacted to loose",
+      "definition": "The percentage by which a compacted volume of aggregate grows when it is loosened into a stockpile. The Wisconsin study computes it as compacted unit weight divided by loose unit weight, minus one.",
+      "see_also": [
+        "loose-to-compacted-ratio",
+        "swell"
+      ],
+      "values": [
+        {
+          "label": "Dense graded base 3/4-inch (Wisconsin samples)",
+          "low": 36,
+          "high": 47,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 3/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 1 1/4-inch (Wisconsin samples)",
+          "low": 34,
+          "high": 52,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Dense graded base 3-inch (Wisconsin samples)",
+          "low": 34,
+          "high": 45,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "materials": [
+            "dense-graded-base"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Dense Graded Base 3-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Breaker run (Wisconsin samples)",
+          "low": 27,
+          "high": 30,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Breaker Run",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Select crushed material (Wisconsin samples)",
+          "low": 27,
+          "high": 29,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Select Crushed Material",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Backfill structure (grade A or B) (Wisconsin samples)",
+          "low": 35,
+          "high": 48,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "materials": [
+            "structure-backfill"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Structure (Grade A or B)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Backfill granular (grade 1 or 2) (Wisconsin samples)",
+          "low": 38,
+          "high": 52,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "materials": [
+            "granular-fill"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row Backfill Granular (Grade 1 or 2)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "RAP base 1 1/4-inch (Wisconsin samples)",
+          "low": 35,
+          "high": 46,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "materials": [
+            "reclaimed-asphalt-pavement"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RAP Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "RCA base 1 1/4-inch (Wisconsin samples)",
+          "low": 37,
+          "high": 60,
+          "unit": "percent",
+          "kind": "measured",
+          "scope": "Measured on Wisconsin samples; expansion from compacted (Proctor maximum) to loose (unit box test) volume.",
+          "materials": [
+            "recycled-concrete-aggregate"
+          ],
+          "citation": {
+            "source": "src-wisdot-whrp-g22-05",
+            "locator": "Table 4.11 Conversion and proposed expansion factors for aggregates, row RCA Base 11/4-inch",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "maximum-dry-density",
+      "group": "compaction",
+      "term": "Maximum dry density",
+      "also_called": [
+        "Proctor density",
+        "MDD",
+        "maximum dry unit weight"
+      ],
+      "definition": "The highest dry unit weight a material reaches in a laboratory compaction test at a set effort, found by compacting samples at several moisture contents. The moisture content at that peak is the optimum moisture. Specs then require the field density to reach a percentage of it. The two common laboratory efforts are the standard Proctor test (AASHTO T 99, ASTM D698) and the heavier modified Proctor test (AASHTO T 180, ASTM D1557). OpenAggregate names these tests and does not reproduce them.",
+      "see_also": [
+        "percent-compaction",
+        "optimum-moisture"
+      ]
+    },
+    {
+      "id": "percent-compaction",
+      "group": "compaction",
+      "term": "Percent compaction",
+      "also_called": [
+        "relative compaction",
+        "percent of Proctor",
+        "density requirement"
+      ],
+      "definition": "Field dry density divided by the maximum dry density of the same material, as a percentage. Each spec sets its own minimum and names the laboratory test it is measured against.",
+      "see_also": [
+        "maximum-dry-density",
+        "lift-thickness"
+      ],
+      "values": [
+        {
+          "label": "FP-24 untreated aggregate courses: minimum",
+          "low": 95.0,
+          "unit": "percent",
+          "kind": "specified",
+          "scope": "Each lift, against maximum density by AASHTO T 180 Method D. Federal Lands Highway projects.",
+          "citation": {
+            "source": "src-fhwa-fp-24",
+            "locator": "Section 301 Untreated Aggregate Courses, 301.05 Compacting",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio Item 304 aggregate base: acceptance",
+          "low": 98,
+          "unit": "percent",
+          "kind": "specified",
+          "scope": "Percent of the test section maximum dry density (Supplement 1015), not a laboratory Proctor value.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.05 Compaction (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio embankment, maximum dry density 90 to 104.9 lb/ft3",
+          "low": 102,
+          "unit": "percent",
+          "kind": "specified",
+          "scope": "Minimum compaction, Item 203 embankment.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "203.07 Compaction and Moisture Requirements, Table 203.07-1 (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio embankment, maximum dry density 105 to 119.9 lb/ft3",
+          "low": 100,
+          "unit": "percent",
+          "kind": "specified",
+          "scope": "Minimum compaction, Item 203 embankment.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "203.07 Compaction and Moisture Requirements, Table 203.07-1 (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio embankment, maximum dry density 120 lb/ft3 and more",
+          "low": 98,
+          "unit": "percent",
+          "kind": "specified",
+          "scope": "Minimum compaction, Item 203 embankment.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "203.07 Compaction and Moisture Requirements, Table 203.07-1 (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "MassDOT estimating assumption for fill",
+          "low": 95,
+          "high": 95,
+          "unit": "percent",
+          "kind": "rule-of-thumb",
+          "scope": "Used by MassDOT when estimating borrow quantities; not an acceptance limit.",
+          "citation": {
+            "source": "src-massdot-pddg-ch18",
+            "locator": "18.7 Estimates, Earthworks, Weights, and Measurements, paragraph before Table 18-2",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "optimum-moisture",
+      "group": "compaction",
+      "term": "Optimum moisture content",
+      "also_called": [
+        "OMC",
+        "optimum water content"
+      ],
+      "definition": "The water content at which a material reaches its maximum dry density in the laboratory test. Too dry and the pieces do not slide into place; too wet and water holds them apart. Specs set a window around it for placing base.",
+      "see_also": [
+        "maximum-dry-density",
+        "moisture-correction"
+      ],
+      "values": [
+        {
+          "label": "FP-24 untreated aggregate courses: allowed difference from optimum",
+          "high": 2,
+          "unit": "percent",
+          "kind": "specified",
+          "scope": "Moisture within 2 percent of optimum (AASHTO T 180 Method D) when mixing and spreading.",
+          "citation": {
+            "source": "src-fhwa-fp-24",
+            "locator": "Section 301 Untreated Aggregate Courses, 301.04 Mixing and Spreading",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio Item 304 aggregate base: allowed difference from optimum",
+          "high": 2,
+          "unit": "percent",
+          "kind": "specified",
+          "scope": "Within 2 percent of optimum moisture before and during compaction.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.05 Compaction (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lift-thickness",
+      "group": "compaction",
+      "term": "Lift thickness",
+      "also_called": [
+        "lift",
+        "layer",
+        "course thickness"
+      ],
+      "definition": "The depth of one layer placed and compacted at a time. Thicker courses go down in several lifts so the roller can compact the whole depth.",
+      "see_also": [
+        "percent-compaction"
+      ],
+      "values": [
+        {
+          "label": "FP-24 untreated aggregate courses: maximum compacted lift",
+          "high": 6,
+          "unit": "in",
+          "kind": "specified",
+          "scope": "Federal Lands Highway projects; compact each lift before placing the next.",
+          "citation": {
+            "source": "src-fhwa-fp-24",
+            "locator": "Section 301 Untreated Aggregate Courses, 301.04 Mixing and Spreading",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio Item 304: maximum compacted lift, vibratory roller over 12 tons effective weight",
+          "high": 8,
+          "unit": "in",
+          "kind": "specified",
+          "scope": "Effective weight is roller weight plus centrifugal force from vibration.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.04 Spreading (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio Item 304: maximum compacted lift, vibratory roller 10 to 12 tons effective weight",
+          "high": 6,
+          "unit": "in",
+          "kind": "specified",
+          "scope": "As above.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.04 Spreading (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio Item 304: maximum compacted lift without those rollers",
+          "high": 4,
+          "unit": "in",
+          "kind": "specified",
+          "scope": "As above.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.04 Spreading (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Ohio Item 304: minimum roller passes",
+          "low": 8,
+          "unit": "passes",
+          "kind": "specified",
+          "scope": "Minimum compactive effort for the test section and for production areas, unless the Engineer reduces it.",
+          "citation": {
+            "source": "src-odot-oh-cms-2023",
+            "locator": "304.05 Compaction (read in the web file dated 01/16/2026)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "angle-of-repose",
+      "group": "particle",
+      "term": "Angle of repose",
+      "also_called": [
+        "repose angle",
+        "stockpile angle"
+      ],
+      "definition": "The steepest slope a loose pile of dry granular material holds without sliding. Angular, crushed pieces stand steeper than rounded ones of the same size. It governs how much a stockpile of a given footprint holds.",
+      "see_also": [
+        "unit-weight"
+      ],
+      "values": [
+        {
+          "label": "Dry sand, typical value from published data",
+          "low": 34,
+          "high": 34,
+          "unit": "degrees",
+          "kind": "rule-of-thumb",
+          "scope": "USBR review of published values: 34 degrees appeared typical for dry sand; no single value could be set for gravel.",
+          "materials": [
+            "natural-sand"
+          ],
+          "citation": {
+            "source": "src-usbr-hyd-299",
+            "locator": "Summary; Results (dry material, Figure 1)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Angular gravel, 19 to 38 mm, stacked dry in air",
+          "low": 35,
+          "high": 37,
+          "unit": "degrees",
+          "kind": "measured",
+          "scope": "Laboratory tests on screened samples (Hanson 1950, Carlson 1949). 19 to 38 mm spans about the size No. 4 range.",
+          "materials": [
+            "4-stone"
+          ],
+          "citation": {
+            "source": "src-usbr-hyd-299",
+            "locator": "Table 15 (data from Hanson), rows 19 - 38 mm angular",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Rounded gravel, 19 to 38 mm, stacked dry in air",
+          "low": 32,
+          "high": 32,
+          "unit": "degrees",
+          "kind": "measured",
+          "scope": "Laboratory test on a screened sample.",
+          "materials": [
+            "river-rock"
+          ],
+          "citation": {
+            "source": "src-usbr-hyd-299",
+            "locator": "Table 15 (data from Hanson), row 19 - 38 mm rounded",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Angular gravel, 9.5 to 19 mm, stacked dry in air",
+          "low": 33,
+          "high": 35,
+          "unit": "degrees",
+          "kind": "measured",
+          "scope": "Laboratory tests on screened samples. 9.5 to 19 mm spans about the size No. 6 range.",
+          "materials": [
+            "6-stone"
+          ],
+          "citation": {
+            "source": "src-usbr-hyd-299",
+            "locator": "Table 15 (data from Hanson), rows 9.5 - 19 mm angular",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Rounded gravel, 9.5 to 19 mm, stacked dry in air",
+          "low": 24,
+          "high": 24,
+          "unit": "degrees",
+          "kind": "measured",
+          "scope": "Laboratory test on a screened sample.",
+          "citation": {
+            "source": "src-usbr-hyd-299",
+            "locator": "Table 15 (data from Hanson), row 9.5 - 19 mm rounded",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Angular gravel, 4.7 to 9.5 mm, stacked dry in air",
+          "low": 31,
+          "high": 32,
+          "unit": "degrees",
+          "kind": "measured",
+          "scope": "Laboratory tests on screened samples.",
+          "citation": {
+            "source": "src-usbr-hyd-299",
+            "locator": "Table 15 (data from Hanson), rows 4.7 - 9.5 mm angular",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Rounded gravel, 4.7 to 9.5 mm, stacked dry in air",
+          "low": 25,
+          "high": 25,
+          "unit": "degrees",
+          "kind": "measured",
+          "scope": "Laboratory test on a screened sample, about the size of pea gravel.",
+          "materials": [
+            "pea-gravel"
+          ],
+          "citation": {
+            "source": "src-usbr-hyd-299",
+            "locator": "Table 15 (data from Hanson), row 4.7 - 9.5 mm rounded",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        },
+        {
+          "label": "Angular versus rounded gravel of the same size",
+          "low": 5,
+          "high": 10,
+          "unit": "degrees steeper",
+          "kind": "measured",
+          "scope": "USBR summary of its laboratory tests.",
+          "citation": {
+            "source": "src-usbr-hyd-299",
+            "locator": "Summary; Results (laboratory measurements)",
+            "checked": "2026-12-16",
+            "read_from": "official-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "void-ratio",
+      "group": "particle",
+      "term": "Voids, porosity and void ratio",
+      "also_called": [
+        "porosity",
+        "void content",
+        "voids"
+      ],
+      "definition": "Porosity is the share of a volume that is open space between pieces. Void ratio is open space divided by the volume of solids. Clean one-size stone has the most open space; graded base with fines has the least. Stormwater manuals use the open space of clean stone to size storage layers; some say \"void ratio\" when they mean porosity.",
+      "see_also": [
+        "unit-weight"
+      ],
+      "values": [
+        {
+          "label": "Recommended minimum for permeable pavement reservoir stone",
+          "low": 0.4,
+          "unit": "ratio",
+          "kind": "rule-of-thumb",
+          "scope": "Minnesota Stormwater Manual, reservoir layer of washed No. 57 (pervious concrete) or No. 2, 3 or 5 (porous asphalt) stone. Stated as \"void ratio\".",
+          "materials": [
+            "57-stone",
+            "2-stone",
+            "3-stone",
+            "5-stone"
+          ],
+          "citation": {
+            "source": "src-mpca-stormwater-permeable-materials",
+            "locator": "Summary of specifications for materials under the pavement surface, Reservoir Layer row, Notes column",
+            "checked": "2026-12-16",
+            "read_from": "agency-web-page"
+          }
+        }
+      ]
+    }
+  ]
+}
