@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Sources from '../../../components/Sources.astro';
 import SizePickers from '../../../components/SizePickers.astro';
-import { band, sieveLabel, sieveUnion } from '../../../lib/data.js';
+import { band, sieveLabel, sieveUnion, source, LICENSE_URL } from '../../../lib/data.js';
 import { placeName } from '../../../lib/states.js';
 import { stateCodes, stateSlug, stateRows, sizeSystem, SYSTEM_LABEL, ownGradings, gapText } from '../../../lib/size-states.js';
 
@@ -30,13 +30,53 @@ const tableOf = (c) => ({ ...c, locator: c.locator.replace(/,? row [^,]+$/, '') 
 const citations = [...new Map([...rows.map((r) => tableOf(r.s.citation)), ...(system ? [system.citation] : []), ...(system?.gradings ? [system.gradings.citation] : [])].map((c) => [`${c.source}|${c.locator}`, c])).values()];
 const noteFor = (c) => { const t = tableOf(c); return citations.findIndex((x) => x.source === t.source && x.locator === t.locator) + 1; };
 const same = banded.filter((r) => r.ref && r.diff.size === 0).length;
-const description = rows.length
-  ? `Crushed stone size numbers in ${name}'s DOT spec book, with each band's percent passing and where it differs from the band most states print. Every number sourced.`
-  : `How ${name}'s DOT spec book grades coarse stone, and whether it uses size numbers. Sourced to the page.`;
+// The spec book this page is read from: the source cited most on the page.
+const counts = new Map();
+for (const c of [...rows.map((r) => r.s.citation), ...(system ? [system.citation] : []), ...(system?.gradings ? [system.gradings.citation] : [])]) counts.set(c.source, (counts.get(c.source) || 0) + 1);
+const book = source([...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]);
+const sections = [...new Set([...rows.map((r) => r.s.spec_section), ...(system ? [system.citation.locator.split(',')[0]] : [])].filter(Boolean))];
+const checked = [...rows.map((r) => r.s.citation.checked), system?.citation.checked, system?.gradings?.citation.checked].filter(Boolean).sort().pop();
+const sizeNames = banded.length ? banded.map((r) => (r.s.match === 'designated-modified' ? r.s.designation.replace(/^(Size|No\.)\s*/i, '') : r.n)) : own.length ? own.map((it) => it.designation) : named.map((r) => r.n);
+const listText = (a) => (a.length <= 2 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const year = book?.title.match(/\b(19|20)\d{2}\b/)?.[0];
+const shortList = sizeNames.length > 5 ? `${sizeNames.slice(0, 5).join(', ')} and more` : sizeNames.join(', ');
+const pageTitle = book
+  ? sizeNames.length
+    ? `${name} stone sizes ${shortList}: DOT ${banded.length || own.length ? 'gradation bands' : 'size numbers'}${year ? ` (${year} spec)` : ''}`
+    : `Stone sizes in ${name}: how the DOT spec grades coarse stone${year ? ` (${year})` : ''}`
+  : `Stone sizes in ${name}: size numbers and bands`;
+const what = banded.length ? `sizes ${listText(sizeNames)}` : named.length && !own.length ? '' : own.length ? `${name}'s own gradings ${listText(sizeNames.slice(0, 6))}${sizeNames.length > 6 ? ' and more' : ''}` : '';
+const description = book && what
+  ? `Percent passing on each sieve for ${what}, from the ${book.publisher}'s ${book.title}${sections.length ? ` (${sections.slice(0, 2).join(', ')})` : ''}. Cited to the page, with how each compares with other states.`
+  : book
+    ? `How ${name}'s spec book, the ${book.title}, grades coarse stone, and whether it uses size numbers. Sourced to the page.`
+    : `How ${name}'s DOT spec book grades coarse stone, and whether it uses size numbers. Sourced to the page.`;
+const jsonld = book && {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `Crushed stone size gradations, ${name} (${book.title})`,
+  description,
+  url: `https://openaggregate.org/sizes/state/${stateSlug(code)}/`,
+  license: LICENSE_URL,
+  creator: { '@type': 'Organization', name: 'OpenAggregate', url: 'https://openaggregate.org/' },
+  spatialCoverage: { '@type': 'Place', name },
+  isBasedOn: { '@type': 'CreativeWork', name: book.title, url: book.url, publisher: { '@type': 'GovernmentOrganization', name: book.publisher } },
+  ...(checked ? { dateModified: checked } : {}),
+};
 ---
-<Base title={`Stone sizes in ${name}: size numbers and bands`} description={description} section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], [name]]}>
+<Base title={pageTitle} description={description} jsonld={jsonld || undefined} section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], [name]]}>
   <section class="section">
     <h1>Stone sizes in {name}</h1>
+    {book && (
+      <p class="lede">Read from the <a href={book.url}>{book.title}</a>, the spec book of the {book.publisher}.</p>
+    )}
+    {book && (
+      <dl class="spec-facts">
+        {sections.length > 0 && <><dt>{sections.length === 1 ? 'Section' : 'Sections'}</dt><dd>{listText(sections)}</dd></>}
+        {sizeNames.length > 0 && <><dt>{banded.length ? 'Sizes with a band' : own.length ? 'Own gradings' : 'Sizes named'}</dt><dd>{listText(sizeNames)}</dd></>}
+        {checked && <><dt>Last checked</dt><dd>{checked}</dd></>}
+      </dl>
+    )}
     <SizePickers state={code} />
   </section>
   <section class="section" style="padding-top: 0">
