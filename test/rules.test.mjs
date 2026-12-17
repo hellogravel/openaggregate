@@ -19,7 +19,7 @@ function run(record, file = `${record.id}.json`) {
 const has = (res, re) => res.errors.some((e) => re.test(e));
 
 test('the repository data is valid', () => {
-  const res = validateAll({ today: '2026-12-16' });
+  const res = validateAll();
   assert.deepEqual(res.errors, []);
 });
 
