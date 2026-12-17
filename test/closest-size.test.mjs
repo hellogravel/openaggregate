@@ -34,3 +34,9 @@ test('every own-grading number sits under a citation', () => {
   assert.deepEqual(findUnsourcedNumbers(d), []);
   assert.ok(d.states.filter((s) => s.gradings).length >= 16);
 });
+
+test('a one-sided limit counts as 0 or 100, not as a missing row', () => {
+  const a = [{ sieve: 'in-1-2', min: 100, max: 100 }, { sieve: 'in-3-8', min: 40, max: 70 }, { sieve: 'no-4', max: 15 }];
+  const b = [{ sieve: 'in-1-2', min: 100, max: 100 }, { sieve: 'in-3-8', min: 40, max: 70 }, { sieve: 'no-4', min: 0, max: 15 }];
+  assert.equal(bandGap(a, b, opening).gap, 0);
+});

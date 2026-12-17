@@ -31,8 +31,10 @@ function limitsAt(rows, o) {
 
 const ranged = (sieves, opening) =>
   sieves
-    .filter((r) => r.min !== undefined && r.max !== undefined && opening.has(r.sieve))
-    .map((r) => ({ sieve: r.sieve, o: opening.get(r.sieve), min: r.min, max: r.max }))
+    // A one-sided limit keeps its row: a missing minimum is 0 and a missing maximum is 100,
+    // as in bandKey. A tolerance-only row (Caltrans X) has neither and is left out.
+    .filter((r) => (r.min !== undefined || r.max !== undefined) && opening.has(r.sieve))
+    .map((r) => ({ sieve: r.sieve, o: opening.get(r.sieve), min: r.min ?? 0, max: r.max ?? 100 }))
     .sort((a, b) => b.o - a.o);
 
 /**
