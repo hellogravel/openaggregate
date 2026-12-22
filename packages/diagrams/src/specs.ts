@@ -355,6 +355,7 @@ export interface RetainingWallSpecs {
   readonly minEmbedmentIn: number;
   readonly embedmentFractionOfExposedHeight: number;
   readonly gravelFillBehindUnitMinIn: number;
+  readonly unitAndGravelMinIn: number;
   readonly drainPipeIn: number;
   readonly maxCompactionLiftIn: number;
 }
@@ -364,7 +365,7 @@ export interface RetainingWallSpecs {
  * thick and 12 in wider than the unit depth (Section 5.2 and inspection checklist); minimum
  * embedment H'/20 for level ground in front, never under 6 in (Figure 1.3-1); at least 12 in of
  * gravel fill behind the units (Figure 1); drain pipe typically 4 in (Figure 4); lifts no more
- * than 8 in (Figure 1).
+ * than 8 in (Figure 1). CMHA SRW-MAN-002-24 §3.5 also requires 24 in combined unit and gravel.
  */
 export const RETAINING_WALL_SPECS: RetainingWallSpecs = {
   levelingPadMinIn: 6,
@@ -372,6 +373,7 @@ export const RETAINING_WALL_SPECS: RetainingWallSpecs = {
   minEmbedmentIn: 6,
   embedmentFractionOfExposedHeight: 1 / 20,
   gravelFillBehindUnitMinIn: 12,
+  unitAndGravelMinIn: 24,
   drainPipeIn: 4,
   maxCompactionLiftIn: 8,
 };

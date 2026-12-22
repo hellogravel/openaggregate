@@ -16,7 +16,7 @@ export const DIAGRAMS = [
     title: 'French drain diagram: layers and materials',
     short: 'French drain',
     answer: 'A French drain collects water in gravel around a perforated pipe. The trench and pipe slope toward an outlet.',
-    drawingNote: 'The drawing uses #57 as an example. LSU describes washed gravel about 1 inch across. Georgia’s demonstration uses No. 2 stone around the pipe. Check the fill specified for your drain.',
+    drawingNote: 'The drawing combines two examples. LSU describes washed gravel about 1 inch across. Georgia’s demonstration uses No. 2 stone around the pipe. Check the fill specified for your drain.',
     layerNote: 'Locate buried utilities and choose a permitted discharge point before digging. Compare LSU’s landscape detail with the University of Georgia installation in Griffin.',
     pictures: ['french-drain'],
     layers: [
@@ -38,7 +38,7 @@ export const DIAGRAMS = [
     title: 'Gravel driveway cross section',
     short: 'Gravel driveway',
     answer: 'A gravel driveway uses a stable base and a crowned surface that sheds rain to both sides. Soil strength affects the total gravel depth.',
-    drawingNote: 'The drawing borrows total gravel depths from a rural road guide. The #57 top layer is the illustrator’s choice. The guide describes a wearing surface with sand and binding fines, which clean #57 lacks.',
+    drawingNote: 'The drawing borrows total gravel depths from a rural road guide. The guide describes a wearing surface with sand and binding fines. Clean #57 in the size comparison lacks those fines.',
     layerNote: 'The South Dakota LTAP manual (2000) gives these suggested minimums for new or reconstructed rural roads carrying 0–5 heavy trucks per day. They cover the whole gravel section. The table gives no top-off depth for an existing driveway.',
     pictures: ['driveway-cross-section', 'driveway-stone-scale'],
     layers: [
@@ -81,7 +81,7 @@ export const DIAGRAMS = [
     short: 'Retaining wall',
     answer: 'A reinforced segmental retaining wall has a leveling pad under the blocks and a gravel column behind them. A drain pipe carries collected water to an outlet.',
     drawingNote: 'This cutaway shows the drainage detail only. It omits soil reinforcement. The CMHA guide covers engineered reinforced walls and excludes DIY residential walls.',
-    layerNote: 'The drawing follows NCMA TR308. CMHA’s 2024 guide gives two minimum widths for gravel fill. A block 10 inches deep needs 14 inches of gravel behind it to reach 24 inches from the face. Use the wall engineer’s plans for site dimensions and reinforcement.',
+    layerNote: 'CMHA’s 2024 guide gives two minimum widths for gravel fill. A block 10 inches deep needs 14 inches of gravel behind it to reach 24 inches from the face. Use the wall engineer’s plans for site dimensions and reinforcement.',
     guide: CMHA_WALLS,
     pictures: ['retaining-wall'],
     layers: [
