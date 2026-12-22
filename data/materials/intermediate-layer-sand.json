@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "intermediate-layer-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Intermediate layer (choker) sand",
   "summary": "Very coarse sand or fine gravel placed between a gravel drainage layer and a rootzone mix when the gravel is too coarse for the rootzone sand to bridge on it.",

@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "9-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Size No. 9 coarse aggregate",
   "summary": "A very small, chip-size crushed stone or gravel with little dust. Sold as washed or clean stone; each state prints its own band.",

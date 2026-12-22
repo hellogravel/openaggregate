@@ -23,7 +23,7 @@ Maintainers set labels when they triage. The list is kept in [`.github/labels.ym
 | Label | Meaning |
 | --- | --- |
 | `needs source` | Waiting for a public document that supports it |
-| `needs review` | Ready for someone other than the author to check against its sources |
+| `needs review` | A second opinion would help |
 | `needs decision` | A maintainer has to decide; see [Governance](../../GOVERNANCE.md) |
 | `blocked` | Waiting on something outside the project |
 

@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "boulders",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "landscape",
   "title": "Boulders",
   "summary": "Single large stones placed by machine for landscaping, retaining edges and barriers. Sold by size or weight per piece.",

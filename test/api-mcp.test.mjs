@@ -38,6 +38,20 @@ test('every material in the list has its own file and resolves its cited sources
   }
 });
 
+test('playground fallback depths keep the installed, maintained and critical values together', () => {
+  const rows = { 'rubber-mulch': [8, 6, 10], 'wood-chips': [12, 9, 10], 'shredded-wood-mulch': [12, 9, 7], 'pea-gravel': [12, 9, 5], 'play-sand': [12, 9, 4] };
+  for (const [id, expected] of Object.entries(rows)) {
+    const p = read(`materials/${id}.json`).material.properties;
+    const values = [p.playground_initial_fill_depth[0], p.playground_min_depth[0], p.playground_fall_height[0]];
+    assert.deepEqual(values.map(q => q.low ?? q.high), expected);
+    assert.deepEqual(values.map(q => q.unit), ['in', 'in', 'ft']);
+    for (const q of values) {
+      assert.equal(q.citation.source, 'src-cpsc-325-2025');
+      assert.match(q.scope, /tested critical heights are unavailable/);
+    }
+  }
+});
+
 test('chart links point at files that exist', () => {
   const doc = read('materials/57-stone.json');
   assert.ok(doc.charts.length >= 2);

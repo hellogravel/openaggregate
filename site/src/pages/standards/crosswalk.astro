@@ -11,9 +11,9 @@ const specs = allSpecs();
 const specFor = (r) => specs.find((s) => s.citation.source === r.standard && s.designation === r.designation);
 const MATERIAL = { 'dense-graded base': '/materials/dense-graded-base/' };
 ---
-<Base title="Standards crosswalk: what each system calls the same material" description="Road base, size numbers, concrete sand, masonry sand, riprap and sieves: what each state and standards system calls them, side by side. The same purpose does not mean the same grading." section="standards" crumbs={[['Home', '/'], ['Standards', '/standards/'], ['Crosswalk']]}>
+<Base title="Aggregate standards crosswalk" description="Road base, size numbers, concrete sand, masonry sand, riprap and sieves: what each state and standards system calls them, side by side. The same purpose does not mean the same grading." section="standards" crumbs={[['Home', '/'], ['Standards', '/standards/'], ['Crosswalk']]}>
   <section class="section">
-    <h1>Standards crosswalk: what each system calls the same material</h1>
+    <h1>Aggregate standards crosswalk</h1>
     <p class="lede">Each row names a material or test in one system and links the document it comes from. Materials with the same purpose can have different gradings. Compare the bands before substituting one for another.</p>
     <nav aria-label="Concepts">
       <ul class="inline-links">{concepts.map((c) => <li><a href={`#${slug(c)}`}>{c[0].toUpperCase() + c.slice(1)}</a> <span class="small muted">({crosswalk.filter((r) => r.concept === c).length})</span></li>)}</ul>

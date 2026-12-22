@@ -2,7 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import Sources from '../../../components/Sources.astro';
 import SizePickers from '../../../components/SizePickers.astro';
-import { band, sieveLabel, sieveUnion, source, LICENSE_URL } from '../../../lib/data.js';
+import { band, material, sieveLabel, sieveUnion, source, LICENSE_URL } from '../../../lib/data.js';
+import { NAME_PAGES } from '../../../data/name-pages.js';
 import { placeName } from '../../../lib/states.js';
 import { stateCodes, stateSlug, stateRows, sizeSystem, SYSTEM_LABEL, ownGradings, gapText } from '../../../lib/size-states.js';
 
@@ -11,6 +12,9 @@ export function getStaticPaths() {
 }
 const { code } = Astro.props as { code: string };
 const name = placeName(code);
+// The coarse grading table and the state's named road bases answer different questions.
+const baseKeys = new Set(material('dense-graded-base').names.spec.filter(s => s.jurisdiction === code).map(s => s.key));
+const bases = NAME_PAGES.filter(p => p.specs.some(key => baseKeys.has(key)));
 const rows = stateRows(code);
 const system = sizeSystem(code);
 const banded = rows.filter((r) => r.own);
@@ -38,13 +42,7 @@ const sections = [...new Set([...rows.map((r) => r.s.spec_section), ...(system ?
 const checked = [...rows.map((r) => r.s.citation.checked), system?.citation.checked, system?.gradings?.citation.checked].filter(Boolean).sort().pop();
 const sizeNames = banded.length ? banded.map((r) => (r.s.match === 'designated-modified' ? r.s.designation.replace(/^(Size|No\.)\s*/i, '') : r.n)) : own.length ? own.map((it) => it.designation) : named.map((r) => r.n);
 const listText = (a) => (a.length <= 2 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
-const year = book?.title.match(/\b(19|20)\d{2}\b/)?.[0];
-const shortList = sizeNames.length > 5 ? `${sizeNames.slice(0, 5).join(', ')} and more` : sizeNames.join(', ');
-const pageTitle = book
-  ? sizeNames.length
-    ? `${name} stone sizes ${shortList}: DOT ${banded.length || own.length ? 'gradation bands' : 'size numbers'}${year ? ` (${year} spec)` : ''}`
-    : `Stone sizes in ${name}: how the DOT spec grades coarse stone${year ? ` (${year})` : ''}`
-  : `Stone sizes in ${name}: size numbers and bands`;
+const pageTitle = code === 'US-DC' ? 'District of Columbia stone sizes' : `${name} stone sizes and gradations`;
 const what = banded.length ? `sizes ${listText(sizeNames)}` : named.length && !own.length ? '' : own.length ? `${name}'s own gradings ${listText(sizeNames.slice(0, 6))}${sizeNames.length > 6 ? ' and more' : ''}` : '';
 const description = book && what
   ? `Percent passing on each sieve for ${what}, from the ${book.publisher}'s ${book.title}${sections.length ? ` (${sections.slice(0, 2).join(', ')})` : ''}. Cited to the page, with how each compares with other states.`
@@ -74,8 +72,13 @@ const jsonld = book && {
       <dl class="spec-facts">
         {sections.length > 0 && <><dt>{sections.length === 1 ? 'Section' : 'Sections'}</dt><dd>{listText(sections)}</dd></>}
         {sizeNames.length > 0 && <><dt>{banded.length ? 'Sizes with a band' : own.length ? 'Own gradings' : 'Sizes named'}</dt><dd>{listText(sizeNames)}</dd></>}
-        {checked && <><dt>Last checked</dt><dd>{checked}</dd></>}
+        {checked && <><dt>Source accessed</dt><dd>{checked}</dd></>}
       </dl>
+    )}
+    {bases.length > 0 && (
+      <p>For road base in {name}, see {bases.map((p, i) => (
+        <>{i > 0 && ' or '}<a href={`/names/${p.slug}/`}>{p.name} gravel</a></>
+      ))}.</p>
     )}
     <SizePickers state={code} />
   </section>
@@ -100,7 +103,7 @@ const jsonld = book && {
                     const most = band(cell(r.ref, id)) || 'not listed';
                     return <td class="num"><mark class="diff" tabindex="0" title={`Most states: ${most}`}>{own || '·'}</mark></td>;
                   })}
-                  <td class="small">{!r.ref ? <span class="muted">No common band yet</span> : r.diff.size === 0 ? 'Same numbers' : <>Differs at {[...r.diff].map(sieveLabel).join(', ')}</>}</td>
+                  <td class="small">{!r.ref ? <span class="muted">No common band</span> : r.diff.size === 0 ? 'Same numbers' : <>Differs at {[...r.diff].map(sieveLabel).join(', ')}</>}</td>
                 </tr>
               ))}
             </tbody>
@@ -149,7 +152,7 @@ const jsonld = book && {
       </>
     )}
     {!rows.length && !system && (
-      <p>{name}'s size table has not been read yet. <a href="/contribute/">Send a page reference</a> if you know where it is printed.</p>
+      <p>{name}'s size table is outside this comparison. <a href="/contribute/">Send a page reference</a> if you know where it is printed.</p>
     )}
     <p class="small muted">The band most states print is the one on the <a href="/sizes/">size chart</a>. Same numbers do not make two states' sizes the same product: each state adds its own quality rules.</p>
   </section>

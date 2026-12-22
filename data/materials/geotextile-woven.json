@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "geotextile-woven",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "geosynthetic",
   "title": "Woven geotextile",
   "summary": "A geotextile woven from tapes or yarns into a strong, low-stretch sheet. Used under base stone to separate it from soft soil and to help stabilize the subgrade.",
@@ -144,7 +144,8 @@
           "locator": "9-33.2(1) Tables 1 and 3; values are minimum average roll values (Table 8 note 1)",
           "checked": "2026-12-16",
           "read_from": "official-document"
-        }
+        },
+        "exclusive_high": true
       },
       {
         "high": 50,
@@ -156,7 +157,8 @@
           "locator": "714.01(b)",
           "checked": "2026-12-16",
           "read_from": "official-document"
-        }
+        },
+        "exclusive_high": true
       }
     ],
     "puncture_resistance": [

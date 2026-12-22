@@ -20,12 +20,13 @@ Every JSON number in a record must sit inside an object that has a `citation`, o
 
 `source` must exist in `data/sources.json`. `checked` is the date someone last read the value in the source, and cannot be in the future.
 
-Optional `read_from` says how the value was read: `official-document`, `older-edition` (official but superseded), `agency-web-page` (an agency page or wiki rather than the book), `unofficial-copy` (a mirror or third-party copy) or `search-excerpt` (only a search snippet). Anything other than `official-document` should be re-read in the official document before the record is marked `reviewed`.
+Optional `read_from` says how the value was read: `official-document`, `older-edition` (official but superseded), `agency-web-page` (an agency page or wiki rather than the book), `unofficial-copy` (a mirror or third-party copy) or `search-excerpt` (only a search snippet). Prefer a primary publication and identify the edition that supports the value.
 
 ## Identity
 
 - `id`: lowercase words joined by hyphens, for example `dense-graded-base` or `crushed-stone-no-57`. Stable forever. To retire a record, set `status: "deprecated"` and `replaced_by`.
-- `status`: `draft`, `reviewed` or `deprecated`.
+- `status` identifies publication. `active` records have a registered citation. Earlier workflow values remain readable and the official reread rule still applies. See [0014](project/decisions/0014-public-materials.md).
+- `summary_citation` optionally supports descriptive prose. Every numeric fact still requires its own enclosing citation.
 - `category`: one of crushed-stone, gravel, sand, base, recycled, riprap, drainage, fill, landscape, manufactured, soil, mulch, sport-surface, geosynthetic, other.
 
 ## Names: the crosswalk
@@ -66,6 +67,8 @@ The validator checks sieve order, `min <= max`, and that a finer sieve does not 
 `shape.class`: angular, subangular, subrounded, rounded or mixed, with a note on what it means for interlock and drainage. `drainage.class`: free-draining, moderate or poor. Both cited.
 
 ## Properties
+
+For an upper bound alone, `exclusive_high: true` means strictly less than `high`. The properties CSV carries this flag. The gradations CSV carries `spec_note`, including exceptions that limit which samples a requirement applies to.
 
 `properties` maps a snake_case name to a list of sourced values. Recommended names:
 

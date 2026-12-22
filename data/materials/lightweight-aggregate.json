@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "lightweight-aggregate",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "manufactured",
   "title": "Lightweight aggregate",
   "summary": "Clay, shale or slate heated in a kiln until it expands, giving a hard, porous, light stone. Used in lightweight concrete, block and some fills.",

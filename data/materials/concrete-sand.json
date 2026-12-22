@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "concrete-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Fine aggregate for concrete",
   "summary": "Clean, coarse sand graded for mixing into concrete. Coarser and sharper than mason sand. Also sold for paver bedding and under pools.",

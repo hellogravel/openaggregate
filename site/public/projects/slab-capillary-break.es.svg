@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-labelledby="title" lang="es">
+  <title id="title">Dos formas de interrumpir el ascenso capilar</title>
+  <defs>
+    <pattern id="soil" width="43" height="21" patternUnits="userSpaceOnUse">
+      <rect width="43" height="21" fill="#e8d6b9"/>
+      <path d="M2 5h8m17 10h12m-22-4h4" stroke="#b49872" stroke-width="2"/>
+    </pattern>
+    <pattern id="sand" width="14" height="15" patternUnits="userSpaceOnUse">
+      <rect width="14" height="15" fill="#f6dfb3"/>
+      <path d="M2 5h2m5 5h3m-10 4h1" stroke="#b38245" stroke-width="2"/>
+    </pattern>
+    <pattern id="rock" width="68" height="42" patternUnits="userSpaceOnUse">
+      <rect width="68" height="42" fill="#eaf2ef"/>
+      <g stroke="#495e62" stroke-width="1.2" stroke-linejoin="round">
+        <path d="M4 8 17 2 29 10 26 19 11 18Z" fill="#adc0be"/>
+        <path d="M33 3 53 2 62 15 50 23 34 16Z" fill="#859da1"/>
+        <path d="M3 28 12 21 24 26 20 37 6 39Z" fill="#839999"/>
+        <path d="M27 31 35 21 44 24 46 38 33 40Z" fill="#b2c4c2"/>
+        <path d="M49 29 64 20 65 33 58 39 50 37Z" fill="#96aaa8"/>
+      </g>
+    </pattern>
+    <pattern id="mat" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 7 8 19 16 7M0-9 8 3 16-9" fill="none" stroke="#44565b" stroke-width="3"/>
+    </pattern>
+    <pattern id="concrete" width="35" height="29" patternUnits="userSpaceOnUse">
+      <rect width="35" height="29" fill="#d3dada"/>
+      <path d="M4 9 11 4 15 12ZM22 17 31 19 23 25Z" fill="#acbcbd"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="#fcfdfc"/>
+  <g font-family="Arial, sans-serif" font-size="19" fill="#1e2a2e">
+    <text x="20" y="33" font-size="23" font-weight="bold">Dos formas de interrumpir el ascenso capilar</text>
+    <g text-anchor="middle">
+      <text x="162" y="78" font-weight="bold">A · Grava</text>
+      <text x="478" y="78" font-weight="bold">B · Arena + manta drenante</text>
+      <path d="M20 97h284v120H20zM336 97h284v120H336z" fill="url(#concrete)"/>
+      <g font-weight="bold">
+        <text x="162" y="136">Losa de concreto</text>
+        <text x="478" y="136">Losa de concreto</text>
+      </g>
+      <path d="M20 224h284v116H20z" fill="url(#rock)"/>
+      <path d="M336 240h284v100H336z" fill="url(#sand)"/>
+      <path d="M336 224h284v16H336z" fill="url(#mat)"/>
+      <path d="M20 220H304M336 220H620" stroke="#17786b" stroke-width="7"/>
+      <path d="M63 169H261V204H63ZM379 169H577V204H379Z" fill="#fcfdfc"/>
+      <path d="M162 204v15m316-15v15" stroke="#17786b" stroke-width="2"/>
+      <g fill="#0f5a50" font-weight="bold">
+        <text x="162" y="194">Barrera de vapor</text>
+        <text x="478" y="194">Barrera de vapor</text>
+      </g>
+      <path d="M20 340h284v70H20zM336 340h284v70H336z" fill="url(#soil)"/>
+      <rect x="41" y="264" width="242" height="39" fill="#fcfdfc"/>
+      <rect x="353" y="270" width="250" height="39" fill="#fcfdfc"/>
+      <text x="162" y="290">4 pulg de grava de ½ pulg</text>
+      <text x="478" y="296">4 pulg de arena limpia</text>
+      <path d="M20 340H304M336 340H620" stroke="#806b51" stroke-width="2"/>
+      <text x="162" y="382">Suelo</text>
+      <text x="478" y="382">Suelo</text>
+    </g>
+    <g font-size="14" fill="#4a5a58">
+      <text x="20" y="445">Esquema · DOE Building America Solution Center, figura 3 y pasos 1–4</text>
+      <text x="20" y="467">OpenAggregate (openaggregate.org) · CC BY 4.0</text>
+    </g>
+  </g>
+</svg>

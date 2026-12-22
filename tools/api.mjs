@@ -20,7 +20,7 @@ const COMBINED_CHART_MAX = 4;
 export function buildApi(outDir = join(ROOT, 'dist/api/v1'), { root = ROOT } = {}) {
   const { errors } = validateAll({ root });
   if (errors.length) throw new Error(`Refusing to build the API: ${errors.length} validation error(s). Run npm run validate.`);
-  const { sources, sieves, standards, crosswalk, terms, materials } = loadData(root);
+  const { sources, sieves, standards, crosswalk, terms, sizeSystems, soilTexture, materials } = loadData(root);
   const records = materials.map((m) => m.record).sort((a, b) => a.id.localeCompare(b.id));
   const NOTICE = records[0]?.notice ?? '';
   const srcById = new Map(sources.sources.map((s) => [s.id, s]));
@@ -113,6 +113,8 @@ export function buildApi(outDir = join(ROOT, 'dist/api/v1'), { root = ROOT } = {
   write('sources.json', envelope({ count: sources.sources.length, sources: sources.sources }));
   write('standards.json', envelope({ count: standards.standards.length, standards: standards.standards }));
   write('crosswalk.json', envelope({ count: crosswalk.rows.length, rows: crosswalk.rows }));
+  write('size-systems.json', envelope({ note: sizeSystems.note, states: sizeSystems.states }));
+  write('soil-texture.json', envelope({ note: soilTexture.note, classes: soilTexture.classes, separates: soilTexture.separates }));
   write('terms.json', envelope({ note: terms.note, count: terms.terms.length, terms: terms.terms }));
 
   // Diagrams: stable copies of the gallery SVGs.
@@ -138,7 +140,7 @@ export function buildApi(outDir = join(ROOT, 'dist/api/v1'), { root = ROOT } = {
   write('diagrams.json', envelope({ count: diagrams.length, note: 'SVG files from the OpenAggregate gallery, English and Spanish. Keep the credit line that is in each file.', diagrams }));
 
   // JSON Schemas the records follow.
-  for (const f of ['material', 'sources', 'standards', 'crosswalk', 'terms']) write(`schema/${f}.schema.json`, readFileSync(join(root, `schema/${f}.schema.json`), 'utf8'));
+  for (const f of ['material', 'sources', 'standards', 'crosswalk', 'terms', 'size-systems', 'soil-texture']) write(`schema/${f}.schema.json`, readFileSync(join(root, `schema/${f}.schema.json`), 'utf8'));
 
   write('openapi.json', openapi());
   write('index.json', envelope({
@@ -155,6 +157,8 @@ export function buildApi(outDir = join(ROOT, 'dist/api/v1'), { root = ROOT } = {
       sources: `${API_BASE}/sources.json`,
       standards: `${API_BASE}/standards.json`,
       crosswalk: `${API_BASE}/crosswalk.json`,
+      size_systems: `${API_BASE}/size-systems.json`,
+      soil_texture: `${API_BASE}/soil-texture.json`,
       terms: `${API_BASE}/terms.json`,
       diagrams: `${API_BASE}/diagrams.json`,
       chart: `${API_BASE}/charts/{material_id}/{spec_key}.svg`,
@@ -187,6 +191,8 @@ function openapi() {
       '/sources.json': get('Public documents the data cites', 'listSources', json('Sources')),
       '/standards.json': get('Standards catalog (state DOT spec books, federal and international standards)', 'listStandards', json('Standards')),
       '/crosswalk.json': get('What each standards system calls the same material', 'getCrosswalk', json('Crosswalk')),
+      '/size-systems.json': get('State numbering and grading systems', 'listSizeSystems', json('Size systems')),
+      '/soil-texture.json': get('USDA texture classes and particle sizes', 'getSoilTexture', json('Soil texture')),
       '/terms.json': get('Weight, volume and compaction terms with cited values', 'listTerms', json('Terms')),
       '/diagrams.json': get('Diagram and texture SVGs (English and Spanish)', 'listDiagrams', json('Diagrams')),
       '/charts/{material_id}/{spec_key}.svg': {

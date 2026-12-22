@@ -232,14 +232,15 @@ export function createServer({ fetchJson, apiBase = DEFAULT_API }) {
         return {
           spec_key: g.spec, jurisdiction: s.jurisdiction, designation: s.designation, basis: g.basis,
           sieves: g.sieves.map((row) => ({ sieve: label.get(row.sieve) ?? row.sieve, min_pct_passing: row.min, max_pct_passing: row.max })),
-          source: g.citation, note: g.note,
+          source: g.citation, note: g.note, spec_note: s.note,
         };
       });
       const usedSources = new Set([...specs.map((s) => s.citation.source), ...bands.map((b) => b.source.source)]);
+      if (r.summary_citation) usedSources.add(r.summary_citation.source);
       for (const list of Object.values(r.properties || {})) for (const q of list) usedSources.add(q.citation.source);
       for (const t of r.names.trade || []) for (const e of t.evidence || []) usedSources.add(e.source);
       return env({
-        id: r.id, title: r.title, status: r.status, category: r.category, summary: r.summary, page: doc.page, notice: r.notice,
+        id: r.id, title: r.title, status: r.status, category: r.category, summary: r.summary, summary_citation: r.summary_citation, page: doc.page, notice: r.notice,
         names: {
           consumer: r.names.consumer.map((n) => n.name),
           spec: specs.map((s) => ({ key: s.key, jurisdiction: s.jurisdiction, agency: s.agency, designation: s.designation, spec_section: s.spec_section, match: s.match, ...(s.note ? { note: s.note } : {}), source: s.citation })),

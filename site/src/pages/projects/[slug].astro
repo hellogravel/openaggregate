@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PROJECTS } from '../../data/projects.js';
+import { material, CREDIT, LICENSE_URL } from '../../lib/data.js';
+import Language from './_Language.astro';
+import { illustration } from './_sheet.js';
+
+export function getStaticPaths() {
+  return PROJECTS.map(p => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const en = illustration(p);
+const es = illustration(p, 'es');
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork',
+  name: p.title, description: p.summary, url: new URL(Astro.url.pathname, Astro.site).href, inLanguage: ['en', 'es'],
+  citation: p.source.url, license: LICENSE_URL, creditText: CREDIT,
+  image: [en, es].map((src) => new URL(src, Astro.site).href),
+};
+---
+<Base title={p.title + ' worksheet'} description={p.summary} section="projects" jsonld={jsonld}
+  crumbs={[['Home', '/'], ['Projects', '/projects/'], [p.title]]}>
+  <article class="section sheet">
+    <div class="toolbar">
+      <Language />
+      <button hidden type="button" class="btn teal" data-print data-es="Imprimir o guardar PDF">Print or save PDF</button>
+    </div>
+    <h1 data-es={p.es.title}>{p.title}</h1>
+    <p class="lede" data-es={p.es.summary}>{p.summary}</p>
+    <p class="small muted instructions" data-es="Para imprimir la lista en inglés, elige English y luego Print or save PDF.">For a Spanish checklist, choose Español, then Imprimir o guardar PDF.</p>
+    <div class="job">
+      <label><span data-es="Obra">Job name</span><input type="text" autocomplete="off" /><span class="paper"></span></label>
+      <label><span data-es="Ubicación">Location</span><input type="text" autocomplete="off" /><span class="paper"></span></label>
+    </div>
+    <div class="columns">
+      <figure>
+        <img src={en} alt={p.title} data-image-en={en} data-image-es={es} data-alt-en={p.title} data-alt-es={p.es.title} width="640" height="480" />
+        <figcaption class="small">
+          <a href={en} download data-download data-es="Descargar diagrama SVG">Download SVG</a>
+          {p.diagram && <a href={p.diagram} data-es="Comparar las dos bases">Compare paver bases</a>}
+        </figcaption>
+      </figure>
+      <section>
+        <h2 data-es="Comprobaciones en obra">Field checks</h2>
+        {p.steps.map(([step, spanish]) => (
+          <label class="check"><input type="checkbox" /><span data-es={spanish}>{step}</span></label>
+        ))}
+      </section>
+    </div>
+    <section class="order">
+      <h2 data-es="Materiales">Materials</h2>
+      <p class="small muted" data-es="Anota la cantidad y la unidad del plano para cada material elegido. Deja en blanco lo que no uses.">Enter a quantity and unit from your plan for each material you need. Leave unused options blank.</p>
+      {p.items.map(([name, spanish], i) => (
+        <div class="line">
+          <label for={`quantity-${i}`}>
+            <span data-es={spanish}>{name}</span>
+            <span class="visually-hidden" data-es=" · Cantidad y unidad"> · Quantity and unit</span>
+          </label>
+          <input type="text" id={`quantity-${i}`} autocomplete="off" />
+          <span class="paper"></span>
+        </div>
+      ))}
+    </section>
+    <label class="notes"><span data-es="Medidas y notas">Measurements and notes</span>
+      <textarea rows="3" autocomplete="off"></textarea><span class="paper"></span>
+    </label>
+    <p class="privacy small muted" data-es="Los datos quedan en esta página. Imprime o guarda un PDF antes de salir.">Entries stay on this page. Print or save a PDF before leaving.</p>
+    <p class="notice">
+      <a href={p.source.url}>{p.source.name}</a> · <span data-es={p.source.locator[1]}>{p.source.locator[0]}</span>.
+      <span data-es="Para planificar. Sigue las especificaciones del proyecto.">For planning. Follow your project specification.</span>
+      <span class="credit">{CREDIT} · CC BY 4.0 · openaggregate.org/projects/{p.slug}/</span>
+    </p>
+    {p.materialIds.length > 0 && (
+      <nav class="references">
+        <h2 data-es="Fichas de materiales en inglés">Material references</h2>
+        <ul class="inline-links" lang="en">
+          {p.materialIds.map(id => <li><a href={`/materials/${id}/`}>{material(id).title}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    <a class="back" href="/projects/" data-project data-es="← Todas las fichas de obra">← All project sheets</a>
+  </article>
+</Base>
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('[data-print]')!;
+  printButton.hidden = false;
+  printButton.addEventListener('click', () => window.print());
+  // Printed form fields crop long entries. Render plain text for the print layout instead.
+  window.addEventListener('beforeprint', () => {
+    for (const field of document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.sheet input[type=text], .sheet textarea')) {
+      field.nextElementSibling!.textContent = field.value;
+    }
+  });
+</script>
+<style>
+  .sheet { max-width: 1080px; padding-inline: var(--oa-pad); margin: auto; }
+  .toolbar, figcaption { display: flex; gap: 8px 20px; flex-wrap: wrap; justify-content: space-between; }
+  .paper, [hidden] { display: none; }
+  .job, .columns, .line { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .job { margin: 8px 0; }
+  .job label, .notes { display: grid; gap: 5px; font-weight: 600; min-width: 0; }
+  input[type=text], textarea { font: inherit; font-weight: 400; color: inherit; background: white; border: 1px solid var(--oa-line-2); border-radius: 3px; padding: 8px; width: 100%; min-width: 0; min-height: 44px; }
+  textarea { resize: vertical; }
+  figure { margin: 0; }
+  img { width: 100%; height: auto; display: block; }
+  figcaption { margin-top: 8px; }
+  .check { display: flex; gap: 12px; cursor: pointer; margin-top: 12px; align-items: flex-start; }
+  input[type=checkbox] { margin: 3px 0 0; flex: none; width: 19px; height: 19px; accent-color: var(--oa-teal-text); }
+  .order, .references { margin-top: 8px; }
+  .order p, .references ul { margin: 8px 0; }
+  .line { border-top: 1px solid var(--oa-line); padding: 6px 0; align-items: center; }
+  .credit { display: block; overflow-wrap: anywhere; }
+  @media screen and (max-width: 760px) {
+    .columns { grid-template-columns: 1fr; gap: 24px; }
+    .job, .line { gap: 12px; }
+  }
+  @media print {
+    @page { margin: 12mm; }
+    :global(.site-header), :global(.site-footer), :global(.crumbs),
+    .toolbar, .instructions, figcaption, .references, .privacy, .back, input[type=text], textarea { display: none; }
+    .sheet { max-width: none; padding: 0; gap: 7pt; font-size: 10pt; line-height: 1.32; }
+    h1 { font-size: 18pt; }
+    h2 { font-size: 13pt; }
+    .lede { font-size: 11pt; max-width: none; }
+    .small, .notice { font-size: 8.5pt; }
+    .columns, .job, .line { gap: 14pt; }
+    .check { gap: 6pt; margin-top: 6pt; break-inside: avoid; }
+    input[type=checkbox] { width: 11pt; height: 11pt; margin: 1pt 0 0; }
+    .job, .order, .order p { margin: 2pt 0; }
+    .line { padding: 3pt 0; border: 0; break-inside: avoid; }
+    .paper { display: block; min-height: 17pt; white-space: pre-wrap; font-weight: 400; overflow-wrap: anywhere; border-bottom: 1px solid #777; }
+    .notes .paper { min-height: 32pt; }
+    .notice { padding-top: 4pt; break-inside: avoid; }
+  }
+</style>

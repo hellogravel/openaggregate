@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "putting-green-rootzone-mix",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Putting green rootzone mix",
   "summary": "Sand, usually blended with peat or another amendment, placed 12 in deep over a gravel layer to grow a golf putting green. The sand is chosen by particle size and tested by an accredited lab.",

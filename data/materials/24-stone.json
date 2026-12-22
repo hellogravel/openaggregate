@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "24-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Size No. 24 coarse aggregate",
   "summary": "A large, coarse stone with a wide spread of sizes and almost no fines. It runs from the top of size 2 down to the bottom of size 4. Fewer states print it than the common sizes; each one that does prints its own band.",

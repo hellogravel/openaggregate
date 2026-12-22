@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "decomposed-granite",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "landscape",
   "title": "Decomposed granite",
   "summary": "Granite weathered into small grains and fines. Packs into a firm, natural-looking surface for paths and patios; sold plain or with a stabilizer.",

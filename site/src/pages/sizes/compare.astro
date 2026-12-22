@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Sources from '../../components/Sources.astro';
 import PrintLinks from '../../components/PrintLinks.astro';
+import { objects as printables } from '../../lib/objects.js';
 import { materials, primaryName, specEntry, sieves, source, CATEGORIES, CREDIT } from '../../lib/data.js';
 import { readBand, sieveSizeText, TOP_MIN_PASSING, BOTTOM_MAX_PASSING } from '../../lib/size-band.js';
 import { COMPARE_OBJECTS, DEFAULT_OBJECTS, drawnSize, sizeText } from '../../data/compare-objects.js';
@@ -57,11 +58,14 @@ const items = [{ ...sieveCitation, locator: 'Table 2-3, p. 2-10 (sieve openings)
 const note = (c) => items.findIndex((x) => x.source === c.source) + 1;
 const data = { groups, objects, defaults: { material: '57-stone', band: 'us-ky-size-57', objects: DEFAULT_OBJECTS }, credit: CREDIT, rule: { top: TOP_MIN_PASSING, bottom: BOTTOM_MAX_PASSING } };
 const fmt = (v) => +v.toFixed(3);
+const sizingCard = printables.find(o => o.id === 'stone-sizing-card')!;
+const sizingPdf = sizingCard.downloads.find(d => d.lang === 'en' && d.paper === 'letter')!;
 ---
-<Base title="Stone size check: gravel next to a quarter, golf ball or brick" description="See any stone or gravel size at true scale next to a coin, golf ball, tennis ball or brick, and download the picture as an SVG that prints at true size. Sizes from state DOT sieve bands." section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], ['Size check']]}>
+<Base title="Compare stone sizes with everyday objects" description="See any stone or gravel size at true scale next to a coin, golf ball, tennis ball or brick, and download the picture as an SVG that prints at true size. Sizes from state DOT sieve bands." section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], ['Size check']]}>
   <section class="section">
     <h1>Stone size check</h1>
-    <p class="lede">Pick a stone size and see it at true size next to a coin, a ball or a brick. Download the picture as an SVG; printed at 100 percent, it is true size on paper.</p>
+    <p class="lede">Compare stone with a coin, a ball or a brick. Print the picture at 100% for true size.</p>
+    <p>Checking stone in hand? <a href={sizingPdf.href} download>Download the stone sizing card (Letter PDF)</a> or <a href={`/objects/${sizingCard.id}/`}>choose A4 or Spanish</a>.</p>
   </section>
 
   <section class="section" style="padding-top: 0">

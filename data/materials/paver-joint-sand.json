@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "paver-joint-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Paver joint sand",
   "summary": "Fine sand swept into the joints between pavers after they are laid and compacted, so the pavers lock together. Finer than bedding sand.",

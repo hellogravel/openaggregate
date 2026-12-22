@@ -29,9 +29,10 @@
       "const": "0.1"
     },
     "status": {
-      "description": "draft: not yet reviewed. reviewed: every cited value re-read in the official agency document and logged in review (decision 0004). deprecated: kept so old links resolve; see replaced_by. Reviewed is not citable on its own: cite a fixed release.",
+      "description": "Active means included in the public reference. Legacy workflow values remain readable. Reviewed requires a separate official reread log under decision 0004. Deprecated records retain their IDs.",
       "enum": [
         "draft",
+        "active",
         "reviewed",
         "deprecated"
       ]
@@ -195,6 +196,9 @@
           }
         }
       }
+    },
+    "summary_citation": {
+      "$ref": "#/$defs/citation"
     }
   },
   "$defs": {
@@ -591,6 +595,10 @@
         },
         "citation": {
           "$ref": "#/$defs/citation"
+        },
+        "exclusive_high": {
+          "const": true,
+          "description": "The stated upper limit is excluded."
         }
       }
     },

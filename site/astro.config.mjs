@@ -5,7 +5,6 @@ import { DIAGRAMS, isIndexable } from './src/data/diagrams.js';
 // Pages kept out of the sitemap: they carry noindex until their gate is met.
 const NOINDEX = new Set([
   ...DIAGRAMS.filter((d) => d.layers && !isIndexable(d)).map((d) => `/diagrams/${d.slug}/`),
-  '/objects/',
   '/search/',
 ]);
 

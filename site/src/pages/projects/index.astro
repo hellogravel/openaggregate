@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PROJECTS } from '../../data/projects.js';
+import Language from './_Language.astro';
+import { illustration } from './_sheet.js';
+---
+<Base title="Printable project sheets and material lists" description="Plan pavers, slab drainage, tree mulch and bioretention with bilingual diagrams, field checklists and printable material lists." section="projects" crumbs={[['Home', '/'], ['Projects']]}>
+  <section class="section">
+    <div class="intro">
+      <h1 data-es="Fichas de obra">Project sheets</h1>
+      <Language />
+    </div>
+    <p class="lede" data-es="Elige un proyecto, anota cantidades y medidas e imprime la ficha con su diagrama y lista de materiales.">Choose a project, enter quantities and field notes, then print the diagram and material list together.</p>
+    <div class="sheets">
+      {PROJECTS.map(p => (
+        <a href={`/projects/${p.slug}/`} data-project>
+          <img src={illustration(p)} data-image-en={illustration(p)} data-image-es={illustration(p, 'es')} alt="" data-alt-en="" data-alt-es="" width="640" height="480" />
+          <div>
+            <h2 data-es={p.es.title}>{p.title}</h2>
+            <p data-es={p.es.summary}>{p.summary}</p>
+            <span class="small" data-es="Abrir ficha →">Open sheet →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .sheets { margin-top: 12px; }
+  .sheets a { display: grid; grid-template-columns: minmax(160px, 26%) 1fr; gap: 4%; align-items: center; padding: 22px 0; text-decoration: none; border-top: 1px solid var(--oa-line); }
+  .sheets img { width: 100%; max-width: 245px; height: auto; }
+  .sheets p { color: var(--oa-ink); margin: 8px 0; max-width: 620px; }
+  .sheets a:hover h2, .sheets span { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 580px) {
+    .sheets a { grid-template-columns: 1fr; gap: 14px; }
+    .sheets img { max-width: 100%; max-height: 210px; object-fit: contain; }
+  }
+</style>

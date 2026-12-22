@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "geocell",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "geosynthetic",
   "title": "Geocell (cellular confinement)",
   "summary": "A flexible plastic honeycomb that is stretched open on the ground and filled with stone, sand or soil. The cell walls hold the fill in place on slopes, soft ground and gravel surfaces.",

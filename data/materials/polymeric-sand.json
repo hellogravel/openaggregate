@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "polymeric-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Polymeric sand",
   "summary": "Joint sand blended with a polymer binder. Swept into paver joints and wetted, it sets firm to resist washout, weeds and ants. Sold bagged by brand; agencies name it but rarely grade it.",

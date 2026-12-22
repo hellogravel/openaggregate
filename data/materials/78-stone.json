@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "78-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Size No. 78 coarse aggregate",
   "summary": "A small stone that spans sizes 7 and 8, with almost no fines. Sold as washed or clean stone; each state prints its own band.",

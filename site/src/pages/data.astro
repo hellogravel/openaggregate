@@ -38,10 +38,10 @@ const SHORT = {
 const cover = COVER.map(([label, cond]) => ({ q: weights.find((r) => r.q.label === label)?.q, cond })).filter((r) => r.q);
 
 const files = [
-  ['openaggregate.json', 'Everything in one JSON bundle: materials, sources, sieves, standards, crosswalk.'],
+  ['openaggregate.json', 'Materials, sources, sieves, standards, crosswalk, state gradings, terms and soil classes.'],
   ['materials.csv', 'One row per material record.'],
   ['names.csv', 'Every spec and consumer name, with agency, section and source.'],
-  ['gradations.csv', 'Every band, one row per sieve, with its source and how it was read.'],
+  ['gradations.csv', 'Every band, one row per sieve, with source, method and spec conditions.'],
   ['sources.csv', 'The public documents our numbers cite.'],
   ['standards.csv', 'The standards catalog: where to get each document, free or paid.'],
   ['crosswalk.csv', 'What each system calls the same material or test.'],
@@ -54,7 +54,7 @@ const files = [
 <Base title="Open data: JSON and CSV downloads" description="Download OpenAggregate data as JSON or CSV. Every number carries its source. CC BY 4.0." section="data" crumbs={[['Home', '/'], ['Data']]}>
   <section class="section">
     <h1>Open data</h1>
-    <p class="lede">Every page on this site is built from the same files you can download here. Each number carries its source, the place in the document, and the date it was checked.</p>
+    <p class="lede">Every page on this site is built from the same files you can download here. Each number carries its source, the place in the document, and the access date.</p>
     <div class="facts" style="max-width: 760px">
       <div class="fact"><div class="k">Material records</div><div class="v">{materials.length}</div></div>
       <div class="fact"><div class="k">Cited sources</div><div class="v">{sources.length}</div></div>
@@ -76,6 +76,7 @@ const files = [
   </section>
   <section class="section" id="weight">
     <h2>Weight per cubic yard</h2>
+    <p><a href="/tools/coverage/">Estimate compacted coverage</a> from the loose volume or weight of a load.</p>
     <p>What a cubic yard weighs, as public agencies publish it for estimating and paying quantities. The condition matters as much as the material: the same base course weighs about a quarter more rolled in place than loose in a truck. Values in pounds per cubic foot are converted at 27 cubic feet per yard. Definitions and the other numbers (swell, shrink, percent compaction, lift thickness) are on the <a href="/data/terms/">terms page</a>.</p>
     <div class="table-box">
       <table class="t">

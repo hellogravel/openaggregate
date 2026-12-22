@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "recycled-concrete-aggregate",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "recycled",
   "title": "Recycled concrete aggregate",
   "summary": "Old concrete crushed and screened into aggregate. Sold as crushed concrete in base and clean-stone gradings. Specs limit where it can go.",

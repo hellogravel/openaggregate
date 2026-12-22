@@ -1,24 +1,31 @@
 // Diagram pages (/diagrams/<slug>/). The picture comes from gallery/ (built by
 // packages/diagrams). A page is built only when its picture exists.
 //
-// A depth is added only with a citation to a public agency guide (LTAP, extension, DOT,
-// stormwater manual). Until every layer of a page has one, the page stays out of search
-// (noindex) and out of the sitemap. gallery/SOURCES.md has the links for each guide.
+// Cite the guide for each dimension or design condition. Until every layer has a
+// source, the page stays out of search and the sitemap. See gallery/SOURCES.md
+// for the original drawing references. A table can cite a newer edition.
+const LSU_DRAIN = 'https://www.lsuagcenter.com/articles/page1684941508413';
+const UGA_DRAIN = 'https://urbanstorm.org/stop-2-french-drain/';
+const SD_ROADS = 'https://www.epa.gov/sites/default/files/2015-10/documents/2003_07_24_nps_gravelroads_gravelroads.pdf';
+const CMHA_WALLS = 'https://www.cmha.org/?create-tek-pdf=1&filename=SRW-MAN-002-24&post_id=520983';
+
 export const DIAGRAMS = [
   {
     slug: 'french-drain',
     group: 'Cross sections',
     title: 'French drain diagram: layers and materials',
     short: 'French drain',
-    answer: 'A trench lined with fabric, filled with washed stone around a perforated pipe, sloped to an outlet.',
+    answer: 'A French drain collects water in gravel around a perforated pipe. The trench and pipe slope toward an outlet.',
+    drawingNote: 'The drawing uses #57 as an example. LSU describes washed gravel about 1 inch across. Georgia’s demonstration uses No. 2 stone around the pipe. Check the fill specified for your drain.',
+    layerNote: 'Locate buried utilities and choose a permitted discharge point before digging. Compare LSU’s landscape detail with the University of Georgia installation in Griffin.',
     pictures: ['french-drain'],
     layers: [
-      { layer: 'Topsoil or turf cap', material: 'Topsoil' },
-      { layer: 'Non-woven geotextile wrap', material: 'Geotextile fabric' },
-      { layer: 'Washed clean stone around the pipe', material: 'Washed stone, such as #57' },
-      { layer: 'Perforated pipe, holes down', material: 'Perforated drain pipe' },
-      { layer: 'Stone bedding under the pipe', material: 'Washed stone, such as #57' },
-      { layer: 'Native soil, trench sloped to an outlet', material: 'Native soil' },
+      { layer: 'Trench', material: 'Native soil', depth: '12–18 in wide and 18–24 in deep', citation: 'LSU AgCenter 3879, Installing a French Drain', guide: LSU_DRAIN },
+      { layer: 'Liner', material: 'Nonwoven geotextile', href: '/materials/geotextile-nonwoven/', depth: 'Lines the trench and wraps the pipe in the Georgia example', citation: 'UGA, Stop 2, Trench Construction', guide: UGA_DRAIN },
+      { layer: 'Pipe and bedding', material: 'Perforated drain pipe in No. 2 stone', depth: '4 in diameter with holes underneath, set 3 in above the trench bottom', citation: 'UGA, Stop 2, Trench Construction', guide: UGA_DRAIN },
+      { layer: 'Pipe slope', material: 'Pipe and trench bottom', depth: 'At least 1% toward the outlet, about ⅛ in per foot', citation: 'UGA, Stop 2, Slope and Grading', guide: UGA_DRAIN },
+      { layer: 'Fill in the LSU detail', material: 'Washed gravel', href: '/materials/drainage-aggregate/', depth: 'Typically 1 in stone. Gravel can reach the surface or take a thin topsoil and grass cover.', citation: 'LSU AgCenter 3879, Installing a French Drain', guide: LSU_DRAIN },
+      { layer: 'Fill in the Georgia detail', material: 'No. 2 stone and No. 4 river gravel', depth: 'No. 2 around the pipe, with No. 4 river gravel in the top 3 in of the 18 in deep trench', citation: 'UGA, Stop 2, Trench Construction', guide: UGA_DRAIN },
     ],
     failures: [
       ['No fabric', 'Fine soil washes into the stone and the drain clogs.'],
@@ -28,15 +35,19 @@ export const DIAGRAMS = [
   {
     slug: 'gravel-driveway',
     group: 'Cross sections',
-    title: 'Gravel driveway cross section: layers and materials',
+    title: 'Gravel driveway cross section',
     short: 'Gravel driveway',
-    answer: 'Surface stone over a compacted dense-graded base on prepared soil, crowned so rain runs off the sides.',
+    answer: 'A gravel driveway uses a stable base and a crowned surface that sheds rain to both sides. Soil strength affects the total gravel depth.',
+    drawingNote: 'The drawing borrows total gravel depths from a rural road guide. The #57 top layer is the illustrator’s choice. The guide describes a wearing surface with sand and binding fines, which clean #57 lacks.',
+    layerNote: 'The South Dakota LTAP manual (2000) gives these suggested minimums for new or reconstructed rural roads carrying 0–5 heavy trucks per day. They cover the whole gravel section. The table gives no top-off depth for an existing driveway.',
     pictures: ['driveway-cross-section', 'driveway-stone-scale'],
     layers: [
-      { layer: 'Surface stone', material: 'Clean stone, such as #57' },
-      { layer: 'Compacted base', material: 'Road base', href: '/materials/dense-graded-base/' },
-      { layer: 'Fabric on soft soil', material: 'Geotextile fabric' },
-      { layer: 'Native soil, shaped and compacted', material: 'Native soil' },
+      { layer: 'Subgrade support', material: 'Native soil', depth: 'California bearing ratio (CBR) determines the category. Low is 3% or less, medium is above 3% through 10%, high is above 10%.', citation: 'SD LTAP, Appendix A, Table 6 notes', guide: SD_ROADS + '#page=87' },
+      { layer: 'Entire gravel section', material: 'Base and surfacing together', depth: 'Minimums by support category are 6½ in for low, 5½ in for medium and 4½ in for high.', citation: 'SD LTAP, Appendix A, Table 6', guide: SD_ROADS + '#page=87' },
+      { layer: 'Separation on weak soil', material: 'Woven or nonwoven geotextile', depth: 'One option over the weak subgrade to keep wet fine soil out of the new fill', citation: 'SD LTAP, Soft and Weak Subgrade, p. 30', guide: SD_ROADS + '#page=42' },
+      { layer: 'Base course', material: 'Graded road base', href: '/materials/dense-graded-base/', depth: 'The South Dakota example allows coarser stone in the base. Table 6 gives no separate base depth.', citation: 'SD LTAP, Table 1, p. 42 and Appendix A, Table 6', guide: SD_ROADS + '#page=54' },
+      { layer: 'Wearing surface', material: 'Surface gravel', href: '/materials/surface-aggregate/', depth: 'A blend of stone, sand and fines that bind the surface. Table 6 gives no separate surface depth.', citation: 'SD LTAP, Surface Gravel, p. 42 and Appendix A, Table 6', guide: SD_ROADS + '#page=54' },
+      { layer: 'Crown', material: 'Shaped gravel surface', depth: 'The manual recommends at least ½ in of fall per foot from the center toward each edge, about 4%.', citation: 'SD LTAP, Crown, p. 10', guide: SD_ROADS + '#page=22' },
     ],
     failures: [
       ['No crown', 'Water stands on the surface and softens the base.'],
@@ -46,16 +57,17 @@ export const DIAGRAMS = [
   {
     slug: 'paver-base',
     group: 'Cross sections',
-    title: 'Paver base diagram: layers and materials',
+    title: 'Sand-set and permeable paver base layers',
     short: 'Paver base',
-    answer: 'Pavers on a thin bed of concrete sand, over compacted dense-graded base on packed subgrade.',
+    answer: 'Sand-set pavers rest on bedding sand and a compacted base. Permeable pavers use open stone layers to admit and store water.',
     pictures: ['paver-base'],
+    guide: 'https://www.cmha.org/resource/pav-tec-002/',
     layers: [
-      { layer: 'Pavers with an edge restraint', material: 'Concrete pavers' },
-      { layer: 'Bedding sand', material: 'Concrete sand' },
-      { layer: 'Compacted base, in lifts', material: 'Road base', href: '/materials/dense-graded-base/' },
-      { layer: 'Fabric on wet or clay soil', material: 'Geotextile fabric' },
-      { layer: 'Packed subgrade', material: 'Native soil' },
+      { layer: 'Pavers with edge restraints', material: 'Concrete pavers', depth: '60 mm for pedestrian and light driveway use', citation: 'CMHA PAV-TEC-002, introduction' },
+      { layer: 'Bedding', material: 'Concrete sand', href: '/materials/concrete-sand/', depth: '1 in before compaction', citation: 'CMHA PAV-TEC-002, bedding sand' },
+      { layer: 'Compacted base', material: 'Road base', href: '/materials/dense-graded-base/', depth: 'On well-drained soils, at least 4 in for walks and patios or 6 in for residential driveways', citation: 'CMHA PAV-TEC-002, base thickness' },
+      { layer: 'Separation where specified', material: 'Geotextile fabric', depth: 'Optional, selected for site conditions', citation: 'CMHA PAV-TEC-002, geotextiles' },
+      { layer: 'Prepared subgrade', material: 'Native soil', depth: 'Compaction and excavation depend on soil, moisture and traffic', citation: 'CMHA PAV-TEC-002, soil subgrade' },
     ],
     failures: [
       ['Thin base', 'Pavers settle and rock under load.'],
@@ -65,21 +77,24 @@ export const DIAGRAMS = [
   {
     slug: 'retaining-wall',
     group: 'Cross sections',
-    title: 'Retaining wall drainage diagram: base and backfill',
+    title: 'Retaining wall drainage and backfill',
     short: 'Retaining wall',
-    answer: 'Blocks set on a compacted crushed-stone pad in a trench, with drain stone and a pipe behind the wall.',
+    answer: 'A reinforced segmental retaining wall has a leveling pad under the blocks and a gravel column behind them. A drain pipe carries collected water to an outlet.',
+    drawingNote: 'This cutaway shows the drainage detail only. It omits soil reinforcement. The CMHA guide covers engineered reinforced walls and excludes DIY residential walls.',
+    layerNote: 'The drawing follows NCMA TR308. CMHA’s 2024 guide gives two minimum widths for gravel fill. A block 10 inches deep needs 14 inches of gravel behind it to reach 24 inches from the face. Use the wall engineer’s plans for site dimensions and reinforcement.',
+    guide: CMHA_WALLS,
     pictures: ['retaining-wall'],
     layers: [
-      { layer: 'Wall blocks, first course buried', material: 'Segmental wall blocks' },
-      { layer: 'Drain stone behind the wall', material: 'Washed stone, such as #57' },
-      { layer: 'Fabric between drain stone and soil', material: 'Geotextile fabric' },
-      { layer: 'Drain pipe at the base', material: 'Perforated drain pipe' },
-      { layer: 'Compacted leveling pad', material: 'Road base', href: '/materials/dense-graded-base/' },
-      { layer: 'Retained soil', material: 'Native soil' },
+      { layer: 'Leveling pad', material: 'Densely compacted gravel in this detail', depth: 'At least 6 in thick. Extend at least 6 in past both the front and back of the block, with extra width for the drain as needed.', citation: 'CMHA 2024, §5.2' },
+      { layer: 'Buried wall base', material: 'Segmental wall blocks', depth: 'At least 6 in of embedment to the top of the pad. Wall height, toe slope, loading and erosion can require more.', citation: 'CMHA 2024, §1.3.1 and Fig. 1.3-1' },
+      { layer: 'Gravel column', material: 'Clean, compactable, free-draining gravel', href: '/materials/drainage-aggregate/', depth: 'At least 12 in behind the block and at least 24 in from its front face, including the block. Tall walls have additional criteria.', citation: 'CMHA 2024, §3.5 and Table 1.3-2' },
+      { layer: 'Filter at soil interface', material: 'Geotextile fabric', depth: 'With #57 and fine soil, the engineer evaluates where a filter is needed to keep fines out of the gravel.', citation: 'CMHA 2024, §3.5' },
+      { layer: 'Drain at base of fill', material: 'Perforated drain pipe', depth: 'Recommended minimum diameter of 4 in. Outlet elevation and site conditions govern placement.', citation: 'CMHA 2024, §5.3 and Fig. 4.1.2-1' },
+      { layer: 'Soil behind the drainage detail', material: 'Reinforced soil and retained ground', depth: 'The design sets reinforcement length and spacing for the wall height, soil and loads.', citation: 'CMHA 2024, Fig. 1 and Table 1.3-2' },
     ],
     failures: [
-      ['No drainage', 'Water pressure builds behind the wall and tips it.'],
-      ['Sand as base', 'The pad settles unevenly and the wall leans.'],
+      ['Blocked drainage', 'Water trapped behind the wall adds pressure. Check the discharge path as well as the pipe.'],
+      ['Uneven pad', 'An uneven first course carries the level error into the courses above it.'],
     ],
   },
   {
@@ -103,7 +118,7 @@ export const DIAGRAMS = [
   {
     slug: 'septic-trench',
     group: 'Cross sections',
-    title: 'Septic absorption trench diagram: gravel and pipe',
+    title: 'Septic trench gravel and pipe diagram',
     short: 'Septic trench',
     answer: 'A perforated pipe in a bed of washed gravel, covered with a barrier and soil, that spreads tank water into the ground. The numbers shown are Iowa\'s; each state sets its own.',
     pictures: ['septic-trench'],
@@ -140,7 +155,7 @@ export const DIAGRAMS = [
   {
     slug: 'construction-entrance',
     group: 'Cross sections',
-    title: 'Construction entrance diagram: stone size and depth',
+    title: 'Construction entrance stone size and depth',
     short: 'Construction entrance',
     answer: 'A pad of coarse stone over fabric where trucks leave a site, so mud comes off the tires before the road. The numbers shown are Ohio EPA\'s.',
     pictures: ['construction-entrance'],
@@ -157,7 +172,7 @@ export const DIAGRAMS = [
   {
     slug: 'livestock-pad',
     group: 'Cross sections',
-    title: 'Livestock heavy-use pad diagram: fabric and stone layers',
+    title: 'Livestock pad stone and fabric layers',
     short: 'Livestock pad',
     answer: 'Fabric on firm soil, a thick layer of coarse crushed stone, and a thin crowned layer of fine stone on top, for feeding areas and gateways.',
     pictures: ['livestock-pad'],
@@ -175,7 +190,7 @@ export const DIAGRAMS = [
   {
     slug: 'stone-lined-ditch',
     group: 'Cross sections',
-    title: 'Stone-lined ditch diagram: when to use stone and what size',
+    title: 'Stone-lined ditch diagram and stone size',
     short: 'Stone-lined ditch',
     answer: 'A roadside ditch lined with stone so fast water does not cut it deeper. Vermont lines ditches with stone at slopes of 8% and steeper.',
     pictures: ['stone-lined-ditch'],
@@ -192,7 +207,7 @@ export const DIAGRAMS = [
   {
     slug: 'trucks-and-loads',
     group: 'Trucks and loads',
-    title: 'Gravel trucks and loads: pickup to dump truck',
+    title: 'Gravel loads by truck type',
     short: 'Trucks and loads',
     answer: 'What a load of stone looks like, from a pickup bed to a dump truck, and the access a truck needs.',
     pictures: ['trucks-and-props', 'truck-access', 'volume-scale'],

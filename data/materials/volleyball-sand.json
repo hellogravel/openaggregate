@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "volleyball-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Volleyball sand",
   "summary": "Naturally weathered, rounded sand, not crushed rock, for beach volleyball courts. It must be free of rocks, shells and sharp particles and is sifted before events.",

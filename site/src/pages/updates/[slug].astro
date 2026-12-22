@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { material, primaryName, source, specEntry } from '../../lib/data.js';
+import { UPDATES, dateLabel } from '../../data/updates.js';
+export function getStaticPaths() {
+  return UPDATES.map(u => ({ params: { slug: u.slug }, props: { u } }));
+}
+const { u } = Astro.props;
+const records = u.materials.map(material);
+const specs = u.bands.map(key => specEntry(records.find(m => m.names.spec?.some(s => s.key === key)), key));
+const refs = u.references.map(([label, id, page]) => ({
+  label, url: (id.startsWith('https://') ? id : source(id).url.split('#')[0]) + (page ? '#page=' + page : ''),
+}));
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: u.title,
+  description: u.summary, datePublished: u.recorded, citation: refs.map(r => r.url),
+  author: { '@type': 'Organization', name: 'OpenAggregate', url: Astro.site.href },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<Base title={u.title} description={u.summary} section="updates" ogType="article" jsonld={jsonld}
+  crumbs={[['Home', '/'], ['Specification updates', '/updates/'], [u.agency]]}>
+  <article class="section">
+    <header class="stack">
+      <p class="small muted">{u.kind} · Recorded <time datetime={u.recorded}>{dateLabel(u.recorded)}</time></p>
+      <h1>{u.title}</h1>
+      <p class="lede">{u.summary}</p>
+    </header>
+    <div class="body">
+      <div class="stack">
+        <h2>{u.slug === 'playground-loose-fill' ? 'When can I use CPSC guidance for untested mulch?' : 'When it applies'}</h2>
+        <p>{u.applies}</p>
+        <h2>What changed</h2>
+        <p>{u.before}</p>
+        <p>{u.after}</p>
+        <h2>What to check</h2>
+        <p>{u.action}</p>
+        {specs.map(s => <a href={`/tools/sieve-check/?m=${s.material.id}&b=${s.key}`}>Compare a sieve sheet for {s.designation}</a>)}
+        {u.slug === 'playground-loose-fill' && <a href="/materials/surfaces/">Compare loose-fill depths and critical heights</a>}
+      </div>
+      <aside class="stack">
+        <h2>{u.agency} · {u.edition}</h2>
+        {refs.map(r => <a href={r.url}>{r.label}</a>)}
+        <h2>Affected materials</h2>
+        {records.map(m => <a href={`/materials/${m.id}/`}>{primaryName(m)}</a>)}
+      </aside>
+    </div>
+  </article>
+</Base>
+<style>
+  .body { display: grid; grid-template-columns: minmax(0, 670px) minmax(260px, 1fr); gap: 32px 7%; padding-top: 24px; margin-top: 14px; border-top: 1px solid var(--oa-line); }
+  h2 { font-size: 21px; }
+  * + h2 { margin-top: 12px; }
+  aside { gap: 10px; }
+  aside h2 { font-size: 17px; }
+  @media(max-width: 740px) { .body { grid-template-columns: 1fr; } }
+</style>

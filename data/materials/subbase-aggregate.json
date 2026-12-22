@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "subbase-aggregate",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Aggregate subbase",
   "summary": "Granular material placed under the base course. It spreads load and keeps the base off the soil. Usually coarser and allows more fines than base.",

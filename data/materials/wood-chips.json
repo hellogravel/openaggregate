@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "wood-chips",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "mulch",
   "title": "Wood chips",
   "summary": "Chipped tree and brush wood with bark, in mixed sizes. Used as landscape mulch and, at enough depth, as loose-fill playground surfacing.",
@@ -103,11 +103,11 @@
         "high": 9,
         "unit": "in",
         "kind": "specified",
-        "scope": "Compressed depth of wood chips under public playground equipment, kept at this level by maintenance. CPSC Table 2 pairs it with the fall height in the next row.",
+        "scope": "Maintain this depth after compression or displacement. For wood chips without impact tests, only when products with tested critical heights are unavailable.",
         "citation": {
-          "source": "src-cpsc-325-2015",
-          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
-          "checked": "2026-12-16",
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, wood chips",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -117,11 +117,11 @@
         "high": 10,
         "unit": "ft",
         "kind": "specified",
-        "scope": "Highest fall height that 9 in of compressed wood chips protects to (CPSC Table 2). Fall height is measured from the highest designated play surface; see the handbook.",
+        "scope": "Critical height at 9 in maintained depth. For wood chips without impact tests, only when products with tested critical heights are unavailable.",
         "citation": {
-          "source": "src-cpsc-325-2015",
-          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
-          "checked": "2026-12-16",
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, wood chips",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -131,12 +131,12 @@
         "low": 12,
         "high": 12,
         "unit": "in",
-        "kind": "rule-of-thumb",
-        "scope": "Initial fill for a playground that needs 9 in of compressed wood chips: the handbook example of allowing for 25 percent compression.",
+        "kind": "specified",
+        "scope": "Depth at installation. For wood chips without impact tests, only when products with tested critical heights are unavailable.",
         "citation": {
-          "source": "src-cpsc-325-2015",
-          "locator": "Section 2.4.2.2, important tip 1",
-          "checked": "2026-12-16",
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, wood chips",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -148,9 +148,9 @@
         "kind": "rule-of-thumb",
         "scope": "Loose-fill playground surfacing compresses at least this much over time from use and weathering, so the initial fill must be deeper than the compressed depth in Table 2. Does not apply in the same way to shredded rubber.",
         "citation": {
-          "source": "src-cpsc-325-2015",
+          "source": "src-cpsc-325-2025",
           "locator": "Section 2.4.2.2, important tip 1",
-          "checked": "2026-12-16",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -185,6 +185,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created with cited numbers."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Updated playground conditions and citations to the July 2025 CPSC handbook."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

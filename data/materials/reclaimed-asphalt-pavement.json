@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "reclaimed-asphalt-pavement",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "recycled",
   "title": "Reclaimed asphalt pavement",
   "summary": "Old asphalt pavement milled or crushed into aggregate coated with asphalt binder. Used in new asphalt and, where allowed, as a base or driveway surface.",

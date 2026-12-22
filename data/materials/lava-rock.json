@@ -2,10 +2,10 @@
   "$schema": "../../schema/material.schema.json",
   "id": "lava-rock",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "landscape",
   "title": "Lava rock",
-  "summary": "Light, porous volcanic rock, usually red or black, used as landscape mulch and in fire features. Hawaii also specifies lava rock for drainage filter material.",
+  "summary": "Porous volcanic rock used as inorganic landscape mulch.",
   "names": {
     "consumer": [
       {
@@ -38,7 +38,17 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Added an extension source for the landscape use."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "summary_citation": {
+    "source": "src-usu-mulching",
+    "locator": "Final paragraph on inorganic mulches",
+    "checked": "2026-12-22",
+    "read_from": "agency-web-page"
+  }
 }

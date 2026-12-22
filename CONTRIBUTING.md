@@ -32,7 +32,7 @@ The full steps, with examples, are in [Add or change a record](docs/contributing
 3. Put every number inside an object with a `citation`: the source id, a `locator` (section, table, page) and the date you `checked` it.
 4. Copy values exactly as the source states them. If the source gives a one-sided limit, give only `min` or `max` (or `low` or `high`). Keep the source's scope in `scope`; do not extend a number beyond it.
 5. Run `npm run validate && npm test`.
-6. Open a pull request and fill in the template. New records stay `draft` until a second person has checked every value against its source; then set `status` to `reviewed`.
+6. Open a pull request and fill in the template. Use `active` for a source-linked public record under [0014](docs/project/decisions/0014-public-materials.md). Keep the source and its conditions with the value.
 
 ## What we do not accept
 
@@ -45,12 +45,7 @@ The full steps, with examples, are in [Add or change a record](docs/contributing
 
 ## How a pull request gets merged
 
-1. CI runs `npm run validate`, `npm test` and `npm run export`. It must pass.
-2. A maintainer or data reviewer who is not the author reviews it. For data, that means opening each cited source and checking each changed value, using the [review checklist](docs/contributing/review-checklist.md).
-3. Data, artwork and docs PRs need one approving review. Changes to the schema, the project rules or the licenses need a maintainer and a note in [`docs/project/decisions/`](docs/project/decisions/).
-4. We squash-merge with a title that says what changed, for example `data: add NC ABC to dense-graded base`.
-
-We aim to give a first response to an issue or pull request within a week. If you have heard nothing in two weeks, comment on it and we will look.
+Explain the change, point to the source and fix any failing checks. Once CI passes, a maintainer can squash-merge immediately, including their own changes. The [source checklist](docs/contributing/review-checklist.md) is available for tricky cases.
 
 ## Code
 

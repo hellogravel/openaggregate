@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "mortar-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Mortar sand",
   "summary": "Fine, even sand for masonry mortar. Finer and softer to the touch than concrete sand. Often sold as mason sand.",

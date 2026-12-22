@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "drainage-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Drainage sand",
   "summary": "Clean natural sand with few fines, used where water must drain: around underdrains, in drainage blankets and as backfill.",

@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "bank-run-gravel",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "gravel",
   "title": "Bank run gravel",
   "summary": "Sand, gravel and fines dug from a pit and sold unprocessed, without crushing, washing or screening. Its grading varies from pit to pit.",

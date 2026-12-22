@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "crumb-rubber-infill",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Crumb rubber infill",
   "summary": "Granules of ground scrap tires spread into synthetic turf, often with sand, to cushion and weight the carpet. Federal agencies have studied its chemicals and exposures; see the EPA and CPSC reports.",

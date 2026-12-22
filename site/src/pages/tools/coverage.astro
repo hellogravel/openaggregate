@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import { source, term } from '../../lib/data.js';
+import { amountLimits, depthLimits, coverage, coveragePairs, displayQuantity as fmt } from '../../lib/coverage.js';
+
+const pairs = coveragePairs(term('unit-weight').values);
+const base = pairs.find((p) => p.name === 'Crushed surfacing base course (WSDOT)');
+if (!base) throw new Error('The coverage example requires both WSDOT base course densities.');
+const profiles = [base, ...pairs.filter((p) => p !== base)];
+const amount = 10;
+const depth = 4;
+const example = coverage(base, amount, 'yards', depth)!;
+---
+<Base title="Compacted gravel coverage calculator" description="Estimate how many square feet a load of gravel, road base or sand covers after compaction. Enter short tons or loose cubic yards and finished depth." section="tools" crumbs={[['Home', '/'], ['Tools', '/tools/'], ['Coverage calculator']]}>
+  <section class="section">
+    <h1>Compacted coverage calculator</h1>
+    <p class="lede">How much ground will a load cover after compaction? Choose the material and enter the depth you want in the finished layer.</p>
+    <div class="calculator">
+      <fieldset class="filters" id="coverage-inputs" disabled>
+        <legend class="visually-hidden">Load and finished depth</legend>
+        <label class="wide">Material and condition
+          <select id="material">
+            {profiles.map((p) => <option value={p.name} data-loose={p.loose} data-compacted={p.compacted}>{p.name}</option>)}
+          </select>
+        </label>
+        <label>Load
+          <input id="amount" type="number" inputmode="decimal" step="any" required {...amountLimits} value={amount} />
+        </label>
+        <label>Unit
+          <select id="unit">
+            <option value="yards">Loose cubic yards</option>
+            <option value="tons">US short tons</option>
+          </select>
+        </label>
+        <label class="wide">Compacted depth (inches)
+          <input id="depth" type="number" inputmode="decimal" step="any" required {...depthLimits} value={depth} />
+        </label>
+      </fieldset>
+      <div class="answer" role="status" aria-atomic="true">
+        <p id="problem" hidden></p>
+        <div id="result">
+          <p>Estimated coverage</p>
+          <strong id="area">{fmt(example.squareFeet, 0)} ft²</strong>
+          <div class="volume">Loose <span id="loose-volume">{fmt(example.looseYards)} yd³</span></div>
+          <div class="bar" aria-hidden="true"></div>
+          <div class="volume">Compacted <span id="finished-volume">{fmt(example.finishedYards)} yd³</span></div>
+          <div class="bar" id="finished-bar" style={`width: ${100 * base.loose / base.compacted}%`} aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to change the example load.</noscript>
+    {profiles.map((p, i) => (
+      <div class="density" hidden={i !== 0}>
+        <p><strong>{fmt(p.loose)} lb/yd³ loose</strong> and <strong>{fmt(p.compacted)} lb/yd³ compacted</strong> from the same row in <a href={source(p.citation.source).url}>{source(p.citation.source).publisher}</a>, {p.citation.locator}.</p>
+        <p class="small muted">{p.citation.source === 'src-wsdot-design-manual-620'
+          ? 'WSDOT uses dry weights and assumes a specific gravity of 2.65. Use dry tons for this material. Water in a truckload adds weight and can overstate coverage.'
+          : 'FHWA gives estimates for earthwork. Use the grading and moisture condition that match your load. The compacted value is for material placed in an embankment.'}</p>
+      </div>
+    ))}
+  </section>
+  <section class="section tint">
+    <h2>How to calculate finished area</h2>
+    <ol>
+      <li>Multiply loose cubic yards by the loose weight per yard. If you have <a href="/data/terms/#short-ton">short tons</a>, multiply by 2,000 instead. Both give pounds.</li>
+      <li>Divide pounds by the compacted weight per yard to get finished cubic yards.</li>
+      <li>Multiply finished yards by <a href="/data/terms/#cubic-yard">27 cubic feet per yard</a> and divide by depth in feet (inches ÷ 12).</li>
+    </ol>
+    <p>The calculation assumes a uniform depth, unchanged moisture and no material lost in handling. The selector includes only materials with both densities in one source row. For project-specific quantities, use your supplier’s or lab’s values.</p>
+    <h3>Example for {amount} loose cubic yards of road base</h3>
+    <p>Using <a href={source(base.citation.source).url}>WSDOT Exhibit 620-1</a> for crushed surfacing base course, {amount} × {fmt(base.loose)} = {fmt(example.pounds)} lb. Divide by {fmt(base.compacted)} lb/yd³ to get about {fmt(example.finishedYards)} compacted yd³. At {depth} inches deep, that covers about <strong>{fmt(example.squareFeet, 0)} ft²</strong>.</p>
+    <ul class="inline-links">
+      <li><a href="/data/#weight">Weight per cubic yard</a></li>
+      <li><a href="/data/terms/#loose-to-compacted-ratio">Loose-to-compacted ratio</a></li>
+      <li><a href="/objects/depth-gauge/">Printable depth gauge</a></li>
+    </ul>
+  </section>
+</Base>
+<script>
+  import { coverage, displayQuantity as fmt } from '../../lib/coverage.js';
+  const controls = document.querySelector<HTMLFieldSetElement>('#coverage-inputs')!;
+  const material = document.querySelector<HTMLSelectElement>('#material')!;
+  const amount = document.querySelector<HTMLInputElement>('#amount')!;
+  const depth = document.querySelector<HTMLInputElement>('#depth')!;
+  const unit = document.querySelector<HTMLSelectElement>('#unit')!;
+  const problem = document.getElementById('problem')!;
+  const sources = document.querySelectorAll<HTMLElement>('.density');
+  function update() {
+    const data = material.selectedOptions[0].dataset;
+    const pair = { loose: Number(data.loose), compacted: Number(data.compacted) };
+    const value = coverage(pair, amount.valueAsNumber, unit.value, depth.valueAsNumber);
+    sources.forEach((el, i) => { el.hidden = i !== material.selectedIndex; });
+    document.getElementById('result')!.hidden = !value;
+    problem.hidden = !!value;
+    for (const field of [amount, depth]) {
+      field.setAttribute('aria-invalid', String(!field.validity.valid));
+    }
+    if (!value) {
+      problem.textContent = !amount.validity.valid
+        ? `Enter a load from ${amount.min} to ${amount.max}.`
+        : `Enter a finished depth from ${depth.min} to ${depth.max} inches.`;
+      return;
+    }
+    document.getElementById('area')!.textContent = fmt(value.squareFeet, 0) + ' ft²';
+    document.getElementById('loose-volume')!.textContent = fmt(value.looseYards) + ' yd³';
+    document.getElementById('finished-volume')!.textContent = fmt(value.finishedYards) + ' yd³';
+    document.getElementById('finished-bar')!.style.width = 100 * pair.loose / pair.compacted + '%';
+  }
+  controls.disabled = false;
+  controls.addEventListener('input', update);
+  update();
+</script>
+<style>
+  p, ol { max-width: 76ch; }
+  ol { margin: 0; padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .inline-links li { margin: 0; }
+  .calculator { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 64px; max-width: 980px; margin: 12px 0; }
+  fieldset.filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-width: 0; padding: 0; margin: 0; border: none; gap: 16px; }
+  .wide { grid-column: 1 / -1; }
+  .filters label, input, select { min-width: 0; width: 100%; }
+  input[aria-invalid="true"] { border-color: var(--oa-warn); }
+  .answer { display: grid; align-items: center; border-top: 2px solid var(--oa-teal); padding: 12px 0; font-variant-numeric: tabular-nums; }
+  #area { display: block; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; color: var(--oa-teal-dark); overflow-wrap: anywhere; }
+  .volume { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 16px 0 4px; font-size: 14px; }
+  .bar { height: 10px; background: var(--oa-line-2); }
+  #finished-bar { background: var(--oa-teal-text); }
+  #problem { color: var(--oa-warn); }
+  .density p + p { margin-top: 8px; }
+  @media (max-width: 760px) { .calculator { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -6,7 +6,7 @@ description: Numbered notes recording changes to OpenAggregate's schema, rules a
 
 Each note here records one decision about the schema, the project rules, the licenses or governance: what was decided, why, and what else was considered. They are numbered in order and never renumbered. A later note can replace an earlier one; the earlier one then says so at the top.
 
-To propose a decision, copy [`template.md`](template.md) to the next number, open a pull request with the `governance` label, and leave it open at least seven days for comment. See [Governance](../../../GOVERNANCE.md).
+A pull request can explain the change on its own. Use the [optional template](template.md) for decisions worth keeping together.
 
 | No. | Decision | Status |
 | --- | --- | --- |
@@ -23,3 +23,4 @@ To propose a decision, copy [`template.md`](template.md) to the next number, ope
 | [0011](0011-metric-bands-and-soil-texture.md) | Metric sieves and bands, never converted; related-layer records; USDA soil texture file | Proposed |
 | [0012](0012-states-without-size-numbers.md) | States that grade coarse stone without size numbers; comparing one size across states | Proposed |
 | [0013](0013-own-gradings-and-closest-size.md) | States' own gradings as printed, and the closest printed size number | Proposed |
+| [0014](0014-public-materials.md) | Source-linked public records, explicit upper limits and export conditions | Accepted |

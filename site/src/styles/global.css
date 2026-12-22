@@ -59,7 +59,7 @@ img, svg { max-width: 100%; }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--oa-ink); }
 .brand-word { font-family: var(--oa-word); font-weight: 700; font-size: 20px; }
 .brand-word span { color: var(--oa-teal-text); }
-.site-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; flex: 1 1 auto; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; flex: 1 1 auto; font-size: 15px; }
 .site-nav a { color: var(--oa-ink); text-decoration: none; padding: 8px 0; }
 .site-nav a[aria-current='page'], .site-nav a:hover { color: var(--oa-teal-text); text-decoration: underline; text-underline-offset: 6px; }
 .search-form { display: flex; gap: 8px; }
@@ -102,7 +102,7 @@ img, svg { max-width: 100%; }
 .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 0 4px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
 .badge.free { color: var(--oa-teal-text); }
 .badge.paid { color: var(--oa-warn); }
-.badge.unknown, .badge.draft { color: var(--oa-muted); }
+.badge.unknown { color: var(--oa-muted); }
 .badge.warn { color: var(--oa-warn); white-space: normal; }
 
 /* Tables */
@@ -152,10 +152,23 @@ figure.pic figcaption { padding: 8px 12px; font-size: 14px; color: var(--oa-mute
 .site-footer a { color: var(--oa-ink); }
 .site-footer .fine { max-width: 560px; display: grid; gap: 8px; }
 
-@media (max-width: 640px) {
+.site-header { justify-content: space-between; }
+.site-header .search-form input { width: 166px; }
+@media (max-width: 1180px) {
+  .site-nav { order: 1; flex-basis: 100%; justify-content: space-between; gap: 0 8px; }
+}
+@media (max-width: 720px) {
   .search-form input { width: 100%; }
-  .site-header .search-form { flex: 1 1 100%; }
+  .site-header { gap: 6px 12px; }
+  .site-header .search-form { flex: 1 1 76px; min-width: 0; }
+  .site-header .search-form input { min-width: 0; width: 100%; padding-inline: 8px; }
+  .site-nav { order: 1; flex-basis: 100%; gap: 0 16px; font-size: 15px; }
+  .site-nav a { padding-block: 7px; }
   .hero { padding-top: 40px; }
+}
+@media (max-width: 720px) {
+  .site-nav { display: grid; grid-template-columns: repeat(4, auto); column-gap: 4px; font-size: clamp(13px, 3.7vw, 15px); }
+  .site-header .search-form input { padding-inline: 5px; }
 }
 
 .related { columns: 2 280px; padding-left: 18px; }

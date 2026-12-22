@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "select-fill",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "fill",
   "title": "Select fill material",
   "summary": "Nonplastic soil or aggregate from cuts, borrow pits or commercial sources, used as a foundation for subbase, for shoulders and as fill or backfill.",

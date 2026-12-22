@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "drainage-aggregate",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "drainage",
   "title": "Drainage aggregate",
   "summary": "Clean stone with few fines, placed around drains, behind walls and under slabs so water can move through it.",

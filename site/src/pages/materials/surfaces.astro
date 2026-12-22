@@ -17,12 +17,9 @@ const note = (c) => {
 
 // Playground loose fill: records with a CPSC depth, deepest protection first.
 const play = materials
-  .filter((m) => vals(m, 'playground_min_depth').length)
-  .map((m) => ({ m, depth: vals(m, 'playground_min_depth')[0], fall: vals(m, 'playground_fall_height')[0] }))
+  .filter((m) => vals(m, 'playground_fall_height').length)
+  .map((m) => ({ m, initial: vals(m, 'playground_initial_fill_depth')[0], depth: vals(m, 'playground_min_depth')[0], fall: vals(m, 'playground_fall_height')[0] }))
   .sort((a, b) => (b.fall?.high ?? -1) - (a.fall?.high ?? -1) || a.depth.low - b.depth.low);
-const compression = materials.flatMap((m) => vals(m, 'playground_compression'))[0];
-const initial = materials.flatMap((m) => vals(m, 'playground_initial_fill_depth'))[0];
-
 // Layer depths for sport, play and landscape uses.
 const USES = [
   ['Golf', ['putting-green-rootzone-mix', 'intermediate-layer-sand', 'putting-green-gravel', 'bunker-sand']],
@@ -49,9 +46,9 @@ for (const m of group) for (const s of m.related_standards || []) {
 standards.sort((a, b) => a.designation.localeCompare(b.designation));
 
 // Number the sources in reading order before rendering.
-const INAPPROPRIATE = { source: 'src-cpsc-325-2015', locator: 'Section 2.4, Appropriate and Inappropriate Surfacing lists', checked: '2026-12-16', read_from: 'official-document' };
-if (compression) note(compression.citation);
-for (const r of play) { note(r.depth.citation); if (r.fall) note(r.fall.citation); }
+const INAPPROPRIATE = { source: 'src-cpsc-325-2025', locator: '§2.4, pp. 15–17, surfacing types and loose-fill guidance', checked: '2026-12-22', read_from: 'official-document' };
+
+for (const r of play) { if (r.initial) note(r.initial.citation); note(r.depth.citation); if (r.fall) note(r.fall.citation); }
 note(INAPPROPRIATE);
 for (const u of uses) for (const r of u.rows) note(r.q.citation);
 for (const s of standards) note(s.stated_by);
@@ -70,32 +67,34 @@ const jsonld = {
   isAccessibleForFree: true,
 };
 ---
-<Base title="Playground mulch depth and sport surface materials, with sources" description="How deep playground wood chips, mulch, rubber, sand and pea gravel must be for a given fall height, and the layer depths for golf greens, bunkers, sports fields, infields, arenas and volleyball courts. Every number sourced." section="materials" jsonld={jsonld} crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Playground and sport surfaces']]}>
+<Base title="Playground and sport surface depths" description="Compare loose-fill installation depths and critical heights from CPSC Table 2 with product test requirements. Find layer depths for sports fields and courts." section="materials" jsonld={jsonld} crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Playground and sport surfaces']]}>
   <section class="section">
     <h1>Playground and sport surface materials</h1>
-    <p class="lede">How deep loose fill must be under playground equipment, and how deep each layer of a golf green, bunker, sports field, infield, arena or volleyball court is built. Each number links to its source and to the material's own page.</p>
+    <p class="lede">Compare loose-fill depths for playgrounds and layer thicknesses for golf greens, bunkers, fields, arenas and volleyball courts.</p>
     <p>Playground numbers come from the U.S. Consumer Product Safety Commission's public playground handbook. Few public agencies publish specs for sport surfaces, so most of those numbers come from extension services and each sport's governing body. They are guidance for planning. The project's own specification and the product's test data govern.</p>
   </section>
 
   <section class="section" style="padding-top: 0" id="playground">
-    <h2>Playground loose fill</h2>
-    <p>Minimum depth after the material has compressed from use and weathering, and the highest fall height that depth protects to.{compression && <> Loose fill compresses at least {valueText({ low: compression.low })} percent over time, so it goes in deeper: {initial && <>{initial.low} in of fill for 9 in compressed, in the handbook's example</>}.<sup><a href={`#src-${note(compression.citation)}`}>{note(compression.citation)}</a></sup></>}</p>
+    <h2>Playground depths for pea gravel, sand and mulch</h2>
+    <p><a href="/updates/playground-loose-fill/">How CPSC guidance changed in July 2025</a></p>
+    <p>For impact-tested products, use the manufacturer’s minimum depth and tested critical height. The CPSC’s July 2025 handbook gives the following depths for untested fill only when products with tested critical heights are unavailable.<sup><a href={`#src-${note(INAPPROPRIATE)}`}>{note(INAPPROPRIATE)}</a></sup></p>
     <div class="table-box">
       <table class="t">
-        <thead><tr><th scope="col">Material</th><th scope="col" class="num">Compressed depth</th><th scope="col" class="num">Protects to fall height</th><th scope="col">Conditions</th></tr></thead>
+        <thead><tr><th scope="col">Material</th><th scope="col">Installed</th><th scope="col">Maintained</th><th scope="col">Critical height</th></tr></thead>
         <tbody>
-          {play.map(({ m, depth, fall }) => (
+          {play.map(({ m, initial, depth, fall }) => (
             <tr>
-              <td><a href={`/materials/${m.id}/`}>{Cap(primaryName(m))}</a></td>
+              <td><a href={`/materials/${m.id}/`}>{m.id === 'shredded-wood-mulch' ? 'Wood mulch (non-CCA)' : m.id === 'play-sand' ? 'Sand' : Cap(primaryName(m))}</a></td>
+              <td class="num">{valueText(initial)} {unitText(initial.unit)}<sup><a href={`#src-${note(initial.citation)}`}>{note(initial.citation)}</a></sup></td>
               <td class="num">{valueText(depth)} {unitText(depth.unit)}<sup><a href={`#src-${note(depth.citation)}`}>{note(depth.citation)}</a></sup></td>
-              <td class="num">{fall ? <>{fall.high} {unitText(fall.unit)}<sup><a href={`#src-${note(fall.citation)}`}>{note(fall.citation)}</a></sup></> : 'From the maker\'s test data'}</td>
-              <td class="small">{depth.scope}</td>
+              <td class="num">{fall.high} {unitText(fall.unit)}<sup><a href={`#src-${note(fall.citation)}`}>{note(fall.citation)}</a></sup></td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="small muted">Engineered wood fiber and playground rubber products are rated by their makers from an impact test; ask for the critical height and fill depth. The handbook does not count grass, dirt, concrete or asphalt as protective surfacing.<sup><a href={`#src-${note(INAPPROPRIATE)}`}>{note(INAPPROPRIATE)}</a></sup></p>
+    <p class="small">Loose fill settles or moves during play. Restore the maintained depth, including where rubber shifts. Critical height is the fall height associated with that depth. These figures concern fall protection under equipment, not sandbox fill.</p>
+    <p class="small">Use <a href="/materials/engineered-wood-fiber/">engineered wood fiber</a> meeting ASTM F2075 and rubber mulch meeting ASTM F3012. CPSC advises against untested recycled tire mulch and untested recycled wood fiber on toddler playgrounds. Avoid wood treated with chromated copper arsenate (CCA) or of unknown treatment.<sup><a href={`#src-${note(INAPPROPRIATE)}`}>{note(INAPPROPRIATE)}</a></sup></p>
   </section>
 
   <section class="section" style="padding-top: 0" id="layers">

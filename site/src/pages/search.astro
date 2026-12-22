@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Search" description="Search materials, names, diagrams and standards." noindex>
+<Base title="Search" description="Search materials, state gradations, diagrams, field tools and standards." noindex>
   <section class="section">
     <h1>Search</h1>
     <form class="search-form" action="/search/" method="get" role="search" style="max-width: 640px">
       <label for="q-page" class="visually-hidden">Search</label>
-      <input id="q-page" name="q" type="search" placeholder="21A, Class 5, French drain" style="flex: 1 1 auto; width: auto" />
+      <input id="q-page" name="q" type="search" placeholder="21A, Class 5, French drain" style="flex: 1 1 auto; width: auto; min-width: 0" />
       <button class="btn teal" type="submit">Search</button>
     </form>
     <p id="s-status" class="small muted" aria-live="polite"></p>
@@ -15,33 +15,55 @@ import Base from '../layouts/Base.astro';
   </section>
   <script is:inline>
     (async () => {
-      const q = new URLSearchParams(location.search).get('q')?.trim() ?? '';
-      const input = document.getElementById('q-page'); input.value = q;
+      const input = document.getElementById('q-page');
+      input.value = new URLSearchParams(location.search).get('q')?.trim() ?? '';
       const status = document.getElementById('s-status'), list = document.getElementById('s-results');
-      if (!q) return;
-      const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-      const terms = norm(q).split(' ');
-      const squash = norm(q).replace(/ /g, '');
-      const items = await (await fetch('/search.json')).json();
-      const scored = items.map((it) => {
-        const t = norm(it.t), all = ` ${t} ${norm(it.x)} ${norm(it.k)} `;
-        if (!terms.every((w) => all.includes(` ${w}`)) && !t.replace(/ /g, '').includes(squash)) return null;
-        let s = 0;
-        if (t === norm(q)) s += 10;
-        if (t.replace(/ /g, '').includes(squash)) s += 5;
-        terms.forEach((w) => { if (t.includes(w)) s += 2; });
-        if (it.k === 'Name' || it.k === 'Material' || it.k === 'Diagram') s += 3;
-        return { it, s };
-      }).filter(Boolean).sort((a, b) => b.s - a.s);
-      const seen = new Set();
-      const out = scored.filter(({ it }) => !seen.has(it.u + it.t) && seen.add(it.u + it.t)).slice(0, 40);
-      status.textContent = out.length ? `${out.length} result${out.length > 1 ? 's' : ''} for "${q}"` : `Nothing found for "${q}".`;
-      for (const { it } of out) {
-        const li = document.createElement('li');
-        const a = document.createElement('a'); a.href = it.u; a.textContent = it.t;
-        const k = document.createElement('div'); k.className = 'small muted'; k.textContent = it.k;
-        li.append(a, k); list.append(li);
+      const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      let index;
+      try {
+        const response = await fetch('/search.json');
+        if (!response.ok) throw new Error();
+        index = (await response.json()).map(it => {
+          const t = norm(it.t);
+          return { it, t, compact: t.replace(/ /g, ''), all: ` ${t} ${norm(it.x)} ${norm(it.k)} ` };
+        });
+      } catch {
+        status.textContent = 'Search could not load. Reload the page to try again.';
+        return;
       }
+      function search() {
+        const q = input.value.trim();
+        list.replaceChildren();
+        const query = norm(q).replace(/^what is (?:a |the )?/, '');
+        if (!query) { status.textContent = q ? 'Enter a name or number.' : ''; return; }
+        const terms = query.split(' ');
+        const squash = query.replace(/ /g, '');
+        const scored = index.map(({ it, t, compact, all }) => {
+          // A number must match a complete token. Never confuse #57 with #357.
+          if (terms.some(w => /^\d+$/.test(w) && !all.includes(` ${w} `) && compact !== squash)) return null;
+          if (!terms.every(w => all.includes(` ${w}`)) && !compact.includes(squash)) return null;
+          let s = t.startsWith(query + ' ') ? 4 : 0;
+          if (t === query) s += 10;
+          if (compact.includes(squash)) s += 5;
+          terms.forEach(w => {
+            if (t.includes(w)) s += 2;
+            if (all.includes(` ${w} `)) s += 2;
+          });
+          if (it.k === 'Name' || it.k === 'Material' || it.k === 'Diagram') s += 3;
+          return { it, s };
+        }).filter(Boolean).sort((a, b) => b.s - a.s);
+        const seen = new Set();
+        const out = scored.filter(({ it }) => !seen.has(it.u) && seen.add(it.u)).slice(0, 40);
+        status.textContent = out.length ? `${out.length} result${out.length > 1 ? 's' : ''} for "${q}"` : `Nothing found for "${q}".`;
+        for (const { it } of out) {
+          const li = document.createElement('li');
+          const a = document.createElement('a'); a.href = it.u; a.textContent = it.t;
+          const k = document.createElement('div'); k.className = 'small muted'; k.textContent = it.k;
+          li.append(a, k); list.append(li);
+        }
+      }
+      input.addEventListener('input', search);
+      search();
     })();
   </script>
 </Base>

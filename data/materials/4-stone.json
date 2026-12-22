@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "4-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Size No. 4 coarse aggregate",
   "summary": "A coarse, single-size crushed stone or gravel with almost no fines. Sold as washed or clean stone; each state prints its own band.",

@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "geotextile-nonwoven",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "geosynthetic",
   "title": "Non-woven geotextile",
   "summary": "A felt-like geotextile made of fibers bonded by needle-punching or heat. Water passes through it readily, so it is used as a filter around drains and to keep soil out of stone.",

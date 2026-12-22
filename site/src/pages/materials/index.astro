@@ -1,4 +1,5 @@
 ---
+import { picture } from '../../lib/gallery.js';
 import Base from '../../layouts/Base.astro';
 import { materials, primaryName, CATEGORIES, SIZE_ORDER, sizeNumber } from '../../lib/data.js';
 
@@ -10,42 +11,136 @@ const groups = CATEGORIES.map(([key, label, blurb]) => ({
   key, label, blurb,
   items: materials.filter((m) => m.category === key).sort((a, b) => order(a) - order(b) || primaryName(a).localeCompare(primaryName(b))),
 })).filter((g) => g.items.length);
-const places = (m) => {
-  const j = new Set((m.names.spec || []).map((s) => s.jurisdiction));
-  const st = [...j].filter((x) => x.startsWith('US-')).length;
-  const other = j.size - st;
-  return [st && `${st} ${st === 1 ? 'state' : 'states'}`, other && `${other} other ${other === 1 ? 'place' : 'places'}`].filter(Boolean).join(' and ');
-};
-const bands = (m) => (m.gradations || []).length;
-const nums = (m) => Object.values(m.properties || {}).reduce((n, l) => n + l.length, 0);
-const Cap = (s) => s.replace(/^./, (c) => c.toUpperCase());
+const keywords = (m) => [
+  m.title, ...m.names.consumer.map(n => n.name), ...(m.names.trade || []).map(n => n.name),
+  ...(m.names.spec || []).map(n => n.designation),
+].join(' ');
+const texture = (m) => picture(`material-${m.id}`) || picture(`texture-${m.id}`);
 ---
-<Base title="Types of aggregate: stone, sand, gravel and base" description={`${materials.length} aggregates and related materials with what each one is, its size band by state and what it is called. Every number sourced.`} section="materials" crumbs={[['Home', '/'], ['Materials']]}>
-  <section class="section">
-    <h1>Types of aggregate</h1>
-    <p class="lede">{materials.length} materials, one page each: what it is, its size band from the agency specs, what it is called in each state, and where every number comes from. Where no public spec has been read, the page has a description and no numbers. Mulch, soil and the sand and gravel built into playgrounds and sports fields follow the aggregates.</p>
-    <div class="btn-row">
-      <a class="btn" href="/sizes/">Stone size chart</a>
-      <a class="btn" href="/materials/surfaces/">Playground and sport surfaces</a>
-      {groups.map((g) => <a class="btn ghost" href={`#${g.key}`}>{g.label}</a>)}
+<Base title="Aggregate types and material specifications" description={`Browse ${materials.length} materials by name, stone number or specification. Compare gradations, uses and regional names for gravel, sand, base and landscape materials.`} section="materials" crumbs={[['Home', '/'], ['Materials']]}>
+  <header class="wrap intro" id="catalog">
+    <div>
+      <h1>Types of aggregate</h1>
+      <p class="lede">Find names, uses and specifications for {materials.length} materials.</p>
     </div>
-  </section>
-  {groups.map((g) => (
-    <section class="section" style="padding-top: 0" id={g.key}>
-      <h2>{g.label}</h2>
-      <p class="small muted">{g.blurb}</p>
-      <div class="cards">
-        {g.items.map((m) => (
-          <a class="card" href={`/materials/${m.id}/`}>
-            <h3>{Cap(primaryName(m))}</h3>
-            <span>{m.summary}</span>
-            <span class="small muted">{(m.names.spec || []).length ? `${m.names.spec.length} spec ${m.names.spec.length === 1 ? 'name' : 'names'} in ${places(m)}, ${bands(m)} ${bands(m) === 1 ? 'band' : 'bands'}.` : nums(m) ? `${nums(m)} sourced ${nums(m) === 1 ? 'number' : 'numbers'}, no state spec name yet.` : 'Description only, no sourced numbers yet.'} {m.status === 'draft' ? 'Draft' : 'Reviewed'}.</span>
-          </a>
+    <nav aria-label="Material guides">
+      <a href="/sizes/">Stone size chart</a>
+      <a href="/materials/surfaces/">Playground and sport surfaces</a>
+    </nav>
+  </header>
+  <div class="wrap directory">
+    <nav class="categories" aria-label="Material categories">
+      <strong>Browse by category</strong>
+      {groups.map(g => <a href={`#${g.key}`}>{g.label}<span>{g.items.length}</span></a>)}
+    </nav>
+    <div>
+      <div class="controls" hidden>
+        <label class="visually-hidden" for="filter-materials">Filter by material, size or spec name</label>
+        <input type="search" id="filter-materials" placeholder="Filter by name or size (#57, 21A)" aria-controls="results" />
+        <select id="group-select" aria-label="Jump to a category">
+          <option value="">Browse by category</option>
+          {groups.map(g => <option value={g.key}>{g.label} ({g.items.length})</option>)}
+        </select>
+        <span role="status" class="small muted"></span>
+      </div>
+      <div id="results">
+        {groups.map(g => (
+          <section id={g.key}>
+            <h2>{g.label}</h2>
+            <p class="muted">{g.blurb}</p>
+            {g.items.map(m => {
+              const pic = texture(m);
+              return (
+                <a href={`/materials/${m.id}/`} class="material-row" data-names={keywords(m)}>
+                  {pic && <span class="sample"><img src={pic.svg} loading="lazy" width={pic.width} height={pic.height} alt="" /></span>}
+                  <div>
+                    <h3>{primaryName(m).replace(/^./, c => c.toUpperCase())}</h3>
+                    <p>{m.summary}</p>
+                  </div>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              );
+            })}
+            <a href="#catalog" class="small back">Back to categories ↑</a>
+          </section>
         ))}
       </div>
-    </section>
-  ))}
-  <section class="section" style="padding-top: 0">
-    <p class="small muted">To add a material or a public spec for one of these, see <a href="/contribute/">Contribute</a>.</p>
-  </section>
+      <p class="small"><a href="/contribute/">Suggest a material or specification</a></p>
+    </div>
+  </div>
 </Base>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('.controls')!;
+  const filter = controls.querySelector('input')!;
+  const jump = controls.querySelector('select')!;
+  const status = controls.querySelector('[role=status]')!;
+  const sections = document.querySelectorAll<HTMLElement>('#results section');
+  const words = (value: string): string[] => value.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.material-row'), row => ({
+    row, names: words(row.dataset.names!),
+  }));
+  function update() {
+    const terms = words(filter.value);
+    let count = 0;
+    for (const {row, names} of rows) {
+      row.hidden = !terms.every(term => names.some(word => /^\d+$/.test(term) ? word === term : word.startsWith(term)));
+      if (!row.hidden) count++;
+    }
+    sections.forEach(s => { s.hidden = !s.querySelector('.material-row:not([hidden])'); });
+    status.textContent = !terms.length ? '' : count ? `${count} matching material${count === 1 ? '' : 's'}` : 'No matches. Try another name or clear the filter.';
+  }
+  function reset() {
+    filter.value = '';
+    update();
+  }
+  filter.addEventListener('input', update);
+  document.querySelectorAll('.categories a').forEach(link => link.addEventListener('click', reset));
+  jump.addEventListener('change', () => {
+    if (!jump.value) return;
+    reset();
+    location.hash = jump.value;
+    jump.value = '';
+  });
+  window.addEventListener('pageshow', update);
+  controls.hidden = false;
+</script>
+
+<style>
+  .intro, .intro nav, .material-row, .categories a { display: flex; align-items: center; gap: 18px; }
+  .intro { justify-content: space-between; flex-wrap: wrap; padding-block: 30px; }
+  .intro p { margin-top: 8px; color: var(--oa-muted); }
+  .intro nav { flex-wrap: wrap; gap: 4px 22px; }
+  .intro a, .back { text-underline-offset: 4px; }
+  .directory { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); }
+  .categories { align-self: start; font-size: 15px; }
+  .categories strong { display: block; padding: 12px 0; border-block: 1px solid var(--oa-line-2); margin-bottom: 8px; }
+  .categories a { justify-content: space-between; text-decoration: none; min-height: 36px; color: var(--oa-ink); }
+  .categories span { color: var(--oa-muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+  .categories a:hover, .material-row:hover h3 { color: var(--oa-teal-text); text-decoration: underline; text-underline-offset: 4px; }
+  .controls:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 24px; }
+  input, select { font: inherit; color: inherit; background: white; border: 1px solid var(--oa-line-2); border-radius: 4px; min-height: 48px; padding: 8px 14px; width: 100%; }
+  input { max-width: 520px; }
+  select, .controls span:empty, [hidden] { display: none; }
+  section { scroll-margin-top: 16px; margin-bottom: 48px; }
+  section > p { margin: 6px 0 14px; }
+  .material-row { text-decoration: none; color: inherit; border-top: 1px solid var(--oa-line); padding-block: 18px; }
+  .material-row h3 { color: var(--oa-teal-text); margin-bottom: 4px; }
+  .sample { flex: none; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; }
+  /* Frame the stone field above the caption and scale bar on the full-size plate. */
+  .sample img { display: block; max-width: none; width: 200%; height: auto; margin: -28% 0 0 -50%; }
+  .arrow { margin-left: auto; color: var(--oa-teal-text); font-size: 22px; }
+  .back { display: inline-block; padding-block: 10px; }
+  @media (max-width: 820px) {
+    .directory { display: block; }
+    .directory:has(.controls:not([hidden])) .categories { display: none; }
+    .intro { padding-block: 20px; gap: 10px; }
+    .intro nav { font-size: 15px; gap: 4px 14px; }
+    input { max-width: none; }
+    select { display: block; }
+    .material-row { align-items: flex-start; gap: 12px; }
+    .sample { width: 54px; height: 54px; }
+    .arrow { display: none; }
+    .material-row p { font-size: 15px; }
+  }
+</style>

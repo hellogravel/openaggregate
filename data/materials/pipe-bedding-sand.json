@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "pipe-bedding-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Pipe bedding sand",
   "summary": "Sand placed under and around buried pipe to support it evenly.",

@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "arena-footing-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Arena footing sand",
   "summary": "Sand used as the top layer of a horse riding arena, alone or with additives, over a compacted base. Hard, angular-to-rounded mineral sand that resists breaking down lasts longest.",

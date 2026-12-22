@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-labelledby="title" lang="es">
+  <title id="title">Deja libre la base del tronco</title>
+  <defs>
+    <pattern id="soil" width="43" height="21" patternUnits="userSpaceOnUse">
+      <rect width="43" height="21" fill="#e8d6b9"/>
+      <path d="M2 5h8m17 10h12m-22-4h4" stroke="#b49872" stroke-width="2"/>
+    </pattern>
+    <pattern id="sand" width="14" height="15" patternUnits="userSpaceOnUse">
+      <rect width="14" height="15" fill="#f6dfb3"/>
+      <path d="M2 5h2m5 5h3m-10 4h1" stroke="#b38245" stroke-width="2"/>
+    </pattern>
+    <pattern id="chips" width="44" height="22" patternUnits="userSpaceOnUse">
+      <rect width="44" height="22" fill="#81512e"/>
+      <path d="M0 4l12 5m10 8 14-3M14 4h22M1 16l10-2" stroke="#d89b63" stroke-width="4"/>
+      <path d="m23 10 6-1m8-1 7 4m-30 6 5-3" stroke="#af6d3f" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="#fcfdfc"/>
+  <g font-family="Arial, sans-serif" font-size="19" fill="#1e2a2e">
+    <text x="20" y="33" font-size="23" font-weight="bold">Deja libre la base del tronco</text>
+    <path d="M88 191C34 178 38 96 101 107C113 57 166 47 201 73C232 39 289 49 312 96C372 87 401 147 354 188C321 219 280 194 264 208C228 237 170 211 155 196C130 206 109 201 88 191Z" fill="#97b898"/>
+    <path d="M66 179Q82 155 99 168Q110 123 149 149Q174 104 214 144Q258 112 290 149Q324 125 344 161Q370 164 354 188C321 219 280 194 264 208C228 237 170 211 155 196C130 206 109 201 88 191Z" fill="#598669"/>
+    <g fill="none" stroke="#315940" stroke-width="2.6" stroke-linecap="round">
+      <path d="M143 98q10 8 21-2m94 15q9-8 18-2M84 133q8 7 16-2m162 51q13-9 23 1m17-58q10 9 21-2m-213 43q11-7 19 0"/>
+    </g>
+    <path d="M20 330H620V413H20Z" fill="url(#soil)"/>
+    <path d="M119 330Q134 412 218 406Q303 408 315 330Z" fill="#c6a378"/>
+    <path d="M171 330Q206 310 205 264L204 214L141 133L205 192L214 100L226 193L292 138L229 217L229 265Q227 312 267 330Z" fill="#886044"/>
+    <g stroke="#886044" fill="none" stroke-width="5" stroke-linecap="round">
+      <path d="M212 319q-15 35-82 46m104-50q12 23 60 42m-86-32q-4 34-39 55m58-53q1 28 36 56M150 361l-24 21m116-11 2 20m-50-38-22-1"/>
+    </g>
+    <path d="M20 299H141L152 330H20ZM282 299H407V330H273Z" fill="url(#chips)"/>
+    <path d="M20 330H620" stroke="#77593e" stroke-width="1.5"/>
+    <path d="M49 157V299M379 157V299" stroke="#17786b" stroke-dasharray="5 5" stroke-width="2.5"/>
+    <g fill="none" stroke="#34464b" stroke-width="1.6"><path d="M379 142H438M247 306L344 242H438M415 299h12m-6 0v31m-6 0h12"/></g>
+    <g font-weight="bold">
+      <text x="443" y="135">Borde de la copa</text>
+      <text x="443" y="224">Base del tronco</text>
+      <text x="443" y="306">2–3 pulg de</text>
+      <text x="443" y="327">acolchado</text>
+    </g>
+    <text x="443" y="159">Línea de goteo</text>
+    <text x="443" y="253">Deja un espacio</text>
+    <text x="443" y="383">Suelo</text>
+    <g font-size="14" fill="#4a5a58">
+      <text x="20" y="445">Esquema · UNH Extension, Planting and Mulching Trees and Shrubs, diagrama 1</text>
+      <text x="20" y="467">OpenAggregate (openaggregate.org) · CC BY 4.0</text>
+    </g>
+  </g>
+</svg>

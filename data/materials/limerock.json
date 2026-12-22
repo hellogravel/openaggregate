@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "limerock",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Limerock base material",
   "summary": "Soft, partly consolidated limestone of marine origin, dug in Florida and used as a road base and stabilized base. Florida tests it by its Limerock Bearing Ratio (LBR) rather than by a full sieve band.",

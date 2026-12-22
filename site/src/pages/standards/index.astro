@@ -6,7 +6,7 @@ import { placeName } from '../../lib/states.js';
 const SCOPES = ['state', 'provincial', 'federal', 'national', 'international'];
 const rows = [...standards].sort((a, b) => SCOPES.indexOf(a.scope) - SCOPES.indexOf(b.scope) || placeName(a.jurisdiction).localeCompare(placeName(b.jurisdiction)) || a.title.localeCompare(b.title));
 const count = (f) => standards.filter(f).length;
-const states = new Set(standards.filter((s) => s.scope === 'state' && s.jurisdiction.startsWith('US-') && s.access !== 'unknown').map((s) => s.jurisdiction)).size;
+const states = new Set(standards.filter((s) => s.scope === 'state' && s.jurisdiction.startsWith('US-') && s.jurisdiction !== 'US-DC' && s.access !== 'unknown').map((s) => s.jurisdiction)).size;
 const linkText = (s) => (s.access === 'paid' ? (s.link_checked ? 'Store page' : 'Publisher store') : s.url?.endsWith('.pdf') ? 'Open PDF' : 'Open');
 const jsonld = {
   '@context': 'https://schema.org',
@@ -20,9 +20,10 @@ const jsonld = {
   distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/downloads/standards.csv', Astro.site).href }],
 };
 ---
-<Base title="Aggregate standards and specifications: every state, federal and international" description="Every state DOT spec book plus federal, national and international aggregate standards. Free ones linked, paid ones marked with a store link." section="standards" jsonld={jsonld} crumbs={[['Home', '/'], ['Standards']]}>
+<Base title="Aggregate standards and specifications" description="Every state DOT spec book plus federal, national and international aggregate standards. Free ones linked, paid ones marked with a store link." section="standards" jsonld={jsonld} crumbs={[['Home', '/'], ['Standards']]}>
   <section class="section">
     <h1>Aggregate standards and specifications</h1>
+    <p><a href="/updates/">Specification updates</a> · Edition changes, effective dates and corrections by agency.</p>
     <p class="lede">A spec book is where a state's transportation agency prints the sizes and gradings it buys. States copy some tables from national standards and write their own for base, so names and bands differ. Free documents are linked. Paid national and international standards are listed with a store link: we never quote them, and our numbers cite the free state books instead.</p>
     <div class="facts" style="max-width: 760px">
       <div class="fact"><div class="k">Documents listed</div><div class="v">{standards.length}</div></div>
@@ -57,7 +58,7 @@ const jsonld = {
     <div class="table-box">
       <table class="t" id="std-table">
         <thead>
-          <tr><th scope="col">Where</th><th scope="col">Document</th><th scope="col">Edition</th><th scope="col">Covers</th><th scope="col">Access</th><th scope="col">Checked</th></tr>
+          <tr><th scope="col">Where</th><th scope="col">Document</th><th scope="col">Edition</th><th scope="col">Covers</th><th scope="col">Access</th><th scope="col">Link accessed</th></tr>
         </thead>
         <tbody>
           {rows.map((s) => (
@@ -71,17 +72,17 @@ const jsonld = {
               <td class="small">{s.edition ?? ''}</td>
               <td class="small">{s.covers ?? ''}</td>
               <td>
-                <span class={`badge ${s.access}`}>{s.access === 'free' ? 'Free' : s.access === 'paid' ? 'Paid' : 'Not found yet'}</span>
+                <span class={`badge ${s.access}`}>{s.access === 'free' ? 'Free' : s.access === 'paid' ? 'Paid' : 'See publisher'}</span>
                 {s.url && <div class="small"><a href={s.url} rel={s.access === 'paid' ? 'nofollow' : undefined}>{linkText(s)}</a></div>}
                 {s.access === 'paid' && <div class="small muted">Listed, not quoted</div>}
               </td>
-              <td class="small num">{s.link_checked ?? 'not yet'}</td>
+              <td class="small num">{s.link_checked ?? '—'}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="small muted">"Checked" is the date we opened the link. A paid row without a date links the publisher's store home; the product page is still to confirm. <a href="/contribute/">Report a newer edition</a>.</p>
+    <p class="small muted">Store links without an access date lead to the publisher’s catalog. <a href="/contribute/">Report a newer edition</a>.</p>
   </section>
   <script is:inline>
     (() => {

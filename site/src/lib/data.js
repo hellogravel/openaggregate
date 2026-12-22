@@ -102,10 +102,10 @@ export function topSieve(g) {
 
 export const READ_FROM = {
   'official-document': 'Read from the official document',
-  'older-edition': 'Read from an older official edition',
-  'agency-web-page': 'Read from an agency web page',
-  'unofficial-copy': 'Read from an unofficial copy; recheck against the official book',
-  'search-excerpt': 'Read from a search excerpt only; recheck against the official book',
+  'older-edition': 'Earlier edition',
+  'agency-web-page': 'Agency website',
+  'unofficial-copy': 'Third-party copy',
+  'search-excerpt': 'Search excerpt',
 };
 export const ROLE = {
   base: 'its main dense-graded road base',
@@ -135,7 +135,7 @@ export const CATEGORIES = [
   ['recycled', 'Recycled aggregate', 'Crushed concrete, asphalt and glass, where the governing spec allows them.'],
   ['manufactured', 'Manufactured aggregate', 'Slag and kiln-expanded lightweight aggregate.'],
   ['geosynthetic', 'Fabric, grid and cells', 'Geotextile fabric, geogrid and geocell placed with stone to separate, filter, stabilize or confine it. Agencies specify them by strength and opening size.'],
-  ['landscape', 'Landscape stone', 'Decorative stone sold mostly by appearance. Few public specs exist, so most of these have names and descriptions only.'],
+  ['landscape', 'Landscape stone', 'Decorative stone sold by color, shape and size.'],
   ['sport-surface', 'Sport and play surfaces', 'Sand, gravel and other fill built into golf greens and bunkers, ballfields, riding arenas and courts. Most numbers come from the sport\'s governing body or an extension service, since few agencies publish specs.'],
   ['mulch', 'Mulch', 'Wood, bark, needle and rubber mulch for beds, slopes and playgrounds.'],
   ['soil', 'Soil and compost', 'Topsoil and compost as state DOTs specify them for roadside planting.'],
@@ -178,7 +178,7 @@ export const PROPERTY = {
   // Keys without a term page: label only.
   layer_depth: ['Layer depth'],
   playground_min_depth: ['Playground depth, compressed'],
-  playground_fall_height: ['Playground fall height protected'],
+  playground_fall_height: ['Playground critical height'],
   playground_initial_fill_depth: ['Playground initial fill'],
   playground_compression: ['Compression over time'],
   particle_size: ['Particle size'],
@@ -227,7 +227,7 @@ const num = (x) => (Math.abs(x) >= 1000 ? x.toLocaleString('en-US') : String(x))
 export function valueText(q) {
   if (q.low !== undefined && q.high !== undefined) return q.low === q.high ? num(q.low) : `${num(q.low)} to ${num(q.high)}`;
   if (q.low !== undefined) return `at least ${num(q.low)}`;
-  return `at most ${num(q.high)}`;
+  return q.exclusive_high ? `less than ${num(q.high)}` : `at most ${num(q.high)}`;
 }
 export const KIND = {
   measured: 'measured',

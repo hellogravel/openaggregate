@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "caliche",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Caliche",
   "summary": "A natural, calcium-carbonate-cemented soil and rock dug in the arid Southwest, used for base and for unpaved roads, pads and driveways. Texas allows it as a flexible base material type; the grade on the plans still sets the band it must meet.",

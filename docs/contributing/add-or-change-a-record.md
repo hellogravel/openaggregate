@@ -58,7 +58,7 @@ Density, angle of repose, loose versus compacted depth and similar.
 1. File a [material issue](https://github.com/hellogravel/openaggregate/issues/new?template=material.yml) first, so a maintainer can agree the `id` and confirm it is not a name for an existing record.
 2. Copy `test/fixtures/valid.json` to `data/materials/<id>.json` and set `id` to the same value as the file name.
 3. Fill `title`, a one or two sentence `summary` in plain words, a `category` (listed in the [schema guide](../schema.md)), at least one consumer name and at least one cited spec name or property.
-4. Keep `status` as `draft`. Keep the `notice` text exactly as it is.
+4. Use `active` for a public record with a registered source under [0014](../project/decisions/0014-public-materials.md). Keep the `notice` text exactly as it is.
 
 ## Check and send
 
@@ -68,7 +68,7 @@ npm test
 npm run export   # optional: look at dist/names.csv to see your row
 ```
 
-Fix every error. Then open a pull request and fill in the template. A reviewer who is not you will check each value against its source with the [review checklist](review-checklist.md). When every value in a record has been checked, the reviewer or a maintainer sets `status` to `reviewed`.
+Fix errors and open the pull request. Include a link to the source and the section you used. Merge when checks pass.
 
 ## Changing an existing value
 

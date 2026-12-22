@@ -131,8 +131,8 @@
       "edition": "2005 Edition (section print PDF)",
       "covers": "aggregate base, coarse and fine aggregate sizes, riprap (varies by state)",
       "access": "free",
-      "url": "https://www.hidot.hawaii.gov/highways/files/2013/01/703A__Aggregates__Print.pdf",
-      "link_checked": "2026-12-04"
+      "url": "https://hidot.hawaii.gov/highways/files/2013/01/703A__Aggregates__Print.pdf",
+      "link_checked": "2026-12-22"
     },
     {
       "id": "src-iowadot-gs-appendix",
@@ -279,16 +279,16 @@
       "link_checked": "2026-12-04"
     },
     {
-      "id": "src-mndot-std-specs-2020",
+      "id": "src-mndot-std-specs-2025",
       "scope": "state",
       "jurisdiction": "US-MN",
       "publisher": "Minnesota Department of Transportation",
-      "title": "Standard Specifications for Construction, 2020 Edition",
-      "edition": "2020 Edition. The 2025 edition governs most projects let on or after 22 Oct 2025 and was not read.",
+      "title": "Standard Specifications for Construction, 2025 Edition",
+      "edition": "2025 Edition, effective for most projects let on or after Oct. 22, 2025",
       "covers": "aggregate base, coarse and fine aggregate sizes, riprap (varies by state)",
       "access": "free",
-      "url": "https://mdl.mndot.gov/_flysystem/fedora/2023-03/2020-standard-specifications-for-construction-volume-1.pdf",
-      "link_checked": "2026-12-04"
+      "url": "https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=38774551",
+      "link_checked": "2026-12-16"
     },
     {
       "id": "src-modot-std-specs-2025",
@@ -416,12 +416,12 @@
       "scope": "state",
       "jurisdiction": "US-NY",
       "publisher": "New York State Department of Transportation",
-      "title": "Standard Specifications (USC), Section 733-04 Subbase Course",
-      "edition": "USC specifications; Section 733 is in Volume 4, not read in the 2026 edition",
+      "title": "Standard Specifications (USC), Volume 4, Materials",
+      "edition": "January 1, 2026",
       "covers": "aggregate base, coarse and fine aggregate sizes, riprap (varies by state)",
       "access": "free",
-      "url": "https://www.dot.ny.gov/main/business-center/engineering/specifications/english-spec-repository/2026_5_specs_usc_tc_vol2.pdf",
-      "link_checked": "2026-12-04"
+      "url": "https://dot.ny.gov/business/standards/specifications",
+      "link_checked": "2026-12-22"
     },
     {
       "id": "src-odot-oh-cms-2023",
@@ -528,7 +528,7 @@
       "edition": "2024 Standard Specifications",
       "covers": "aggregate base, coarse and fine aggregate sizes, riprap (varies by state)",
       "access": "free",
-      "url": "https://ftp.txdot.gov/pub/txdot-info/cmd/cserve/specs/2024/standard/s247.pdf",
+      "url": "https://www.txdot.gov/content/dam/docs/specifications/2024/spec-book-0924.pdf#page=174",
       "link_checked": "2026-12-16"
     },
     {
@@ -616,15 +616,15 @@
       "link_checked": "2026-12-04"
     },
     {
-      "id": "gap-dc-ddot",
+      "id": "src-ddot-std-specs-2013",
       "scope": "state",
       "jurisdiction": "US-DC",
       "publisher": "District Department of Transportation",
       "title": "Standard Specifications for Highways and Structures",
-      "edition": "to confirm",
-      "access": "unknown",
-      "access_note": "Expected to be free; not yet confirmed.",
-      "note": "Gap: not yet found and read."
+      "edition": "2013 Edition",
+      "access": "free",
+      "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/DDOT_StandardSpecificationsHighwaysStructures_2013.pdf",
+      "link_checked": "2026-12-16"
     },
     {
       "id": "fhwa-fp-24",
@@ -690,8 +690,7 @@
       "edition": "M 43-05 (2022)",
       "covers": "the size numbers (AASHTO twin of D448)",
       "access": "paid",
-      "url": "https://store.transportation.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.transportation.org/"
     },
     {
       "id": "astm-d2940",
@@ -726,7 +725,6 @@
       "publisher": "ASTM International",
       "designation": "ASTM C33/C33M",
       "title": "Standard Specification for Concrete Aggregates",
-      "edition": "current edition to confirm",
       "covers": "concrete sand, coarse aggregate for concrete",
       "access": "paid",
       "url": "https://store.astm.org/c0033_c0033m-18.html",
@@ -740,11 +738,9 @@
       "publisher": "AASHTO",
       "designation": "AASHTO M 6",
       "title": "Fine Aggregate for Hydraulic Cement Concrete",
-      "edition": "to confirm",
       "covers": "concrete sand",
       "access": "paid",
-      "url": "https://store.transportation.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.transportation.org/"
     },
     {
       "id": "aashto-m80",
@@ -756,8 +752,7 @@
       "edition": "M 80-13 (2021)",
       "covers": "coarse aggregate for concrete",
       "access": "paid",
-      "url": "https://store.transportation.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.transportation.org/"
     },
     {
       "id": "astm-c144",
@@ -766,11 +761,9 @@
       "publisher": "ASTM International",
       "designation": "ASTM C144",
       "title": "Standard Specification for Aggregate for Masonry Mortar",
-      "edition": "to confirm",
       "covers": "masonry sand",
       "access": "paid",
-      "url": "https://store.astm.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.astm.org/"
     },
     {
       "id": "aashto-m45",
@@ -782,8 +775,7 @@
       "edition": "M 45-16 (2024)",
       "covers": "masonry sand",
       "access": "paid",
-      "url": "https://store.transportation.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.transportation.org/"
     },
     {
       "id": "astm-d6092",
@@ -818,11 +810,9 @@
       "publisher": "AASHTO",
       "designation": "AASHTO T 27",
       "title": "Sieve Analysis of Fine and Coarse Aggregates",
-      "edition": "to confirm",
       "covers": "sieve analysis",
       "access": "paid",
-      "url": "https://store.transportation.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.transportation.org/"
     },
     {
       "id": "astm-e11",
@@ -831,11 +821,9 @@
       "publisher": "ASTM International",
       "designation": "ASTM E11",
       "title": "Standard Specification for Woven Wire Test Sieve Cloth and Test Sieves",
-      "edition": "to confirm",
       "covers": "sieve sizes",
       "access": "paid",
-      "url": "https://store.astm.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.astm.org/"
     },
     {
       "id": "astm-c29",
@@ -844,11 +832,9 @@
       "publisher": "ASTM International",
       "designation": "ASTM C29/C29M",
       "title": "Standard Test Method for Bulk Density (Unit Weight) and Voids in Aggregate",
-      "edition": "to confirm",
       "covers": "bulk density",
       "access": "paid",
-      "url": "https://store.astm.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.astm.org/"
     },
     {
       "id": "aashto-t19",
@@ -857,11 +843,9 @@
       "publisher": "AASHTO",
       "designation": "AASHTO T 19",
       "title": "Bulk Density (Unit Weight) and Voids in Aggregate",
-      "edition": "to confirm",
       "covers": "bulk density",
       "access": "paid",
-      "url": "https://store.transportation.org/",
-      "note": "Store product link to confirm."
+      "url": "https://store.transportation.org/"
     },
     {
       "id": "opss-1010",
@@ -870,11 +854,10 @@
       "publisher": "Ontario Ministry of Transportation",
       "designation": "OPSS.PROV 1010",
       "title": "Material Specification for Aggregates - Base, Subbase, Select Subgrade, and Backfill Material",
-      "edition": "to confirm",
       "covers": "Granular A, B, M, O, S",
       "access": "free",
-      "url": "https://www.library.mto.gov.on.ca/SydneyPLUS/TechPubs/",
-      "note": "Official MTO library item link to confirm. Toronto amendment TS 1010: https://www.toronto.ca/wp-content/uploads/2024/10/8e00-ecs-specs-roadspecs-TS-1010-Sep2024.pdf"
+      "url": "https://www.library.mto.gov.on.ca/SydneyPLUS/TechPubs/Portal/tp/opsViews.aspx?lang=en-US",
+      "note": "Toronto amendment TS 1010: https://www.toronto.ca/wp-content/uploads/2024/10/8e00-ecs-specs-roadspecs-TS-1010-Sep2024.pdf"
     },
     {
       "id": "csa-a23-1",
@@ -883,11 +866,10 @@
       "publisher": "CSA Group",
       "designation": "CSA A23.1/A23.2",
       "title": "Concrete materials and methods of concrete construction / Test methods",
-      "edition": "A23.1:19 (newer edition to confirm)",
+      "edition": "A23.1:19",
       "covers": "concrete aggregate gradings",
       "access": "paid",
-      "url": "https://www.csagroup.org/store/",
-      "note": "Store product link to confirm."
+      "url": "https://www.csagroup.org/store/"
     },
     {
       "id": "uk-mchw-803",
@@ -923,11 +905,9 @@
       "publisher": "CEN / BSI",
       "designation": "BS EN 13285",
       "title": "Unbound mixtures. Specifications",
-      "edition": "to confirm",
       "covers": "unbound mixture gradings (Type 1 family)",
       "access": "paid",
-      "url": "https://knowledge.bsigroup.com/",
-      "note": "Store product link to confirm."
+      "url": "https://knowledge.bsigroup.com/"
     },
     {
       "id": "bs-en-12620",
@@ -936,11 +916,9 @@
       "publisher": "CEN / BSI",
       "designation": "BS EN 12620",
       "title": "Aggregates for concrete",
-      "edition": "to confirm",
       "covers": "concrete sand and coarse aggregate",
       "access": "paid",
-      "url": "https://knowledge.bsigroup.com/",
-      "note": "Store product link to confirm."
+      "url": "https://knowledge.bsigroup.com/"
     },
     {
       "id": "bs-en-13139",
@@ -949,11 +927,9 @@
       "publisher": "CEN / BSI",
       "designation": "BS EN 13139",
       "title": "Aggregates for mortar",
-      "edition": "to confirm",
       "covers": "masonry and building sand",
       "access": "paid",
-      "url": "https://knowledge.bsigroup.com/",
-      "note": "Store product link to confirm."
+      "url": "https://knowledge.bsigroup.com/"
     },
     {
       "id": "bs-en-13383-1",
@@ -975,11 +951,9 @@
       "publisher": "CEN / BSI",
       "designation": "BS EN 933-1",
       "title": "Tests for geometrical properties of aggregates. Determination of particle size distribution. Sieving method",
-      "edition": "to confirm",
       "covers": "sieve analysis",
       "access": "paid",
-      "url": "https://knowledge.bsigroup.com/",
-      "note": "Store product link to confirm."
+      "url": "https://knowledge.bsigroup.com/"
     },
     {
       "id": "iso-3310-1",
@@ -988,11 +962,9 @@
       "publisher": "ISO",
       "designation": "ISO 3310-1",
       "title": "Test sieves. Technical requirements and testing. Part 1: Test sieves of metal wire cloth",
-      "edition": "to confirm",
       "covers": "sieve sizes (metric)",
       "access": "paid",
-      "url": "https://www.iso.org/",
-      "note": "Store product link to confirm."
+      "url": "https://www.iso.org/"
     },
     {
       "id": "tfnsw-3051",

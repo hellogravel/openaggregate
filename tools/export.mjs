@@ -10,7 +10,7 @@ if (errors.length) {
   console.error(`Refusing to export: ${errors.length} validation error(s). Run npm run validate.`);
   process.exit(1);
 }
-const { sources, sieves, standards, crosswalk, terms, soilTexture, materials } = loadData();
+const { sources, sieves, standards, crosswalk, terms, soilTexture, sizeSystems, materials } = loadData();
 const records = materials.map((m) => m.record);
 const sieveLabel = new Map(sieves.sieves.map((s) => [s.id, s.label]));
 const NOTICE = records[0]?.notice ?? '';
@@ -44,6 +44,7 @@ writeFileSync(
       standards: standards.standards,
       crosswalk: crosswalk.rows,
       terms: terms.terms,
+      size_systems: sizeSystems.states,
       soil_texture: { separates: soilTexture.separates, classes: soilTexture.classes },
     },
     null,
@@ -87,18 +88,18 @@ for (const r of records)
     for (const row of g.sieves)
       grad.push({
         material_id: r.id, spec_key: g.spec, jurisdiction: spec.jurisdiction, designation: spec.designation, basis: g.basis, system: g.system, derivation: g.derivation || 'as-printed',
-        sieve: row.sieve, sieve_label: sieveLabel.get(row.sieve), min_pct_passing: row.min, max_pct_passing: row.max,
+        sieve: row.sieve, sieve_label: sieveLabel.get(row.sieve), min_pct_passing: row.min, max_pct_passing: row.max, spec_note: spec.note,
         source_id: g.citation.source, source_url: srcUrl.get(g.citation.source), locator: g.citation.locator, checked: g.citation.checked, read_from: g.citation.read_from,
       });
   }
-writeCsv('gradations.csv', ['material_id', 'spec_key', 'jurisdiction', 'designation', 'basis', 'system', 'derivation', 'sieve', 'sieve_label', 'min_pct_passing', 'max_pct_passing', 'source_id', 'source_url', 'locator', 'checked', 'read_from'], grad);
+writeCsv('gradations.csv', ['material_id', 'spec_key', 'jurisdiction', 'designation', 'basis', 'system', 'derivation', 'sieve', 'sieve_label', 'min_pct_passing', 'max_pct_passing', 'source_id', 'source_url', 'locator', 'checked', 'read_from', 'spec_note'], grad);
 
 const props = [];
 for (const r of records)
   for (const [key, list] of Object.entries(r.properties || {}))
     for (const q of list)
-      props.push({ material_id: r.id, property: key, low: q.low, high: q.high, unit: q.unit, kind: q.kind || 'measured', scope: q.scope, source_id: q.citation.source, source_url: srcUrl.get(q.citation.source), locator: q.citation.locator, checked: q.citation.checked });
-writeCsv('properties.csv', ['material_id', 'property', 'low', 'high', 'unit', 'kind', 'scope', 'source_id', 'source_url', 'locator', 'checked'], props);
+      props.push({ material_id: r.id, property: key, low: q.low, high: q.high, exclusive_high: q.exclusive_high, unit: q.unit, kind: q.kind || 'measured', scope: q.scope, source_id: q.citation.source, source_url: srcUrl.get(q.citation.source), locator: q.citation.locator, checked: q.citation.checked });
+writeCsv('properties.csv', ['material_id', 'property', 'low', 'high', 'unit', 'kind', 'scope', 'source_id', 'source_url', 'locator', 'checked', 'exclusive_high'], props);
 
 writeCsv('sources.csv', ['id', 'title', 'publisher', 'jurisdiction', 'type', 'edition', 'url', 'accessed'], sources.sources);
 

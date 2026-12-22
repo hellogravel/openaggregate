@@ -388,7 +388,7 @@ export interface VolumeEquivalenceSpecs {
 /**
  * Unit weight: Ohio DOT Construction & Material Specifications (2023, online 07/17/2026),
  * Table 410.06-1 conversion weight for gravel Nos. 4 and 57: 2,500 lb per cubic yard.
- * https://www.dot.state.oh.us/Divisions/ConstructionMgt/OnlineDocs/Specifications/2023_CMS_07172026_Book.pdf
+ * https://www.dot.state.oh.us/Divisions/ConstructionMgt/OnlineDocs/Specifications/2023_CMS_07172026_for_web_Letter%20size.pdf
  */
 export const VOLUME_EQUIVALENCE_SPECS: VolumeEquivalenceSpecs = {
   cubicFeetPerYard: 27,

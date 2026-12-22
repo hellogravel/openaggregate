@@ -6,9 +6,10 @@ import { picture, hasGallery } from '../../lib/gallery.js';
 const built = DIAGRAMS.filter((d) => picture(d.pictures[0]));
 const groups = [...new Set(built.map((d) => d.group))];
 ---
-<Base title="Aggregate diagrams: cross sections, trucks and textures" description="Free diagrams of French drains, gravel driveways, paver bases, retaining walls, dry wells, culverts and ditches, plus trucks and true-scale stone textures. SVG and PNG, English and Spanish, CC BY 4.0." section="diagrams" crumbs={[['Home', '/'], ['Diagrams']]}>
+<Base title="Aggregate diagrams and cross sections" description="Free diagrams of French drains, gravel driveways, paver bases, retaining walls, dry wells, culverts and ditches, plus trucks and true-scale stone textures. SVG and PNG, English and Spanish, CC BY 4.0." section="diagrams" crumbs={[['Home', '/'], ['Diagrams']]}>
   <section class="section">
     <h1>Diagrams</h1>
+    <p>See illustrated project sheets for <a href="/projects/slab-capillary-break/">under-slab moisture control</a>, <a href="/projects/tree-mulch-ring/">tree mulch rings</a> and <a href="/projects/oklahoma-bioretention/">bioretention</a>.</p>
     <p class="lede">Each page shows the layers and materials, links to each material, and offers the picture as SVG or PNG in English and Spanish. Free to use with credit.</p>
   </section>
   {!hasGallery && (

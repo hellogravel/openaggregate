@@ -1,0 +1,12 @@
+// Deploy separately with wrangler deploy --config wrangler.redirect.jsonc.
+// Scope the redirect to cleartext requests on this host only.
+{
+  "name": "openaggregate-https",
+  "main": "./worker/redirect.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "http://openaggregate.org/*", "zone_name": "openaggregate.org" }
+  ]
+}

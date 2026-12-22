@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "compost",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "soil",
   "title": "Compost",
   "summary": "Organic material broken down by controlled aerobic decomposition. Mixed into soil as an amendment or laid on slopes for erosion control; specs set organic matter, maturity, salts and contaminants.",
@@ -28,11 +28,10 @@
         "match": "designated",
         "citation": {
           "source": "src-wsdot-m41-10-2027-div9",
-          "locator": "9-14.5(8) Compost, item 1",
-          "checked": "2026-12-16",
+          "locator": "§9-14.5(8), item 1, Fine compost gradation, pp. 9-94–95",
+          "checked": "2026-12-22",
           "read_from": "official-document"
-        },
-        "note": "Each grade has its own gradation; the fractions are not recorded here because the copy read printed them unclearly."
+        }
       },
       {
         "key": "us-wa-medium-compost",
@@ -43,11 +42,10 @@
         "match": "designated",
         "citation": {
           "source": "src-wsdot-m41-10-2027-div9",
-          "locator": "9-14.5(8) Compost, item 1",
-          "checked": "2026-12-16",
+          "locator": "§9-14.5(8), item 1, Medium compost gradation, pp. 9-94–95",
+          "checked": "2026-12-22",
           "read_from": "official-document"
-        },
-        "note": "Each grade has its own gradation; the fractions are not recorded here because the copy read printed them unclearly."
+        }
       },
       {
         "key": "us-wa-coarse-compost",
@@ -58,11 +56,10 @@
         "match": "designated",
         "citation": {
           "source": "src-wsdot-m41-10-2027-div9",
-          "locator": "9-14.5(8) Compost, item 1",
-          "checked": "2026-12-16",
+          "locator": "§9-14.5(8), item 1, Coarse compost gradation, pp. 9-94–95",
+          "checked": "2026-12-22",
           "read_from": "official-document"
-        },
-        "note": "Each grade has its own gradation; the fractions are not recorded here because the copy read printed them unclearly."
+        }
       }
     ]
   },
@@ -132,7 +129,8 @@
           "locator": "9-14.5(8) Compost, item 3",
           "checked": "2026-12-16",
           "read_from": "official-document"
-        }
+        },
+        "exclusive_high": true
       }
     ],
     "soluble_salts": [
@@ -146,7 +144,8 @@
           "locator": "9-14.5(8) Compost, item 5",
           "checked": "2026-12-16",
           "read_from": "official-document"
-        }
+        },
+        "exclusive_high": true
       },
       {
         "high": 6,
@@ -172,7 +171,8 @@
           "locator": "9-14.5(8) Compost, item 1, fine compost note",
           "checked": "2026-12-16",
           "read_from": "official-document"
-        }
+        },
+        "exclusive_high": true
       },
       {
         "low": 18,
@@ -266,7 +266,102 @@
     {
       "date": "2026-12-16",
       "change": "Record created with cited numbers."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Added fine, medium and coarse gradations from WSDOT Division 9."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "gradations": [
+    {
+      "spec": "us-wa-fine-compost",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "§9-14.5(8), item 1, Fine compost gradation, pp. 9-94–95",
+        "checked": "2026-12-22",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-5-8",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-4",
+          "min": 75,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "spec": "us-wa-medium-compost",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "§9-14.5(8), item 1, Medium compost gradation, pp. 9-94–95",
+        "checked": "2026-12-22",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-1",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-5-8",
+          "min": 85,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-4",
+          "min": 70,
+          "max": 85
+        }
+      ]
+    },
+    {
+      "spec": "us-wa-coarse-compost",
+      "basis": "acceptance",
+      "system": "US",
+      "citation": {
+        "source": "src-wsdot-m41-10-2027-div9",
+        "locator": "§9-14.5(8), item 1, Coarse compost gradation, pp. 9-94–95",
+        "checked": "2026-12-22",
+        "read_from": "official-document"
+      },
+      "sieves": [
+        {
+          "sieve": "in-2",
+          "min": 100,
+          "max": 100
+        },
+        {
+          "sieve": "in-1",
+          "min": 90,
+          "max": 100
+        },
+        {
+          "sieve": "in-3-4",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "sieve": "in-1-4",
+          "min": 40,
+          "max": 60
+        }
+      ]
+    }
+  ]
 }

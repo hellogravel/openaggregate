@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "open-graded-permeable-base",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Open-graded permeable base",
   "summary": "Clean crushed stone with the fines left out, used as a base layer that lets water drain out from under the pavement.",

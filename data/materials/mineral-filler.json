@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "mineral-filler",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "other",
   "title": "Mineral filler",
   "summary": "Very fine mineral powder, such as limestone dust, added to asphalt mixes to fill voids.",

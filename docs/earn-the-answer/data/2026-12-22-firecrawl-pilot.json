@@ -1,0 +1,264 @@
+[
+  {
+    "body": {
+      "name": "OpenAggregate · Minnesota letting dates",
+      "goal": "Report a new construction book, changed PDF link, letting date, supplement or correction affecting Section 3138. Ignore navigation and video changes.",
+      "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "America/Chicago"
+      },
+      "targets": [
+        {
+          "type": "scrape",
+          "urls": [
+            "https://www.dot.state.mn.us/pre-letting/spec/index.html"
+          ],
+          "scrapeOptions": {
+            "formats": [
+              "markdown",
+              {
+                "type": "changeTracking",
+                "modes": [
+                  "git-diff"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "body": {
+      "name": "OpenAggregate · CPSC playground surfaces",
+      "goal": "Report replacement handbook files, new edition dates or surfacing guidance. Ignore share links and version tokens alone.",
+      "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "America/Chicago"
+      },
+      "targets": [
+        {
+          "type": "scrape",
+          "urls": [
+            "https://www.cpsc.gov/Playground-Handbook"
+          ],
+          "scrapeOptions": {
+            "formats": [
+              "markdown",
+              {
+                "type": "changeTracking",
+                "modes": [
+                  "git-diff"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "body": {
+      "name": "OpenAggregate · Texas specification book",
+      "goal": "Report replaced book files, new supplements, provision lists or notices affecting Items 247 and 421. Ignore store prices, training and menus.",
+      "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "America/Chicago"
+      },
+      "targets": [
+        {
+          "type": "scrape",
+          "urls": [
+            "https://www.txdot.gov/business/resources/txdot-specifications/2024-standard-specifications.html"
+          ],
+          "scrapeOptions": {
+            "formats": [
+              "markdown",
+              {
+                "type": "changeTracking",
+                "modes": [
+                  "git-diff"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "body": {
+      "name": "OpenAggregate · Washington M 41-10",
+      "goal": "Report a publication version, amendment, specification book or Division 9 link change. Ignore contact and navigation changes. Include changes to interim general special provisions affecting aggregates, base, compost or other Division 9 materials.",
+      "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "America/Chicago"
+      },
+      "targets": [
+        {
+          "type": "scrape",
+          "urls": [
+            "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/manuals/standard-specifications-road-bridge-and-municipal-construction",
+            "https://wsdot.wa.gov/engineering-standards/all-manuals-and-standards/general-special-provisions-gsps"
+          ],
+          "scrapeOptions": {
+            "formats": [
+              "markdown",
+              {
+                "type": "changeTracking",
+                "modes": [
+                  "git-diff"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "body": {
+      "name": "OpenAggregate · Road specifications",
+      "goal": "Report a replacement standard book, changed official document link, letting date, amendment or change to aggregate grading, material acceptance or design quantities. Ignore navigation, contacts and meetings.",
+      "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "America/Chicago"
+      },
+      "targets": [
+        {
+          "type": "scrape",
+          "urls": [
+            "https://connect.udot.utah.gov/business/standards/",
+            "https://dot.nj.gov/transportation/eng/materials/glossary.shtm",
+            "https://ia.iowadot.gov/erl/current/GS/content/appendix.htm",
+            "https://idot.illinois.gov/doing-business/industry-marketplace/construction-services/standard-specifications.html",
+            "https://iowadot.gov/design-manual/chapter-1-general-information/1b-4-densities-use-estimating-quantities",
+            "https://www.dot.nm.gov/infrastructure/plans-specifications-estimates-pse-bureau/standards/",
+            "https://www.standardsforhighways.co.uk/",
+            "https://www.vdot.virginia.gov/doing-business/technical-guidance-and-support/technical-guidance-documents/road-and-bridge-specifications/",
+            "https://transportation.ky.gov/Construction/Pages/Kentucky-Standard-Specifications.aspx",
+            "https://highways.dot.gov/federal-lands/specs",
+            "https://www.transportation.ohio.gov/business/publications/cms",
+            "https://www.library.mto.gov.on.ca/SydneyPLUS/TechPubs/Portal/tp/opsViews.aspx?lang=en-US"
+          ],
+          "scrapeOptions": {
+            "formats": [
+              "markdown",
+              {
+                "type": "changeTracking",
+                "modes": [
+                  "git-diff"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "body": {
+      "name": "OpenAggregate · Drainage and paving",
+      "goal": "Report new or revised guidance on aggregate choice, dimensions, drainage, moisture control, driveway and paving details, or a new source edition. Ignore navigation and contact changes.",
+      "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "America/Chicago"
+      },
+      "targets": [
+        {
+          "type": "scrape",
+          "urls": [
+            "https://basc.pnnl.gov/resource-guides/capillary-break-beneath-slab-polyethylene-sheeting-or-rigid-insulation-over",
+            "https://ecode360.com/10079088",
+            "https://ecode360.com/11573705",
+            "https://ecode360.com/6184863",
+            "https://stormwater.pca.state.mn.us/specifications_for_materials_under_permeable_pavement_surface",
+            "https://urbanstorm.org/stop-2-french-drain/",
+            "https://www.cmha.org/resource/pav-tec-002/",
+            "https://www.cmha.org/resource/pav-tec-018/",
+            "https://www.lsuagcenter.com/articles/page1684941508413"
+          ],
+          "scrapeOptions": {
+            "formats": [
+              "markdown",
+              {
+                "type": "changeTracking",
+                "modes": [
+                  "git-diff"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "body": {
+      "name": "OpenAggregate · Landscaping and surfaces",
+      "goal": "Report changes to recommended mulch, soil, play surface, sport and landscape materials, quantities, safety or published guidance. Ignore navigation, contacts and promotions.",
+      "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "America/Chicago"
+      },
+      "targets": [
+        {
+          "type": "scrape",
+          "urls": [
+            "https://extension.oregonstate.edu/catalog/pnw-675-best-management-practices-construction-sand-based-athletic-fields-football-soccer",
+            "https://extension.unh.edu/resource/planting-and-mulching-trees-and-shrubs-fact-sheet",
+            "https://extension.usu.edu/forestry/trees-cities-towns/tree-care/mulching-tree-health",
+            "https://gardeningsolutions.ifas.ufl.edu/care/planting/mulch/",
+            "https://hgic.clemson.edu/factsheet/mulch/",
+            "https://usavolleyball.org/resource/how-to-build-a-beach-court/",
+            "https://www.epa.gov/chemical-research/tire-crumb-questions-and-answers",
+            "https://yardandgarden.extension.iastate.edu/how-to/using-mulch-garden"
+          ],
+          "scrapeOptions": {
+            "formats": [
+              "markdown",
+              {
+                "type": "changeTracking",
+                "modes": [
+                  "git-diff"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "body": {
+      "name": "OpenAggregate · Measurement references",
+      "goal": "Report changes to published dimensions, tolerances, unit conversion factors and applicable editions for physical size comparisons. Ignore navigation, news and cosmetic changes.",
+      "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "America/Chicago"
+      },
+      "targets": [
+        {
+          "type": "scrape",
+          "urls": [
+            "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+            "https://www.theifab.com/laws/latest/the-ball/",
+            "https://www.uscurrency.gov/denominations/1",
+            "https://www.usmint.gov/learn/coins-and-medals/circulating-coins/coin-specifications"
+          ],
+          "scrapeOptions": {
+            "formats": [
+              "markdown",
+              {
+                "type": "changeTracking",
+                "modes": [
+                  "git-diff"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,45 @@
+<div class="btn-row" role="group" aria-label="Language / Idioma" hidden>
+  <button type="button" class="btn" lang="en" aria-pressed="true" data-language="en">English</button>
+  <button type="button" class="btn ghost" lang="es" aria-pressed="false" data-language="es">Español</button>
+</div>
+<style>
+  div[hidden] { display: none; }
+</style>
+<script>
+  const main = document.querySelector('main')!;
+  const buttons = main.querySelectorAll<HTMLButtonElement>('[data-language]');
+  const translated = Array.from(main.querySelectorAll<HTMLElement>('[data-es]'), el => ({
+    el, en: el.textContent, es: el.dataset.es!,
+  }));
+  // Change the labels in place so switching languages preserves all field entries.
+  function translate(lang: 'en' | 'es') {
+    main.lang = lang;
+    for (const button of buttons) {
+      const active = button.dataset.language === lang;
+      button.setAttribute('aria-pressed', String(active));
+      button.classList.toggle('ghost', !active);
+    }
+    for (const entry of translated) entry.el.textContent = entry[lang];
+    for (const img of main.querySelectorAll<HTMLImageElement>('[data-image-es]')) {
+      img.src = lang === 'es' ? img.dataset.imageEs! : img.dataset.imageEn!;
+      img.alt = lang === 'es' ? img.dataset.altEs! : img.dataset.altEn!;
+      const download = main.querySelector<HTMLAnchorElement>('[data-download]');
+      if (download) download.href = img.src;
+    }
+    for (const link of main.querySelectorAll<HTMLAnchorElement>('[data-project]')) {
+      link.search = lang === 'es' ? '?lang=es' : '';
+    }
+  }
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('lang') === 'es') translate('es');
+  for (const button of buttons) {
+    button.parentElement!.hidden = false;
+    button.addEventListener('click', () => {
+      const lang = button.dataset.language === 'es' ? 'es' : 'en';
+      translate(lang);
+      if (lang === 'es') url.searchParams.set('lang', lang);
+      else url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    });
+  }
+</script>

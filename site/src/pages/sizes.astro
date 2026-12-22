@@ -28,12 +28,12 @@ const chart = picture('size-chart');
 const chartEs = picture('size-chart', 'es');
 const cell = (r, sieve) => r.s?.gradation.sieves.find((x) => x.sieve === sieve);
 ---
-<Base title="Gravel and stone size chart: #1 to #10 by sieve" description="Standard crushed stone sizes from #1 to #10 with percent passing on each sieve, read from state DOT specs. Every number sourced." section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart']]}>
+<Base title="Gravel and stone size chart by sieve" description="Standard crushed stone sizes from #1 to #10 with percent passing on each sieve, read from state DOT specs. Every number sourced." section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart']]}>
   <section class="section">
     <h1>Stone size chart</h1>
     <p class="lede">Clean crushed stone and gravel is sold by size number. A size is not one stone size: it is a band of how much passes each sieve. Bigger number, smaller stone; a joined number like 57 spans sizes 5 to 7.</p>
     <p>To see a size at true size next to a quarter, a golf ball or a brick, use the <a href="/sizes/compare/">stone size check</a>. To check stone in hand, print the <a href="/objects/stone-sizing-card/">stone sizing card</a> or the <a href="/objects/stone-size-chart/">true-size stone size chart</a>.</p>
-    <p>Each state DOT prints its own size table. {statesOnFile} states are on file so far. Each row shows the band that the most states print with the same numbers, with one source; pick a state to see the bands it prints, or pick a size to see every state's band side by side with the differences marked. The same size number does not mean the same band, or the same rules, in every state.</p>
+    <p>Each state DOT prints its own size table. This chart covers {statesOnFile} jurisdictions that name numbered sizes. Each row shows the band that the most states print with the same numbers, with one source; pick a state to see the bands it prints, or pick a size to see every state's band side by side with the differences marked. The same size number does not mean the same band, or the same rules, in every state.</p>
     <SizePickers />
   </section>
   <section class="section" style="padding-top: 0">
@@ -49,7 +49,7 @@ const cell = (r, sieve) => r.s?.gradation.sieves.find((x) => x.sieve === sieve);
               <th scope="row"><a href={`/materials/${r.m.id}/`}>#{r.n}</a></th>
               <td class="small">{r.s ? <>{r.s.place}<sup><a href={`#src-${noteFor(r.s.gradation.citation)}`}>{noteFor(r.s.gradation.citation)}</a></sup>{r.same.length > 1 && <span class="muted" title={`Same printed band: ${r.same.join(', ')}`}> and {r.same.length - 1} more</span>}</> : '·'}</td>
               <td class="num small">{r.total > 0 ? <a href={`/sizes/${r.n}/`} title={r.others > 0 ? `${r.others} print a different band or name the size without a table. Compare them.` : 'Compare the states'}>{r.total}</a> : '·'}</td>
-              {r.s ? sieves.map((s) => <td class="num">{band(cell(r, s)) || <span class="muted">·</span>}</td>) : <td colspan={sieves.length} class="small muted">No public agency band read yet.</td>}
+              {r.s ? sieves.map((s) => <td class="num">{band(cell(r, s)) || <span class="muted">·</span>}</td>) : <td colspan={sieves.length} class="small muted">See the agency specification.</td>}
             </tr>
           ))}
         </tbody>

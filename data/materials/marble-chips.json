@@ -2,10 +2,10 @@
   "$schema": "../../schema/material.schema.json",
   "id": "marble-chips",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "landscape",
   "title": "Marble chips",
-  "summary": "White or colored crushed marble screened to chip size, used as decorative landscape stone.",
+  "summary": "Pieces of crushed marble used as decorative stone and inorganic landscape mulch.",
   "names": {
     "consumer": [
       {
@@ -29,7 +29,17 @@
     {
       "date": "2026-12-16",
       "change": "Record created. Names and description only: no public source read yet for its numbers."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Added an extension source for the landscape use."
     }
   ],
-  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."
+  "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record.",
+  "summary_citation": {
+    "source": "src-usu-mulching",
+    "locator": "Final paragraph on inorganic mulches",
+    "checked": "2026-12-22",
+    "read_from": "agency-web-page"
+  }
 }
