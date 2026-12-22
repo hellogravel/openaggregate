@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "crushed-gravel",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "gravel",
   "title": "Crushed gravel",
   "summary": "Natural gravel run through a crusher so most pieces have at least one broken face. Locks together better than round gravel.",

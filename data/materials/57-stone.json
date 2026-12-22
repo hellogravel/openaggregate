@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "57-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Size No. 57 coarse aggregate",
   "summary": "A widely used clean stone: mid-size pieces down to small ones, with almost no fines, so water passes through. The number joins sizes 5 and 7: its band spans their range. Sold as washed or clean stone; each state prints its own band.",

@@ -11,7 +11,7 @@ function run(record, file = `${record.id}.json`) {
   const dir = mkdtempSync(join(tmpdir(), 'oa-'));
   try {
     writeFileSync(join(dir, file), JSON.stringify(record));
-    return validateAll({ materialsDir: dir, today: '2026-12-16' });
+    return validateAll({ materialsDir: dir });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -21,6 +21,22 @@ const has = (res, re) => res.errors.some((e) => re.test(e));
 test('the repository data is valid', () => {
   const res = validateAll();
   assert.deepEqual(res.errors, []);
+});
+
+test('active descriptions require a registered and dated source', () => {
+  const { id, schema_version, title, summary, names, category, notice } = base();
+  const r = { id, schema_version, title, summary, category, notice, names: { consumer: names.consumer }, status: 'active' };
+  assert.ok(has(run(r), /active material needs a citation/));
+  r.summary_citation = names.spec[0].citation;
+  assert.deepEqual(run(r).errors, []);
+  r.summary_citation.source = 'src-does-not-exist';
+  assert.ok(has(run(r), /unknown source/));
+});
+
+test('an exclusive maximum cannot also be a fixed value', () => {
+  const r = base();
+  Object.assign(r.properties.angle_of_repose[0], { low: 25, high: 25, exclusive_high: true });
+  assert.ok(has(run(r), /exclusive_high/));
 });
 
 test('valid fixture passes', () => {

@@ -13,11 +13,11 @@ const { items, title = 'Sources' } = Astro.props as { items: any[]; title?: stri
           {c.label && <><span class="src-label">{c.label}</span>: </>}
           {s ? <a href={s.url}>{s.publisher}, {s.title}</a> : c.source}
           {c.locator && <>, {c.locator}</>}.
-          {c.checked && <> Checked {c.checked}.</>}
+          {c.checked && <> Accessed {c.checked}.</>}
           {c.read_from && c.read_from !== 'official-document' && <> <span class="badge warn">{READ_FROM[c.read_from]}</span></>}
         </li>
       );
     })}
   </ol>
-  <p class="small muted">The state's published spec prevails. Every number on this page comes from the source beside it.</p>
+  <p class="small muted">The specification named in your project documents governs.</p>
 </section>

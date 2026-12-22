@@ -24,7 +24,7 @@ const jsonld = {
   hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.definition, url: new URL(`/data/terms/#${t.id}`, Astro.site).href })),
 };
 ---
-<Base title="Aggregate weight, swell, shrink and compaction terms with sourced numbers" description="Tons per cubic yard, loose versus compacted, swell and shrink, percent compaction, lift thickness and angle of repose for stone, sand and gravel. Every number cites a public agency source." section="data" jsonld={jsonld} crumbs={[['Home', '/'], ['Data', '/data/'], ['Terms']]}>
+<Base title="Aggregate weight and compaction terms" description="Tons per cubic yard, loose versus compacted, swell and shrink, percent compaction, lift thickness and angle of repose for stone, sand and gravel. Every number cites a public agency source." section="data" jsonld={jsonld} crumbs={[['Home', '/'], ['Data', '/data/'], ['Terms']]}>
   <section class="section">
     <h1>Weight, volume and compaction terms</h1>
     <p class="lede">What each word means when stone, sand and gravel are weighed, hauled and compacted, and the numbers public agencies publish for it.</p>

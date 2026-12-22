@@ -5,6 +5,8 @@ import Sources from '../../components/Sources.astro';
 import PrintLinks from '../../components/PrintLinks.astro';
 import { materials, material, primaryName, specEntry, sieveLabel, sieveOrder, topSieve, band, bandGroups, placesOf, BASIS, ROLE, MATCH, READ_FROM, CREDIT, LICENSE_URL, CATEGORIES, source, PROPERTY, propertyLabel, unitText, valueText, KIND, isState, isMetric } from '../../lib/data.js';
 import { nameSlugForSpec } from '../../data/name-pages.js';
+import { PROJECTS } from '../../data/projects.js';
+import { UPDATES, updatePath } from '../../data/updates.js';
 import { DIAGRAMS } from '../../data/diagrams.js';
 import { picture } from '../../lib/gallery.js';
 import { STATES } from '../../lib/states.js';
@@ -14,6 +16,9 @@ export function getStaticPaths() {
   return materials.map((m) => ({ params: { id: m.id }, props: { m } }));
 }
 const { m } = Astro.props;
+const virginiaGlass = m.id === 'crushed-glass' && specEntry(m, 'us-va-crushed-glass');
+const projects = PROJECTS.filter(p => p.materialIds.includes(m.id));
+const updates = UPDATES.filter(u => u.materials.includes(m.id));
 const name = primaryName(m);
 const Name = name.replace(/^./, (c) => c.toUpperCase());
 const isBase = m.id === 'dense-graded-base';
@@ -24,7 +29,7 @@ const federal = specs.some((s) => s.jurisdiction === 'US') ? 1 : 0;
 const otherPlaces = places - states - federal;
 const placeText = [states && `${states} ${states === 1 ? 'state' : 'states'}`, federal && 'federal', otherPlaces && `${otherPlaces} other ${otherPlaces === 1 ? 'country or province' : 'countries or provinces'}`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1');
 const graded = specs.filter((s) => s.gradation);
-const noBands = graded.length === 0 && ['soil', 'geosynthetic'].includes(m.category);
+const noBands = graded.length === 0;
 // US and metric bands are shown apart: they use different sieves and are never converted.
 const usGraded = graded.filter((s) => !isMetric(s.gradation));
 const metricGraded = graded.filter((s) => isMetric(s.gradation));
@@ -66,7 +71,7 @@ const related = (m.related || []).map((r) => ({ ...r, m: material(r.id) })).filt
 const RELATION = { 'finer-than': 'Finer than', 'coarser-than': 'Coarser than', 'often-confused-with': 'Often confused with', 'used-with': 'Used with', 'substitute-in-some-uses': 'Sometimes used instead of' };
 
 // Numbered sources: the example bands, then properties.
-const allCites = [...example.map((s) => s.gradation.citation), ...extraMetric.slice(0, 4).map((s) => s.gradation.citation), ...props.map((q) => q.citation)];
+const allCites = [...example.map((s) => s.gradation.citation), ...extraMetric.slice(0, 4).map((s) => s.gradation.citation), ...props.map((q) => q.citation), ...(m.summary_citation ? [m.summary_citation] : [])];
 const ck = (c) => `${c.source}|${c.locator}`;
 const sources = allCites.filter((c, i) => allCites.findIndex((x) => ck(x) === ck(c)) === i);
 const note = (c) => sources.findIndex((x) => ck(x) === ck(c)) + 1;
@@ -74,7 +79,7 @@ const note = (c) => sources.findIndex((x) => ck(x) === ck(c)) + 1;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: specs.length ? `${Name}: names and gradation bands by state` : `${Name}: what it is and what it is called`,
+  name: graded.length ? `${Name}: names and gradation bands by state` : `${Name}: what it is and what it is called`,
   description: m.summary,
   url: new URL(`/materials/${m.id}/`, Astro.site).href,
   license: LICENSE_URL,
@@ -82,12 +87,12 @@ const jsonld = {
   creator: { '@type': 'Organization', name: 'OpenAggregate', url: 'https://openaggregate.org/' },
   isAccessibleForFree: true,
   distribution: [
-    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/downloads/openaggregate.json', Astro.site).href },
-    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/downloads/gradations.csv', Astro.site).href },
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL(`/api/v1/materials/${m.id}.json`, Astro.site).href },
+    ...(graded.length ? [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/downloads/gradations.csv', Astro.site).href }] : []),
   ],
 };
 const heading = isBase ? `${Name} (${m.title.toLowerCase()})` : Name;
-const title = isBase ? heading : `${Name}: ${m.title.toLowerCase() === name.toLowerCase() ? 'what it is' : m.title.toLowerCase()}${graded.length ? ', sizes and specs' : ''}`;
+const title = isBase ? 'Road base and dense-graded aggregate' : graded.length && Name.length < 26 ? `${Name} sizes and specs` : Name;
 const sizeSlug = sizeMaterials.some((x) => x.id === m.id) ? sizeLabel(m) : null;
 // Printables that fit: the sizing card and chart for sold-by-size stone, the depth gauge for layers spread and compacted.
 const printIds = [
@@ -100,36 +105,54 @@ const printIds = [
     <div class="split">
       <div class="main">
         <h1>{heading}</h1>
-        <p class="lede">{m.summary}</p>
+        <p class="lede">{m.summary}{m.summary_citation && <sup><a href={`#src-${note(m.summary_citation)}`}>{note(m.summary_citation)}</a></sup>}</p>
+        {m.id === '467-stone' && <p>How big is #467 stone? In <a href="#names">Kentucky’s grading</a>, all the stone passes a 2-inch sieve, but only 35–70% by weight passes a ¾-inch sieve. The top size describes the largest pieces in a mix. <a href="/sizes/467/">See where states differ</a>.</p>}
+        {m.id === 'open-graded-permeable-base' && <p>Open grading leaves connected gaps between stones so water can move through. In <a href="/materials/dense-graded-base/">dense-graded base</a>, smaller particles fill those gaps. See the <a href="/diagrams/paver-base/#permeable">layers under permeable pavers</a>.</p>}
+        {m.id === 'surface-aggregate' && <p>For an exposed driving surface, check the surfacing grade. For the support layer underneath, see <a href="/materials/dense-graded-base/">road base</a>. Some agencies specify the same grade for both jobs.</p>}
+        {isBase && <p>For the exposed layer on a gravel road, compare <a href="/materials/surface-aggregate/">surface aggregate</a>. For a layer that drains, compare <a href="/materials/open-graded-permeable-base/">open-graded base</a>.</p>}
+        {m.id === '467-stone' && <p class="small"><a href="/objects/stone-sizing-card/">Print a stone sizing card</a> to compare individual pieces.</p>}
         {otherNames.length > 0 && <p class="small">Also called: {otherNames.join(', ')}.</p>}
-        <div class="facts">
-          {mainGraded.length > 0 && <div class="fact"><div class="k">Top size, as printed</div><div class="v">{topLabels.length > 1 ? `${topLabels[0]} to ${topLabels[topLabels.length - 1]}, by spec` : topLabels[0]}<sup><a href="#names">*</a></sup></div></div>}
-          <div class="fact"><div class="k">Spec names on file</div><div class="v">{specs.length ? `${specs.length} in ${placeText}` : 'None yet'}</div></div>
-          {!noBands && <div class="fact"><div class="k">Bands on file</div><div class="v">{graded.length}</div></div>}
-          <div class="fact"><div class="k">Status</div><div class="v">{m.status === 'draft' ? 'Draft: not yet reviewed' : 'Reviewed'}</div></div>
-        </div>
+        {specs.length > 0 && (
+          <div class="facts">
+            {mainGraded.length > 0 && <div class="fact"><div class="k">Top size, as printed</div><div class="v">{topLabels.length > 1 ? `${topLabels[0]} to ${topLabels[topLabels.length - 1]}, by spec` : topLabels[0]}<sup><a href="#names">*</a></sup></div></div>}
+            <div class="fact"><div class="k">Spec names</div><div class="v">{specs.length} in {placeText}</div></div>
+            {graded.length > 0 && <div class="fact"><div class="k">Gradation bands</div><div class="v">{graded.length}</div></div>}
+          </div>
+        )}
         {category && <p class="small muted">Group: <a href={`/materials/#${category[0]}`}>{category[1]}</a></p>}
       </div>
-      <div class="side">
-        {texture ? (
+      {texture && (
+        <div class="side">
           <figure class="pic">
             <img src={texture.svg} alt={`${texture.title}. ${texture.description}`} width={texture.width} height={texture.height} loading="eager" />
             <figcaption>Download <a href={texture.svg} download>SVG</a>{texture.png && <> or <a href={texture.png} download>PNG</a></>}{textureEs && <>. En español: <a href={textureEs.svg} download lang="es">SVG</a></>}. CC BY 4.0.</figcaption>
           </figure>
-        ) : (
-          <div class="pic-placeholder">No picture yet.</div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   </section>
 
+  {virginiaGlass && (
+    <section class="section" style="padding-top: 0">
+      <h2>Virginia crushed glass limits</h2>
+      <p>VDOT permits specific substitutions for porous backfill and pipe bedding. It excludes crushed glass from hydraulic cement concrete, asphalt, base, subbase and exposed shoulders.</p>
+      <table class="t">
+        <thead><tr><th scope="col">Sieve</th><th scope="col">Percent passing</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">⅜ inch (9.5 mm)</th><td>100%</td></tr>
+          <tr><th scope="row">No. 200</th><td>Less than 5%</td></tr>
+        </tbody>
+      </table>
+      <p class="small"><a href={virginiaGlass.source.url + '#page=174'}>VDOT 2020 Road and Bridge Specifications, §203.02(d)</a>. A result of exactly 5% on the No. 200 sieve exceeds this limit.</p>
+    </section>
+  )}
   {example.length > 0 && (
     <section class="section" style="padding-top: 0">
       <h2>{isBase ? 'Example gradation' : 'Gradation'}</h2>
       {isBase ? (
         <p>{example[0].place}'s {example[0].designation}: the {BASIS[example[0].gradation.basis]}, from {example[0].agency}, {example[0].citation.locator}.<sup><a href="#src-1">1</a></sup> Each state prints its own band. The table below lists every state, and the <a href="/standards/crosswalk/#dense-graded-base">crosswalk</a> lists them side by side.</p>
       ) : (
-        <p>Percent passing each sieve, as each agency prints it. {mainGraded.length > 1 ? (groups.length > 1 ? `${mainGraded.length} bands from ${placesOf(mainGraded).length} places are on file, with ${groups.length} different sets of numbers. Places that print the same numbers share a column. The same numbers do not make the specs interchangeable: use the band your spec or supplier names.` : `${mainGraded.length} bands from ${placesOf(mainGraded).length} places are on file, all with the same printed numbers. Each agency's own spec still governs.`) : 'One agency band is on file so far.'}{groups.length > example.length && ` ${groups.length - example.length} more ${groups.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}{isMetric(example[0].gradation) && ' These bands use metric sieves, as the agency prints them.'}</p>
+        <p>Percent passing each sieve, as each agency prints it. {mainGraded.length > 1 ? (groups.length > 1 ? `${mainGraded.length} bands from ${placesOf(mainGraded).length} places are on file, with ${groups.length} different sets of numbers. Places that print the same numbers share a column. The same numbers do not make the specs interchangeable: use the band your spec or supplier names.` : `${mainGraded.length} bands from ${placesOf(mainGraded).length} places are on file, all with the same printed numbers. Each agency's own spec still governs.`) : 'The table shows the agency’s published limits.'}{groups.length > example.length && ` ${groups.length - example.length} more ${groups.length - example.length === 1 ? 'band is' : 'bands are'} in the table below.`}{isMetric(example[0].gradation) && ' These bands use metric sieves, as the agency prints them.'}</p>
       )}
       <GradationTable cols={example.map((s) => ({ label: isBase ? `${s.designation} (${s.place})` : colLabel(s), gradation: s.gradation, note: note(s.gradation.citation) }))} caption="Percent passing by weight." />
       {!isBase && example.some((s) => groupOf(s).length > 1) && (
@@ -137,6 +160,7 @@ const printIds = [
           {example.filter((s) => groupOf(s).length > 1).map((s) => <li>Same numbers as {s.place}'s {s.designation}: {groupOf(s).slice(1).map((x) => `${x.place} (${x.designation})`).join(', ')}.</li>)}
         </ul>
       )}
+      <p><a href={`/tools/sieve-check/?m=${m.id}&b=${example[0].key}`}>Compare a supplier sieve sheet</a> with this material’s gradations.</p>
       {sizeSlug && <p class="small"><a href={`/sizes/${sizeSlug}/`}>Compare #{sizeSlug} state by state</a>, with the numbers that differ from the most printed band marked.</p>}
       {!isMetric(example[0].gradation) && <p class="small"><a href={`/sizes/compare/?m=${m.id}&b=${example[0].key}`}>See {name} at true size</a> next to a quarter, a golf ball or a brick.</p>}
     </section>
@@ -150,7 +174,7 @@ const printIds = [
     </section>
   )}
 
-  {specs.length > 0 ? (
+  {specs.length > 0 && (
     <section class="section" id="names">
       <h2>{otherPlaces || federal ? 'Spec names by place' : 'Spec names by state'}</h2>
       <p>Each row is the agency's own name, read from its spec book. {isBase ? 'Gradings differ between states.' : 'A shared name does not mean the same grading or the same rules.'}{!noBands && ' Open a band to see percent passing on each sieve.'}</p>
@@ -177,7 +201,7 @@ const printIds = [
                   <td class="small">{s.role ? (ROLE[s.role] ?? s.role) : (MATCH[s.match] ?? s.match)}</td>
                   {!noBands && <td class="num">{s.gradation ? sieveLabel(topSieve(s.gradation)) : '·'}</td>}
                   {!noBands && <td class="small">{s.gradation ? (
-                    <details><summary>Show</summary><ul style="margin: 6px 0 0; padding-left: 16px">{s.gradation.sieves.map((r) => <li>{sieveLabel(r.sieve)}: {band(r)}</li>)}</ul></details>
+                    <details><summary>Show</summary><ul style="margin: 6px 0 0; padding-left: 16px">{s.gradation.sieves.map((r) => <li>{sieveLabel(r.sieve)}: {band(r)}</li>)}</ul><a href={`/tools/sieve-check/?m=${m.id}&b=${s.key}`}>Check a sieve sheet</a></details>
                   ) : '·'}</td>}
                   <td class="small">
                     {s.source ? <a href={s.source.url}>{s.citation.locator}</a> : s.citation.locator}
@@ -189,16 +213,7 @@ const printIds = [
           </tbody>
         </table>
       </div>
-      {!noBands && <p class="small muted">* Top size is the largest sieve the band passes 100 percent, as each table prints it. "·" means the spec names the material but no band is recorded. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>}
-    </section>
-  ) : (
-    <section class="section" id="names">
-      <h2>Specs and numbers</h2>
-      {props.length > 0 ? (
-        <p>No state specification name is on file for this material. The numbers below come from the sources cited with each one; check the spec your project names. <a href="/contribute/">Report a public spec for it</a>.</p>
-      ) : (
-        <p>No public agency specification for this material has been read yet, so this page gives no numbers. Sizes and names vary by supplier; check the supplier's product sheet or the spec your project names. <a href="/contribute/">Report a public spec for it</a>.</p>
-      )}
+      {!noBands && <p class="small muted">* Top size shows the smallest sieve requiring 100% passing, or the largest listed sieve when no row requires 100%. "·" indicates a name without a gradation table. Every band: <a href="/downloads/gradations.csv">gradations.csv</a>.</p>}
     </section>
   )}
 
@@ -226,7 +241,7 @@ const printIds = [
 
   {props.length > 0 && (
     <section class="section" style="padding-top: 0">
-      <h2 id="numbers">{hasWeight ? 'Weight and other numbers' : 'Numbers'}</h2>
+      <h2 id="numbers">{hasWeight ? 'Weight and material properties' : 'Material properties'}</h2>
       <p>{hasWeight ? 'Published by public agencies for estimating, paying or accepting this material.' : 'Published by public agencies, extension services or, where no agency publishes one, the sport\'s governing body.'} Each keeps the conditions its source attaches; your project's spec and the supplier's test report govern.{hasWeight && <> Definitions: <a href="/data/terms/">weight, volume and compaction terms</a>.</>}{m.category === 'sport-surface' || props.some((q) => q.key.startsWith('playground_')) ? <> Compare: <a href="/materials/surfaces/">playground and sport surface depths</a>.</> : ''}{m.category === 'soil' && <> Soil texture names: <a href="/data/soil-texture/">USDA soil texture classes</a>.</>}</p>
       <div class="table-box">
         <table class="t">
@@ -265,6 +280,12 @@ const printIds = [
     </section>
   )}
 
+  {['open-graded-permeable-base', '8-stone', '57-stone', '2-stone', '3-stone', '4-stone', '89-stone', '9-stone'].includes(m.id) && (
+    <section class="section tint">
+      <h2>Permeable paving</h2>
+      <p><a href="/diagrams/paver-base/#permeable">See the permeable paver cross section</a> to compare joint stone, bedding, base and reservoir sizes.</p>
+    </section>
+  )}
   {usedIn.length > 0 && (
     <section class="section tint">
       <h2>Diagrams that use this material</h2>
@@ -274,6 +295,14 @@ const printIds = [
     </section>
   )}
 
+  {projects.length > 0 && <section class="section tint">
+    <h2>Printable project sheets</h2>
+    <div class="btn-row">{projects.map(p => <a href={`/projects/${p.slug}/`}>{p.title}</a>)}</div>
+  </section>}
+  {updates.length > 0 && <section class="section tint">
+    <h2>Specification updates</h2>
+    {updates.map(u => <p><a href={updatePath(u)}>{u.title}</a> · {u.edition}</p>)}
+  </section>}
   <PrintLinks ids={printIds} />
   {sources.length > 0 && <Sources items={sources} />}
   <section class="section" style="padding-top: 0"><p class="notice">{m.notice}</p></section>

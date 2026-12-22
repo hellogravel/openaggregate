@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "quarry-spalls",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "riprap",
   "title": "Quarry spalls",
   "summary": "Broken stone from a few inches up to about 8 inches with little fine material, used as a stable, free-draining layer: construction entrances, bedding and filler under and between riprap, and erosion control. Washington State calls it by this name.",

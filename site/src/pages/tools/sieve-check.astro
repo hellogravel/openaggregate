@@ -1,0 +1,276 @@
+---
+import Base from '../../layouts/Base.astro';
+import { band, materials, primaryName, sieves, source, specEntry } from '../../lib/data.js';
+
+const catalog = materials.filter(m => m.gradations?.length).map(m => ({
+  id: m.id,
+  title: primaryName(m).replace(/^./, c => c.toUpperCase()),
+  bands: m.gradations.map(g => {
+    const spec = specEntry(m, g.spec);
+    const { url, title, edition } = source(g.citation.source);
+    return {
+      spec: g.spec, label: `${spec.place} · ${spec.designation}`,
+      agency: spec.agency, url, title, edition, locator: g.citation.locator,
+      notes: [...new Set([spec.note, g.note].filter(Boolean))].join(' '),
+      system: g.system, basis: g.basis, derivation: g.derivation,
+      sieves: g.sieves.map(row => ({ ...row, range: band(row) })),
+    };
+  }).sort((a, b) => a.label.localeCompare(b.label)),
+})).sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }));
+const labels = sieves.map(({ id, label, opening_in, opening_mm }) => ({ id, label, opening_in, opening_mm }));
+---
+<Base title="Compare a supplier sieve analysis" description="Check percent passing by sieve against a named aggregate gradation. Spot readings outside the band, missing tests and extra sieves, with links to the agency table." section="tools" crumbs={[['Home', '/'], ['Tools', '/tools/'], ['Sieve check']]}>
+  <section class="section">
+    <h1>Compare a supplier sieve analysis</h1>
+    <p class="lede">Choose the grading named in your plans. Enter the percent passing each sieve by weight to see where the supplier’s results fall relative to the published range.</p>
+    <noscript>Enable JavaScript to compare readings, or <a href="/downloads/gradations.csv">download the gradation tables</a>.</noscript>
+    <div class="filters">
+      <label>Material
+        <select id="material">{catalog.map(m => <option value={m.id} selected={m.id === '57-stone'}>{m.title}</option>)}</select>
+      </label>
+      <label>Agency grading
+        <select id="grading"></select>
+      </label>
+    </div>
+    <p id="selection-warning" class="warn" role="alert"></p>
+    <div class="split">
+      <div class="main">
+        <div class="actions">
+          <h2>Percent passing</h2>
+          <div class="btn-row">
+            <button class="btn ghost" id="sample" type="button">Try an example</button>
+            <button class="btn ghost" id="clear" type="button">Clear readings</button>
+          </div>
+        </div>
+        <details id="paste">
+          <summary>Paste two columns from a spreadsheet</summary>
+          <label class="stack">Spreadsheet column
+            <select id="sheet-basis">
+              <option value="passing">Percent passing</option>
+              <option value="cumulative-retained">Cumulative percent retained</option>
+            </select>
+          </label>
+          <p class="small" id="format">Use a sieve label and a percentage per line, separated by a tab, comma or space. Include units such as 1/2 in, No. 4, #8, 19 mm or 75 µm. Use a decimal point. For cumulative retention, we subtract each value from 100. Individual sieve retention cannot be used. Applying the sheet replaces all readings.</p>
+          <textarea id="sheet" aria-label="Sieve and percentage" aria-describedby="format" rows="4" placeholder={'1 in, 98\n1/2 in, 49.5\nNo. 4, 12%'} spellcheck="false"></textarea>
+          <button class="btn" id="apply" type="button">Apply readings</button>
+          <p id="errors" class="warn small" role="alert"></p>
+        </details>
+        <p class="small muted">Enter 0–100 in the sheet column. The table always shows percent passing. Readings stay in this tab when you switch gradings.</p>
+        <p id="converted" class="small" hidden>Converted from cumulative retention. Each passing value equals 100 minus the retained percentage.</p>
+        <p id="example" class="warn small" hidden>The example starts at the midpoint of each range. Clear it before entering your own sheet.</p>
+        <table class="t">
+          <caption>Each horizontal scale runs from 0 to 100%. The shaded segment shows the agency range. The dot marks your reading.</caption>
+          <thead><tr>
+            <th scope="col">Sieve</th>
+            <th scope="col">Band %</th>
+            <th scope="col">Sheet %</th>
+            <th scope="col">Result</th>
+          </tr></thead>
+          <tbody id="readings"></tbody>
+        </table>
+        <template id="sieve-row">
+          <tr>
+            <th scope="row"></th>
+            <td class="limits"><span></span><div class="scale" aria-hidden="true"><i></i><b hidden></b></div></td>
+            <td><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" /></td>
+            <td class="result"></td>
+          </tr>
+        </template>
+        <div class="stack" role="status">
+          <strong id="totals"></strong>
+          <p id="extra" class="small"></p>
+          <p id="sequence" class="warn small"></p>
+        </div>
+      </div>
+      <aside class="side stack">
+        <h2 id="band-title"></h2>
+        <p id="basis"></p>
+        <p id="notes" class="small"></p>
+        <div class="source small">
+          <h3 id="agency"></h3>
+          <a id="document"></a>
+          <p id="locator"></p>
+        </div>
+        <p class="notice">This compares gradation only. Project specifications, sampling rules and other material tests determine acceptance. US and metric sieve labels are kept separate.</p>
+        <a id="material-link"></a>
+      </aside>
+    </div>
+  </section>
+  <script type="application/json" id="sieve-data" set:html={JSON.stringify({ catalog, labels }).replaceAll('<', '\\u003c')} />
+</Base>
+
+<style>
+  .filters { max-width: 900px; }
+  .filters label { flex: 1 1 240px; min-width: 0; }
+  .filters label:last-child { flex-grow: 2; }
+  .filters select { width: 100%; }
+  .main, .side { border-top: 1px solid var(--oa-line-2); padding-top: 20px; }
+  .main { flex-grow: 2; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .actions button { font-size: 14px; padding-inline: 10px; }
+  .actions button:disabled { color: var(--oa-muted); cursor: default; background: var(--oa-mist); }
+  .side { gap: 12px; overflow-wrap: anywhere; }
+  .side h2 { font-size: 21px; }
+  .source { display: grid; gap: 4px; }
+  .source h3 { font-size: 15px; }
+  .warn { color: var(--oa-warn); }
+  p:empty { display: none; }
+  summary { color: var(--oa-teal-text); cursor: pointer; font-weight: 500; padding-block: 10px; }
+  #sheet-basis { font: inherit; min-height: 44px; max-width: 100%; color: inherit; background: white; border: 1px solid var(--oa-muted); border-radius: 4px; }
+  #paste label { gap: 4px; margin-bottom: 12px; }
+  textarea, input { font: inherit; font-size: 16px; padding: 8px; border: 1px solid var(--oa-muted); border-radius: 4px; color: var(--oa-ink); }
+  textarea { width: 100%; display: block; margin: 12px 0; resize: vertical; }
+  input { width: 5em; min-height: 44px; font-variant-numeric: tabular-nums; }
+  #errors { white-space: pre-line; margin-top: 8px; }
+  table.t th, table.t td { vertical-align: middle; }
+  table.t td:last-child { padding-right: 0; }
+  .limits { width: 34%; font-variant-numeric: tabular-nums; }
+  .scale { position: relative; height: 7px; background: var(--oa-line); margin: 6px 4px 4px; }
+  .scale i, .scale b { position: absolute; top: 0; height: 100%; background: var(--oa-teal); min-width: 2px; }
+  .scale b { background: var(--oa-ink); top: -3px; height: 13px; width: 13px; border-radius: 50%; border: 2px solid white; transform: translateX(-50%); }
+  .result { width: 23%; }
+  tr[data-alert] .result { color: var(--oa-warn); font-weight: 600; }
+  tr[data-alert] .scale b { background: var(--oa-warn); }
+  @media (max-width: 540px) {
+    table.t { font-size: 14px; }
+    table.t th, table.t td { padding-right: 5px; }
+    input { width: 4em; padding-inline: 4px; }
+    .limits { width: 25%; }
+    .result { width: 26%; }
+  }
+</style>
+
+<script>
+  import { compareSheet, parseSheet } from '../../lib/sieve-check.js';
+
+  const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const { catalog, labels } = JSON.parse(el('sieve-data').textContent!);
+  const names = new Map<string, string>(labels.map(s => [s.id, s.label]));
+  const material = el<HTMLSelectElement>('material');
+  const grading = el<HTMLSelectElement>('grading');
+  const sheet = el<HTMLTextAreaElement>('sheet');
+  const sheetBasis = el<HTMLSelectElement>('sheet-basis');
+  const converted = el('converted');
+  const tbody = el('readings');
+  const template = el<HTMLTemplateElement>('sieve-row');
+  const query = new URLSearchParams(location.search);
+  let values = new Map<string, string>();
+  let example = false;
+  const selected = () => catalog.find(m => m.id === material.value);
+  const current = () => selected().bands.find(g => g.spec === grading.value);
+
+  function fillBands(wanted?: string | null) {
+    const bands = selected().bands;
+    grading.replaceChildren(...bands.map(g => new Option(g.label, g.spec)));
+    if (wanted && bands.some(g => g.spec === wanted)) grading.value = wanted;
+    else if (wanted) el('selection-warning').textContent = 'That grading is unavailable. Check the selection before entering readings.';
+  }
+
+  function render() {
+    const g = current();
+    const { rows, extras } = compareSheet(g, values);
+    const states = { within: 'Within', below: 'Below', above: 'Above', missing: 'Missing', invalid: 'Use 0–100' };
+    rows.forEach(({ state, value, conditional, rises }, i) => {
+      const row = tbody.children[i];
+      const dot = row.querySelector('b')!;
+      dot.hidden = !Number.isFinite(value);
+      if (!dot.hidden) dot.style.left = value + '%';
+      row.toggleAttribute('data-alert', rises || ['above', 'below', 'invalid'].includes(state));
+      row.querySelector('input')!.setAttribute('aria-invalid', String(state === 'invalid'));
+      row.querySelector('.result')!.textContent = states[state] + (rises ? ' ↑' : '') + (conditional ? '*' : '');
+    });
+    const count = (...states: string[]) => rows.filter(r => !r.conditional && states.includes(r.state)).length;
+    const condition = rows.find(r => r.conditional);
+    el('totals').textContent = `${count('within')} within range · ${count('below', 'above')} outside · ${count('missing')} missing · ${count('invalid')} invalid · ${extras.size} extra` +
+      (condition ? ` · No. 200 conditional* (${states[condition.state]})` : '');
+    el('extra').textContent = extras.size ? 'Extra sieves without a matching limit in this grading — ' +
+      [...extras].map(([id, raw]) => `${names.get(id)} (${raw.trim().replace(/%$/, '')}%)`).join(', ') : '';
+    el('sequence').textContent = rows.some(r => r.rises) ? '↑ Check the sheet. Percent passing cannot increase as the sieve opening gets smaller.' : '';
+    el('example').hidden = !example;
+    el<HTMLButtonElement>('sample').disabled = values.size > 0;
+  }
+
+  function showBand() {
+    const g = current();
+    el('band-title').textContent = g.label;
+    const basis = g.basis === 'design-range' ? 'Design range for the job mix' : g.basis === 'acceptance' ? 'Acceptance limits' : 'Typical values';
+    el('basis').textContent = `${basis} · ${g.system === 'US' ? 'US' : 'Metric'} sieves` +
+      (g.derivation === 'from-percent-retained' ? ' · Converted from cumulative percent retained' :
+       g.derivation === 'from-target-and-tolerance' ? ' · Calculated from target and tolerance' : '');
+    el('notes').textContent = (g.spec === 'us-tx-247-grade-1-2' ? '* Conditional limit. ' : '') + g.notes;
+    el('agency').textContent = g.agency;
+    const doc = el<HTMLAnchorElement>('document');
+    doc.textContent = `${g.title} (${g.edition})`;
+    doc.href = g.url;
+    el('locator').textContent = g.locator;
+    const link = el<HTMLAnchorElement>('material-link');
+    link.href = `/materials/${material.value}/`;
+    link.textContent = `All data for ${selected().title}`;
+    tbody.replaceChildren();
+    for (const { sieve, min = 0, max = 100, range } of g.sieves) {
+      const row = template.content.firstElementChild!.cloneNode(true) as HTMLTableRowElement;
+      const label = names.get(sieve)!;
+      row.querySelector('th')!.textContent = label;
+      row.querySelector('span')!.textContent = range;
+      const bar = row.querySelector('i')!;
+      bar.style.left = min + '%';
+      bar.style.width = (max - min) + '%';
+      const input = row.querySelector('input')!;
+      input.setAttribute('aria-label', `Percent passing ${label}`);
+      input.value = values.get(sieve) ?? '';
+      input.addEventListener('input', () => {
+        if (input.value.trim()) values.set(sieve, input.value);
+        else values.delete(sieve);
+        if (!values.size) example = false;
+        converted.hidden = true;
+        render();
+      });
+      tbody.append(row);
+    }
+    render();
+  }
+
+  function changeBand() {
+    el('selection-warning').textContent = '';
+    if (example) { values.clear(); example = false; }
+    history.replaceState(null, '', '?' + new URLSearchParams({ m: material.value, b: grading.value }));
+    showBand();
+  }
+  material.addEventListener('change', () => { fillBands(); changeBand(); });
+  grading.addEventListener('change', changeBand);
+  el('clear').addEventListener('click', () => {
+    values.clear();
+    example = false;
+    sheet.value = '';
+    converted.hidden = true;
+    sheetBasis.value = 'passing';
+    el('errors').textContent = '';
+    showBand();
+  });
+  el('sample').addEventListener('click', () => {
+    converted.hidden = true;
+    example = true;
+    for (const { sieve, min = 0, max = 100 } of current().sieves) {
+      values.set(sieve, String((min + max) / 2));
+    }
+    showBand();
+  });
+  el('apply').addEventListener('click', () => {
+    const parsed = parseSheet(sheet.value, labels, sheetBasis.value);
+    el('errors').textContent = parsed.errors.join('\n');
+    if (parsed.errors.length) return;
+    converted.hidden = sheetBasis.value === 'passing';
+    values = parsed.values;
+    example = false;
+    el<HTMLDetailsElement>('paste').open = false;
+    sheet.value = '';
+    showBand();
+    tbody.querySelector('input')?.focus();
+  });
+
+  const requested = query.get('m');
+  if (requested && catalog.some(m => m.id === requested)) material.value = requested;
+  else if (requested) el('selection-warning').textContent = 'That material is unavailable. Check the selection before entering readings.';
+  fillBands(query.get('b') ?? (material.value === '57-stone' ? 'us-ky-size-57' : null));
+  showBand();
+</script>

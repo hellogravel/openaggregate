@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "engineered-wood-fiber",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "mulch",
   "title": "Engineered wood fiber",
   "summary": "Wood fiber made for playground surfacing. It looks like landscape mulch but is produced to a playground specification and tested for impact attenuation; the maker supplies the critical height and fill depth.",
@@ -35,9 +35,9 @@
         "kind": "specified",
         "scope": "Never use less than this depth of any playground loose-fill except shredded or recycled rubber; shallower depths are too easily displaced and compacted.",
         "citation": {
-          "source": "src-cpsc-325-2015",
+          "source": "src-cpsc-325-2025",
           "locator": "Section 2.4.2.2, important tip 7",
-          "checked": "2026-12-16",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -49,9 +49,9 @@
         "kind": "rule-of-thumb",
         "scope": "Loose-fill playground surfacing compresses at least this much over time from use and weathering, so the initial fill must be deeper than the compressed depth in Table 2. Does not apply in the same way to shredded rubber.",
         "citation": {
-          "source": "src-cpsc-325-2015",
+          "source": "src-cpsc-325-2025",
           "locator": "Section 2.4.2.2, important tip 1",
-          "checked": "2026-12-16",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -74,9 +74,9 @@
       "title": "Standard Specification for Engineered Wood Fiber",
       "relationship": "CPSC says engineered wood fiber products should meet this specification.",
       "stated_by": {
-        "source": "src-cpsc-325-2015",
+        "source": "src-cpsc-325-2025",
         "locator": "Section 2.4.2.2, first paragraph",
-        "checked": "2026-12-16",
+        "checked": "2026-12-22",
         "read_from": "official-document"
       }
     },
@@ -86,9 +86,9 @@
       "title": "Standard Specification for Impact Attenuation of Surfacing Materials Within the Use Zone of Playground Equipment",
       "relationship": "CPSC says engineered wood fiber should be tested to and comply with it; the maker reports the critical height from this test.",
       "stated_by": {
-        "source": "src-cpsc-325-2015",
+        "source": "src-cpsc-325-2025",
         "locator": "Section 2.4.2.2, first paragraph",
-        "checked": "2026-12-16",
+        "checked": "2026-12-22",
         "read_from": "official-document"
       }
     },
@@ -98,9 +98,9 @@
       "title": "Standard Specification for Determination of Accessibility of Surface Systems Under and Around Playground Equipment",
       "relationship": "CPSC asks makers for firmness and stability data based on it for ADA/ABA accessibility.",
       "stated_by": {
-        "source": "src-cpsc-325-2015",
+        "source": "src-cpsc-325-2025",
         "locator": "Section 2.4.2.2, list of maker data",
-        "checked": "2026-12-16",
+        "checked": "2026-12-22",
         "read_from": "official-document"
       }
     }
@@ -109,6 +109,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created. The fall height for a given depth comes from each product's own test data, so none is recorded here."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Updated playground conditions and citations to the July 2025 CPSC handbook."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

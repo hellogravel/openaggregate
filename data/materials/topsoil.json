@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "topsoil",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "soil",
   "title": "Topsoil",
   "summary": "The dark upper layer of soil, stripped and reused or sold screened for planting and lawns. Some specs only limit stones, trash and weeds; the federal lands spec also sets sand, silt, clay, organic matter and pH.",

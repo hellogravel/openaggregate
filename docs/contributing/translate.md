@@ -24,4 +24,4 @@ Website pages will be translatable once the site is built. Until then, file an i
 
 ## Review
 
-A second Spanish reader reviews translation changes where possible. Machine translation is fine as a first draft if you say so in the pull request.
+Ask a Spanish speaker about any unclear wording. Machine translation is fine as a first draft if you say so in the pull request.

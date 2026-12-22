@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "river-rock",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "landscape",
   "title": "River rock",
   "summary": "Smooth, rounded natural stone, washed and sorted by size, used for landscape beds, dry creek beds and drainage swales. Sizes and names vary by supplier.",

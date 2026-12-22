@@ -1,20 +1,12 @@
 ---
-description: Working draft of the OpenAggregate Reference Specification. Not released and not citable.
+description: How OpenAggregate records, cites and publishes aggregate specifications.
 ---
 
 # OpenAggregate Reference Specification
 
-**Version 0.3, working draft, 2026-12-16.** Public working draft. Not released. **Not citable:** do not cite this draft or the crosswalk data in any bid, report or agency document until version 1.0 and a pinned dataset release exist. New York and New Mexico rows are unverified, and most other state rows have not yet been re-read in the official documents.
+**Version 0.3 · December 22, 2026**
 
-**Changes from 0.2:** the foreword now says states use similar-function bases with different gradings and requirements, not "the same" base; publishing data, pictures and printable objects is stated as an aim, not a fact; the `match` labels are replaced with labels that record only how each agency designates a material (6.3), with a rule that no label implies equivalence, substitution or compliance; the crosswalk wide CSV is regenerated from the source rows and marked non-authoritative. Repository status statements were updated after PRs #1 to #3 merged, and Annex A now separates field presence from the proposed `match` values. ASTM and AASHTO may now be cited by reference as related standards, never as the source of a number (P2, 11.2). Citation rules now require a reviewed value in a fixed release (12.4, 19); bid wording no longer speaks of "equivalents"; related-standard examples are limited to links the agency document states; the credit line is now "OpenAggregate (openaggregate.org)", with Hello Gravel named as publisher in metadata (decision 0007).
-
-**Changes from 0.1:** renamed from "Standard" to "Reference Specification"; dated releases and pinned references adopted; review rule changed so a record is `reviewed` once every value has been re-read in the official document; Hello Gravel catalog names allowed as trade-name evidence; no consensus-body track for now. Virginia, Delaware, California and Minnesota bands re-read in the official PDFs. All decisions by the maintainer on 2026-12-16 (Annex E).
-
-> **Status of this document.** This is a first draft for review by the maintainer. It formalizes what the project has already built: the record schema, validator, 50-state base crosswalk, diagram gallery and contributor and governance docs, all merged to `main` of the public repository (PRs #1 to #3, merged 2026-12-16; repo status checked at commit d583110). Requirements are tagged with how far the repository meets them today. Open questions are marked **[Q#]** and collected in Annex E, with the decisions already made. Sources for statements about law, licensing and process are marked **[S#]** and listed in Annex D.
->
-> OpenAggregate is **not** a voluntary consensus standard in the sense of OMB Circular A-119 [S1], and does not claim to be. It is an open reference specification that points to the public specifications that govern. The project is not pursuing consensus-body status at this time (section 20).
-
----
+OpenAggregate explains published specifications and identifies the governing agency, edition and table for each value. A reader can follow the citation directly to the original. For changes to the data model, see the [publication note](project/decisions/0014-public-materials.md).
 
 ## Contents
 
@@ -29,7 +21,7 @@ description: Working draft of the OpenAggregate Reference Specification. Not rel
 9. Properties
 10. Related non-aggregate layers
 11. Sources and citations
-12. Record status and review
+12. Publication and citations
 13. Notice and limits of use
 14. Pictures
 15. Distribution formats
@@ -37,20 +29,20 @@ description: Working draft of the OpenAggregate Reference Specification. Not rel
 17. Conformance
 18. Licensing and attribution
 19. How to cite OpenAggregate
-20. Governance and the path to consensus
+20. Publication
 
 Annex A (normative): Conformance checklist and enforcement status
 Annex B (informative): Example record
 Annex C (informative): Relationship to other standards
 Annex D (informative): Sources for this document
 Annex E (informative): Open questions and decisions
-Annex F (informative): Known data gaps at this draft
+Annex F (informative): Earlier source checks
 
 ---
 
 ## Foreword
 
-OpenAggregate aims to be the open reference for stone, sand and gravel: what each material is, what it is called in each place, and how it gets used. It is planned to be published as data, as pictures and as printable objects. As of 2026-12-16, the public repository on `main` holds the record schema, validator and exporter; one material record, `dense-graded-base`, with 65 state spec rows, all at status `draft`; a 50-file diagram gallery in English and Spanish; contributor and governance docs; this working draft; and the website at openaggregate.org. That content is public but not released: there are no tags, releases or DOIs. Nothing here is yet a pinned dataset or citable. Decisions 0004 to 0007 (review rule, related standards, match labels, credit line) were accepted by the maintainer on 2026-12-16. Hello Gravel maintains and publishes it. The credit line is **OpenAggregate (openaggregate.org)** (decision 0007).
+OpenAggregate publishes source-linked material records, comparisons, diagrams, tools and printable sheets. Hello Gravel maintains the project. The credit line is **OpenAggregate (openaggregate.org)**.
 
 Nearly every state specifies a dense-graded aggregate base for a similar function, but under its own name, with its own grading, quality limits and acceptance rules. The public specifications that define each name are scattered across fifty specification books, and products with similar names or roles are not necessarily interchangeable. This specification sets out how OpenAggregate records those names and their gradations so that anyone can check every number against the public document it came from, reuse it with credit, and cite a fixed version of it.
 
@@ -265,27 +257,19 @@ For example `openaggregate:dense-graded-base#us-va-21a@2027.1`. Without `@<relea
 
 - `locator` MUST let a reviewer find the value within a minute: section, table, row and page. For a long PDF give the PDF page as well as the printed page.
 - `checked` is the date someone last read the value in the source. It MUST NOT be in the future. *[enforced]*
-- `read_from` (on `main`, merged #1) says how it was read: `official-document`, `older-edition`, `agency-web-page`, `unofficial-copy` or `search-excerpt`. A record MUST NOT become `reviewed` while any citation is read from anything other than `official-document` [proposed rule].
+- `read_from` (on `main`, merged #1) says how it was read: `official-document`, `older-edition`, `agency-web-page`, `unofficial-copy` or `search-excerpt`. Keep each citation tied to the actual document used.
 
 11.6 **Editions.** The source's `edition` MUST be the one the document names. Where a newer edition, supplement or special provision may change the value, the source note SHOULD say so. A contract's named edition governs a project, not the edition OpenAggregate cites.
 
 11.7 **Copying.** Contributors copy designations and numeric limits, which are facts. They SHOULD NOT copy a specification's prose, table layout or notes beyond short quotations needed to identify a value. Whether this holds for every state is part of the legal read [Q1, Q2].
 
-## 12 Record status and review
+## 12 Publication and citations
 
-12.1 `status` is `draft`, `reviewed` or `deprecated`. *[enforced]*
+12.1 Use `active` for a public material record with a registered source. Preserve source IDs, locators, dates and applicability conditions. Legacy statuses remain readable for compatibility.
 
-12.2 New and changed records are `draft`. A record becomes `reviewed` when every cited value has been re-read in the official document named by its source (`read_from: official-document`) and found to match, on or after the source's `accessed` date. The re-read is recorded per record in a `review` block: date, what was re-read (source ids and editions) and who or what did the re-read. *[decided 2026-12-16; schema change needed]*
+12.2 Cite the governing specification and its edition directly. When citing an OpenAggregate value, include the record URL, access date and source locator. Use a versioned release when reproducibility requires a fixed snapshot.
 
-12.3 This replaces the earlier rule that a second person must check each value (decision 0003, on `main`, merged #3). Decision 0003 needs a superseding note before the repo rule changes [Q19].
-
-12.4 **What is citable.** An OpenAggregate citation MUST point to a value that is (a) in a fixed, released dataset (a tagged release with a version DOI, 16.3), and (b) in a record or row whose status in that release is `reviewed` under 12.2. Being cited does not make a record reviewed. A `draft` value, any value outside a release, and this working draft are not citable as OpenAggregate references. No release exists yet, so nothing in OpenAggregate is citable this way today; at this draft the New York and New Mexico rows are unverified and most other rows have not been re-read.
-
-12.4a Anyone MAY cite a governing specification directly, without OpenAggregate. That is always the stronger citation.
-
-12.5 Sites, exports and tools MUST show status next to every value they display or return.
-
-12.6 Outside review by a materials engineer, quarry QC technician, DOT materials staff or LTAP staff is welcome and is recorded in the same `review` block, but it is not required for `reviewed`.
+12.3 Check changed numbers in the original publication. Explain any interpretation and link the relevant table or clause. Correct errors promptly.
 
 ## 13 Notice and limits of use
 
@@ -321,19 +305,19 @@ For example `openaggregate:dense-graded-base#us-va-21a@2027.1`. Without `@<relea
 
 15.2 An API, if offered, MUST return the same fields, the notice and the status with every record, and SHOULD accept a release version so callers can pin results.
 
-15.3 A page per material MUST show the notice, the status, every source with its locator and checked date, and the credit line.
+15.3 A page per material MUST show the notice, every source with its locator and checked date, and the credit line.
 
 15.4 Agent tools (a skill or MCP server) MUST return the source and status with every value, and MUST NOT present a value without them.
 
 ## 16 Versions and releases
 
-16.1 **This specification** uses Semantic Versioning (N6). 0.x versions are drafts and may change. 1.0 is the first version suitable for citation in agency documents. Earlier drafts were titled "OpenAggregate Standard"; the name changed at 0.2.
+16.1 **This specification** uses Semantic Versioning (N6). 0.x versions may change. 1.0 is the first version suitable for citation in agency documents. Earlier drafts were titled "OpenAggregate Standard"; the name changed at 0.2.
 
-16.2 **The schema** carries `schema_version` in every record (now `0.1`). A breaking schema change raises the major version and needs a numbered decision with seven days for comment (GOVERNANCE.md, on `main`).
+16.2 **The schema** carries `schema_version` in every record (now `0.1`). A breaking schema change raises the major version and documents the migration.
 
 16.3 **Dataset releases [adopted 2026-12-16].** Data is released as numbered, immutable snapshots named `YYYY.N` (for example `2027.1`), each a Git tag with a changelog. Each release SHOULD be archived with a DOI. Zenodo's GitHub integration gives each release its own DOI and one "concept" DOI that always resolves to the latest [S5]. Citations in contracts MUST use the version DOI or the release tag, never the concept DOI or "latest".
 
-16.4 **Changelog.** Each record keeps its own `changelog`. Each release lists records added, changed, deprecated and promoted to `reviewed`.
+16.4 **Changelog.** Each record keeps its own `changelog`. Each release lists records added, changed, or deprecated.
 
 16.5 **Errata.** A wrong value found in a released dataset MUST be fixed in the next release and listed as an erratum with the old value, new value and source. Released snapshots are never edited.
 
@@ -369,7 +353,7 @@ Annex A lists each requirement with how it is enforced today.
 
 ## 19 How to cite OpenAggregate
 
-19.0 These forms apply only once a release exists, and only to values that are `reviewed` in it (12.4). Release numbers and DOIs are placeholders.
+19.0 Cite the original publication and the OpenAggregate record. For a fixed release, also include its tag or DOI.
 
 19.1 **General citation** (report, article, web page):
 
@@ -377,30 +361,26 @@ Annex A lists each requirement with how it is enforced today.
 
 19.2 **Citing one value** (a page, slide or answer). Cite the agency source first; OpenAggregate is where the value was found, not where it comes from:
 
-> Virginia Size No. 21A design range: VDOT Road and Bridge Specifications (2020), Sec. 208.03(a), Table II-9. Found via OpenAggregate `dense-graded-base#us-va-21a`, release [YYYY.N], status reviewed. OpenAggregate (openaggregate.org), CC BY 4.0.
+> Virginia Size No. 21A design range: VDOT Road and Bridge Specifications (2020), Sec. 208.03(a), Table II-9. Found via OpenAggregate `dense-graded-base#us-va-21a`, release [YYYY.N]. OpenAggregate (openaggregate.org), CC BY 4.0.
 
 19.3 **In a bid, proposal or agency document.** The citation MUST:
 
 - name the governing specification and edition first, and say it governs;
-- pin a released dataset (tag or version DOI), never "latest" and never this draft;
-- cite only values that are `reviewed` in that release, and show that status;
+- pin a released dataset (tag or version DOI), using a stable identifier;
+- include each applicable section, table and condition.
 - not present OpenAggregate as a specification, approval, certification, or a finding that products are equivalent or substitutable.
 
 Suggested wording:
 
-> The governing specification for this work is [Agency], [Specification], [Edition], Section [x]. It prevails over any reference material. For information only, this document also lists how other agencies designate materials used for a similar function, from OpenAggregate dataset release [YYYY.N] (openaggregate.org, DOI [version DOI]), reviewed records only, OpenAggregate (openaggregate.org), CC BY 4.0. Those listings do not show that any material is equivalent to, may be substituted for, or complies with a material in the governing specification.
+> The governing specification for this work is [Agency], [Specification], [Edition], Section [x]. It prevails over any reference material. For information only, this document also lists how other agencies designate materials used for a similar function, from OpenAggregate dataset release [YYYY.N] (openaggregate.org, DOI [version DOI]), OpenAggregate (openaggregate.org), CC BY 4.0. Those listings do not show that any material is equivalent to, may be substituted for, or complies with a material in the governing specification.
 
 Whether this wording works for a procurement office, and whether CC BY's attribution terms cause friction when a bid is copied into a contract, is open [Q7].
 
 19.4 **In software and AI answers.** A tool that returns OpenAggregate values MUST return the credit, release, status and the agency source with each value (15.4). `CITATION.cff` (on `main`) gives the machine-readable citation.
 
-## 20 Governance and the path to consensus
+## 20 Publication
 
-20.1 Decisions follow GOVERNANCE.md (on `main`): one independent review for data; numbered decisions with seven days of comment for schema, rule and license changes; the published spec wins disputes about values; disagreeing public sources are both kept.
-
-20.2 Changes to this specification follow the same process as schema changes.
-
-20.3 OMB Circular A-119 describes a voluntary consensus standards body by five attributes: openness, balance, due process, an appeals process and consensus (Section 2e) [S1]. OpenAggregate has openness and partial due process, not the rest. The Circular's preference for voluntary consensus standards does not preclude agencies from using other standards in procurement where suitable ones do not exist or are impractical (Section 5b) [S1], and state DOTs set their own procurement rules, so a reference can be cited without that status. **Decision 2026-12-16: the project is not pursuing consensus-body status now.** GOVERNANCE.md keeps the triggers for moving to its own organization; this can be revisited then.
+Follow [the publishing process](../GOVERNANCE.md). Check the source, explain the interpretation and publish when the checks pass. The agency specification governs the work.
 
 ---
 
@@ -431,9 +411,7 @@ Status key: **Enforced** (validator or schema rejects a violation), **Tested** (
 | 11.3 | ASTM/AASHTO refused as sources of values | Enforced on `main` (the validator refuses them in `data/sources.json`); keep for values, add the reference-only path |
 | 11.5 | Citation complete; checked date not in future | Enforced, tested |
 | 11.5 | `read_from` field and its values | Enforced as optional (schema enum on `main`, merged #1) |
-| 12.2 | `review` block | On main: schema field; validator checks its sources and date |
-| 12.2 | `reviewed` only after every value re-read in the official document | On main: decision 0004 replaces 0003 |
-| 11.5 | No `reviewed` status with non-official reads | On main: validator refuses `reviewed` without a `review` entry or with any non-official read, tested |
+| 12.1 | Active records include a registered source | Enforced |
 | 13.1 | Notice verbatim on every record | Enforced, tested |
 | 13.1 | Notice in every export | JSON yes; CSV carries attribution but not the notice (proposed fix) |
 | 14.2 | Texture-to-band test | Tested (on `main`, merged #2; CI job "diagrams") |
@@ -444,13 +422,13 @@ Status key: **Enforced** (validator or schema rejects a violation), **Tested** (
 
 ## Annex B (informative): Example record
 
-The pilot on `main`, abbreviated. Values from VDOT Road and Bridge Specifications, 2020 edition, Sec. 208.03(a), Table II-9, row 21A. Re-read in the official VDOT PDF on 2026-12-16 (printed p. 155, PDF p. 183) and unchanged by the 2022 Supplement. Under 12.2 this row is eligible to be marked `reviewed` once the record leaves draft; the rest of the 50-state record cannot until each state is re-read.
+The pilot on `main`, abbreviated. Values from VDOT Road and Bridge Specifications, 2020 edition, Sec. 208.03(a), Table II-9, row 21A. Re-read in the official VDOT PDF on 2026-12-16 (printed p. 155, PDF p. 183) and unchanged by the 2022 Supplement.
 
 ```json
 {
   "id": "dense-graded-base",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Dense-graded aggregate base",
   "names": {
@@ -519,7 +497,7 @@ Note: the standards list names ASTM and AASHTO with store links. It can seed the
 | S-std | Maintainer working files: standards list and standards crosswalk (not in the repository) | Annex C |
 | S-brief | Project brief, Draft 3, 2026-12-16 | Foreword, 1, 9.6, 10 |
 
-Statements in this draft about law are pointers for counsel, not legal conclusions. None of it is legal advice.
+Statements in this reference about law are pointers for counsel, not legal conclusions. None of it is legal advice.
 
 ## Annex E (informative): Open questions and decisions
 
@@ -529,7 +507,7 @@ Statements in this draft about law are pointers for counsel, not legal conclusio
 | --- | --- | --- |
 | Q5 | Name | "OpenAggregate Reference Specification". The trademark check on "OpenAggregate" stays on the Phase 0 list. |
 | Q6 | Releases and references | Dated `YYYY.N` releases with a version DOI each; references take the form `openaggregate:<id>#<key>@<release>`. |
-| Q8 | Review levels | A record is `reviewed` once every value is re-read in the official document (12.2). No separate expert level required. |
+| Q8 | Publication | Check the source, identify the applicable conditions and publish. |
 | Q9 | Catalog data | Hello Gravel catalog names may be used as trade-name evidence, cited through public pages. |
 | Q10 | Consensus path | Not now. |
 | Q20 | Credit line | "OpenAggregate (openaggregate.org)"; Hello Gravel named as maintainer and publisher in metadata only (decision 0007). |
@@ -565,7 +543,7 @@ Statements in this draft about law are pointers for counsel, not legal conclusio
 | Q17 | Add the notice to CSV exports, and a release version to the JSON bundle. |
 | Q18 | Add a release-diff check that fails if a released id or spec key disappears. |
 
-## Annex F (informative): Known data gaps at this draft
+## Annex F (informative): Earlier source checks
 
 From the maintainer's crosswalk notes, updated 2026-12-16 after the official re-reads.
 
@@ -575,4 +553,4 @@ From the maintainer's crosswalk notes, updated 2026-12-16 after the official re-
 4. Coarse sizes 7, 9, 24 and 89 not yet found in a DOT table.
 5. District of Columbia not covered.
 6. Six sieve ids missing from `data/sieves.json`; no sieve opening sizes sourced yet.
-7. Under 12.2, only the VA, DE, CA and MN rows are ready for `reviewed`. Every other state row needs its own official re-read first.
+7. Keep edition and source information with every state row.

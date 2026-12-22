@@ -8,7 +8,7 @@
 - { name: tooling, color: "bfdadc", description: "Validator, exporter, CI and other code" }
 - { name: governance, color: "000000", description: "Rules, schema, licenses and how decisions are made" }
 - { name: needs source, color: "fbca04", description: "Waiting for a public document that supports it" }
-- { name: needs review, color: "d4c5f9", description: "Ready for someone other than the author to check against its sources" }
+- { name: needs review, color: "d4c5f9", description: "A second opinion would help" }
 - { name: needs decision, color: "e99695", description: "A maintainer has to decide" }
 - { name: blocked, color: "b60205", description: "Waiting on something outside the project" }
 - { name: data error, color: "d93f0b", description: "A value, name or link that is wrong now" }

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { TOOLS } from '../../data/resources.js';
+---
+<Base title="Aggregate tools and calculators" description="Check a supplier sieve sheet, estimate compacted coverage, compare stone sizes and print bilingual project sheets." section="tools" crumbs={[['Home', '/'], ['Tools']]}>
+  <section class="section">
+    <h1>Aggregate tools</h1>
+    <p class="lede">Check a delivery, plan a layer or take a reference to the job site.</p>
+    <div class="tools">
+      {TOOLS.map(([title, href, description]) => (
+        <section><h2><a href={href}>{title}</a></h2><p>{description}</p></section>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .tools { max-width: 990px; margin-top: 8px; }
+  .tools section { border-top: 1px solid var(--oa-line); display: grid; grid-template-columns: 40% 1fr; gap: 8px 32px; padding-block: 24px; }
+  h2 { font-size: 21px; }
+  @media(max-width: 700px) { .tools section { grid-template-columns: 1fr; } }
+</style>

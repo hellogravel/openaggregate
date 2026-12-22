@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "56-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Size No. 56 coarse aggregate",
   "summary": "A mid-to-coarse stone that spans sizes 5 and 6, with almost no fines. Sold as washed or clean stone; each state prints its own band.",

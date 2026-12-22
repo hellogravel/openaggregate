@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "68-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Size No. 68 coarse aggregate",
   "summary": "A mid-size stone that spans sizes 6 and 8, with a little more small material than size 67. Sold as washed or clean stone; each state prints its own band.",

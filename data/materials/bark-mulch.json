@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "bark-mulch",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "mulch",
   "title": "Bark mulch",
   "summary": "Tree bark, often pine, sold shredded or as chunks called nuggets. Large nuggets float and can wash out in heavy rain.",

@@ -8,7 +8,46 @@ const panes = [['en', p.en, 'Download'], ['es', p.es, 'Descargar']].filter(([, x
     <img src={x.svg} alt={x.title + (x.description ? `. ${x.description}` : '')} width={x.width} height={x.height} loading={small ? 'lazy' : 'eager'} />
     <figcaption>
       {!small && <strong>{x.title}. </strong>}{small && <>{x.title}. </>}
-      {dl}: <a href={x.svg} download>SVG</a>{x.png && <>, <a href={x.png} download>PNG</a></>}. CC BY 4.0.
+      {dl}: <a href={x.svg} download>SVG</a>
+      {x.png ? <a href={x.png} download>PNG</a> : <button type="button" data-png hidden>PNG</button>}. CC BY 4.0.
+      <span role="status"></span>
     </figcaption>
   </figure>
 ))}
+<style>
+  button, a + a { margin-inline-start: 8px; }
+  button { border: 0; background: none; padding: 0; font: inherit; color: var(--oa-teal-text); text-decoration: underline; cursor: pointer; }
+</style>
+<script>
+  // Git builds contain the original SVGs. Rasterize on demand when no PNG
+  // was built locally, preserving the language, credit and aspect ratio.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-png]')) {
+    const figure = button.closest('figure')!;
+    const image = figure.querySelector('img')!;
+    const message = figure.querySelector('[role="status"]')!;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      message.textContent = '';
+      try {
+        image.loading = 'eager';
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth * 2;
+        canvas.height = image.naturalHeight * 2;
+        canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve));
+        if (!blob) throw new Error('PNG encoding failed');
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = (image.src.split('/').pop() || 'diagram').replace(/\.svg$/, '') + '.png';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      } catch {
+        message.textContent = figure.lang === 'es' ? 'Descarga el SVG si falla el PNG.' : 'PNG failed. Use the SVG download.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

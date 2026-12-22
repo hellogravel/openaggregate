@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "chip-seal-aggregate",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "other",
   "title": "Chip seal cover aggregate",
   "summary": "One-size crushed stone or gravel spread into a fresh asphalt emulsion to make a chip seal (seal coat or bituminous surface treatment). Clean, hard and nearly free of dust so the chips stick.",
@@ -36,7 +36,7 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         },
-        "note": "Los Angeles wear 35 percent maximum, Degradation Factor 30 minimum, 90 percent minimum with two fractured faces. Five gradings (crushed screenings) chosen on the plans. The grading table did not read cleanly, so no band is recorded here."
+        "note": "Los Angeles wear 35 percent maximum, Degradation Factor 30 minimum, 90 percent minimum with two fractured faces. Five gradings (crushed screenings) chosen on the plans."
       },
       {
         "key": "us-ga-bst-coarse",

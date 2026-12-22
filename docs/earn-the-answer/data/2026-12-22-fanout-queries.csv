@@ -1,0 +1,21 @@
+decision_id,query,expected_path
+D1,What does 21A mean in Virginia?,/names/21a/
+D1,What size is CA 6 in Illinois?,/names/ca-6/
+D2,How big is number 467 stone?,/materials/467-stone/
+D2,Which states grade number 57 differently?,/sizes/57/
+D3,How deep should playground pea gravel be at installation?,/materials/surfaces/
+D3,When can I use the CPSC table for untested mulch?,/updates/playground-loose-fill/
+D4,Which aggregate goes under permeable pavers?,/projects/permeable-pavers/
+D4,What goes between pavers and compacted base?,/projects/sand-set-pavers/
+D5,How do I print a depth gauge?,/objects/depth-gauge/
+D5,Is there a printable stone sizing card?,/objects/stone-sizing-card/
+D6,How do I compare a supplier sieve sheet to a state specification?,/tools/sieve-check/
+D6,When does Texas flex base require a No. 200 sieve test?,/updates/texas-flex-base/
+D7,Which Minnesota Class 5 specification applies by letting date?,/updates/minnesota-base/
+D7,Which Washington compost grade should I specify?,/updates/washington-compost/
+D8,How much compacted gravel will 10 loose yards cover?,/tools/coverage/
+D8,How many square feet will a short ton of base cover after compaction?,/tools/coverage/
+D9,What goes under a slab to stop water wicking up?,/projects/slab-capillary-break/
+D9,Does the vapor barrier go above or below gravel?,/projects/slab-capillary-break/
+D10,How do I print a tree mulch checklist in Spanish?,/projects/tree-mulch-ring/
+D10,What goes in an Oklahoma bioretention cell?,/projects/oklahoma-bioretention/

@@ -8,13 +8,13 @@
       "group": "diagram",
       "locale": "en",
       "title": "Driveway gravel build: top-off vs. new driveway",
-      "description": "Not to scale vertically. New-build depths and crown borrowed from the Gravel Roads Maintenance and Design Manual (SD LTAP for FHWA): Table 6, 0 to 5 heavy trucks a day; crown at least 1/2\" per foot (about 4%). The manual is for low-volume roads.",
+      "description": "Total gravel depth for rural roads with 0–5 heavy trucks daily (SD LTAP, Table 6). The crown sheds water. A wearing course needs fines to bind. Check local driveway requirements.",
       "svg": "files/driveway-cross-section.en.svg",
       "png": "files/driveway-cross-section.en.png",
-      "svgBytes": 91871,
-      "pngBytes": 368657,
+      "svgBytes": 91644,
+      "pngBytes": 352231,
       "width": 824,
-      "height": 598
+      "height": 580
     },
     {
       "id": "driveway-stone-scale",
@@ -24,8 +24,8 @@
       "description": "True 1:1 scale beside a U.S. quarter (0.955\") and 1\" bar. #57 and road base ranges from Kentucky Transportation Cabinet specifications (2026), p. 805-16. Pea gravel has no state size; it is drawn with the No. 8 band.",
       "svg": "files/driveway-stone-scale.en.svg",
       "png": "files/driveway-stone-scale.en.png",
-      "svgBytes": 220523,
-      "pngBytes": 799695,
+      "svgBytes": 220501,
+      "pngBytes": 802665,
       "width": 920,
       "height": 514
     },
@@ -47,11 +47,11 @@
       "group": "diagram",
       "locale": "en",
       "title": "French drain build: trench wrap and 1% slope",
-      "description": "Not to scale. Washed stone about 1\" (such as #57), 4\" perforated pipe, geotextile fabric, 12\"–18\" trench, and ≥ 1% slope (1/8\" per ft). Sources: LSU AgCenter Pub. 3879; UGA Green Stormwater Infrastructure demo site.",
+      "description": "Two examples combined. LSU 3879 uses washed stone about 1\" across in a 12\"–18\" trench. UGA Stop 2 uses No. 2 gravel around a 4\" pipe with 3\" below it and a slope of at least 1%.",
       "svg": "files/french-drain.en.svg",
       "png": "files/french-drain.en.png",
-      "svgBytes": 52504,
-      "pngBytes": 285137,
+      "svgBytes": 52289,
+      "pngBytes": 273913,
       "width": 824,
       "height": 598
     },
@@ -73,13 +73,13 @@
       "group": "diagram",
       "locale": "en",
       "title": "Retaining wall base and drainage backfill",
-      "description": "Not to scale. From NCMA Segmental Retaining Walls Best Practices Guide (TR308): leveling pad at least 6\" thick and 12\" wider than the block, bury at least 6\", at least 12\" of drainage stone behind the blocks, 4\" drain pipe. Check local permit and engineering rules.",
+      "description": "Engineered reinforced walls only. Reinforcement omitted. Use at least 12\" of gravel behind the block AND at least 24\" for block plus gravel. Follow the wall design. CMHA SRW-MAN-002-24 §§3.5, 5.",
       "svg": "files/retaining-wall.en.svg",
       "png": "files/retaining-wall.en.png",
-      "svgBytes": 51124,
-      "pngBytes": 230732,
+      "svgBytes": 50579,
+      "pngBytes": 209193,
       "width": 468,
-      "height": 680
+      "height": 644
     },
     {
       "id": "truck-access",
@@ -1438,13 +1438,13 @@
       "group": "diagram",
       "locale": "es",
       "title": "Capas de grava para entrada: renovación vs. entrada nueva",
-      "description": "Escala vertical ilustrativa. Profundidades y bombeo tomados del Gravel Roads Maintenance and Design Manual (SD LTAP para FHWA): Tabla 6, 0 a 5 camiones pesados al día; bombeo mínimo 1/2\" por pie (aprox. 4%). El manual es para caminos rurales.",
+      "description": "Espesor total en caminos rurales con 0–5 camiones pesados al día (SD LTAP, tabla 6). El bombeo evacua el agua. Los finos unen la capa de rodadura. Consulte los requisitos locales.",
       "svg": "files/driveway-cross-section.es.svg",
       "png": "files/driveway-cross-section.es.png",
-      "svgBytes": 91957,
-      "pngBytes": 377399,
+      "svgBytes": 91736,
+      "pngBytes": 362662,
       "width": 824,
-      "height": 598
+      "height": 580
     },
     {
       "id": "driveway-stone-scale",
@@ -1454,8 +1454,8 @@
       "description": "Escala real 1:1 junto a moneda de 25¢ (0.955\") y barra de 1\". Rangos de #57 y base según el Kentucky Transportation Cabinet (2026), p. 805-16. La gravilla no tiene tamaño estatal; se dibuja con la banda No. 8.",
       "svg": "files/driveway-stone-scale.es.svg",
       "png": "files/driveway-stone-scale.es.png",
-      "svgBytes": 220642,
-      "pngBytes": 808530,
+      "svgBytes": 220629,
+      "pngBytes": 811470,
       "width": 920,
       "height": 514
     },
@@ -1477,13 +1477,13 @@
       "group": "diagram",
       "locale": "es",
       "title": "Drenaje francés: envoltura de zanja y pendiente 1%",
-      "description": "Escala ilustrativa. Piedra lavada de aprox. 1\" (como #57), tubo perforado de 4\", tela geotextil, zanja de 12\"–18\" y pendiente ≥ 1% (1/8\" por pie). Fuentes: LSU AgCenter Pub. 3879; sitio demostrativo de infraestructura verde de UGA.",
+      "description": "Dos ejemplos. LSU 3879 usa piedra lavada de aprox. 1\" en una zanja de 12\"–18\". UGA, parada 2, usa grava n.º 2 alrededor del tubo de 4\", con 3\" debajo y pendiente mínima del 1%.",
       "svg": "files/french-drain.es.svg",
       "png": "files/french-drain.es.png",
-      "svgBytes": 52753,
-      "pngBytes": 292820,
+      "svgBytes": 52544,
+      "pngBytes": 281133,
       "width": 824,
-      "height": 616
+      "height": 598
     },
     {
       "id": "paver-base",
@@ -1503,13 +1503,13 @@
       "group": "diagram",
       "locale": "es",
       "title": "Base y drenaje trasero para muro de contención",
-      "description": "Escala ilustrativa. Según la guía NCMA Segmental Retaining Walls Best Practices (TR308): base niveladora de al menos 6\" y 12\" más ancha que el bloque, enterrar al menos 6\", al menos 12\" de grava de drenaje detrás de los bloques, tubo de 4\". Revise las reglas locales de permisos e ingeniería.",
+      "description": "Solo para muros reforzados con diseño de ingeniería. Se omite el refuerzo. Mínimos de 12\" de grava detrás del bloque y 24\" en total entre bloque y grava. CMHA SRW-MAN-002-24 §§3.5, 5.",
       "svg": "files/retaining-wall.es.svg",
       "png": "files/retaining-wall.es.png",
-      "svgBytes": 51494,
-      "pngBytes": 237324,
+      "svgBytes": 50602,
+      "pngBytes": 213482,
       "width": 468,
-      "height": 716
+      "height": 642
     },
     {
       "id": "truck-access",

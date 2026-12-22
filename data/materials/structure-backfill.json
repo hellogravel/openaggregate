@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "structure-backfill",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "fill",
   "title": "Granular backfill",
   "summary": "Granular material placed and compacted against walls, culverts, bridge abutments and in trenches.",

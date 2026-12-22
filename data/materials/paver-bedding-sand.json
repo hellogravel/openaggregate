@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "paver-bedding-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Paver bedding sand",
   "summary": "A thin screeded layer of coarse sand that pavers are set into, over a compacted base. Often a concrete sand grading; follow the paver maker's guide.",

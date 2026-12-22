@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "fill-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Fill sand",
   "summary": "Unwashed or lightly screened sand used to raise grade and fill holes. Its grading varies by pit; check the supplier sheet or the governing spec.",

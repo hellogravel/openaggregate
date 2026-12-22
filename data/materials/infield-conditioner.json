@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "infield-conditioner",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Infield conditioner",
   "summary": "Fired (calcined or vitrified) clay, expanded shale, brick dust or similar granules spread on an infield skin to manage moisture and keep clay off cleats. No industry standard defines it.",

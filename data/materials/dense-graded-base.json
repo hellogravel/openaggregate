@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "dense-graded-base",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Dense-graded aggregate base",
   "summary": "Crushed stone or gravel graded from coarse particles down to fines, so it packs tight when compacted. Used under driveways, roads, pavers and slabs. Sold under a different name in nearly every state.",
@@ -189,7 +189,7 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         },
-        "note": "Re-read in the official 2026 PDF; matches the wiki values. Recycled GABC uses Table 1004.2-2."
+        "note": "Recycled GABC uses Table 1004.2-2."
       },
       {
         "key": "us-fl-gab",
@@ -737,11 +737,11 @@
         "match": "designated-other-layer",
         "citation": {
           "source": "src-nysdot-std-specs-usc",
-          "locator": "733-04 gradation table, Type 2",
-          "checked": "2026-12-04",
-          "read_from": "older-edition"
+          "locator": "§733-04 A and C, Table 733-04A, Type 2, printed p. 398 (PDF p. 401)",
+          "checked": "2026-12-22",
+          "read_from": "official-document"
         },
-        "note": "Read from an older metric volume (50 mm, 6.3 mm, 425 µm, 75 µm). Section 733 sits in Volume 4, which was not opened for the 2026 edition. Type 2 must be crushed ledge rock or blast furnace slag. Recheck before publishing."
+        "note": "Section 733-04 A defines the permitted stone and blends. Recycled material requires §733-19 approval and listing on the Approved List."
       },
       {
         "key": "us-nc-abc",
@@ -913,11 +913,11 @@
         "match": "designated-base",
         "citation": {
           "source": "src-txdot-item-247-2024",
-          "locator": "Table 1 Material Requirements, Grade 1-2",
-          "checked": "2026-12-16",
+          "locator": "Item 247, Table 1, Grade 1-2, notes 1–2 and §247.2.4",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         },
-        "note": "TxDOT prints cumulative percent RETAINED (2-1/2 in 0; 1-3/4 in 0-10; 7/8 in 10-35; 3/8 in 30-65; No. 4 45-75; No. 40 65-90; No. 200 85-95). The No. 200 row applies only to waive the compressive strength test. Types A to E (crushed stone, gravel, caliche, and others) share the grade bands."
+        "note": "TxDOT prints cumulative percent retained. The No. 200 limit applies only to stockpile samples for the compressive strength waiver under §247.2.4. Cement, emulsion, foamed asphalt or lime treatment waives both tests unless the plans require them."
       },
       {
         "key": "us-ut-utbc",
@@ -1074,7 +1074,7 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         },
-        "note": "Dense-graded aggregate for granular base (TS 1010 definitions). Band shown is the main column; slag sources take the starred limits (19 mm 87-100, 13.2 mm 75-95, 9.5 mm 60-83, 4.75 mm 40-60) and quarry or slag sources may have 2.0-10.0 passing 75 µm. Toronto's amendment of the municipal OPSS; the provincial OPSS.PROV 1010 was not read.",
+        "note": "Dense-graded aggregate for granular base (TS 1010 definitions). Band shown is the main column; slag sources take the starred limits (19 mm 87-100, 13.2 mm 75-95, 9.5 mm 60-83, 4.75 mm 40-60) and quarry or slag sources may have 2.0-10.0 passing 75 µm. These limits apply to Toronto’s municipal amendment only.",
         "role": "base"
       }
     ],
@@ -1190,9 +1190,9 @@
         "evidence": [
           {
             "source": "src-txdot-flex-base-guide",
-            "locator": "Title and Material Type section",
-            "checked": "2026-12-16",
-            "read_from": "search-excerpt"
+            "locator": "Material Type, Stone or Gravel, or Other, p. 6",
+            "checked": "2026-12-22",
+            "read_from": "official-document"
           }
         ],
         "note": "Texas short name for Item 247 Flexible Base, used by TxDOT itself. The grade and type on the plans still decide the band."
@@ -3110,9 +3110,9 @@
       "system": "US",
       "citation": {
         "source": "src-nysdot-std-specs-usc",
-        "locator": "733-04 gradation table, Type 2",
-        "checked": "2026-12-04",
-        "read_from": "older-edition"
+        "locator": "§733-04 A and C, Table 733-04A, Type 2, printed p. 398 (PDF p. 401)",
+        "checked": "2026-12-22",
+        "read_from": "official-document"
       },
       "sieves": [
         {
@@ -3579,8 +3579,8 @@
       "derivation": "from-percent-retained",
       "citation": {
         "source": "src-txdot-item-247-2024",
-        "locator": "Table 1 Material Requirements, Grade 1-2",
-        "checked": "2026-12-16",
+        "locator": "Item 247, Table 1, Grade 1-2, notes 1–2 and §247.2.4",
+        "checked": "2026-12-22",
         "read_from": "official-document"
       },
       "sieves": [
@@ -4139,6 +4139,10 @@
     {
       "date": "2026-12-16",
       "change": "Added metric spec names and bands: UK Specification for Highway Works Type 1, and City of Toronto Granular A. Metric sieves, not converted."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Updated New York Type 2 and Texas flex base citations and clarified the Texas No. 200 condition."
     }
   ],
   "related_standards": [

@@ -13,7 +13,11 @@ const { d } = Astro.props;
 const pics = d.pictures.map((id) => ({ id, en: picture(id, 'en'), es: picture(id, 'es') })).filter((p) => p.en);
 const indexable = !d.layers || isIndexable(d);
 const lead = pics[0];
-const jsonld = pics.map((p) => ({
+const permeable = d.slug === 'paver-base' && {
+  en: { title: 'Permeable pavers with a stone reservoir', svg: '/diagrams/permeable-pavers.svg', width: 640, height: 480, description: 'Water flows through stone-filled joints to open stone layers with an optional drain above the soil.' },
+  es: { title: 'Adoquines permeables con depósito de piedra', svg: '/diagrams/permeable-pavers.es.svg', width: 640, height: 480, description: 'El agua pasa por las juntas hasta las capas de piedra con drenaje opcional.' },
+};
+const jsonld = (permeable ? [...pics, permeable] : pics).map((p) => ({
   '@context': 'https://schema.org',
   '@type': 'ImageObject',
   name: p.en.title,
@@ -32,6 +36,9 @@ const jsonld = pics.map((p) => ({
       <div class="main" style="flex-basis: 340px">
         <h1>{d.title}</h1>
         <p class="lede">{d.answer}</p>
+        {d.drawingNote && <p>{d.drawingNote}</p>}
+        {d.slug === 'paver-base' && <p>Print a project sheet for <a href="/projects/sand-set-pavers/">sand-set pavers</a> or <a href="/projects/permeable-pavers/">permeable pavers</a>.</p>}
+        {d.slug === 'stone-lined-ditch' && <p>A ditch carries water along a channel. Compare a <a href="/diagrams/dry-well/">dry well</a>, which stores runoff as it soaks into the ground.</p>}
         {lead.es && (
           <div class="btn-row" role="group" aria-label="Language of the pictures">
             <button type="button" class="btn" data-locale="en" aria-pressed="true">English</button>
@@ -48,20 +55,17 @@ const jsonld = pics.map((p) => ({
 
   {d.layers && (
     <section class="section" style="padding-top: 0">
-      <h2>Layers</h2>
-      {indexable
-        ? <p>Each depth comes from the guide named beside it. Other states, counties and road owners publish other numbers, and theirs prevail.</p>
-        : <p>Depths are left blank until each one is read from a public agency guide.</p>}
+      <h2>{d.slug === 'paver-base' ? 'Sand-set paver layers' : 'Layers'}</h2>
+      {indexable && <p>{d.layerNote || 'Each depth comes from the guide named beside it. Follow the specification for your project.'}</p>}
       <div class="table-box">
-        <table class="t">
-          <thead><tr><th scope="col">Layer</th><th scope="col">Material</th><th scope="col">Depth</th><th scope="col">Source</th></tr></thead>
-          <tbody>
+        <table class="t layers" role="table" aria-label={d.short + ' layers'}>
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Layer</th><th role="columnheader" scope="col">Material</th>{indexable && <><th role="columnheader" scope="col">Dimensions and conditions</th><th role="columnheader" scope="col">Source</th></>}</tr></thead>
+          <tbody role="rowgroup">
             {d.layers.map((l) => (
-              <tr>
-                <td>{l.layer}</td>
-                <td>{l.href ? <a href={l.href}>{l.material}</a> : l.material}</td>
-                <td>{l.depth ?? <span class="badge warn">not yet cited</span>}</td>
-                <td class="small">{l.citation ?? 'agency guide, to cite'}</td>
+              <tr role="row">
+                <th role="rowheader" scope="row">{l.layer}</th>
+                <td role="cell">{l.href ? <a href={l.href}>{l.material}</a> : l.material}</td>
+                {indexable && <><td role="cell">{l.depth}</td><td role="cell" class="small">{(l.guide || d.guide) ? <a href={l.guide || d.guide}>{l.citation}</a> : l.citation}</td></>}
               </tr>
             ))}
           </tbody>
@@ -70,9 +74,24 @@ const jsonld = pics.map((p) => ({
     </section>
   )}
 
+  {permeable && (
+    <section class="section tint" id="permeable">
+      <div class="split">
+        <div class="main">
+          <h2>Permeable paver layers</h2>
+          <p>Water enters through joints filled with angular #8, #89 or #9 stone. The spaces between the larger stones below store water. Where soil drains slowly, a perforated underdrain can carry excess water to an outlet.</p>
+          <p>For vehicles, a typical section has 2 inches of <a href="/materials/8-stone/">#8 bedding</a> as placed and 4 inches of <a href="/materials/57-stone/">#57 base</a> over a reservoir of #2, #3 or #4 stone. Traffic loads and required water storage determine the reservoir depth.</p>
+          <p>For pedestrian use, CMHA specifies a minimum 6-inch base. A walkway or residential driveway can omit the subbase when the <a href="/materials/open-graded-permeable-base/">open-graded base</a> is thickened for support and storage.</p>
+          <p class="small"><a href="https://www.cmha.org/resource/pav-tec-018/">CMHA PAV-TEC-018-22</a>, layer definitions following Figure 1. Size numbers are examples. Match the gradations in your project specification.</p>
+        </div>
+        <div class="side"><Picture p={permeable} small /></div>
+      </div>
+    </section>
+  )}
+
   {d.failures && (
     <section class="section tint">
-      <h2>Common failures</h2>
+      <h2>{d.slug === 'paver-base' ? 'Common sand-set failures' : 'Common failures'}</h2>
       <div class="cards">
         {d.failures.map(([h, t]) => <div class="card"><h3 style="color: inherit">{h}</h3><span>{t}</span></div>)}
       </div>
@@ -101,4 +120,17 @@ const jsonld = pics.map((p) => ({
     })();
   </script>
 </Base>
+
+<style>
+  /* Keep each measurement and its source together on a phone. Explicit roles
+     retain table navigation for readers that drop it when display changes. */
+  @media (max-width: 720px) {
+    table.layers, .layers tbody { display: block; }
+    .layers thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .layers tbody tr { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--oa-line); }
+    table.layers tbody :is(th, td) { padding: 0; border: 0; }
+    .layers th { font-size: 17px; }
+    .layers .small { color: var(--oa-muted); }
+  }
+</style>
 

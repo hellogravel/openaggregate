@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "shredded-wood-mulch",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "mulch",
   "title": "Shredded wood mulch",
   "summary": "Hardwood or bark run through a grinder one or more times into stringy pieces that knit together. Single ground is coarser; double ground is finer.",
@@ -61,11 +61,11 @@
         "high": 9,
         "unit": "in",
         "kind": "specified",
-        "scope": "Compressed depth of wood mulch (not CCA-treated) under public playground equipment, kept at this level by maintenance. CPSC Table 2 pairs it with the fall height in the next row.",
+        "scope": "Maintain this depth after compression or displacement. For non-CCA wood mulch without impact tests, only when products with tested critical heights are unavailable.",
         "citation": {
-          "source": "src-cpsc-325-2015",
-          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
-          "checked": "2026-12-16",
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, non-CCA wood mulch",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -75,11 +75,26 @@
         "high": 7,
         "unit": "ft",
         "kind": "specified",
-        "scope": "Highest fall height that 9 in of compressed wood mulch (not CCA-treated) protects to (CPSC Table 2). Fall height is measured from the highest designated play surface; see the handbook.",
+        "scope": "Critical height at 9 in maintained depth. For non-CCA wood mulch without impact tests, only when products with tested critical heights are unavailable.",
         "citation": {
-          "source": "src-cpsc-325-2015",
-          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
-          "checked": "2026-12-16",
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, non-CCA wood mulch",
+          "checked": "2026-12-22",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_initial_fill_depth": [
+      {
+        "low": 12,
+        "high": 12,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Depth at installation. For non-CCA wood mulch without impact tests, only when products with tested critical heights are unavailable.",
+        "citation": {
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, non-CCA wood mulch",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -99,6 +114,10 @@
     {
       "date": "2026-12-16",
       "change": "Record created with cited numbers. CPSC's playground row reads 'Wood mulch (non-CCA)'; it is placed here because the handbook names no grind."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Updated playground conditions and citations to the July 2025 CPSC handbook."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

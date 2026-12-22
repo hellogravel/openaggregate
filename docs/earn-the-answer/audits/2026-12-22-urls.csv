@@ -1,0 +1,205 @@
+url,final_url,status,redirects,canonical_status,h1_count,title_len,raw_html_words,jsonld_types,robots,errors,warnings
+https://openaggregate.org/,https://openaggregate.org/,200,0,self,1,60,473,Organization; SearchAction; WebSite,,,
+https://openaggregate.org/about/,https://openaggregate.org/about/,200,0,self,1,35,176,BreadcrumbList; ListItem,,,
+https://openaggregate.org/connect/,https://openaggregate.org/connect/,200,0,self,1,44,503,BreadcrumbList; ListItem,,,
+https://openaggregate.org/contribute/,https://openaggregate.org/contribute/,200,0,self,1,43,98,BreadcrumbList; ListItem,,,thin raw HTML text (98 words before JS)
+https://openaggregate.org/data/,https://openaggregate.org/data/,200,0,self,1,49,2410,BreadcrumbList; ListItem,,,
+https://openaggregate.org/data/soil-texture/,https://openaggregate.org/data/soil-texture/,200,0,self,1,88,1120,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,long title (88 chars)
+https://openaggregate.org/data/terms/,https://openaggregate.org/data/terms/,200,0,self,1,89,7465,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,long title (89 chars)
+https://openaggregate.org/diagrams/,https://openaggregate.org/diagrams/,200,0,self,1,71,386,BreadcrumbList; ListItem,,,long title (71 chars)
+https://openaggregate.org/diagrams/construction-entrance/,https://openaggregate.org/diagrams/construction-entrance/,200,0,self,1,67,336,BreadcrumbList; ImageObject; ListItem; Organization,,,long title (67 chars)
+https://openaggregate.org/diagrams/driveway-culvert/,https://openaggregate.org/diagrams/driveway-culvert/,200,0,self,1,59,351,BreadcrumbList; ImageObject; ListItem; Organization,,,
+https://openaggregate.org/diagrams/dry-well/,https://openaggregate.org/diagrams/dry-well/,200,0,self,1,57,353,BreadcrumbList; ImageObject; ListItem; Organization,,,
+https://openaggregate.org/diagrams/livestock-pad/,https://openaggregate.org/diagrams/livestock-pad/,200,0,self,1,72,354,BreadcrumbList; ImageObject; ListItem; Organization,,,long title (72 chars)
+https://openaggregate.org/diagrams/septic-trench/,https://openaggregate.org/diagrams/septic-trench/,200,0,self,1,65,379,BreadcrumbList; ImageObject; ListItem; Organization,,,long title (65 chars)
+https://openaggregate.org/diagrams/stone-lined-ditch/,https://openaggregate.org/diagrams/stone-lined-ditch/,200,0,self,1,74,331,BreadcrumbList; ImageObject; ListItem; Organization,,,long title (74 chars)
+https://openaggregate.org/diagrams/textures/,https://openaggregate.org/diagrams/textures/,200,0,self,1,52,387,BreadcrumbList; ImageObject; ListItem; Organization,,,
+https://openaggregate.org/diagrams/trucks-and-loads/,https://openaggregate.org/diagrams/trucks-and-loads/,200,0,self,1,61,180,BreadcrumbList; ImageObject; ListItem; Organization,,,long title (61 chars)
+https://openaggregate.org/materials/,https://openaggregate.org/materials/,200,0,self,1,64,3604,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/materials/1-stone/,https://openaggregate.org/materials/1-stone/,200,0,self,1,70,1020,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/2-stone/,https://openaggregate.org/materials/2-stone/,200,0,self,1,70,1115,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/3-stone/,https://openaggregate.org/materials/3-stone/,200,0,self,1,70,1337,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/4-stone/,https://openaggregate.org/materials/4-stone/,200,0,self,1,70,1463,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/5-stone/,https://openaggregate.org/materials/5-stone/,200,0,self,1,70,1447,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/6-stone/,https://openaggregate.org/materials/6-stone/,200,0,self,1,70,1252,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/7-stone/,https://openaggregate.org/materials/7-stone/,200,0,self,1,70,1828,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/8-stone/,https://openaggregate.org/materials/8-stone/,200,0,self,1,70,1827,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/9-stone/,https://openaggregate.org/materials/9-stone/,200,0,self,1,70,1216,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (70 chars)
+https://openaggregate.org/materials/24-stone/,https://openaggregate.org/materials/24-stone/,200,0,self,1,72,784,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (72 chars)
+https://openaggregate.org/materials/56-stone/,https://openaggregate.org/materials/56-stone/,200,0,self,1,72,1060,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (72 chars)
+https://openaggregate.org/materials/57-stone/,https://openaggregate.org/materials/57-stone/,200,0,self,1,72,2339,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (72 chars)
+https://openaggregate.org/materials/67-stone/,https://openaggregate.org/materials/67-stone/,200,0,self,1,72,2101,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (72 chars)
+https://openaggregate.org/materials/68-stone/,https://openaggregate.org/materials/68-stone/,200,0,self,1,72,972,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (72 chars)
+https://openaggregate.org/materials/78-stone/,https://openaggregate.org/materials/78-stone/,200,0,self,1,72,1283,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (72 chars)
+https://openaggregate.org/materials/89-stone/,https://openaggregate.org/materials/89-stone/,200,0,self,1,72,1461,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (72 chars)
+https://openaggregate.org/materials/357-stone/,https://openaggregate.org/materials/357-stone/,200,0,self,1,74,1232,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (74 chars)
+https://openaggregate.org/materials/467-stone/,https://openaggregate.org/materials/467-stone/,200,0,self,1,74,1483,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (74 chars)
+https://openaggregate.org/materials/arena-footing-sand/,https://openaggregate.org/materials/arena-footing-sand/,200,0,self,1,46,413,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/athletic-field-rootzone-sand/,https://openaggregate.org/materials/athletic-field-rootzone-sand/,200,0,self,1,65,620,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (65 chars)
+https://openaggregate.org/materials/bank-run-gravel/,https://openaggregate.org/materials/bank-run-gravel/,200,0,self,1,43,1439,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/bark-mulch/,https://openaggregate.org/materials/bark-mulch/,200,0,self,1,38,580,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/boulders/,https://openaggregate.org/materials/boulders/,200,0,self,1,44,275,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/bunker-sand/,https://openaggregate.org/materials/bunker-sand/,200,0,self,1,39,835,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/caliche/,https://openaggregate.org/materials/caliche/,200,0,self,1,35,359,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/chip-seal-aggregate/,https://openaggregate.org/materials/chip-seal-aggregate/,200,0,self,1,62,368,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (62 chars)
+https://openaggregate.org/materials/compost/,https://openaggregate.org/materials/compost/,200,0,self,1,35,815,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/concrete-sand/,https://openaggregate.org/materials/concrete-sand/,200,0,self,1,75,673,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (75 chars)
+https://openaggregate.org/materials/crumb-rubber-infill/,https://openaggregate.org/materials/crumb-rubber-infill/,200,0,self,1,49,398,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/crushed-glass/,https://openaggregate.org/materials/crushed-glass/,200,0,self,1,54,343,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/crushed-gravel/,https://openaggregate.org/materials/crushed-gravel/,200,0,self,1,42,481,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/crushed-shell/,https://openaggregate.org/materials/crushed-shell/,200,0,self,1,41,186,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/crusher-run/,https://openaggregate.org/materials/crusher-run/,200,0,self,1,50,384,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/decomposed-granite/,https://openaggregate.org/materials/decomposed-granite/,200,0,self,1,46,298,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/dense-graded-base/,https://openaggregate.org/materials/dense-graded-base/,200,0,self,1,55,7086,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/drainage-aggregate/,https://openaggregate.org/materials/drainage-aggregate/,200,0,self,1,63,867,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (63 chars)
+https://openaggregate.org/materials/drainage-sand/,https://openaggregate.org/materials/drainage-sand/,200,0,self,1,58,417,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/dyed-mulch/,https://openaggregate.org/materials/dyed-mulch/,200,0,self,1,38,197,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/engineered-wood-fiber/,https://openaggregate.org/materials/engineered-wood-fiber/,200,0,self,1,49,507,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/fill-sand/,https://openaggregate.org/materials/fill-sand/,200,0,self,1,37,505,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/gabion-stone/,https://openaggregate.org/materials/gabion-stone/,200,0,self,1,40,303,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/geocell/,https://openaggregate.org/materials/geocell/,200,0,self,1,55,693,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/geogrid/,https://openaggregate.org/materials/geogrid/,200,0,self,1,35,720,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/geotextile-nonwoven/,https://openaggregate.org/materials/geotextile-nonwoven/,200,0,self,1,48,887,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/geotextile-woven/,https://openaggregate.org/materials/geotextile-woven/,200,0,self,1,44,901,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/granular-fill/,https://openaggregate.org/materials/granular-fill/,200,0,self,1,76,934,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (76 chars)
+https://openaggregate.org/materials/infield-conditioner/,https://openaggregate.org/materials/infield-conditioner/,200,0,self,1,47,292,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/infield-mix/,https://openaggregate.org/materials/infield-mix/,200,0,self,1,39,392,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/intermediate-layer-sand/,https://openaggregate.org/materials/intermediate-layer-sand/,200,0,self,1,68,447,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (68 chars)
+https://openaggregate.org/materials/lava-rock/,https://openaggregate.org/materials/lava-rock/,200,0,self,1,37,198,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/lightweight-aggregate/,https://openaggregate.org/materials/lightweight-aggregate/,200,0,self,1,53,372,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/limerock/,https://openaggregate.org/materials/limerock/,200,0,self,1,65,551,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (65 chars)
+https://openaggregate.org/materials/manufactured-sand/,https://openaggregate.org/materials/manufactured-sand/,200,0,self,1,45,331,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/marble-chips/,https://openaggregate.org/materials/marble-chips/,200,0,self,1,40,176,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/mineral-filler/,https://openaggregate.org/materials/mineral-filler/,200,0,self,1,59,352,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/mortar-sand/,https://openaggregate.org/materials/mortar-sand/,200,0,self,1,56,413,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/natural-sand/,https://openaggregate.org/materials/natural-sand/,200,0,self,1,40,672,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/open-graded-permeable-base/,https://openaggregate.org/materials/open-graded-permeable-base/,200,0,self,1,75,1164,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (75 chars)
+https://openaggregate.org/materials/paver-bedding-sand/,https://openaggregate.org/materials/paver-bedding-sand/,200,0,self,1,63,631,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (63 chars)
+https://openaggregate.org/materials/paver-joint-sand/,https://openaggregate.org/materials/paver-joint-sand/,200,0,self,1,61,511,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (61 chars)
+https://openaggregate.org/materials/pea-gravel/,https://openaggregate.org/materials/pea-gravel/,200,0,self,1,55,774,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/pine-straw/,https://openaggregate.org/materials/pine-straw/,200,0,self,1,38,308,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/pipe-bedding-sand/,https://openaggregate.org/materials/pipe-bedding-sand/,200,0,self,1,62,408,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (62 chars)
+https://openaggregate.org/materials/play-sand/,https://openaggregate.org/materials/play-sand/,200,0,self,1,37,390,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/polymeric-sand/,https://openaggregate.org/materials/polymeric-sand/,200,0,self,1,42,383,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/putting-green-gravel/,https://openaggregate.org/materials/putting-green-gravel/,200,0,self,1,64,841,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (64 chars)
+https://openaggregate.org/materials/putting-green-rootzone-mix/,https://openaggregate.org/materials/putting-green-rootzone-mix/,200,0,self,1,56,787,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/quarry-spalls/,https://openaggregate.org/materials/quarry-spalls/,200,0,self,1,58,426,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/reclaimed-asphalt-pavement/,https://openaggregate.org/materials/reclaimed-asphalt-pavement/,200,0,self,1,60,571,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/recycled-concrete-aggregate/,https://openaggregate.org/materials/recycled-concrete-aggregate/,200,0,self,1,78,839,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (78 chars)
+https://openaggregate.org/materials/riprap/,https://openaggregate.org/materials/riprap/,200,0,self,1,51,1059,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/river-rock/,https://openaggregate.org/materials/river-rock/,200,0,self,1,38,405,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/rubber-mulch/,https://openaggregate.org/materials/rubber-mulch/,200,0,self,1,40,441,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/select-fill/,https://openaggregate.org/materials/select-fill/,200,0,self,1,66,690,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (66 chars)
+https://openaggregate.org/materials/shell-base/,https://openaggregate.org/materials/shell-base/,200,0,self,1,64,729,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (64 chars)
+https://openaggregate.org/materials/shredded-wood-mulch/,https://openaggregate.org/materials/shredded-wood-mulch/,200,0,self,1,60,434,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/slag/,https://openaggregate.org/materials/slag/,200,0,self,1,36,794,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/stone-screenings/,https://openaggregate.org/materials/stone-screenings/,200,0,self,1,61,1217,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (61 chars)
+https://openaggregate.org/materials/structure-backfill/,https://openaggregate.org/materials/structure-backfill/,200,0,self,1,62,1015,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (62 chars)
+https://openaggregate.org/materials/subbase-aggregate/,https://openaggregate.org/materials/subbase-aggregate/,200,0,self,1,59,1279,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/surface-aggregate/,https://openaggregate.org/materials/surface-aggregate/,200,0,self,1,69,923,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,long title (69 chars)
+https://openaggregate.org/materials/surfaces/,https://openaggregate.org/materials/surfaces/,200,0,self,1,80,2265,BreadcrumbList; Dataset; ListItem,,,long title (80 chars)
+https://openaggregate.org/materials/topsoil/,https://openaggregate.org/materials/topsoil/,200,0,self,1,35,656,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/volleyball-sand/,https://openaggregate.org/materials/volleyball-sand/,200,0,self,1,43,331,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/wood-chips/,https://openaggregate.org/materials/wood-chips/,200,0,self,1,38,781,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/materials/wood-strand-mulch/,https://openaggregate.org/materials/wood-strand-mulch/,200,0,self,1,45,361,BreadcrumbList; DataDownload; Dataset; ListItem; Organization,,,
+https://openaggregate.org/names/,https://openaggregate.org/names/,200,0,self,1,80,13428,BreadcrumbList; ListItem,,,long title (80 chars)
+https://openaggregate.org/names/2a/,https://openaggregate.org/names/2a/,200,0,self,1,34,280,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/21a/,https://openaggregate.org/names/21a/,200,0,self,1,35,440,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/21aa/,https://openaggregate.org/names/21aa/,200,0,self,1,36,337,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/abc/,https://openaggregate.org/names/abc/,200,0,self,1,35,374,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/ca-6/,https://openaggregate.org/names/ca-6/,200,0,self,1,36,338,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/class-5/,https://openaggregate.org/names/class-5/,200,0,self,1,39,546,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/cr-6/,https://openaggregate.org/names/cr-6/,200,0,self,1,36,416,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/csbc/,https://openaggregate.org/names/csbc/,200,0,self,1,36,319,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/dga/,https://openaggregate.org/names/dga/,200,0,self,1,35,461,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/gab/,https://openaggregate.org/names/gab/,200,0,self,1,35,523,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/names/utbc/,https://openaggregate.org/names/utbc/,200,0,self,1,36,332,BreadcrumbList; DefinedTerm; DefinedTermSet; ListItem,,,
+https://openaggregate.org/objects/depth-gauge/,https://openaggregate.org/objects/depth-gauge/,200,0,self,1,63,451,BreadcrumbList; ListItem,,,long title (63 chars)
+https://openaggregate.org/objects/slope-card/,https://openaggregate.org/objects/slope-card/,200,0,self,1,58,264,BreadcrumbList; ListItem,,,
+https://openaggregate.org/objects/stone-size-chart/,https://openaggregate.org/objects/stone-size-chart/,200,0,self,1,62,319,BreadcrumbList; ListItem,,,long title (62 chars)
+https://openaggregate.org/objects/stone-sizing-card/,https://openaggregate.org/objects/stone-sizing-card/,200,0,self,1,53,389,BreadcrumbList; ListItem,,,
+https://openaggregate.org/sizes/,https://openaggregate.org/sizes/,200,0,self,1,63,997,BreadcrumbList; ListItem,,,long title (63 chars)
+https://openaggregate.org/sizes/1/,https://openaggregate.org/sizes/1/,200,0,self,1,64,808,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/2/,https://openaggregate.org/sizes/2/,200,0,self,1,64,844,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/3/,https://openaggregate.org/sizes/3/,200,0,self,1,64,995,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/4/,https://openaggregate.org/sizes/4/,200,0,self,1,64,1145,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/5/,https://openaggregate.org/sizes/5/,200,0,self,1,64,1002,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/6/,https://openaggregate.org/sizes/6/,200,0,self,1,64,904,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/7/,https://openaggregate.org/sizes/7/,200,0,self,1,64,1493,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/8/,https://openaggregate.org/sizes/8/,200,0,self,1,64,1452,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/9/,https://openaggregate.org/sizes/9/,200,0,self,1,64,944,BreadcrumbList; ListItem,,,long title (64 chars)
+https://openaggregate.org/sizes/10/,https://openaggregate.org/sizes/10/,200,0,self,1,65,880,BreadcrumbList; ListItem,,,long title (65 chars)
+https://openaggregate.org/sizes/24/,https://openaggregate.org/sizes/24/,200,0,self,1,65,668,BreadcrumbList; ListItem,,,long title (65 chars)
+https://openaggregate.org/sizes/56/,https://openaggregate.org/sizes/56/,200,0,self,1,65,833,BreadcrumbList; ListItem,,,long title (65 chars)
+https://openaggregate.org/sizes/57/,https://openaggregate.org/sizes/57/,200,0,self,1,65,1659,BreadcrumbList; ListItem,,,long title (65 chars)
+https://openaggregate.org/sizes/67/,https://openaggregate.org/sizes/67/,200,0,self,1,65,1688,BreadcrumbList; ListItem,,,long title (65 chars)
+https://openaggregate.org/sizes/68/,https://openaggregate.org/sizes/68/,200,0,self,1,65,847,BreadcrumbList; ListItem,,,long title (65 chars)
+https://openaggregate.org/sizes/78/,https://openaggregate.org/sizes/78/,200,0,self,1,65,1095,BreadcrumbList; ListItem,,,long title (65 chars)
+https://openaggregate.org/sizes/89/,https://openaggregate.org/sizes/89/,200,0,self,1,65,1178,BreadcrumbList; ListItem,,,long title (65 chars)
+https://openaggregate.org/sizes/357/,https://openaggregate.org/sizes/357/,200,0,self,1,66,1030,BreadcrumbList; ListItem,,,long title (66 chars)
+https://openaggregate.org/sizes/467/,https://openaggregate.org/sizes/467/,200,0,self,1,66,1235,BreadcrumbList; ListItem,,,long title (66 chars)
+https://openaggregate.org/sizes/compare/,https://openaggregate.org/sizes/compare/,200,0,self,1,78,890,BreadcrumbList; ListItem,,,long title (78 chars)
+https://openaggregate.org/sizes/state/ak/,https://openaggregate.org/sizes/state/ak/,200,0,self,1,82,346,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (82 chars)
+https://openaggregate.org/sizes/state/al/,https://openaggregate.org/sizes/state/al/,200,0,self,1,94,812,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (94 chars)
+https://openaggregate.org/sizes/state/ar/,https://openaggregate.org/sizes/state/ar/,200,0,self,1,72,367,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (72 chars)
+https://openaggregate.org/sizes/state/az/,https://openaggregate.org/sizes/state/az/,200,0,self,1,77,307,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (77 chars)
+https://openaggregate.org/sizes/state/ca/,https://openaggregate.org/sizes/state/ca/,200,0,self,1,140,645,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (140 chars)
+https://openaggregate.org/sizes/state/co/,https://openaggregate.org/sizes/state/co/,200,0,self,1,97,521,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (97 chars)
+https://openaggregate.org/sizes/state/ct/,https://openaggregate.org/sizes/state/ct/,200,0,self,1,84,482,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (84 chars)
+https://openaggregate.org/sizes/state/dc/,https://openaggregate.org/sizes/state/dc/,200,0,self,1,76,375,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (76 chars)
+https://openaggregate.org/sizes/state/de/,https://openaggregate.org/sizes/state/de/,200,0,self,1,94,546,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (94 chars)
+https://openaggregate.org/sizes/state/fl/,https://openaggregate.org/sizes/state/fl/,200,0,self,1,94,851,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (94 chars)
+https://openaggregate.org/sizes/state/ga/,https://openaggregate.org/sizes/state/ga/,200,0,self,1,83,680,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (83 chars)
+https://openaggregate.org/sizes/state/hi/,https://openaggregate.org/sizes/state/hi/,200,0,self,1,73,504,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (73 chars)
+https://openaggregate.org/sizes/state/ia/,https://openaggregate.org/sizes/state/ia/,200,0,self,1,116,642,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (116 chars)
+https://openaggregate.org/sizes/state/id/,https://openaggregate.org/sizes/state/id/,200,0,self,1,91,689,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (91 chars)
+https://openaggregate.org/sizes/state/il/,https://openaggregate.org/sizes/state/il/,200,0,self,1,107,926,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (107 chars)
+https://openaggregate.org/sizes/state/in/,https://openaggregate.org/sizes/state/in/,200,0,self,1,92,741,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (92 chars)
+https://openaggregate.org/sizes/state/ks/,https://openaggregate.org/sizes/state/ks/,200,0,self,1,75,563,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (75 chars)
+https://openaggregate.org/sizes/state/ky/,https://openaggregate.org/sizes/state/ky/,200,0,self,1,94,714,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (94 chars)
+https://openaggregate.org/sizes/state/la/,https://openaggregate.org/sizes/state/la/,200,0,self,1,96,708,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (96 chars)
+https://openaggregate.org/sizes/state/ma/,https://openaggregate.org/sizes/state/ma/,200,0,self,1,89,301,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (89 chars)
+https://openaggregate.org/sizes/state/md/,https://openaggregate.org/sizes/state/md/,200,0,self,1,79,405,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (79 chars)
+https://openaggregate.org/sizes/state/me/,https://openaggregate.org/sizes/state/me/,200,0,self,1,101,687,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (101 chars)
+https://openaggregate.org/sizes/state/mi/,https://openaggregate.org/sizes/state/mi/,200,0,self,1,102,680,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (102 chars)
+https://openaggregate.org/sizes/state/mn/,https://openaggregate.org/sizes/state/mn/,200,0,self,1,88,416,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (88 chars)
+https://openaggregate.org/sizes/state/mo/,https://openaggregate.org/sizes/state/mo/,200,0,self,1,94,563,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (94 chars)
+https://openaggregate.org/sizes/state/ms/,https://openaggregate.org/sizes/state/ms/,200,0,self,1,100,576,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (100 chars)
+https://openaggregate.org/sizes/state/mt/,https://openaggregate.org/sizes/state/mt/,200,0,self,1,82,420,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (82 chars)
+https://openaggregate.org/sizes/state/nc/,https://openaggregate.org/sizes/state/nc/,200,0,self,1,104,553,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (104 chars)
+https://openaggregate.org/sizes/state/nd/,https://openaggregate.org/sizes/state/nd/,200,0,self,1,88,588,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (88 chars)
+https://openaggregate.org/sizes/state/ne/,https://openaggregate.org/sizes/state/ne/,200,0,self,1,86,588,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (86 chars)
+https://openaggregate.org/sizes/state/nh/,https://openaggregate.org/sizes/state/nh/,200,0,self,1,103,500,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (103 chars)
+https://openaggregate.org/sizes/state/nj/,https://openaggregate.org/sizes/state/nj/,200,0,self,1,94,631,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (94 chars)
+https://openaggregate.org/sizes/state/nm/,https://openaggregate.org/sizes/state/nm/,200,0,self,1,102,621,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (102 chars)
+https://openaggregate.org/sizes/state/nv/,https://openaggregate.org/sizes/state/nv/,200,0,self,1,92,468,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (92 chars)
+https://openaggregate.org/sizes/state/ny/,https://openaggregate.org/sizes/state/ny/,200,0,self,1,77,293,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (77 chars)
+https://openaggregate.org/sizes/state/oh/,https://openaggregate.org/sizes/state/oh/,200,0,self,1,91,816,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (91 chars)
+https://openaggregate.org/sizes/state/ok/,https://openaggregate.org/sizes/state/ok/,200,0,self,1,87,510,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (87 chars)
+https://openaggregate.org/sizes/state/or/,https://openaggregate.org/sizes/state/or/,200,0,self,1,94,624,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (94 chars)
+https://openaggregate.org/sizes/state/pa/,https://openaggregate.org/sizes/state/pa/,200,0,self,1,99,590,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (99 chars)
+https://openaggregate.org/sizes/state/ri/,https://openaggregate.org/sizes/state/ri/,200,0,self,1,88,305,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (88 chars)
+https://openaggregate.org/sizes/state/sc/,https://openaggregate.org/sizes/state/sc/,200,0,self,1,102,566,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (102 chars)
+https://openaggregate.org/sizes/state/sd/,https://openaggregate.org/sizes/state/sd/,200,0,self,1,98,682,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (98 chars)
+https://openaggregate.org/sizes/state/tn/,https://openaggregate.org/sizes/state/tn/,200,0,self,1,96,813,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (96 chars)
+https://openaggregate.org/sizes/state/tx/,https://openaggregate.org/sizes/state/tx/,200,0,self,1,76,394,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (76 chars)
+https://openaggregate.org/sizes/state/ut/,https://openaggregate.org/sizes/state/ut/,200,0,self,1,118,621,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (118 chars)
+https://openaggregate.org/sizes/state/va/,https://openaggregate.org/sizes/state/va/,200,0,self,1,94,769,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (94 chars)
+https://openaggregate.org/sizes/state/vt/,https://openaggregate.org/sizes/state/vt/,200,0,self,1,99,575,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (99 chars)
+https://openaggregate.org/sizes/state/wa/,https://openaggregate.org/sizes/state/wa/,200,0,self,1,98,489,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (98 chars)
+https://openaggregate.org/sizes/state/wi/,https://openaggregate.org/sizes/state/wi/,200,0,self,1,78,264,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (78 chars)
+https://openaggregate.org/sizes/state/wv/,https://openaggregate.org/sizes/state/wv/,200,0,self,1,100,769,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (100 chars)
+https://openaggregate.org/sizes/state/wy/,https://openaggregate.org/sizes/state/wy/,200,0,self,1,185,639,BreadcrumbList; CreativeWork; Dataset; GovernmentOrganization; ListItem; Organization; Place,,,long title (185 chars)
+https://openaggregate.org/standards/,https://openaggregate.org/standards/,200,0,self,1,94,3098,BreadcrumbList; DataDownload; Dataset; ListItem,,,long title (94 chars)
+https://openaggregate.org/standards/crosswalk/,https://openaggregate.org/standards/crosswalk/,200,0,self,1,77,1913,BreadcrumbList; ListItem,,,long title (77 chars)
+https://openaggregate.org/standards/metric/,https://openaggregate.org/standards/metric/,200,0,self,1,81,1277,BreadcrumbList; ListItem,,,long title (81 chars)
+https://openaggregate.org/use/,https://openaggregate.org/use/,200,0,self,1,32,160,BreadcrumbList; ListItem,,,
+https://openaggregate.org/downloads/terms.csv,https://openaggregate.org/downloads/terms.csv,200,0,n/a,n/a,n/a,n/a,,,,
+https://openaggregate.org/downloads/openaggregate.json,https://openaggregate.org/downloads/openaggregate.json,200,0,n/a,n/a,n/a,n/a,,,,
+https://openaggregate.org/downloads/gradations.csv,https://openaggregate.org/downloads/gradations.csv,200,0,n/a,n/a,n/a,n/a,,,,
+https://openaggregate.org/downloads/names.csv,https://openaggregate.org/downloads/names.csv,200,0,n/a,n/a,n/a,n/a,,,,
+https://openaggregate.org/downloads/sources.csv,https://openaggregate.org/downloads/sources.csv,200,0,n/a,n/a,n/a,n/a,,,,
+https://openaggregate.org/downloads/standards.csv,https://openaggregate.org/downloads/standards.csv,200,0,n/a,n/a,n/a,n/a,,,,
+https://openaggregate.org/api/v1/index.json,https://openaggregate.org/api/v1/index.json,200,0,n/a,n/a,n/a,n/a,,noindex,,
+https://openaggregate.org/api/v1/openapi.json,https://openaggregate.org/api/v1/openapi.json,200,0,n/a,n/a,n/a,n/a,,noindex,,
+https://openaggregate.org/mcp,https://openaggregate.org/mcp,405,0,n/a,n/a,n/a,n/a,,,HTTP 405,

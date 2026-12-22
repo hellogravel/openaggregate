@@ -207,8 +207,8 @@
       "system": "Minnesota",
       "scope": "state",
       "designation": "Aggregate Base Class 5",
-      "standard": "src-mndot-std-specs-2020",
-      "locator": "Section 3138 Aggregate for Surface and Base Courses",
+      "standard": "src-mndot-std-specs-2025",
+      "locator": "3138.2E, Table 3138.2-3, Class 5 (Base), less than 25 percent recycled",
       "relationship": "same job, own grading"
     },
     {
@@ -289,7 +289,7 @@
       "scope": "state",
       "designation": "Subbase Course, Type 2",
       "standard": "src-nysdot-std-specs-usc",
-      "locator": "Section 304 Subbase Course; 733-04",
+      "locator": "733-04, Table 733-04A, Type 2",
       "relationship": "same job, own grading",
       "note": "subbase used as base layer"
     },
@@ -599,10 +599,9 @@
       "concept": "concrete sand",
       "system": "Canada",
       "scope": "national",
-      "designation": "FA1",
+      "designation": "Fine aggregate",
       "standard": "csa-a23-1",
-      "relationship": "national model, paid",
-      "note": "Designation to confirm."
+      "relationship": "national model, paid"
     },
     {
       "concept": "concrete sand",
@@ -657,10 +656,9 @@
       "concept": "riprap",
       "system": "Europe",
       "scope": "international",
-      "designation": "Armourstone classes (e.g. LMB, HMB)",
+      "designation": "Armourstone",
       "standard": "bs-en-13383-1",
-      "relationship": "different naming system",
-      "note": "Class names to confirm."
+      "relationship": "different naming system"
     },
     {
       "concept": "sieve sizes",

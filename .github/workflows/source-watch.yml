@@ -1,0 +1,50 @@
+name: Source changes
+
+on:
+  schedule:
+    - cron: '17 10 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: openaggregate-source-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore last successful source fingerprints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh run list --workflow source-watch.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ -n "$previous" ]]; then
+            gh run download "$previous" -n source-observations -D previous
+            mkdir -p observations
+            cp previous/state.json observations/
+          else
+            echo "Initial source inventory" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Compare public documents
+        run: |
+          node tools/watch-sources.mjs --out observations
+          cat observations/summary.md >> "$GITHUB_STEP_SUMMARY"
+          node -e "const {counts:c}=require('./observations/report.json'); if (!c.baseline && !c.unchanged && !c.changed) process.exit(1); if (c.error) console.log('::warning::'+c.error+' source checks failed. See summary.'); if (c.changed) console.log('::notice::'+c.changed+' source changes. See summary.')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-observations
+          path: observations/
+          if-no-files-found: error
+          retention-days: 60

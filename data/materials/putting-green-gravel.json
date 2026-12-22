@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "putting-green-gravel",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Putting green gravel layer",
   "summary": "Clean, washed crushed stone or pea gravel spread at least 4 in deep under a putting green rootzone, sized so the sand above bridges on it and water drains to the pipes.",

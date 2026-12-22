@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "riprap",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "riprap",
   "title": "Riprap",
   "summary": "Large, angular stone placed on slopes, channels and shorelines to stop erosion. Sold by class; each state sets its own class sizes.",

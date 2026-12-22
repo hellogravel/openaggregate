@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { UPDATES, dateLabel, updatePath } from '../../data/updates.js';
+---
+<Base title="Specification updates" section="updates" description="Track aggregate specifications by edition, effective date and material. See changes to agency tables and corrections to OpenAggregate with primary sources." crumbs={[['Home', '/'], ['Updates']]}>
+  <section class="section">
+    <h1>Specification updates</h1>
+    <p class="lede">Find the edition that applies to your job, see what changed and open the source table. A reference correction changes our record only.</p>
+    <p><a href="/updates/feed.xml">Subscribe via RSS</a> · <a href="/standards/">Browse all standards</a></p>
+    <div class="history">
+      {UPDATES.map(u => (
+        <article>
+          <div class="small muted">
+            <strong>{u.agency}</strong> · {u.edition}<br />
+            {u.kind}<br />
+            Recorded <time datetime={u.recorded}>{dateLabel(u.recorded)}</time>
+          </div>
+          <div>
+            <h2><a href={updatePath(u)}>{u.title}</a></h2>
+            <p>{u.summary}</p>
+            <p class="small muted">{u.applies}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="small muted">These entries cover changes to the open reference. Check the contract, addenda and agency publications for your project. <a href="/contribute/">Report a change</a>.</p>
+  </section>
+</Base>
+<style>
+  .history { margin-top: 12px; border-bottom: 1px solid var(--oa-line); }
+  article { display: grid; grid-template-columns: minmax(225px, 27%) minmax(0, 680px); gap: 12px 28px; padding: 25px 0; border-top: 1px solid var(--oa-line); }
+  strong { color: var(--oa-ink); }
+  h2 { font-size: 22px; }
+  article p { margin-top: 8px; }
+  @media(max-width: 720px) { article { grid-template-columns: 1fr; } }
+</style>

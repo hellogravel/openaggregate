@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "geogrid",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "geosynthetic",
   "title": "Geogrid",
   "summary": "An open plastic grid whose ribs interlock with the stone placed on it. Biaxial grids stabilize base over soft ground; stronger one-way grids reinforce walls and slopes.",

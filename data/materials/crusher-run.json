@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "crusher-run",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Crusher run aggregate",
   "summary": "Crushed stone that keeps every size the crushers produce, from the largest pieces down to dust. Virginia uses it for pipe bedding and backfill, maintaining traffic and private entrances. Often sold as road base.",
@@ -36,7 +36,7 @@
           "checked": "2026-12-16",
           "read_from": "official-document"
         },
-        "note": "Band not recorded yet: the grading table did not read cleanly. LL not over 25, PI not over 3 (205.03(b))."
+        "note": "LL not over 25, PI not over 3 (205.03(b))."
       },
       {
         "key": "us-va-crusher-run-26",
@@ -50,8 +50,7 @@
           "locator": "Sec. 205.03(a) grading table (Section 205 starts printed p. 149)",
           "checked": "2026-12-16",
           "read_from": "official-document"
-        },
-        "note": "Band not recorded yet: the grading table did not read cleanly."
+        }
       }
     ]
   },

@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "infield-mix",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Infield mix",
   "summary": "Blend of sand, silt and clay for the skinned (bare) part of a baseball or softball infield. More sand drains and forgives rain; more clay plays firmer but needs more care.",

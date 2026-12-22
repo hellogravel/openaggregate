@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "gabion-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "riprap",
   "title": "Gabion stone",
   "summary": "Hand-size to fist-size durable stone that fills wire-mesh gabion baskets for walls and erosion control.",

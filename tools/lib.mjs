@@ -90,6 +90,7 @@ function* citations(node, path = '') {
     for (const [k, v] of Object.entries(node)) {
       if (k !== 'citation') yield* citations(v, path ? `${path}.${k}` : k);
     }
+    if (node.summary_citation) yield [`${path}.summary_citation`, node.summary_citation];
     if (node.stated_by && typeof node.stated_by === 'object') yield [`${path}.stated_by`, node.stated_by];
     if (Array.isArray(node.evidence)) {
       for (let i = 0; i < node.evidence.length; i++) yield [`${path}.evidence[${i}]`, node.evidence[i]];
@@ -204,6 +205,7 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
 
     for (const p of findUnsourcedNumbers(record)) err(where, `unsourced number at ${p} (no source, no number)`);
 
+    if (record.status === 'active' && ![...citations(record)].length) err(where, 'active material needs a citation');
     for (const [p, c] of citations(record)) {
       if (!sourceIds.has(c.source)) err(where, `${p}: unknown source ${c.source}`);
       if (c.checked > today) err(where, `${p}: checked date ${c.checked} is in the future`);
@@ -245,6 +247,7 @@ export function validateAll({ root = ROOT, materialsDir, today = new Date().toIS
 
     for (const [key, list] of Object.entries(record.properties || {})) {
       list.forEach((q, i) => {
+        if (q.exclusive_high && (q.high === undefined || q.low !== undefined)) err(where, `properties.${key}[${i}]: exclusive_high requires only an upper limit`);
         if (q.low !== undefined && q.high !== undefined && q.low > q.high) err(where, `properties.${key}[${i}]: low > high`);
       });
     }

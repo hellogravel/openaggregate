@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "crushed-glass",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "recycled",
   "title": "Crushed glass aggregate",
   "summary": "Waste or curbside glass crushed to sand-to-pea size. Allowed only in limited uses such as pipe bedding and drainage fill.",
@@ -28,8 +28,8 @@
         "match": "restricted-use",
         "citation": {
           "source": "src-vdot-road-bridge-2020",
-          "locator": "Sec. 203.02(d) (Section 203 starts printed p. 146)",
-          "checked": "2026-12-16",
+          "locator": "§203.02(d), PDF p. 174",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         },
         "note": "All passes the 3/8 inch sieve with less than 5 percent passing No. 200. Not in hydraulic cement concrete, asphalt, base or subbase, or exposed shoulders. May replace sizes No. 78 and 8 as porous backfill (204.02(c)) and sizes 25 and 26 in pipe bedding and backfill (205.02(c))."

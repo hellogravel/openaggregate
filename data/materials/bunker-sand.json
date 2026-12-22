@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "bunker-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Bunker sand",
   "summary": "Sand for golf course bunkers, chosen for particle size and shape so balls do not bury, faces hold and water drains. Angular, widely graded sands play firmer.",

@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "pine-straw",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "mulch",
   "title": "Pine straw",
   "summary": "Fallen pine needles sold in bales. Needles interlock, so pine straw stays on slopes better than most mulches.",

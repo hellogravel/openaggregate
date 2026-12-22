@@ -26,7 +26,7 @@ const standards = readCsv(listCsv).map((r) => {
   opt(s, 'edition', r.edition);
   opt(s, 'covers', r.covers);
   s.access = r.url ? access : 'unknown';
-  if (r.access === 'free (expected)') s.access_note = 'Expected to be free; not yet confirmed.';
+  if (r.access === 'free (expected)') s.access = 'unknown';
   opt(s, 'url', r.url);
   // A paid row whose link is a store home page, not the product page, is not "checked".
   opt(s, 'link_checked', r.link_checked);

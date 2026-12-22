@@ -11,7 +11,7 @@ import { GA_ID } from '../lib/site.js';
 interface Props {
   title: string;
   description: string;
-  section?: 'materials' | 'names' | 'diagrams' | 'standards' | 'data' | 'printables';
+  section?: 'materials' | 'names' | 'diagrams' | 'standards' | 'data' | 'printables' | 'projects' | 'tools' | 'updates';
   noindex?: boolean;
   jsonld?: object | object[];
   crumbs?: [string, string?][];
@@ -36,9 +36,11 @@ const nav = [
   ['materials', '/materials/', 'Materials'],
   ['names', '/names/', 'Names'],
   ['diagrams', '/diagrams/', 'Diagrams'],
+  ['projects', '/projects/', 'Projects'],
+  ['tools', '/tools/', 'Tools'],
   ['standards', '/standards/', 'Standards'],
   ['data', '/data/', 'Data'],
-  ['printables', '/objects/', 'Printables'],
+  ['updates', '/updates/', 'Updates'],
 ];
 const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 if (crumbs?.length) {
@@ -62,6 +64,7 @@ if (crumbs?.length) {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#fcfdfc" />
+    <link rel="alternate" type="application/rss+xml" href="/updates/feed.xml" title="Specification updates" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -117,6 +120,7 @@ if (crumbs?.length) {
     </main>
     <footer class="site-footer">
       <nav aria-label="Footer">
+        <a href="/updates/">Specification updates</a>
         <a href="/objects/">Printables</a>
         <a href="/about/">About</a>
         <a href="/contribute/">Contribute</a>

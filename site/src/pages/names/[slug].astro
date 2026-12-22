@@ -4,6 +4,7 @@ import GradationTable from '../../components/GradationTable.astro';
 import Sources from '../../components/Sources.astro';
 import { material, allSpecs, specEntry, BASIS, ROLE, READ_FROM } from '../../lib/data.js';
 import { division } from '../../lib/states.js';
+import { stateSlug } from '../../lib/size-states.js';
 import { NAME_PAGES, nameSlugForSpec } from '../../data/name-pages.js';
 import { picture } from '../../lib/gallery.js';
 
@@ -52,8 +53,11 @@ const jsonld = {
         {main.length > 1 && <p>The states that use this name grade it differently. Use the spec named in the contract.</p>}
         <div class="btn-row">
           <a class="btn" href={`/materials/${m.id}/`}>See {m.names.consumer[0].name}</a>
-          <a class="btn ghost" href={`/standards/#${main[0].citation.source}`}>{main.length > 1 ? 'Spec books' : `${main[0].agency.replace('Department of Transportation', 'DOT')} spec book`}</a>
+          {main.map(s => <a class="btn ghost" href={`/standards/#${s.citation.source}`}>{s.agency.replace('Department of Transportation', 'DOT')} spec book</a>)}
         </div>
+        <ul class="inline-links">
+          {main.map(s => <li><a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>Stone sizes in {s.place}</a></li>)}
+        </ul>
       </div>
       <div class="side">
         {pic && (
@@ -67,7 +71,7 @@ const jsonld = {
             <div class="k">Agency</div><div class="v">{s.agency}</div>
             <div class="k">Where</div><div class="v">{s.spec_section}; {s.citation.locator}</div>
             {s.source && <><div class="k">Edition</div><div class="v">{s.source.edition}</div></>}
-            <div class="k">Checked</div><div class="v">{s.citation.checked}</div>
+            <div class="k">Source date accessed</div><div class="v">{s.citation.checked}</div>
             {s.gradation && <><div class="k">Band type</div><div class="v">{BASIS[s.gradation.basis]}</div></>}
             {s.citation.read_from !== 'official-document' && <><div class="k">Read from</div><div class="v">{READ_FROM[s.citation.read_from]}</div></>}
           </div>
@@ -81,6 +85,7 @@ const jsonld = {
       <h2>{p.name} gradation{related.length ? ' and related sizes' : ''}</h2>
       <p>Percent passing by weight, as printed in each table.</p>
       <GradationTable cols={colDefs} />
+      {main.map(s => s.gradation && <a href={`/tools/sieve-check/?m=${s.material.id}&b=${s.key}`}>Compare a supplier sieve sheet with {s.place} {s.designation}</a>)}
       {main.map((s) => s.note && <p class="small muted">{s.place}: {s.note}</p>)}
     </section>
   )}

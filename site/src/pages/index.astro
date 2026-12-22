@@ -18,7 +18,7 @@ const nameStates = new Set(specs.map((s) => s.jurisdiction).filter((j) => j.star
 
 // Standards preview: counts by access.
 const count = (f) => standards.filter(f).length;
-const bookStates = new Set(standards.filter((s) => s.scope === 'state' && s.jurisdiction.startsWith('US-') && s.access !== 'unknown').map((s) => s.jurisdiction)).size;
+const bookStates = new Set(standards.filter((s) => s.scope === 'state' && s.jurisdiction.startsWith('US-') && s.jurisdiction !== 'US-DC' && s.access !== 'unknown').map((s) => s.jurisdiction)).size;
 
 const uses = [
   ['Quotes and bids', 'show the customer the layers and the stone the price is for.'],
@@ -51,12 +51,18 @@ const jsonld = [{ '@context': 'https://schema.org', ...ORG }, {
 <Base title="OpenAggregate: the open reference for stone, sand and gravel" description="Sizes, names and specs for every state, with free diagrams and open data. Every number sourced." jsonld={jsonld}>
   <section class="hero">
     <h1>The open reference for stone, sand and gravel</h1>
-    <p>Sizes, names and specs for every state, with free diagrams and open data. Every number sourced.</p>
+    <p>Sizes, names and specs for every state, with free diagrams and open data. <a href="/about/">How we source the numbers</a></p>
     <form class="search-form" action="/search/" method="get" role="search">
       <label for="q-hero" class="visually-hidden">Search materials, names and diagrams</label>
       <input id="q-hero" name="q" type="search" placeholder="21A, Class 5, French drain" />
       <button class="btn teal" type="submit">Search</button>
     </form>
+    <div class="btn-row small">
+      <a href="/tools/sieve-check/">Check a sieve sheet</a>
+      <a href="/tools/coverage/">Estimate coverage</a>
+      <a href="/projects/">Print a project sheet</a>
+      <a href="/tools/">All tools</a>
+    </div>
   </section>
 
   <section class="section">
@@ -112,6 +118,7 @@ const jsonld = [{ '@context': 'https://schema.org', ...ORG }, {
       ))}
     </ul>
     <p><a href="/objects/">All printables</a></p>
+    <p>Planning a patio? Print a bilingual worksheet for <a href="/projects/sand-set-pavers/">sand-set pavers</a> or <a href="/projects/permeable-pavers/">permeable pavers</a>.</p>
   </section>
 
   <section class="section">

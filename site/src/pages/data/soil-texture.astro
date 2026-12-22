@@ -23,7 +23,7 @@ const jsonld = {
   hasDefinedTerm: classes.map((c) => ({ '@type': 'DefinedTerm', name: c.name, description: c.definition, url: new URL(`/data/soil-texture/#${c.id}`, Astro.site).href })),
 };
 ---
-<Base title="Soil texture classes: sand, silt, clay and loam, by the USDA definitions" description="The twelve USDA soil texture classes and the particle sizes of sand, silt, clay and gravel, quoted from the USDA Soil Survey Manual with the page they come from." section="data" jsonld={jsonld} crumbs={[['Home', '/'], ['Data', '/data/'], ['Soil texture']]}>
+<Base title="USDA soil texture classes" description="The twelve USDA soil texture classes and the particle sizes of sand, silt, clay and gravel, quoted from the USDA Soil Survey Manual with the page they come from." section="data" jsonld={jsonld} crumbs={[['Home', '/'], ['Data', '/data/'], ['Soil texture']]}>
   <section class="section">
     <h1>Soil texture classes</h1>
     <p class="lede">A soil is named by how much sand, silt and clay it holds, by weight, in the part finer than 2 mm. The US Department of Agriculture sorts every mix into twelve classes, from sand to clay.</p>

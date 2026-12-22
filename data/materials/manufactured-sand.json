@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "manufactured-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Manufactured sand",
   "summary": "Sand made by crushing rock or gravel, then screening and often washing it. Grains are angular, so it locks together more than natural sand.",

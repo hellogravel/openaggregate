@@ -45,10 +45,15 @@ const y = (v) => PADT + (H - PADT - PADB) * (1 - v / 100);
 const barW = Math.max(3, Math.min(10, Math.floor((W - 16) / Math.max(1, groups.length))));
 const xOf = (si, gi) => PADL + si * W + 8 + gi * barW;
 ---
-<Base title={`#${n} stone by state: how each state's band differs`} description={`Every state's printed band for #${n} stone side by side, with the numbers that differ from the band most states print marked. Every number sourced.`} section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], [`#${n} by state`]]}>
+<Base title={`#${n} stone gradations by state`} description={`Every state's printed band for #${n} stone side by side, with the numbers that differ from the band most states print marked. Every number sourced.`} section="materials" crumbs={[['Home', '/'], ['Materials', '/materials/'], ['Size chart', '/sizes/'], [`#${n} by state`]]}>
   <section class="section">
     <h1>#{n} stone, state by state</h1>
-    <p class="lede">{stateCount === 0 ? `No state band for #${n} has been read yet.` : groups.length === 1 ? `${stateCount === 1 ? 'One state prints' : `All ${stateCount} states on file print`} the same numbers for #${n}.` : `${stateCount} states print a band for #${n}, in ${groups.length} different versions.`} {refGroup && groups.length > 1 && `Band A is the one most states print; a marked number in another band is where it differs from A.`}</p>
+    <p class="lede">{stateCount === 0 ? `This comparison has no state band for #${n}.` : groups.length === 1 ? `${stateCount === 1 ? 'One state prints' : `All ${stateCount} states on file print`} the same numbers for #${n}.` : `${stateCount} states print a band for #${n}, in ${groups.length} different versions.`} {refGroup && groups.length > 1 && `Band A is the one most states print; a marked number in another band is where it differs from A.`}</p>
+    {refGroup && groups.length > 1 && groups.length <= 5 && <p>
+      {groups.slice(1).map(({ specs, diff }) => (
+        <>{specs.map(s => s.place).join(', ')} {specs.length === 1 ? 'differs' : 'differ'} from A at {Array.from(diff).map(sieveLabel).join(', ')}. </>
+      ))}
+    </p>}
     <SizePickers size={n} />
   </section>
   {groups.length > 0 && (
@@ -112,7 +117,7 @@ const xOf = (si, gi) => PADL + si * W + 8 + gi * barW;
         const list = own.filter((s) => s.system === k);
         return list.length > 0 && <li>{SYSTEM_LABEL[k]}: {list.map((s, i) => <>{i > 0 && ', '}<a href={`/sizes/state/${stateSlug(s.jurisdiction)}/`}>{placeName(s.jurisdiction)}</a></>)}.</li>;
       })}
-      {notRead.length > 0 && <li>Not read yet: {notRead.map(placeName).join(', ')}.</li>}
+      {notRead.length > 0 && <li>Outside this comparison: {notRead.map(placeName).join(', ')}.</li>}
     </ul>
     {nearest.length > 0 && (
       <>

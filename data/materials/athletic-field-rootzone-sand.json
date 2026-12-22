@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "athletic-field-rootzone-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sport-surface",
   "title": "Athletic field rootzone sand",
   "summary": "Sand placed about 12 in deep over drain lines to grow turf on a football or soccer field that drains and resists compaction. Specified by sieve size.",

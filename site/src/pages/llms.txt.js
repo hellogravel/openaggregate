@@ -1,9 +1,12 @@
 // llms.txt (https://llmstxt.org): a plain-text map of the site for language models.
 // Lists only indexable pages, plus the open data files and the credit rule.
+import { RESOURCES } from '../data/resources.js';
 import { materials, primaryName, CREDIT } from '../lib/data.js';
 import { NAME_PAGES } from '../data/name-pages.js';
 import { DIAGRAMS, isIndexable } from '../data/diagrams.js';
 import { picture } from '../lib/gallery.js';
+import { sizeMaterials, sizeLabel, stateCodes, stateSlug } from '../lib/size-states.js';
+import { placeName } from '../lib/states.js';
 import { objects } from '../lib/objects.js';
 
 const SITE = 'https://openaggregate.org';
@@ -18,16 +21,29 @@ export function GET() {
     `Data and pictures are CC BY 4.0, code is MIT. Credit line: "${CREDIT}". Paid standards (ASTM, AASHTO, EN) are cited by designation only and never quoted.`,
     '',
     '## Reference',
+    line('OpenAggregate', '/', 'home'),
+    line('Compare stone sizes at true scale', '/sizes/compare/'),
+    line('Playground and sport surface depths', '/materials/surfaces/'),
+    line('Printables', '/objects/'),
     line('Materials', '/materials/', 'every aggregate type, what it is, size band by state and its names'),
     line('Size chart', '/sizes/', 'crushed stone sizes #1 to #10 with percent passing by sieve'),
-    line('Sizes by state', '/sizes/57/', 'one size number across every state, differences from the most printed band marked; /sizes/state/<xx>/ lists one state'),
     line('Names by state', '/names/', 'what each state calls road base and other aggregates, with spec section'),
     line('Standards', '/standards/', 'every state DOT spec book plus federal and international standards, free or paid'),
     line('Standards crosswalk', '/standards/crosswalk/', 'what each system calls the same material'),
     line('Diagrams', '/diagrams/', 'cross sections, trucks and true-scale textures, SVG and PNG'),
     '',
+    '## Tools, project sheets and specification updates',
+    ...RESOURCES.map(([t, u, , x]) => line(t, u, x)),
+    line('Specification updates RSS feed', '/updates/feed.xml'),
+    '',
+    '## Compare a stone size across states',
+    ...sizeMaterials.map(m => line(`#${sizeLabel(m)} stone`, `/sizes/${sizeLabel(m)}/`)),
+    '',
+    '## Stone sizes by state',
+    ...stateCodes.map(c => line(placeName(c), `/sizes/state/${stateSlug(c)}/`)),
+    '',
     '## Materials',
-    ...materials.map((m) => line(primaryName(m), `/materials/${m.id}/`, m.status === 'draft' ? `${m.summary} (draft, not yet reviewed)` : m.summary)),
+    ...materials.map((m) => line(primaryName(m), `/materials/${m.id}/`, m.summary)),
     '',
     '## Names',
     ...NAME_PAGES.map((p) => line(`${p.name} gravel`, `/names/${p.slug}/`)),

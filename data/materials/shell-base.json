@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "shell-base",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Shell base material",
   "summary": "Naturally deposited broken shell, coral and shell-bearing limestone, dug or dredged in Florida and used as road base. Not the same as decorative crushed oyster shell: Florida bars live or steamed shell and shellfish-industry by-product shell from base.",

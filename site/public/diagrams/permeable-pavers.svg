@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">Permeable pavers with a stone reservoir</title>
+  <desc id="desc">Water passes through stone-filled joints and open-graded bedding to storage spaces between the larger stones. An optional underdrain carries excess water to an outlet. Typical vehicle section with a subbase, schematic.</desc>
+  <defs>
+    <pattern id="stone" width="60" height="42" patternUnits="userSpaceOnUse">
+      <g stroke="#526466" stroke-width="1.2" stroke-linejoin="round">
+        <path fill="#adc0be" d="m2 6 12-4 11 9-7 10-14-3Z"/>
+        <path fill="#829b9d" d="m28 5 15-4 12 7-3 11-18 5-9-9Z"/>
+        <path fill="#7f9192" d="m3 24 11-3 9 9-6 10-13-3Z"/>
+        <path fill="#bac8c5" d="m27 24 14 3-6 12-13-1Z"/>
+        <path fill="#96aaa8" d="m46 25 12-4-2 17-14 2Z"/>
+      </g>
+    </pattern>
+    <pattern id="small" href="#stone" patternTransform="scale(.32)"/>
+    <pattern id="large" href="#stone" patternTransform="scale(1.68)"/>
+    <pattern id="earth" width="30" height="18" patternUnits="userSpaceOnUse">
+      <rect width="30" height="18" fill="#e8d6b9"/>
+      <path d="M2 5h7m7 7h11" stroke="#b49872" stroke-width="2"/>
+    </pattern>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 5 3 0 6Z" fill="#006c9d"/></marker>
+    <g id="water" fill="none" stroke="#006c9d" stroke-width="4" marker-end="url(#tip)"><path d="M0 50v121"/></g>
+  </defs>
+  <rect width="640" height="480" fill="#fcfdfc"/>
+  <g font-family="Arial,sans-serif" fill="#1e2a2e">
+    <text x="20" y="31" font-size="22" font-weight="bold">Permeable pavers · vehicle section</text>
+    <path fill="url(#small)" d="M20 80h310v105H20z"/>
+    <g fill="#bf8066" stroke="#824a35" stroke-width="2">
+      <rect x="21" y="79" width="66" height="55" rx="4"/><rect x="102" y="79" width="66" height="55" rx="4"/>
+      <rect x="183" y="79" width="66" height="55" rx="4"/><rect x="264" y="79" width="65" height="55" rx="4"/>
+    </g>
+    <path fill="#e2f2f4" d="M20 185h310v191H20z"/>
+    <path fill="url(#stone)" d="M20 185h310v83H20z"/>
+    <path fill="url(#large)" d="M20 268h310v108H20z"/>
+    <path fill="url(#earth)" d="M20 376h310v46H20z"/>
+    <use href="#water" x="94"/><use href="#water" x="175"/><use href="#water" x="256"/>
+    <circle cx="283" cy="340" r="27" fill="#dff3fd" stroke="#34464b" stroke-width="7" stroke-dasharray="25 4"/>
+    <g fill="none" stroke="#526466"><path d="M330 105h23m-23 55h23m-23 64h23m-23 67h23m-43 49h43m-23 59h23"/></g>
+    <g font-size="19">
+      <text x="364" y="95" font-weight="bold">Angular joint stone</text><text x="364" y="118">#8, #89 or #9</text>
+      <text x="364" y="154" font-weight="bold">Bedding · #8</text><text x="364" y="177">Typically 2 in as placed</text>
+      <text x="364" y="216" font-weight="bold">Base · #57</text><text x="364" y="239">Typically 4 in with subbase</text>
+      <text x="364" y="285" font-weight="bold">Subbase · #2, #3 or #4</text><text x="364" y="308">Depth varies by design</text>
+      <text x="364" y="347">Underdrain if needed</text><text x="364" y="406">Subgrade soil</text>
+    </g>
+    <g font-size="14" fill="#4a5a58">
+      <text x="20" y="446">Schematic · CMHA PAV-TEC-018-22, definitions following Figure 1</text>
+      <text x="20" y="467">OpenAggregate (openaggregate.org) · CC BY 4.0</text>
+    </g>
+  </g>
+</svg>

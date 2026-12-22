@@ -35,7 +35,7 @@ npm run gallery
 
 ## 3. Review
 
-The reviewer checks each dimension against its source as in the [review checklist](review-checklist.md), checks the picture reads correctly at phone size, and checks the Spanish labels with a Spanish reader where possible.
+Check each dimension against its source and make sure the picture reads correctly at phone size. Check the Spanish labels too.
 
 ## The credit line
 

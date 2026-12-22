@@ -8,9 +8,9 @@ export function getStaticPaths() {
 }
 const { o } = Astro.props;
 ---
-<Base title={`${o.name}: free printable PDF`} description={`${o.summary} Free PDF in Letter and A4, English and Spanish.`} section="printables" crumbs={[['Home', '/'], ['Printables', '/objects/'], [o.name]]}>
+<Base title={`${o.name} printable PDF`} description={`${o.summary} Free PDF in Letter and A4, English and Spanish.`} section="printables" crumbs={[['Home', '/'], ['Printables', '/objects/'], [o.name]]}>
   <section class="section">
-    <h1>{o.name}</h1>
+    <h1>Printable {o.name.toLowerCase()}</h1>
     <p class="lede">{o.summary}</p>
   </section>
   <section class="section obj-grid" style="padding-top: 0">
@@ -19,7 +19,7 @@ const { o } = Astro.props;
       <figcaption>Preview of the English Letter page. CC BY 4.0, credit OpenAggregate (openaggregate.org).</figcaption>
     </figure>
     <div>
-      <h2>Download</h2>
+      <h2>Download the {o.name.toLowerCase()} PDF</h2>
       <table class="t">
         <thead><tr><th scope="col">Paper</th>{['en', 'es'].map((l) => <th scope="col" lang={l}>{LANG_LABEL[l]}</th>)}</tr></thead>
         <tbody>
@@ -28,7 +28,7 @@ const { o } = Astro.props;
               <th scope="row">{PAPER_LABEL[p]}</th>
               {['en', 'es'].map((l) => {
                 const d = o.downloads.find((x) => x.lang === l && x.paper === p);
-                return <td><a href={d.href} download>PDF</a></td>;
+                return <td><a href={d.href} download aria-label={`${o.name} PDF, ${LANG_LABEL[l]}, ${PAPER_LABEL[p]}`}>PDF</a></td>;
               })}
             </tr>
           ))}

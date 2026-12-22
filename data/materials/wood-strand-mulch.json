@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "wood-strand-mulch",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "mulch",
   "title": "Wood strand mulch",
   "summary": "Long, thin, frayed wood strands laid on bare slopes to hold soil. A roadside erosion-control mulch, not a bed mulch.",

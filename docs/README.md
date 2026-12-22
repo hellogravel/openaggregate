@@ -14,7 +14,7 @@ These pages explain how the data is modeled, how to contribute, and how the proj
 
 - [Add or change a record](contributing/add-or-change-a-record.md): add a material, a state spec name, a trade name or a property value.
 - [Cite a source](contributing/sources-and-citations.md): which sources count and how to cite them.
-- [Review a data change](contributing/review-checklist.md): how to check someone else's data before it is marked reviewed.
+- [Review a data change](contributing/review-checklist.md): quick checks for a source and its numbers.
 - [Propose a diagram](contributing/propose-a-diagram.md): from a request to a generated, sourced picture.
 - [Propose a print object](contributing/propose-a-print-object.md): gauges, sieves, jigs and models.
 - [Translate](contributing/translate.md): Spanish labels and pages.

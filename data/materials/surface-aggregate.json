@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "surface-aggregate",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "base",
   "title": "Aggregate surfacing",
   "summary": "Crushed stone with enough fines to bind, spread as the top layer of a gravel road, shoulder or driveway that traffic rides on.",

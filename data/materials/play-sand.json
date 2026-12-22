@@ -2,10 +2,10 @@
   "$schema": "../../schema/material.schema.json",
   "id": "play-sand",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "sand",
   "title": "Play sand",
-  "summary": "Fine, washed and screened sand sold in bags for sandboxes and play areas. No public agency specification for it has been read.",
+  "summary": "Fine sand sold for sandboxes and play areas. Playground fall protection depends on the surfacing system and its depth.",
   "names": {
     "consumer": [
       {
@@ -26,11 +26,11 @@
         "high": 9,
         "unit": "in",
         "kind": "specified",
-        "scope": "Compressed depth of sand under public playground equipment, kept at this level by maintenance. CPSC Table 2 pairs it with the fall height in the next row. The handbook row reads \"Sand\" and names no grading.",
+        "scope": "Maintain this depth after compression or displacement. For sand without impact tests, only when products with tested critical heights are unavailable.",
         "citation": {
-          "source": "src-cpsc-325-2015",
-          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
-          "checked": "2026-12-16",
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, sand",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -40,11 +40,26 @@
         "high": 4,
         "unit": "ft",
         "kind": "specified",
-        "scope": "Highest fall height that 9 in of compressed sand protects to (CPSC Table 2). Fall height is measured from the highest designated play surface; see the handbook. The handbook row reads \"Sand\" and names no grading.",
+        "scope": "Critical height at 9 in maintained depth. For sand without impact tests, only when products with tested critical heights are unavailable.",
         "citation": {
-          "source": "src-cpsc-325-2015",
-          "locator": "Section 2.4.2.2, Table 2. Minimum compressed loose-fill surfacing depths",
-          "checked": "2026-12-16",
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, sand",
+          "checked": "2026-12-22",
+          "read_from": "official-document"
+        }
+      }
+    ],
+    "playground_initial_fill_depth": [
+      {
+        "low": 12,
+        "high": 12,
+        "unit": "in",
+        "kind": "specified",
+        "scope": "Depth at installation. For sand without impact tests, only when products with tested critical heights are unavailable.",
+        "citation": {
+          "source": "src-cpsc-325-2025",
+          "locator": "§2.4.2.2, Table 2, p. 17, sand",
+          "checked": "2026-12-22",
           "read_from": "official-document"
         }
       }
@@ -64,6 +79,10 @@
     {
       "date": "2026-12-16",
       "change": "Added CPSC playground loose-fill depth and fall height for sand."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Updated playground conditions and citations to the July 2025 CPSC handbook."
     }
   ],
   "notice": "Illustrative reference, not an engineering design. Where a state DOT or local agency publishes a specification, that published specification prevails over this record."

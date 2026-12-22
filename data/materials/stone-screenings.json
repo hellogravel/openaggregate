@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "stone-screenings",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Stone screenings",
   "summary": "The fine material left when crushed stone is screened: sand-size particles and dust. Packs firm when compacted. Used for paths, as a setting bed and as blotter or filler.",

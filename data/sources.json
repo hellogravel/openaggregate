@@ -149,8 +149,8 @@
       "jurisdiction": "US-HI",
       "type": "state-dot-spec",
       "edition": "2005 Edition (section print PDF)",
-      "url": "https://www.hidot.hawaii.gov/highways/files/2013/01/703A__Aggregates__Print.pdf",
-      "accessed": "2026-12-04"
+      "url": "https://hidot.hawaii.gov/highways/files/2013/01/703A__Aggregates__Print.pdf",
+      "accessed": "2026-12-22"
     },
     {
       "id": "src-idot-std-specs-2022",
@@ -345,7 +345,7 @@
       "publisher": "Minnesota Department of Transportation",
       "jurisdiction": "US-MN",
       "type": "state-dot-spec",
-      "edition": "2020 Edition. The 2025 edition governs most projects let on or after 22 Oct 2025 and was not read.",
+      "edition": "2020 Edition",
       "url": "https://mdl.mndot.gov/_flysystem/fedora/2023-03/2020-standard-specifications-for-construction-volume-1.pdf",
       "accessed": "2026-12-04"
     },
@@ -461,13 +461,13 @@
     },
     {
       "id": "src-nysdot-std-specs-usc",
-      "title": "Standard Specifications (USC), Section 733-04 Subbase Course",
+      "title": "Standard Specifications (USC), Volume 4, Materials",
       "publisher": "New York State Department of Transportation",
       "jurisdiction": "US-NY",
       "type": "state-dot-spec",
-      "edition": "USC specifications; Section 733 is in Volume 4, not read in the 2026 edition",
-      "url": "https://www.dot.ny.gov/main/business-center/engineering/specifications/english-spec-repository/2026_5_specs_usc_tc_vol2.pdf",
-      "accessed": "2026-12-04"
+      "edition": "January 1, 2026",
+      "url": "https://dot.ny.gov/business/standards/specifications",
+      "accessed": "2026-12-22"
     },
     {
       "id": "src-odot-oh-cms-2023",
@@ -556,7 +556,7 @@
       "jurisdiction": "US-TX",
       "type": "state-dot-spec",
       "edition": "2024 Standard Specifications",
-      "url": "https://ftp.txdot.gov/pub/txdot-info/cmd/cserve/specs/2024/standard/s247.pdf",
+      "url": "https://www.txdot.gov/content/dam/docs/specifications/2024/spec-book-0924.pdf#page=174",
       "accessed": "2026-12-16"
     },
     {
@@ -615,7 +615,7 @@
       "jurisdiction": "US-VA",
       "type": "state-dot-spec",
       "edition": "2020 edition. Check later supplements and the contract's named edition before relying on it.",
-      "url": "https://www.vdot.virginia.gov/business/resources/const/VDOT_2020_RB_Specs_acc071522.pdf",
+      "url": "https://vdot.virginia.gov/media/vdotvirginiagov/doing-business/technical-guidance-and-support/technical-guidance-documents/construction/VDOT_2020_RB_Specs_acc071522.pdf",
       "mirror_url": "https://buildspec.codes/dot-specs/va/road-and-bridge-specifications/208",
       "accessed": "2026-12-16"
     },
@@ -777,9 +777,9 @@
       "publisher": "Texas Department of Transportation",
       "jurisdiction": "US-TX",
       "type": "government",
-      "edition": "As posted on ftp.txdot.gov, undated",
-      "url": "https://ftp.txdot.gov/pub/txdot-info/cst/tips/flex-base-guidelines.pdf",
-      "accessed": "2026-12-16"
+      "edition": "February 2026",
+      "url": "https://plans.txdot.gov/pub/txdot/mtd/flex-base-guidelines.pdf",
+      "accessed": "2026-12-22"
     },
     {
       "id": "src-cpsc-325-2015",
@@ -817,7 +817,7 @@
       "publisher": "Oregon State University Extension Service (Pacific Northwest Extension)",
       "jurisdiction": "US-OR",
       "type": "extension",
-      "edition": "Published September 2015, reviewed 2024",
+      "edition": "September 2015 (2024 edition check)",
       "url": "https://extension.oregonstate.edu/catalog/pnw-675-best-management-practices-construction-sand-based-athletic-fields-football-soccer",
       "accessed": "2026-12-16"
     },
@@ -826,7 +826,7 @@
       "title": "Management of Skinned Infields",
       "publisher": "Sports Field Management Association (formerly Sports Turf Managers Association)",
       "type": "other",
-      "edition": "2015, reviewed by the STMA Information Outreach Committee",
+      "edition": "2015, STMA Information Outreach Committee",
       "url": "https://www.stma.org/wp-content/uploads/2017/11/65d68a00-150d-457e-8708-dcb12717eecc.pdf",
       "accessed": "2026-12-16",
       "note": "Free fact sheet from the professional association for sports field managers."
@@ -912,7 +912,7 @@
       "edition": "September 2024",
       "url": "https://www.toronto.ca/wp-content/uploads/2024/10/8e00-ecs-specs-roadspecs-TS-1010-Sep2024.pdf",
       "accessed": "2026-12-16",
-      "note": "Toronto's amendment reprints Table 2 of OPSS.MUNI 1010 with its own added column. Ontario's provincial OPSS.PROV 1010 was not read."
+      "note": "Toronto's amendment reprints Table 2 of OPSS.MUNI 1010 with its own added column. This table applies to Toronto’s municipal amendment."
     },
     {
       "id": "src-toronto-ts-3-80-2025",
@@ -951,7 +951,7 @@
       "jurisdiction": "US-TX",
       "type": "state-dot-spec",
       "edition": "2024 Standard Specifications",
-      "url": "https://ftp.txdot.gov/pub/txdot-info/cmd/cserve/specs/2024/standard/s421.pdf",
+      "url": "https://www.txdot.gov/content/dam/docs/specifications/2024/spec-book-0924.pdf#page=536",
       "accessed": "2026-12-16"
     },
     {
@@ -983,6 +983,34 @@
       "edition": "2013 Edition",
       "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/DDOT_StandardSpecificationsHighwaysStructures_2013.pdf",
       "accessed": "2026-12-16"
+    },
+    {
+      "id": "src-uf-mulches",
+      "title": "Choosing and Installing Mulches",
+      "publisher": "University of Florida IFAS Extension",
+      "type": "extension",
+      "edition": "Web article",
+      "url": "https://gardeningsolutions.ifas.ufl.edu/care/planting/mulch/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "src-usu-mulching",
+      "title": "Mulching is Important for Tree Health",
+      "publisher": "Utah State University Extension",
+      "type": "extension",
+      "edition": "Web article",
+      "url": "https://extension.usu.edu/forestry/trees-cities-towns/tree-care/mulching-tree-health",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "src-cpsc-325-2025",
+      "title": "Public Playground Safety Handbook (Publication 325)",
+      "publisher": "U.S. Consumer Product Safety Commission",
+      "jurisdiction": "US",
+      "type": "government",
+      "edition": "July 2025",
+      "url": "https://www.cpsc.gov/s3fs-public/325_PublicPlaygroundSafetyHandbook2025_7-30-25_1.pdf",
+      "accessed": "2026-12-22"
     }
   ]
 }

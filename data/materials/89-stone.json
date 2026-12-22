@@ -2,7 +2,7 @@
   "$schema": "../../schema/material.schema.json",
   "id": "89-stone",
   "schema_version": "0.1",
-  "status": "draft",
+  "status": "active",
   "category": "crushed-stone",
   "title": "Size No. 89 coarse aggregate",
   "summary": "A very small stone that spans sizes 8 and 9, from 3/8 inch down to about the No. 16 sieve. Georgia prints a No. 89 band; other states may print their own band or a modified 89. Sold as washed or clean stone.",
